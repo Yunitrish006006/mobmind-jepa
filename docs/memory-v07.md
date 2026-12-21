@@ -28,6 +28,30 @@
 
 效能使用同一台主機、同一模型與測試設定，依序啟動舊版、新版、新版、舊版。各自使用獨立世界。以第一對和反向的第二對分開看變化。JVM 剖析與行為測試另場執行。新增的同機對照不取代 v0.6.1 預設啟用門檻。
 
+## v0.7.3 的遮擋對照
+
+沿用 0.7.2 的首次決策測法，保留原有 18 場的牛隻 UUID。FULL 和 ECO 各增加六場。讓羊稍微偏向兩側、再用六層積雪擋住狼的中心，預期新版三場都能逃跑。兩隻羊合擋以及一隻羊完全遮擋且後排另有 16 隻羊時，牛不應發現野狼。隱形的羊不應遮住狼。開關距離分層各測一次，兩組須有相同的補看次數及逃跑結果。開啟時密集場景的模型視線須略過至少 16 次候選檢查，關閉時不計數。補看只供規則判斷，模型視線仍為 9 或 5 條。
+
+`VisionTest` 固定亂數種子，比較全量檢查和分層檢查選中的候選索引與距離平方。另測同距離規則、射線擦邊、眼睛位於實體內、不可見的前景和重新掃描。負載對照關閉地點記憶，分別使用相同的 AUTO、48 次配額、1 條背景執行緒。規模測試沒有野狼，僅涵蓋通用視線路徑。第一對的末段耗時波動大，再以相反順序各跑一次，兩對分開判讀。原始負載對照使用尚未加入開關的分層候選版。下列指令在最終建置以 JVM 參數開啟同一實驗路徑，JAR 雜湊不同。另測一次最終預設設定。
+
+先把 0.7.2 建置的 JAR 保留為 `build/v072.jar`，再於新版執行下列指令。測試世界均在本機，若未指定 `--port`，感知測試預設用 25577。
+
+```bash
+./build.sh
+./test.sh
+python3 tools/perception_test.py --jar build/v072.jar --center-only --port 25578
+python3 tools/perception_test.py --port 25579
+python3 tools/perception_test.py --depth-bands --port 25578
+NANO_LIFE_TEST=1 python3 tools/species_test.py
+python3 tools/scale_test.py --jar build/v072.jar --label occlusion072 --profile auto --workers 1 --memory off --large --realtime 20
+JDK_JAVA_OPTIONS="-Djepa.depthBands=true" python3 tools/scale_test.py --jar build/nano.jar --label occlusion073 --profile auto --workers 1 --memory off --large --realtime 20
+python3 tools/scale_compare.py build/v061/benchmark-occlusion072.json build/v061/benchmark-occlusion073.json
+JDK_JAVA_OPTIONS="-Djepa.depthBands=true" python3 tools/scale_test.py --jar build/nano.jar --label occlusion073b --profile auto --workers 1 --memory off --large --realtime 20
+python3 tools/scale_test.py --jar build/v072.jar --label occlusion072b --profile auto --workers 1 --memory off --large --realtime 20
+python3 tools/scale_compare.py build/v061/benchmark-occlusion072b.json build/v061/benchmark-occlusion073b.json
+python3 tools/scale_test.py --jar build/nano.jar --label default073 --profile auto --workers 1 --memory off --large --realtime 20
+```
+
 ## JVM 診斷重現方式
 
 另場執行下方的加速及正常速度測試，於該次 Python 命令前設定 `JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/diagnostic.jfr,settings=profile,dumponexit=true"`。在兩版間更換 JAR、標籤與輸出檔名。用 `tools/jdk/bin/jfr print --events jdk.ExecutionSample --stack-depth 65 build/diagnostic.jfr` 讀取樣本。只計 `sampledThread` 為 `Server thread` 的事件，每個分類每事件最多一次。感知包含 `nano.Vision` 的內部類別。使用有限深度的取樣可能漏掉較深層的呼叫者。不要公開原始 JFR，內含執行環境資料。

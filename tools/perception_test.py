@@ -2,6 +2,7 @@
 
 Run with python3 tools/perception_test.py after building build/nano.jar.
 Run with --jar build/v071.jar --baseline to verify the old blind spot.
+Use --jar build/v072.jar --center-only to check partial occlusion in 0.7.2.
 Requires the configured Fabric server, local Java, and an accepted EULA.
 """
 
@@ -34,13 +35,20 @@ CASES = {
     'distant': (0.5, 190, 5.5),
     'large_body': (0.5, 190, -2.5),
 }
+PARTIAL = ('left_gap', 'right_gap', 'low_wall')
+SHIELDS = {
+    'body': (0.5,), 'left_gap': (0.92,), 'right_gap': (0.08,),
+    'pair': (0.92, 0.08), 'dense': (0.5,), 'hidden_shield': (0.5,),
+}
+EXTRA = (*PARTIAL, 'pair', 'dense', 'hidden_shield')
+CASES.update(dict.fromkeys(EXTRA, CASES['front']))
 
 
-def prepare(lab, jar):
+def prepare(lab, jar, port):
     prepare_server(lab, jar)
     props = lab / 'server.properties'
     settings = dict(line.split('=', 1) for line in props.read_text().splitlines() if '=' in line)
-    settings.update({'server-port': PORT, 'level-seed': SEED, 'white-list': 'true', 'difficulty': 'normal'})
+    settings.update({'server-port': port, 'level-seed': SEED, 'white-list': 'true', 'difficulty': 'normal'})
     props.write_text(''.join(f'{k}={v}\n' for k, v in settings.items()))
 
 
@@ -75,7 +83,8 @@ def arena(bench):
     bench.batch('fill -12 189 -12 12 189 12 stone')
 
 
-def trial(bench, row, baseline, number):
+def trial(bench, row, report, number):
+    baseline, center_only = report['baseline'], report['center_only']
     case, profile = row['case'], row['profile']
     x, y, z = CASES[case]
     origin = (2.0, 190, 0.5) if case == 'large_body' else ORIGIN
@@ -86,6 +95,9 @@ def trial(bench, row, baseline, number):
     if case == 'wall':
         bench.batch('fill -2 190 2 2 192 2 stone')
         require(bench, 'if block 0 191 2 stone', 'perception_wall_present')
+    if case == 'low_wall':
+        bench.batch('setblock 0 190 2 snow[layers=6]')
+        require(bench, 'if block 0 190 2 snow[layers=6]', 'perception_low_wall')
     owner = f',Owner:{OWNER}' if case == 'tame' else ''
     bench.batch(f'summon wolf {x} {y} {z} '
                 f'{{Tags:["perception_wolf"],NoAI:1b,PersistenceRequired:1b{owner}}}',
@@ -97,9 +109,19 @@ def trial(bench, row, baseline, number):
         bench.batch('summon sheep 16.0 190 5.5 {Tags:["shield"],NoAI:1b,PersistenceRequired:1b}',
                     'attribute @e[tag=shield,limit=1] minecraft:scale base set 16')
         require(bench, 'if entity @e[tag=shield,x=16,y=190,z=5.5,distance=..0.01]', 'perception_large_present')
-    if case == 'body':
-        bench.batch('summon sheep 0.5 190 2.0 {Tags:["shield"],NoAI:1b,PersistenceRequired:1b}')
-        require(bench, 'if entity @e[type=sheep,tag=shield]', 'perception_shield_present')
+    shields = [(sx, 190, 2.0) for sx in SHIELDS.get(case, ())]
+    if case == 'dense':
+        # Explicit decimals prevent /summon from centering integer X/Z on a block.
+        shields.extend((float(sx), 190, float(sz)) for sx in (-1, 0, 1, 2) for sz in (8, 9, 10, 11))
+    if shields:
+        bench.batch(*(f'summon sheep {sx} {sy} {sz} {{Tags:["shield"],NoAI:1b,PersistenceRequired:1b}}'
+                      for sx, sy, sz in shields))
+        for pos in shields:
+            require(bench, 'if entity ' + at_position('@e[type=sheep,tag=shield]', pos), 'perception_shield_present')
+        if case == 'hidden_shield':
+            bench.batch('effect give @e[tag=shield] minecraft:invisibility 30 0 true')
+            require(bench, 'if entity @e[tag=shield,nbt={active_effects:[{id:"minecraft:invisibility"}]}]',
+                    'perception_shield_hidden')
     if case == 'invisible':
         bench.batch(f'effect give {WOLF} minecraft:invisibility 30 0 true')
     effect = ',active_effects:[{id:"minecraft:invisibility"}]' if case == 'invisible' else ''
@@ -124,11 +146,24 @@ def trial(bench, row, baseline, number):
         raise RuntimeError('Cow made no decision within 40 ticks')
 
     fields = ('goal', 'seen', 'focused', 'damage', 'decisions', 'rays_now', 'memory_mode', 'lineage')
+    if not (baseline or center_only):
+        fields += ('focus_rays', 'pruned')
     row.update(tick=tick, first_decision={k: state.get(k) for k in fields})
     row['wolf_after'] = require(bench, f'if entity {wolf}', 'perception_wolf_after')
-    flee = not baseline and case in ('front', 'diagonal')
+    flee = not baseline and (case in ('front', 'diagonal', 'hidden_shield')
+                             or (not center_only and case in PARTIAL))
+    sheep = case in ('body', 'large_body', 'pair', 'dense') or (center_only and case in ('left_gap', 'right_gap'))
+    if not (baseline or center_only):
+        expected_focus = {'front': 1, 'diagonal': 1, 'hidden_shield': 1, 'left_gap': 2,
+                          'right_gap': 3, 'low_wall': 4, 'body': 4, 'wall': 4, 'pair': 4, 'dense': 4}
+        if int(state['focus_rays']) != expected_focus.get(case, 0):
+            return False
+        if not report['depth_bands'] and int(state['pruned']) != 0:
+            return False
+        if report['depth_bands'] and case == 'dense' and int(state['pruned']) < 16:
+            return False
     expected_rays = '5' if profile == 'eco' else '9'
-    row['expected'] = dict(seen='sheep' if case in ('body', 'large_body') else None if case == 'tame' else 'wolf' if flee else 'none',
+    row['expected'] = dict(seen='sheep' if sheep else None if case == 'tame' else 'wolf' if flee else 'none',
                            flee=flee, rays_now=int(expected_rays))
     return (state['decisions'] == '1' and state['rays_now'] == expected_rays
             and state['memory_mode'] == 'off' and (state['goal'] == 'flee') == flee
@@ -139,6 +174,8 @@ def trial(bench, row, baseline, number):
 def run(lab, report):
     command = [str(ROOT / 'tools/jdk/bin/java'), '-Xms1G', '-Xmx3G',
                '-XX:ActiveProcessorCount=2', '-jar', 'fabric-server-launch.jar', 'nogui']
+    if report['depth_bands']:
+        command.insert(1, '-Djepa.depthBands=true')
     path = lab / 'perception.json'
     with (lab / 'server.log').open('w', buffering=1) as logfile:
         proc = subprocess.Popen(command, cwd=lab, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -149,11 +186,14 @@ def run(lab, report):
         try:
             bench.wait('Done (')
             arena(bench)
-            cases = [(name, profile) for profile in ('full', 'eco') for name in CASES]
+            # Append new trials after both profiles to keep the original cow UUIDs.
+            cases = [(name, profile) for profile in ('full', 'eco') for name in CASES if name not in EXTRA]
+            if not report['baseline']:
+                cases.extend((name, profile) for profile in ('full', 'eco') for name in EXTRA)
             for number, (case, profile) in enumerate(cases, 1):
                 row = dict(case=case, profile=profile, wolf_position=CASES[case], passed=False)
                 report['trials'].append(row)
-                row['passed'] = trial(bench, row, report['baseline'], number)
+                row['passed'] = trial(bench, row, report, number)
                 state = row['first_decision']
                 print(case, profile, state['seen'], state['goal'], 'PASS' if row['passed'] else 'FAIL',
                       flush=True)
@@ -183,15 +223,20 @@ def run(lab, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar', type=Path, default=ROOT / 'build/nano.jar')
-    parser.add_argument('--baseline', action='store_true', help='expect the 0.7.1 blind spot')
+    parser.add_argument('--port', type=int, default=PORT)
+    versions = parser.add_mutually_exclusive_group()
+    versions.add_argument('--depth-bands', action='store_true', help='enable experimental distance bands')
+    versions.add_argument('--center-only', action='store_true', help='expect 0.7.2 center ray only')
+    versions.add_argument('--baseline', action='store_true', help='expect the 0.7.1 blind spot')
     args = parser.parse_args()
     if not args.jar.is_file():
         parser.error(f'Mod jar not found: {args.jar}')
     build = ROOT / 'build'
     build.mkdir(exist_ok=True)
     lab = Path(tempfile.mkdtemp(prefix='perception-', dir=build))
-    prepare(lab, args.jar)
-    report = dict(baseline=args.baseline, seed=SEED, port=PORT, memory_mode='off',
+    prepare(lab, args.jar, args.port)
+    report = dict(baseline=args.baseline, center_only=args.center_only, depth_bands=args.depth_bands,
+                  seed=SEED, port=args.port, memory_mode='off',
                   jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest(),
                   model_sha256=hashlib.sha256((lab / 'jepa/active.bin').read_bytes()).hexdigest(),
                   trials=[])

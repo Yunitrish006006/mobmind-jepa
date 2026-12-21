@@ -30,6 +30,7 @@ final class Brain {
     private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
     private BlockPos food;
     private boolean foodSeen,focused;
+    private int focusRays,pruned;
     private CowMemory history;
     void memoryMode(Places.Mode mode){
         history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
@@ -92,7 +93,7 @@ final class Brain {
             decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
             goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
-            +" focused="+focused+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
+            +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
     void setNeeds(Needs value){
@@ -133,6 +134,8 @@ final class Brain {
         boolean safe=!emergency && !bot.isInWater() && (species.flies() || bot.onGround());
         BlockPos previousFood=food;
         focused=sight.focused;
+        focusRays=sight.focusRays;
+        pruned=sight.pruned;
         foodSeen=sight.food!=null;
         food=findFood(level,now);
         boolean near=food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;

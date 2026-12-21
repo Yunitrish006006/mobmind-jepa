@@ -6,7 +6,89 @@ import net.minecraft.world.phys.Vec3;
 
 // No server or world needed. Compare both prefilters to the native clipper.
 public final class VisionTest {
+    // Reference deliberately has no prefilter, distance bands or flag cache.
+    static int compare(Vision.Scan scan,Vision.Bounds bounds,AABB[] boxes,boolean[] visible,
+                       Vec3 eye,Vec3 end,double limit){
+        double best=limit;
+        int expected=-1;
+        for(int i=0;i<boxes.length;i++){
+            AABB box=boxes[i];
+            Vec3 point=box.contains(eye)?eye:box.clip(eye,end).orElse(null);
+            if(point==null || !visible[i])continue;
+            double d=eye.distanceToSqr(point);
+            if(d<best){best=d;expected=i;}
+        }
+        int actual=scan.nearest(end,limit,bounds);
+        assert actual==expected && scan.distanceSqr==best : actual+" vs "+expected+" at "+end;
+        return actual;
+    }
+
+    static void depthTest(){
+        var random=new Random(73161);
+        var bounds=new Vision.Bounds();
+        int rays=0,possible=0,pruned=0,previous=0;
+        for(int count:new int[]{0,1,15,16,17,64,128}){
+            for(int trial=0;trial<400;trial++){
+                Vec3 eye=new Vec3(trial%2==0?0:29_999_960,65,-200);
+                AABB[] boxes=new AABB[count];
+                boolean[] visible=new boolean[count];
+                int[] reads=new int[count];
+                for(int i=0;i<count;i++){
+                    Vec3 center=eye.add(random.nextDouble()*20-10,random.nextDouble()*6-3,random.nextDouble()*12);
+                    boxes[i]=new AABB(center,center).inflate(i%13==0?3:.45);
+                    visible[i]=random.nextInt(4)!=0;
+                }
+                var scan=new Vision.Scan(eye,count,i->boxes[i],i->{reads[i]++;return visible[i];});
+                for(int r=0;r<15;r++){
+                    Vec3 end=eye.add(Vec3.directionFromRotation((r/5-1)*30,(r%5-2)*30).scale(12));
+                    double limit=r%3==0?random.nextDouble()*144:144;
+                    int index=compare(scan,bounds,boxes,visible,eye,end,limit);
+                    // 0.7.2 already stopped at zero distance. Count only
+                    // candidates it would actually have visited.
+                    previous+=scan.distanceSqr==0?index+1:count;
+                    rays++;
+                    possible+=count;
+                }
+                for(int n:reads)assert n<=1;
+                pruned+=scan.pruned;
+            }
+        }
+        assert possible-pruned>0 && possible-pruned<previous;
+        System.out.println("Vision parity rays="+rays+" candidates="+possible+
+            " previous_visits="+previous+" visits="+(possible-pruned)+" pruned="+pruned);
+
+        // Entity 0 and 1 tie on a diagonal, but 1 has a nearer box surface
+        // and is visited first. Original order still wins, unless tied with a block.
+        Vec3 eye=Vec3.ZERO,end=new Vec3(8,0,8);
+        AABB[] boxes=new AABB[32];
+        boolean[] visible=new boolean[boxes.length];
+        java.util.Arrays.fill(visible,true);
+        java.util.Arrays.fill(boxes,new AABB(6,-1,6,7,1,7));
+        boxes[0]=new AABB(3,-1,3,4,1,4);
+        boxes[1]=new AABB(3,-1,0,4,1,4);
+        var scan=new Vision.Scan(eye,boxes.length,i->boxes[i],i->visible[i]);
+        assert compare(scan,bounds,boxes,visible,eye,end,144)==0;
+        assert scan.pruned==30;
+        assert compare(scan,bounds,boxes,visible,eye,end,18)==-1;
+        // Hidden foreground, grazing hit on a band boundary, then a fresh
+        // scan after a change of visibility and another starting inside a box.
+        end=new Vec3(0,0,12);
+        boxes[0]=new AABB(-1,-1,1,1,1,2);
+        boxes[1]=new AABB(5e-8,-1,4,1,1,5);
+        visible[0]=false;
+        scan=new Vision.Scan(eye,boxes.length,i->boxes[i],i->visible[i]);
+        assert compare(scan,bounds,boxes,visible,eye,end,144)==1;
+        visible[0]=true;
+        scan=new Vision.Scan(eye,boxes.length,i->boxes[i],i->visible[i]);
+        assert compare(scan,bounds,boxes,visible,eye,end,144)==0;
+        boxes[2]=boxes[3]=new AABB(-1,-1,-1,1,1,1);
+        scan=new Vision.Scan(eye,boxes.length,i->boxes[i],i->visible[i]);
+        assert compare(scan,bounds,boxes,visible,eye,end,144)==2;
+        assert compare(scan,bounds,boxes,visible,eye,end,0)==-1;
+    }
+
     public static void main(String[] args){
+        depthTest();
         var random=new Random(31608);
         int checked=0,skipped=0,hits=0;
         for(int rays:new int[]{5,9,15}){
@@ -73,6 +155,10 @@ public final class VisionTest {
         assert !flat.overlaps(wolf);
         flat.includeCloseRange(eye);
         assert flat.overlaps(wolf);
+        for(int sample=0;sample<4;sample++){
+            Vec3 point=Vision.focusPoint(eye,center,wolf,sample);
+            assert wolf.contains(point) && Vision.inFocus(eye,point,0,0);
+        }
         assert Vision.inFocus(eye,center,0,0);
         assert Vision.inFocus(eye,center,359,0);
         assert Vision.inFocus(eye,center,55,0);
