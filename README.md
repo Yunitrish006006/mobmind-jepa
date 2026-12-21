@@ -1,16 +1,31 @@
-# MobMind JEPA · v0.7.4 使用手冊
+# MobMind JEPA · v0.7.5 使用手冊
 
 適用於 Minecraft Java 26.4 的 Fabric 伺服器。專案原名 MC-JEPA Nano，模組 ID 沿用 `mc_jepa_nano`，指令前綴仍為 `/jepa`。
 
 **預設 FULL，死亡轉生機率 30%。** 伺服器端接管村民、牛、狼、殭屍、史萊姆、蝙蝠。六種生物共用一份小型預測模型，各自保有個性、危險偏好和有限記憶。沒有額外的玩家端安裝要求。
 
-## v0.7.4 同刻共用空間快取（實驗功能）
+## v0.7.5 共用空間快取與查詢量測（實驗功能）
+
+快取仍預設關閉。這版重用區段名單的陣列。區段成員變動時名單立即失效，重建時或刻末會清除舊的實體參照。下一刻可以沿用容量，各隻生物仍讀取當下的位置與遮擋。每個伺服器最多保留 256 個名單槽，每槽最多 128 個實體參照位置。
+
+管理員可在同一個世界內測試。切換只影響當次伺服器，不寫入設定檔。切換模式會清除空間快取和當前的空間統計，重複選擇同一模式則保留統計。重啟後依 JVM 啟動參數決定初始模式。
+
+| 指令 | 作用 |
+| --- | --- |
+| `/jepa performance spatial` | 查看目前模式和效能統計 |
+| `/jepa performance spatial off` | 直接使用原版查詢 |
+| `/jepa performance spatial verify` | 同時查詢兩條路徑並逐一核對，決策只用原版結果 |
+| `/jepa performance spatial on` | 使用共用名單，建議先在隔離測試服驗證 |
+
+`section_grows` 計算名單陣列初次配置或擴容的次數。若要量測查詢本身的成本，在 Java 的 `-jar` 前加上 `-Djepa.spatialMetrics=true`。此時各模式都顯示 `spatial_queries`、`spatial_cpu_ns` 和 `spatial_alloc_bytes`。後兩項是主執行緒查詢累積使用的 CPU 奈秒與配置位元組。以相同模式前後讀數的差值除以查詢次數增量，可算出每次成本。JVM 不支援時顯示 -1。讀取計數器也有成本，平常無需開啟。驗證模式會包含兩次查詢，不能拿來估計快取直接啟用的成本。
+
+### 快取範圍與相容性
 
 同一伺服器刻內，多隻生物查詢到同一個實體區段時，可以共用該區段的生物與掉落物名單。每隻生物仍由 Minecraft 選出可查詢的區段，按自己的位置和視角讀取最新碰撞箱、隱形狀態與遮擋。牛看見一隻狼，旁邊的牛不會因此看見牆後的狼。
 
-- **預設關閉。** [首次負載對照](RESULTS.md)的四個規模都沒有加速，建議僅在隔離測試服試用。啟用時在 Java 的 `-jar` 前加上 `-Djepa.spatialCache=on`。若要先核對模組相容性，使用 `-Djepa.spatialCache=verify`。驗證模式同時執行兩種查詢，逐一核對實體身分與順序，行為一律採用原版查詢。首次不一致便停用快取到重啟為止。移除參數或改成 `off` 後重啟即可關閉。
+- [同一 JVM 的負載對照](RESULTS.md)顯示查詢配置量降低，但未觀察到整服加速。如需開機時啟用，在 Java 的 `-jar` 前加上 `-Djepa.spatialCache=on`。若要先核對模組相容性，使用 `-Djepa.spatialCache=verify`。驗證模式同時執行兩種查詢，逐一核對實體身分與順序，行為一律採用原版查詢。首次不一致便停用快取到重啟為止。
 - 每刻最多快取 256 個區段，每區段最多 128 個成員。新增、移除、跨區段移動都會使受影響名單失效。區段按物件身分區分，不共用不同維度的同座標區段。超額區段沿用原版區段查詢，刻末清空快取。玩家、NPC 錄製與手動視線探測維持原有路徑。
-- `/jepa performance` 顯示 `spatial`。啟用後，`spatial_queries` 計算觀察查詢次數，`section_hits`、`section_misses` 和 `section_bypass` 分別計算區段名單重用、建立或重建、超限略過次數。`spatial_checked`、`spatial_mismatch` 記錄核對和差異次數，`spatial_fallback` 記錄整次退回原版的查詢。計數累積到重啟。一次查詢可能走訪多個區段，命中率不能直接換算成整服加速幅度。
+- `/jepa performance` 顯示 `spatial`。啟用後，`spatial_queries` 計算觀察查詢次數，`section_hits`、`section_misses` 和 `section_bypass` 分別計算區段名單重用、建立或重建、超限略過次數。`spatial_checked`、`spatial_mismatch` 記錄核對和差異次數，`spatial_fallback` 記錄整次退回原版的查詢。一次查詢可能走訪多個區段，命中率不能直接換算成整服加速幅度。
 - 此功能與 `-Djepa.depthBands=true` 各自獨立。只有共用名單，不保存上次射線的命中結果。會替換實體查詢邏輯的其他模組可能改變候選內容，建議先行驗證。
 
 ## v0.7.3 局部遮擋與密集視線
@@ -309,7 +324,7 @@ ln -s "$PWD/server/jepa/data" build/fresh/data
 
 ## 開發順序
 
-**目前版本為 v0.7.4，先在牛身上驗證個體記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
+**目前版本為 v0.7.5，先在牛身上驗證個體記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
 
 | 版本 | 目標 | 狀態 |
 |---|---|---|

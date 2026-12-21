@@ -28,7 +28,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private Settings settings;
     private long deaths,queued,reborn;
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
-    final SpatialCache spatial=SpatialCache.configured();
+    SpatialCache spatial;
     final Scheduler scheduler=new Scheduler();
     // Server-only scratch for assembling observations and synchronous decisions.
     final Planner.Input input=new Planner.Input();
@@ -145,6 +145,7 @@ public final class Nano implements DedicatedServerModInitializer {
         Lineages.init();
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
+            spatial=SpatialCache.configured();
             try{settings=Settings.read();}
             catch(Exception e){
                 settings=new Settings(Settings.Mode.TEST,Set.of(),0);
@@ -185,6 +186,17 @@ public final class Nano implements DedicatedServerModInitializer {
                 if(name.equals("spawn")) for(Species kind:Species.values())
                     node.then(literal(kind.id()).executes(c->command(c.getSource(),name,kind)));
                 if(name.equals("performance")){
+                    var cache=literal("spatial").executes(c->command(c.getSource(),"performance"));
+                    for(String mode:List.of("off","on","verify")){
+                        cache.then(literal(mode).executes(c->{
+                            if(!spatial.select(mode)){
+                                c.getSource().sendFailure(Component.literal("[JEPA] spatial cache disabled after mismatch until restart"));
+                                return 0;
+                            }
+                            return command(c.getSource(),"performance");
+                        }));
+                    }
+                    node.then(cache);
                     node.then(literal("workers")
                         .then(literal("auto").executes(c->performance(c.getSource(),settings.pool(null,settings.limit()))))
                         .then(argument("count",IntegerArgument.integer(0,Inference.MAX_WORKERS)).executes(c->
@@ -241,7 +253,7 @@ public final class Nano implements DedicatedServerModInitializer {
         });
         ServerTickEvents.END_SERVER_TICK.register(s->{
             long begin=System.nanoTime();
-            if(spatial!=null)spatial.clear();
+            spatial.clear();
             inference.end();
             aiNs+=System.nanoTime()-begin;
             if(tiers[0]+tiers[1]+tiers[2]>0){
@@ -260,7 +272,7 @@ public final class Nano implements DedicatedServerModInitializer {
             }
             if(!collect && recorder!=null && !hasPlayers()) stopRecording();
         });
-        ServerLifecycleEvents.SERVER_STOPPING.register(s->{if(spatial!=null)spatial.clear();inference.close();stopRecording();});
+        ServerLifecycleEvents.SERVER_STOPPING.register(s->{spatial.clear();inference.close();stopRecording();});
         ServerLifecycleEvents.SERVER_STOPPED.register(s->{instance=null;actors.clear();players.clear();});
     }
     boolean hasPlayers(){return !players.isEmpty();}
@@ -309,7 +321,7 @@ public final class Nano implements DedicatedServerModInitializer {
             "profile=%s budget=%d near=%d mid=%d far=%d pending_ai=%d normal=%d priority=%d deferred=%d peak_normal=%d max_wait=%d ai_tick_p95=%.4fms",
             profile(),settings.budget(),lastTiers[0],lastTiers[1],lastTiers[2],scheduler.waiting,
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
-            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+(spatial==null?" spatial=off":spatial.stats());
+            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats();
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);

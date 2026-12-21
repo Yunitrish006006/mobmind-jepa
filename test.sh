@@ -15,6 +15,7 @@ tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util
 .venv/bin/python -m unittest discover -s tests -p test_capture_species.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
+.venv/bin/python -m unittest discover -s tests -p test_spatial_benchmark.py
 tools/jdk/bin/java -ea -cp build/test nano.MindTest
 tools/jdk/bin/javac -d build/test src/nano/Needs.java src/nano/Goals.java src/nano/PathRetry.java tests/NeedsTest.java tests/PathRetryTest.java
 tools/jdk/bin/java -ea -cp build/test nano.PathRetryTest

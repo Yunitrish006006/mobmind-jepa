@@ -31,10 +31,10 @@ final class Inference implements AutoCloseable {
         boolean failed;
         volatile boolean done;
     }
-    private static final class Meter {
+    static final class Meter {
         private static final java.lang.management.ThreadMXBean bean=ManagementFactory.getThreadMXBean();
         private static final com.sun.management.ThreadMXBean allocation=
-            bean instanceof com.sun.management.ThreadMXBean ext && ext.isThreadAllocatedMemoryEnabled()?ext:null;
+            bean instanceof com.sun.management.ThreadMXBean ext && ext.isThreadAllocatedMemorySupported() && ext.isThreadAllocatedMemoryEnabled()?ext:null;
         final LongAdder cpu=new LongAdder(),bytes=new LongAdder();
         static long cpuNow(){
             return bean.isCurrentThreadCpuTimeSupported() && bean.isThreadCpuTimeEnabled()

@@ -33,9 +33,20 @@ def run():
          'fill -23 190 -23 23 196 23 air','jepa clear','kill @e[tag=jepa_nano]',
          'fill -23 190 -23 23 190 -23 stone','jepa stats')
     barrier()
+    # Block edits can succeed before the arena actually ticks entities.
+    # Confirm AI activity with a disposable actor before scoring any trial.
+    send(spawn('cow',0,0))
+    for _ in range(40):
+        sprint(50)
+        if int(inspect()['cow']['decisions'])>0:break
+    else:
+        raise RuntimeError('No active AI in the species arena after 2,000 warmup ticks')
+    send('jepa clear')
+    barrier()
     send('fill -5 190 2 5 194 2 stone',spawn('cow',0,0),spawn('wolf',0,4,180))
     sprint(12)
     wall=inspect()
+    assert all(int(wall[kind]['decisions'])>0 for kind in ('cow','wolf')),wall
     assert wall['cow']['goal']!='flee' and wall['wolf']['goal']!='pursue' and wall['wolf']['hits']=='0',wall
     send('jepa clear','fill -5 190 2 5 194 2 air','fill -3 189 -3 3 189 3 lava',spawn('villager',0,0,0,189))
     sprint(10)

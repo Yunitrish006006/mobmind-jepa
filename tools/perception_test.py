@@ -41,8 +41,9 @@ SHIELDS = {
     'body': (0.5,), 'left_gap': (0.92,), 'right_gap': (0.08,),
     'pair': (0.92, 0.08), 'dense': (0.5,), 'hidden_shield': (0.5,),
 }
-EXTRA = (*PARTIAL, 'pair', 'dense', 'hidden_shield')
+EXTRA = (*PARTIAL, 'pair', 'dense', 'hidden_shield', 'negative_body')
 CASES.update(dict.fromkeys(EXTRA, CASES['front']))
+CASES['negative_body'] = CASES['behind']
 
 
 def prepare(lab, jar, port):
@@ -88,7 +89,7 @@ def trial(bench, row, report, number):
     baseline, center_only = report['baseline'], report['center_only']
     case, profile = row['case'], row['profile']
     x, y, z = CASES[case]
-    origin = (2.0, 190, 0.5) if case == 'large_body' else ORIGIN
+    origin = {'large_body': (2.0, 190, 0.5), 'negative_body': (-2.0, 190, 0.5)}.get(case, ORIGIN)
     bench.batch(f'kill {COW}', f'kill {WOLF}', 'kill @e[tag=shield]')
     bench.sprint(25)
     bench.batch('kill @e[type=item]', 'fill -2 190 2 2 192 2 air',
@@ -104,12 +105,13 @@ def trial(bench, row, report, number):
                 f'{{Tags:["perception_wolf"],NoAI:1b,PersistenceRequired:1b{owner}}}',
                 f'summon cow {origin[0]} 190 0.5 {{Tags:["perception_cow"],'
                 f'PersistenceRequired:1b,OnGround:1b,Rotation:[0f,0f],UUID:[I;{SEED},{number},0,0]}}')
-    if case == 'large_body':
-        # The sheep is anchored in the next section, but its body intersects
-        # the right-hand ray. Narrowing the section query loses the hit.
-        bench.batch('summon sheep 16.0 190 5.5 {Tags:["shield"],NoAI:1b,PersistenceRequired:1b}',
+    if case in ('large_body', 'negative_body'):
+        # Just outside the positive or negative section boundary. At exactly
+        # -16 the sheep would still be in the cow's own section.
+        sx = 16.0 if case == 'large_body' else -16.05
+        bench.batch(f'summon sheep {sx} 190 5.5 {{Tags:["shield"],NoAI:1b,PersistenceRequired:1b}}',
                     'attribute @e[tag=shield,limit=1] minecraft:scale base set 16')
-        require(bench, 'if entity @e[tag=shield,x=16,y=190,z=5.5,distance=..0.01]', 'perception_large_present')
+        require(bench, f'if entity @e[tag=shield,x={sx},y=190,z=5.5,distance=..0.01]', 'perception_large_present')
     shields = [(sx, 190, 2.0) for sx in SHIELDS.get(case, ())]
     if case == 'dense':
         # Explicit decimals prevent /summon from centering integer X/Z on a block.
@@ -153,7 +155,7 @@ def trial(bench, row, report, number):
     row['wolf_after'] = require(bench, f'if entity {wolf}', 'perception_wolf_after')
     flee = not baseline and (case in ('front', 'diagonal', 'hidden_shield')
                              or (not center_only and case in PARTIAL))
-    sheep = case in ('body', 'large_body', 'pair', 'dense') or (center_only and case in ('left_gap', 'right_gap'))
+    sheep = case in ('body', 'large_body', 'negative_body', 'pair', 'dense') or (center_only and case in ('left_gap', 'right_gap'))
     if not (baseline or center_only):
         expected_focus = {'front': 1, 'diagonal': 1, 'hidden_shield': 1, 'left_gap': 2,
                           'right_gap': 3, 'low_wall': 4, 'body': 4, 'wall': 4, 'pair': 4, 'dense': 4}
@@ -205,7 +207,10 @@ def run(lab, report):
             # Append new trials after both profiles to keep the original cow UUIDs.
             cases = [(name, profile) for profile in ('full', 'eco') for name in CASES if name not in EXTRA]
             if not report['baseline']:
-                cases.extend((name, profile) for profile in ('full', 'eco') for name in EXTRA)
+                cases.extend((name, profile) for profile in ('full', 'eco') for name in EXTRA
+                             if name != 'negative_body')
+                if report['spatial']:
+                    cases.extend(('negative_body', profile) for profile in ('full', 'eco'))
             for number, (case, profile) in enumerate(cases, 1):
                 row = dict(case=case, profile=profile, wolf_position=CASES[case], passed=False)
                 report['trials'].append(row)

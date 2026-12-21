@@ -73,6 +73,31 @@ done
 python3 tools/scale_compare.py build/v061/benchmark-spatial074-off.json build/v061/benchmark-spatial074-on.json
 ```
 
+## v0.7.5 區段名單重用和同 JVM 對照
+
+先將 0.7.4 建置的模組保留為 `build/v074.jar`。在 0.7.5 執行下列命令。每次 JVM 剖析另開新世界。JFR 只留在本機，`SpatialProfile` 僅輸出彙總計數。使用同一個 JDK 編譯和讀取錄製檔。
+
+```bash
+./build.sh
+./test.sh
+JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/spatial-baseline075.jfr,settings=profile,dumponexit=true" python3 tools/scale_test.py --jar build/v074.jar --spatial on --label diag074 --profile auto --memory off --workers 1
+JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/spatial-candidate075.jfr,settings=profile,dumponexit=true" python3 tools/scale_test.py --spatial on --label diag075 --profile auto --memory off --workers 1
+tools/jdk/bin/javac -d build/profile075 tools/SpatialProfile.java
+for v in baseline candidate; do
+    tools/jdk/bin/java -cp build/profile075 SpatialProfile "build/spatial-${v}075.jfr" > "build/profile075/$v.json"
+done
+python3 tools/scale_test.py --spatial verify --profile auto --memory off --workers 1 --label verify075
+python3 tools/perception_test.py --spatial on --port 25579
+python3 tools/perception_test.py --spatial verify --depth-bands --port 25578
+NANO_LIFE_TEST=1 JDK_JAVA_OPTIONS="-Djepa.spatialCache=on" python3 tools/species_test.py
+python3 tools/spatial_benchmark.py --actors 600
+python3 tools/spatial_benchmark.py --actors 1000
+```
+
+感知測試保留原有 30 場的 UUID，再加入 FULL、ECO 各一場負座標邊界的大型碰撞箱。測試模組另檢查名單縮短時清空尾部、刻末釋放實體、跨刻重用陣列與上限擴容。群體驗證按查詢身分及順序比對，與耗時量測分場。
+
+`spatial_benchmark.py` 支援 100、300、600 和 1,000 隻。每個規模各自開一個 JVM，建立同一批牛與村民，固定 AUTO、每刻預算 48、1 條工作執行緒、96 槽、關閉地點記憶。關閉和開啟快取各暖機 200 刻，再按關、開、開、關各加速至少 160 刻。兩個密度的結果分別寫入 `build/spatial-benchmark-600.json` 和 `build/spatial-benchmark-1000.json`。每個視窗記錄主執行緒查詢使用的 CPU 時間、配置量、查詢和背景推論次數。計算前一對的第二窗除以第一窗、後一對的第三窗除以第四窗，取兩者幾何平均。報告的相對增減以這個比值減一計算，原始 JSON 另列對稱百分比。相鄰視窗沿用持續移動的同一批個體，不能控制所有地形位置、排程和主機負載差異。整服數據僅是加速測試，無法推算正常速度 TPS。
+
 ## JVM 診斷重現方式
 
 另場執行下方的加速及正常速度測試，於該次 Python 命令前設定 `JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/diagnostic.jfr,settings=profile,dumponexit=true"`。在兩版間更換 JAR、標籤與輸出檔名。用 `tools/jdk/bin/jfr print --events jdk.ExecutionSample --stack-depth 65 build/diagnostic.jfr` 讀取樣本。只計 `sampledThread` 為 `Server thread` 的事件，每個分類每事件最多一次。感知包含 `nano.Vision` 的內部類別。使用有限深度的取樣可能漏掉較深層的呼叫者。不要公開原始 JFR，內含執行環境資料。

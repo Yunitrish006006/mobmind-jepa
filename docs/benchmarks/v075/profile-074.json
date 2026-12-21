@@ -1,0 +1,11 @@
+{
+  "server_execution_samples": 3667,
+  "vision_execution_samples": 114,
+  "spatial_execution_samples": 19,
+  "server_allocation_samples": 4933,
+  "spatial_allocation_samples": 9,
+  "candidates_allocation_samples": 4,
+  "candidates_entity_array_samples": 1,
+  "candidates_entry_samples": 1,
+  "jvm_gc_events": 32
+}

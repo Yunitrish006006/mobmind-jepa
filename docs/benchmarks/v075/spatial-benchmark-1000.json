@@ -1,0 +1,192 @@
+{
+  "version": "0.7.5",
+  "jar_sha256": "8cecddbdc696585858ae46fde87b0f3a2a2321d54d7d8bc439639d315a0f5084",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "actors": 1000,
+  "seed": 6301,
+  "players": 0,
+  "memory": "off",
+  "mode": "FULL",
+  "effective": {
+    "profile": "AUTO",
+    "workers": "1",
+    "budget": "48",
+    "limit": "96"
+  },
+  "jvm_flags": [
+    "-Xms1G",
+    "-Xmx3G",
+    "-XX:ActiveProcessorCount=2",
+    "-Djepa.spatialMetrics=true"
+  ],
+  "ticks_per_window": 160,
+  "warmup_ticks_per_mode": 200,
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "scene": "50% cow, 50% villager, ordinary summons in the scale_test arena",
+  "windows": [
+    {
+      "mode": "off",
+      "start_tick": 1106,
+      "end_tick": 1267,
+      "elapsed_ticks": 161,
+      "predictions": 5961,
+      "spatial_delta": {
+        "spatial_queries": 6104,
+        "spatial_cpu_ns": 115460241,
+        "spatial_alloc_bytes": 3128720
+      },
+      "worker_delta": {
+        "submitted": 5902,
+        "completed": 5902,
+        "applied": 5763,
+        "stale": 97,
+        "rejected": 143,
+        "batches": 799,
+        "worker_cpu_ms": 305.125
+      },
+      "mspt": 41.73,
+      "predictions_per_tick": 37.024844720496894,
+      "spatial_queries_per_tick": 37.91304347826087,
+      "spatial_cpu_ns_per_query": 18915.504750982964,
+      "spatial_alloc_bytes_per_query": 512.5688073394496
+    },
+    {
+      "mode": "on",
+      "start_tick": 1267,
+      "end_tick": 1428,
+      "elapsed_ticks": 161,
+      "predictions": 5968,
+      "spatial_delta": {
+        "spatial_queries": 6096,
+        "section_hits": 34118,
+        "section_misses": 10807,
+        "section_bypass": 0,
+        "section_grows": 5,
+        "spatial_mismatch": 0,
+        "spatial_fallback": 0,
+        "spatial_cpu_ns": 98426274,
+        "spatial_alloc_bytes": 2230608
+      },
+      "worker_delta": {
+        "submitted": 5913,
+        "completed": 5913,
+        "applied": 5791,
+        "stale": 81,
+        "rejected": 128,
+        "batches": 804,
+        "worker_cpu_ms": 336.649
+      },
+      "mspt": 37.49,
+      "predictions_per_tick": 37.06832298136646,
+      "spatial_queries_per_tick": 37.86335403726708,
+      "spatial_cpu_ns_per_query": 16146.042322834646,
+      "spatial_alloc_bytes_per_query": 365.9133858267717
+    },
+    {
+      "mode": "on",
+      "start_tick": 1428,
+      "end_tick": 1589,
+      "elapsed_ticks": 161,
+      "predictions": 5989,
+      "spatial_delta": {
+        "spatial_queries": 6097,
+        "section_hits": 34095,
+        "section_misses": 11107,
+        "section_bypass": 0,
+        "section_grows": 1,
+        "spatial_mismatch": 0,
+        "spatial_fallback": 0,
+        "spatial_cpu_ns": 119381737,
+        "spatial_alloc_bytes": 2242344
+      },
+      "worker_delta": {
+        "submitted": 5924,
+        "completed": 5924,
+        "applied": 5782,
+        "stale": 94,
+        "rejected": 108,
+        "batches": 802,
+        "worker_cpu_ms": 369.244
+      },
+      "mspt": 46.88,
+      "predictions_per_tick": 37.19875776397515,
+      "spatial_queries_per_tick": 37.869565217391305,
+      "spatial_cpu_ns_per_query": 19580.406265376416,
+      "spatial_alloc_bytes_per_query": 367.7782515991471
+    },
+    {
+      "mode": "off",
+      "start_tick": 1589,
+      "end_tick": 1750,
+      "elapsed_ticks": 161,
+      "predictions": 6008,
+      "spatial_delta": {
+        "spatial_queries": 6104,
+        "spatial_cpu_ns": 105531421,
+        "spatial_alloc_bytes": 3143736
+      },
+      "worker_delta": {
+        "submitted": 5941,
+        "completed": 5941,
+        "applied": 5803,
+        "stale": 138,
+        "rejected": 96,
+        "batches": 802,
+        "worker_cpu_ms": 288.896
+      },
+      "mspt": 35.42,
+      "predictions_per_tick": 37.316770186335404,
+      "spatial_queries_per_tick": 37.91304347826087,
+      "spatial_cpu_ns_per_query": 17288.895969855832,
+      "spatial_alloc_bytes_per_query": 515.0288335517694
+    }
+  ],
+  "paired": {
+    "mspt": {
+      "on_over_off": [
+        0.8983944404505153,
+        1.3235460191981931
+      ],
+      "geometric_on_over_off": 1.0904432059158642,
+      "symmetric_change_percent": 8.653017279772424
+    },
+    "predictions_per_tick": {
+      "on_over_off": [
+        1.0011742996141586,
+        0.996837549933422
+      ],
+      "geometric_on_over_off": 0.9990035715069729,
+      "symmetric_change_percent": -0.09969251753521256
+    },
+    "spatial_queries_per_tick": {
+      "on_over_off": [
+        0.9986893840104849,
+        0.9988532110091743
+      ],
+      "geometric_on_over_off": 0.9987712941507917,
+      "symmetric_change_percent": -0.12294611722751858
+    },
+    "spatial_cpu_ns_per_query": {
+      "on_over_off": [
+        0.853587706772435,
+        1.1325423149931586
+      ],
+      "geometric_on_over_off": 0.9832213369723802,
+      "symmetric_change_percent": -1.6920615681993785
+    },
+    "spatial_alloc_bytes_per_query": {
+      "on_over_off": [
+        0.7138814937375714,
+        0.7140925471353808
+      ],
+      "geometric_on_over_off": 0.713987012638096,
+      "symmetric_change_percent": -33.37399703183105
+    }
+  },
+  "minimum_actor_decisions": 16
+}
