@@ -4,12 +4,12 @@ import hashlib,io,zipfile,json,struct,zlib
 root=Path(__file__).resolve().parents[1]
 dest=root/'build/release'
 dest.mkdir(parents=True,exist_ok=True)
-with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.3-26.4.zip','w',zipfile.ZIP_DEFLATED) as out:
+with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.4-26.4.zip','w',zipfile.ZIP_DEFLATED) as out:
     for name in ['server/mods/nano.jar','server/jepa/active.bin','server/jepa/settings.json','README.md','RESULTS.md','docs/survival.pdf','docs/skills.pdf','docs/performance.pdf','docs/inference.pdf','docs/memory-v07.md']:
         out.write(root/name,name.removeprefix('server/'))
     for report in sorted((root/'docs/benchmarks').glob('v07*/*.json')):
         out.write(report,str(report.relative_to(root)))
-with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.3-Project.zip','w',zipfile.ZIP_DEFLATED) as out:
+with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.4-Project.zip','w',zipfile.ZIP_DEFLATED) as out:
     for name in ['README.md','RESULTS.md','docs/survival.pdf','docs/skills.pdf','docs/performance.pdf','docs/inference.pdf','docs/memory-v07.md','setup.sh','build.sh','test.sh','start.sh','server/mods/nano.jar',
                  'server/jepa/active.bin','server/jepa/settings.json','server/jepa/approved.bin','server/jepa/previous.bin',
                  'tools/terrain.py','tools/capture.py','tools/species_test.py','tools/rebirth_test.py','tools/chance_test.py','tools/needs_test.py','tools/skills_test.py','tools/tier_test.py','tools/async_test.py','tools/scale_test.py','tools/scale_compare.py','tools/package_release.py',
@@ -23,7 +23,7 @@ with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.3-Project.zip','w',zipfile.ZIP_DEFL
                 if raw[:4]!=b'JEP1' or (len(raw)-4)%1097 or any(raw[4::1097]):
                     raise ValueError('expected complete NPC-only experience')
             out.write(path,'nano/'+str(path.relative_to(root)))
-for name,prefix in [('MC-JEPA-Nano-v0.7.3-26.4.zip',''),('MC-JEPA-Nano-v0.7.3-Project.zip','nano/server/')]:
+for name,prefix in [('MC-JEPA-Nano-v0.7.4-26.4.zip',''),('MC-JEPA-Nano-v0.7.4-Project.zip','nano/server/')]:
     path=dest/name
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
@@ -37,8 +37,8 @@ for name,prefix in [('MC-JEPA-Nano-v0.7.3-26.4.zip',''),('MC-JEPA-Nano-v0.7.3-Pr
         assert magic==b'NAN2' and ver==1797769274401 and crc==zlib.crc32(buf[16:])
         with zipfile.ZipFile(io.BytesIO(archive.read(prefix+'mods/nano.jar'))) as jar:
             assert jar.testzip() is None and 'nano/Nano.class' in jar.namelist()
-            assert {'nano/Inference.class','nano/Planner.class','nano/Scheduler.class','nano/Skills.class','nano/Goals.class','nano/Needs.class','nano/Goals$Goal.class','nano/Places.class','nano/CowMemory.class','nano/Vision$Scan.class'}.issubset(jar.namelist())
-            assert json.loads(jar.read('fabric.mod.json'))['version']=='0.7.3'
+            assert {'nano/Inference.class','nano/Planner.class','nano/Scheduler.class','nano/Skills.class','nano/Goals.class','nano/Needs.class','nano/Goals$Goal.class','nano/Places.class','nano/CowMemory.class','nano/Vision$Scan.class','nano/SpatialCache.class','nano/mixin/SectionMixin.class','nano/mixin/SectionAccess.class'}.issubset(jar.namelist())
+            assert json.loads(jar.read('fabric.mod.json'))['version']=='0.7.4'
             assert 'nano.mixins.json' in jar.namelist() and 'nano/mixin/MobMixin.class' in jar.namelist()
             print(json.loads(jar.read('fabric.mod.json'))['id'], 'model',ver)
         if prefix:

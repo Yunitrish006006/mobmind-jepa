@@ -1,1 +1,1 @@
-{"required":true,"package":"nano.mixin","compatibilityLevel":"JAVA_21","mixins":["MobMixin","NewEntityMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"nano.mixin","compatibilityLevel":"JAVA_21","mixins":["MobMixin","NewEntityMixin","SectionAccess","SectionMixin"],"injectors":{"defaultRequire":1}}

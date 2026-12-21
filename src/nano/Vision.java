@@ -208,12 +208,12 @@ final class Vision {
         };
     }
     static boolean read(ServerLevel level,LivingEntity actor,float[] out){
-        return read(level,actor,out,null,null,15);
+        return read(level,actor,out,null,null,15,null);
     }
     static boolean read(ServerLevel level,LivingEntity actor,float[] out,Species self,Sight sight){
-        return read(level,actor,out,self,sight,self==null?15:self.rays);
+        return read(level,actor,out,self,sight,self==null?15:self.rays,null);
     }
-    static boolean read(ServerLevel level, LivingEntity actor, float[] out, Species self, Sight sight, int rays) {
+    static boolean read(ServerLevel level, LivingEntity actor, float[] out, Species self, Sight sight, int rays, SpatialCache spatial) {
         if(sight!=null)sight.clear();
         int[] map=slots(self==null?15:Math.min(self.rays,rays));
         int bx=actor.getBlockX(),bz=actor.getBlockZ();
@@ -237,7 +237,8 @@ final class Vision {
         }
         boolean focus=self==Species.COW && sight!=null;
         if(focus)bounds.includeCloseRange(eye);
-        var near=level.getEntities(actor,actor.getBoundingBox().inflate(12),bounds);
+        var area=actor.getBoundingBox().inflate(12);
+        var near=spatial==null?level.getEntities(actor,area,bounds):spatial.query(level,actor,area,bounds);
         Scan scan=DEPTH_BANDS?new Scan(eye,near.size(),i->near.get(i).getBoundingBox(),i->visible(near.get(i))):null;
         byte[] visibility=scan==null?new byte[near.size()]:scan.visibility;
         for(int r=0;r<15;r++){

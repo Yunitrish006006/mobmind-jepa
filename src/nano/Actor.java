@@ -99,7 +99,7 @@ final class Actor {
             long begin=System.nanoTime();
             if(!player)brain.sight.seekFood=untilDecision==0 && brain.seekingFood();
             boolean ready=player?Vision.read(level,entity,next)
-                :Vision.read(level,entity,next,brain.species,brain.sight,rays);
+                :Vision.read(level,entity,next,brain.species,brain.sight,rays,record?null:owner.spatial);
             if(!ready){reset();return;}
             if(record && phase==5 && (player || !brain.skills.active()) && start.distanceToSqr(entity.position())<64) {
                 if(player) {

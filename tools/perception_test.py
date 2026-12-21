@@ -14,6 +14,7 @@ import re
 import subprocess
 import tempfile
 from threading import Timer
+import zipfile
 
 from scale_test import Bench, ROOT, prepare as prepare_server
 
@@ -171,11 +172,26 @@ def trial(bench, row, report, number):
             and state['damage'] == '0' and (case == 'tame' or state['seen'] == row['expected']['seen']))
 
 
+def install_spatial_probe(lab):
+    classes = lab / 'probe-classes'
+    cp = f"{lab}/mods/nano.jar:{ROOT}/build/cp/*:{lab}/libraries/net/fabricmc/fabric-loader/0.20.1/*"
+    subprocess.run([ROOT / 'tools/jdk/bin/javac', '--release', '25', '-proc:none', '-cp', cp,
+                    '-d', classes, ROOT / 'tests/SpatialProbe.java'], check=True)
+    with zipfile.ZipFile(lab / 'mods/spatial-probe.jar', 'w') as jar:
+        jar.writestr('fabric.mod.json', json.dumps(dict(
+            schemaVersion=1, id='spatial_probe', version='1.0.0', environment='server',
+            entrypoints={'server': ['nano.SpatialProbe']})))
+        jar.write(classes / 'nano/SpatialProbe.class', 'nano/SpatialProbe.class')
+
+
 def run(lab, report):
     command = [str(ROOT / 'tools/jdk/bin/java'), '-Xms1G', '-Xmx3G',
                '-XX:ActiveProcessorCount=2', '-jar', 'fabric-server-launch.jar', 'nogui']
     if report['depth_bands']:
         command.insert(1, '-Djepa.depthBands=true')
+    if report['spatial']:
+        command.insert(1, '-Djepa.spatialCache=' + report['spatial'])
+        install_spatial_probe(lab)
     path = lab / 'perception.json'
     with (lab / 'server.log').open('w', buffering=1) as logfile:
         proc = subprocess.Popen(command, cwd=lab, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -197,6 +213,19 @@ def run(lab, report):
                 state = row['first_decision']
                 print(case, profile, state['seen'], state['goal'], 'PASS' if row['passed'] else 'FAIL',
                       flush=True)
+            if report['spatial']:
+                bench.send('jepa stats')
+                stats = dict(re.findall(r'(\w+)=(\S+)', bench.wait('[JEPA] stats ')))
+                report['cache'] = {k: v for k, v in stats.items() if k.startswith(('spatial', 'section_'))}
+                logfile.flush()
+                report['probe'] = 'JEPA spatial probe passed' in (lab / 'server.log').read_text()
+                if not report['probe'] or stats['spatial'] != report['spatial']:
+                    raise RuntimeError('Missing spatial probe or incorrect cache mode')
+                if report['spatial'] != 'off':
+                    if int(stats['spatial_queries']) < len(cases) or int(stats['spatial_mismatch']) or int(stats['spatial_fallback']):
+                        raise RuntimeError('Missing spatial checks, candidate mismatch or fallback')
+                    if report['spatial'] == 'verify' and stats['spatial_queries'] != stats['spatial_checked']:
+                        raise RuntimeError('Incomplete verification')
         except Exception as error:
             report['error'] = str(error)
             raise
@@ -224,6 +253,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar', type=Path, default=ROOT / 'build/nano.jar')
     parser.add_argument('--port', type=int, default=PORT)
+    parser.add_argument('--spatial', choices=('off', 'verify', 'on'))
     versions = parser.add_mutually_exclusive_group()
     versions.add_argument('--depth-bands', action='store_true', help='enable experimental distance bands')
     versions.add_argument('--center-only', action='store_true', help='expect 0.7.2 center ray only')
@@ -235,7 +265,7 @@ def main():
     build.mkdir(exist_ok=True)
     lab = Path(tempfile.mkdtemp(prefix='perception-', dir=build))
     prepare(lab, args.jar, args.port)
-    report = dict(baseline=args.baseline, center_only=args.center_only, depth_bands=args.depth_bands,
+    report = dict(spatial=args.spatial, baseline=args.baseline, center_only=args.center_only, depth_bands=args.depth_bands,
                   seed=SEED, port=args.port, memory_mode='off',
                   jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest(),
                   model_sha256=hashlib.sha256((lab / 'jepa/active.bin').read_bytes()).hexdigest(),

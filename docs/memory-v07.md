@@ -52,6 +52,27 @@ python3 tools/scale_compare.py build/v061/benchmark-occlusion072b.json build/v06
 python3 tools/scale_test.py --jar build/nano.jar --label default073 --profile auto --workers 1 --memory off --large --realtime 20
 ```
 
+## v0.7.4 共用空間快取
+
+快取只在一般 NPC 感知期間生效。沿用 0.7.3 的 30 場首次決策，先直接使用快取，再同時啟用距離分層和查詢驗證。後者以原版結果驅動行為。核對每場的決策次數、看到的目標、動作、補看次數與模型射線數。每場只有一隻牛作決策，不以此測量重用率。
+
+指定 `--spatial` 的感知測試會另裝測試專用模組 `SpatialProbe`。使用原版區段與未加入世界的實體，檢查相同區段重用、不同區段隔離、區段內移動與隱形、移除後換入另一個實體、跨區段移動、清空及容量上限。測試模組不進正式 JAR。
+
+群體驗證使用 `verify` 逐次比對候選身分和順序，必須觀察到重用，查詢差異和整次退回均須為零。純效能場另用相同 JAR 先關閉再開啟快取，距離分層與地點記憶維持關閉。比較三段加速中位數、1,000 隻正常速度下的最後 100 刻及背景工作。不同模式的測試各自使用獨立世界。
+
+```bash
+./build.sh
+./test.sh
+python3 tools/scale_test.py --spatial verify --profile auto --memory off --workers 1 --label verify074
+python3 tools/perception_test.py --spatial on --port 25579
+python3 tools/perception_test.py --spatial verify --depth-bands --port 25578
+NANO_LIFE_TEST=1 JDK_JAVA_OPTIONS="-Djepa.spatialCache=on" python3 tools/species_test.py
+for mode in off on; do
+    python3 tools/scale_test.py --spatial "$mode" --profile auto --workers 1 --memory off --large --realtime 20 --label "spatial074-$mode"
+done
+python3 tools/scale_compare.py build/v061/benchmark-spatial074-off.json build/v061/benchmark-spatial074-on.json
+```
+
 ## JVM 診斷重現方式
 
 另場執行下方的加速及正常速度測試，於該次 Python 命令前設定 `JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/diagnostic.jfr,settings=profile,dumponexit=true"`。在兩版間更換 JAR、標籤與輸出檔名。用 `tools/jdk/bin/jfr print --events jdk.ExecutionSample --stack-depth 65 build/diagnostic.jfr` 讀取樣本。只計 `sampledThread` 為 `Server thread` 的事件，每個分類每事件最多一次。感知包含 `nano.Vision` 的內部類別。使用有限深度的取樣可能漏掉較深層的呼叫者。不要公開原始 JFR，內含執行環境資料。

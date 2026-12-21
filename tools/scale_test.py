@@ -46,6 +46,20 @@ def worker_delta(first,last):
     return delta
 
 
+def check_spatial(stats, mode):
+    if stats.get('spatial') != mode:
+        raise RuntimeError(f"Expected spatial mode {mode}, got {stats.get('spatial')}")
+    if mode == 'off':
+        return
+    if int(stats['spatial_mismatch']) or int(stats['spatial_fallback']):
+        raise RuntimeError('Spatial candidate mismatch or fallback')
+    if int(stats['spatial_queries']) <= 0 or int(stats['section_hits']) <= 0:
+        raise RuntimeError('No shared section hits')
+    expected = int(stats['spatial_queries']) if mode == 'verify' else 0
+    if int(stats['spatial_checked']) != expected:
+        raise RuntimeError('Incomplete spatial verification')
+
+
 def prepare(lab, jar):
     # Use private copies, including Fabric dependencies and settings. The world
     # above the spawn is disposable and is never linked to server/world.
@@ -198,6 +212,8 @@ class Bench:
         if report['workers'] is not None:
             self.batch(f"jepa performance workers {report['workers']}")
             self.expected['workers'] = str(report['workers'])
+        if report.get('spatial'):
+            self.expected['spatial'] = report['spatial']
         initial = self.stats(0)
         # Legacy releases have no worker fields. Verify all available settings
         # stay fixed throughout the run, even when the CLI uses server defaults.
@@ -247,6 +263,8 @@ class Bench:
             if 'workers' in initial_stats:
                 item['worker_delta'] = worker_delta(initial_stats,after)
             report['runs'].append(item)
+            if report.get('spatial'):
+                check_spatial(after, report['spatial'])
             output.write_text(json.dumps(report,indent=2)+'\n')
             print(count, 'actors', [s['mspt'] for s in samples],
                   'median',item['median_mspt'],'mspt',round(item['mean_predictions_per_tick'],2),
@@ -255,12 +273,15 @@ class Bench:
                 print('  ', ' '.join(f'{k}={v}' for k,v in item['worker_delta'].items()),flush=True)
         if report.get('realtime_seconds'):
             report['realtime']=self.realtime(count,report['realtime_seconds'])
+            if report.get('spatial'):
+                check_spatial(report['realtime']['final_stats'], report['spatial'])
             output.write_text(json.dumps(report,indent=2)+'\n')
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--jar',type=Path,default=ROOT/'build/nano.jar')
+    parser.add_argument('--spatial',choices=('off','verify','on'))
     parser.add_argument('--memory',choices=('off','places','adaptive'))
     parser.add_argument('--label',default='current')
     parser.add_argument('--profile', choices=('full','auto','eco'),
@@ -288,9 +309,11 @@ def main():
                     mode='FULL',profile=args.profile,workers=args.workers,players=0,seed=SEED,
                     warmup=WARMUP,ticks_per_sample=BLOCK,
                     scene='50% cow, 50% villager, cumulative populations, ordinary summon, glass walls',runs=[])
+        if args.spatial:report['spatial']=args.spatial
         if args.realtime:report['realtime_seconds']=args.realtime
         print('Starting',version,output,flush=True)
         args=[str(ROOT/'tools/jdk/bin/java'),'-Xms1G','-Xmx3G','-XX:ActiveProcessorCount=2']
+        if report.get('spatial'):args.append('-Djepa.spatialCache='+report['spatial'])
         if (lab/'mods/workspace_proxy.jar').is_file():args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
         args.extend(['-jar','fabric-server-launch.jar','nogui'])
         with output.with_suffix('.log').open('w',buffering=1) as log:

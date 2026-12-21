@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 from tools.scale_compare import compare
+from tools.scale_test import check_spatial
 
 
 class ScaleComparisonTest(unittest.TestCase):
@@ -11,6 +12,17 @@ class ScaleComparisonTest(unittest.TestCase):
         source = Path(__file__).resolve().parents[1] / 'docs/benchmarks/v071/benchmark-v071.json'
         self.old = json.loads(source.read_text())
         self.new = copy.deepcopy(self.old)
+
+    def test_spatial_evidence(self):
+        stats = dict(spatial='verify', spatial_queries='3', spatial_checked='3',
+                     section_hits='1', spatial_mismatch='0', spatial_fallback='0')
+        check_spatial(stats, 'verify')
+        check_spatial(dict(stats, spatial='on', spatial_checked='0'), 'on')
+        check_spatial({'spatial': 'off'}, 'off')
+        for key, value in [('spatial', 'disabled'), ('section_hits', '0'), ('spatial_mismatch', '1'),
+                           ('spatial_fallback', '1'), ('spatial_queries', '0'), ('spatial_checked', '2')]:
+            with self.assertRaises(RuntimeError):
+                check_spatial(dict(stats, **{key: value}), 'verify')
 
     def test_deltas(self):
         for sample in self.new['runs'][0]['samples']:

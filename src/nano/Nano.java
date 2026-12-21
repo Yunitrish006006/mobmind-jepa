@@ -28,6 +28,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private Settings settings;
     private long deaths,queued,reborn;
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
+    final SpatialCache spatial=SpatialCache.configured();
     final Scheduler scheduler=new Scheduler();
     // Server-only scratch for assembling observations and synchronous decisions.
     final Planner.Input input=new Planner.Input();
@@ -240,6 +241,7 @@ public final class Nano implements DedicatedServerModInitializer {
         });
         ServerTickEvents.END_SERVER_TICK.register(s->{
             long begin=System.nanoTime();
+            if(spatial!=null)spatial.clear();
             inference.end();
             aiNs+=System.nanoTime()-begin;
             if(tiers[0]+tiers[1]+tiers[2]>0){
@@ -258,7 +260,7 @@ public final class Nano implements DedicatedServerModInitializer {
             }
             if(!collect && recorder!=null && !hasPlayers()) stopRecording();
         });
-        ServerLifecycleEvents.SERVER_STOPPING.register(s->{inference.close();stopRecording();});
+        ServerLifecycleEvents.SERVER_STOPPING.register(s->{if(spatial!=null)spatial.clear();inference.close();stopRecording();});
         ServerLifecycleEvents.SERVER_STOPPED.register(s->{instance=null;actors.clear();players.clear();});
     }
     boolean hasPlayers(){return !players.isEmpty();}
@@ -307,7 +309,7 @@ public final class Nano implements DedicatedServerModInitializer {
             "profile=%s budget=%d near=%d mid=%d far=%d pending_ai=%d normal=%d priority=%d deferred=%d peak_normal=%d max_wait=%d ai_tick_p95=%.4fms",
             profile(),settings.budget(),lastTiers[0],lastTiers[1],lastTiers[2],scheduler.waiting,
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
-            scheduler.maxWait,aiTick.p95())+" "+inference.stats();
+            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+(spatial==null?" spatial=off":spatial.stats());
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);
