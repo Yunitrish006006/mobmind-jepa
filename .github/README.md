@@ -44,6 +44,8 @@ Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.6.1
 
 ## 開發
 
+[開發計畫與驗收方式](../README.md#開發順序)涵蓋 v0.7 的行為基準與個體記憶，以及後續的多物種訓練、群體合作與生態循環。
+
 Linux x86_64 環境需要 JDK 25、Bash、curl、unzip。設定 `JAVA_HOME` 後，在專案根目錄執行 `./setup.sh`。執行模型測試還需要 Python 3.12 與 uv，使用以下指令準備環境。
 
 ```bash
