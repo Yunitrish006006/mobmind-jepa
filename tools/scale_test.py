@@ -68,6 +68,7 @@ def prepare(lab, jar):
     (lab/'server.properties').write_text(f'''server-ip=127.0.0.1
 server-port={PORT}
 online-mode=true
+sync-chunk-writes=false
 pause-when-empty-seconds=-1
 level-name=bench
 level-seed={SEED}
@@ -182,6 +183,15 @@ class Bench:
                    'fill -51 189 -51 51 189 51 stone',
                    'fill -51 190 -51 51 193 -51 glass','fill -51 190 51 51 193 51 glass',
                    'fill -51 190 -50 -51 193 50 glass','fill 51 190 -50 51 193 50 glass')
+        if report.get('memory'):
+            self.send('jepa memory '+report['memory'], 'say memory_set')
+            matched = False
+            for line in self.proc.stdout:
+                self.log.write(line)
+                if 'memory_set' in line: break
+                if '[JEPA] memory_mode='+report['memory']+' species=cow' in line:
+                    matched = True
+            if not matched: raise RuntimeError('Could not enable requested memory mode')
         if report['profile']:
             self.batch('jepa performance '+report['profile'])
             self.expected['profile'] = report['profile'].upper()
@@ -251,6 +261,7 @@ class Bench:
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--jar',type=Path,default=ROOT/'build/nano.jar')
+    parser.add_argument('--memory',choices=('off','places','adaptive'))
     parser.add_argument('--label',default='current')
     parser.add_argument('--profile', choices=('full','auto','eco'),
                         help='Optional performance setting for v0.6 and newer')
@@ -271,7 +282,7 @@ def main():
         prepare(lab,args.jar)
         with zipfile.ZipFile(lab/'mods/nano.jar') as archive:
             version=json.loads(archive.read('fabric.mod.json'))['version']
-        report=dict(label=args.label,version=version,counts=COUNTS+((1000,) if args.large else ()),
+        report=dict(label=args.label,memory=args.memory,version=version,counts=COUNTS+((1000,) if args.large else ()),
                     jar_sha256=hashlib.sha256((lab/'mods/nano.jar').read_bytes()).hexdigest(),
                     model_sha256=hashlib.sha256((lab/'jepa/active.bin').read_bytes()).hexdigest(),
                     mode='FULL',profile=args.profile,workers=args.workers,players=0,seed=SEED,

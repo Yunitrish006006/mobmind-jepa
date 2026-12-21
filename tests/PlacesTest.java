@@ -1,0 +1,56 @@
+package nano;
+
+import static nano.Places.Kind.*;
+import static nano.Places.Mode.*;
+
+public class PlacesTest {
+    public static void main(String[] args){
+        String dim="minecraft:overworld";
+        var first=Places.EMPTY.recordVisit(FOOD,dim,0,63,0,100,ADAPTIVE);
+        var site=first.food(dim,1,64,1,101,ADAPTIVE);
+        assert site!=null && site.strength()==1;
+        assert first.food("minecraft:the_nether",1,64,1,101,ADAPTIVE)==null;
+        assert first.food(dim,1,70,1,101,ADAPTIVE)==null;
+        assert first.food(dim,25,64,1,101,ADAPTIVE)==null;
+        assert first.food(dim,1,64,1,99,ADAPTIVE)==null;
+        assert first.food(dim,1,64,1,101,OFF)==null;
+        assert first.food(dim,1,64,1,100+Places.DAY,ADAPTIVE)==null;
+        assert first.contradict(site,105,ADAPTIVE)==Places.EMPTY;
+        assert first.contradict(site,105,PLACES)==first;
+        assert first.recordVisit(HURT,dim,0,63,0,101,OFF)==first;
+        var places=first.recordVisit(FOOD,dim,0,63,0,110,PLACES);
+        assert places.sites().size()==1 && places.sites().getFirst().strength()==1;
+
+        var learned=first;
+        for(int i=1;i<=8;i++)learned=learned.recordVisit(FOOD,dim,0,63,0,100+i,ADAPTIVE);
+        var strong=learned.sites().getFirst();
+        assert strong.strength()==4 && site.strength()==1 && learned.sites().size()==1;
+        var weaker=learned.contradict(strong,110,ADAPTIVE).sites().getFirst();
+        assert weaker.strength()==3 && weaker.tick()==strong.tick();
+        assert learned.food(dim,1,64,1,108+Places.DAY,PLACES)==null;
+        assert learned.food(dim,1,64,1,108+Places.DAY,ADAPTIVE)!=null;
+        var revisited=learned.recordVisit(FOOD,dim,0,63,0,120,PLACES);
+        assert revisited.sites().getFirst().strength()==4;
+        var switched=learned.recordVisit(HURT,dim,8,64,8,120+Places.DAY,PLACES);
+        assert switched.food(dim,1,64,1,121+Places.DAY,ADAPTIVE)!=null;
+        assert switched.food(dim,1,64,1,121+Places.DAY,PLACES)==null;
+        var crowded=learned;
+        for(int i=1;i<=Places.LIMIT;i++)
+            crowded=crowded.recordVisit(HURT,dim,10*i,64,0,200+i,ADAPTIVE);
+        assert crowded.sites().size()==Places.LIMIT && crowded.sites().contains(strong);
+        assert crowded.hazard(dim,10.5,64,.5,300,ADAPTIVE)==0; // weakest evicted
+        double danger=crowded.hazard(dim,20.5,64,.5,300,ADAPTIVE);
+        assert danger>.9 && danger>crowded.hazard(dim,22,64,.5,300,ADAPTIVE);
+        assert crowded.hazard(dim,20.5,64,.5,300,PLACES)>0;
+        assert crowded.hazard(dim,20.5,64,.5,300,OFF)==0;
+        assert crowded.hazard("other",20.5,64,.5,300,ADAPTIVE)==0;
+        assert crowded.hazard(dim,20.5,64,.5,300+Places.DAY,ADAPTIVE)==0;
+        // A remembered danger lies directly north of the cow, between it and food.
+        assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,180,6)!=180;
+        assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,180,1)==180;
+        assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,0,6)==0;
+        assert crowded.detour(dim,20.5,64,2.1,300,OFF,180,6)==180;
+        assert Places.EMPTY.sites().isEmpty();
+        System.out.println("Place confidence, expiry, bounds, modes, isolation and eviction OK");
+    }
+}

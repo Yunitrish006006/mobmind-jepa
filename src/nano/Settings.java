@@ -6,14 +6,15 @@ import java.nio.file.*;
 import java.util.*;
 
 record Settings(Mode mode,Set<Species> species,int chance,Scheduler.Profile profile,int budget,
-                Integer workers,int limit) {
+                Integer workers,int limit,Places.Mode memory) {
     Settings(Mode mode,Set<Species> species,int chance){
-        this(mode,species,chance,Scheduler.Profile.AUTO,Scheduler.DEFAULT_BUDGET,null,Inference.DEFAULT_LIMIT);
+        this(mode,species,chance,Scheduler.Profile.AUTO,Scheduler.DEFAULT_BUDGET,null,Inference.DEFAULT_LIMIT,Places.Mode.OFF);
     }
-    Settings performance(Scheduler.Profile next,int budget){return new Settings(mode,species,chance,next,budget,workers,limit);}
-    Settings pool(Integer count,int limit){return new Settings(mode,species,chance,profile,budget,count,limit);}
-    Settings mode(Mode next){return new Settings(next,species,chance,profile,budget,workers,limit);}
-    Settings chance(int next){return new Settings(mode,species,next,profile,budget,workers,limit);}
+    Settings performance(Scheduler.Profile next,int budget){return new Settings(mode,species,chance,next,budget,workers,limit,memory);}
+    Settings pool(Integer count,int limit){return new Settings(mode,species,chance,profile,budget,count,limit,memory);}
+    Settings mode(Mode next){return new Settings(next,species,chance,profile,budget,workers,limit,memory);}
+    Settings chance(int next){return new Settings(mode,species,next,profile,budget,workers,limit,memory);}
+    Settings memory(Places.Mode value){return new Settings(mode,species,chance,profile,budget,workers,limit,value);}
     int poolSize(){
         return workers==null?Math.clamp(Runtime.getRuntime().availableProcessors()/2,1,4):workers;
     }
@@ -22,6 +23,7 @@ record Settings(Mode mode,Set<Species> species,int chance,Scheduler.Profile prof
     private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
     Settings {
         Objects.requireNonNull(mode);
+        if(memory==null)memory=Places.Mode.OFF;
         if(profile==null)profile=Scheduler.Profile.AUTO;
         if(budget==0)budget=Scheduler.DEFAULT_BUDGET;
         if(budget<1 || budget>Scheduler.MAX_BUDGET)throw new IllegalArgumentException("invalid decision budget");

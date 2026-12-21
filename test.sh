@@ -1,9 +1,18 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")"
+export TMPDIR="$PWD/build"
 .venv/bin/python tests/test_training.py
 tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
 tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
+tools/jdk/bin/javac -d build/test src/nano/Places.java tests/PlacesTest.java
+tools/jdk/bin/java -ea -cp build/test nano.PlacesTest
+tools/jdk/bin/javac -proc:none -cp 'build/test:build/cp/*' -d build/test tests/PlacesSize.java
+printf '%s\n' 'Premain-Class: nano.PlacesSize' >build/size.mf
+tools/jdk/bin/jar cfm build/size.jar build/size.mf -C build/test nano/PlacesSize.class
+tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util=ALL-UNNAMED \
+    --add-opens java.base/java.lang=ALL-UNNAMED -cp 'build/test:build/cp/*' nano.PlacesSize
+.venv/bin/python -m unittest discover -s tests -p test_capture_species.py
 tools/jdk/bin/java -ea -cp build/test nano.MindTest
 tools/jdk/bin/javac -d build/test src/nano/Needs.java src/nano/Goals.java tests/NeedsTest.java
 tools/jdk/bin/java -ea -cp build/test nano.NeedsTest

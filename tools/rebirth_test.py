@@ -20,7 +20,7 @@ def batch(*cmds):
     raise RuntimeError('unexpected server exit')
 
 def actor(tag):
-    result=batch('execute as @e[tag='+tag+',limit=1] run jepa inspect')
+    result=batch('execute as @e[tag='+tag+',limit=1] at @s run jepa inspect')
     return next((dict(re.findall(r'(\w+)=([\w.\-]+)',line)) for line in result if '[JEPA] id=' in line),None)
 def spawn(tag,x):
     batch(f'summon cow {x} 190 0 {{Tags:["{tag}"],PersistenceRequired:1b}}')

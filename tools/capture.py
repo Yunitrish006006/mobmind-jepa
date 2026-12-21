@@ -58,6 +58,7 @@ def launch(seed,port=25566):
     (lab/'server.properties').write_text(f'''server-ip=127.0.0.1
 server-port={port}
 online-mode=true
+sync-chunk-writes=false
 pause-when-empty-seconds=-1
 level-seed={seed}
 level-name=lab{seed}

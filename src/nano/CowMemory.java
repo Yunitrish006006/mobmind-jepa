@@ -1,0 +1,140 @@
+package nano;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
+
+// Server thread only. A site suggests a heading, never a live food or threat observation.
+final class CowMemory {
+    private final Mob cow;
+    final Places.Mode mode;
+    private Places places;
+    private Places.Site checking;
+    private boolean dining;
+    private Places.Site crossing;
+    private int confirmAt,safeVisits;
+    private int meals,hits,misses;
+    private BlockPos detourTarget;
+    private long detourUntil;
+    private long retryAfter;
+    private double closest;
+    private long progressAt;
+
+    CowMemory(Mob cow,Places.Mode mode){
+        this.cow=cow;
+        this.mode=mode;
+        places=Lineages.places(cow);
+    }
+    private void save(Places next){
+        if(next==places)return;
+        places=next;
+        Lineages.savePlaces(cow,next);
+    }
+    private void visit(Places.Kind kind,BlockPos pos,String dim,long now){
+        save(places.recordVisit(kind,dim,pos.getX(),pos.getY(),pos.getZ(),now,mode));
+    }
+    void hurt(String dim,long now){
+        hits++;
+        crossing=null;
+        detourTarget=null;
+        visit(Places.Kind.HURT,cow.blockPosition(),dim,now);
+        checking=null;
+    }
+    // Wait for late damage. One crossing can weaken a single old injury once.
+    private void checkSafety(String dim,long now,boolean safe){
+        if(mode!=Places.Mode.ADAPTIVE || !safe){
+            crossing=null;
+            return;
+        }
+        if(crossing!=null){
+            if(!crossing.dimension().equals(dim))crossing=null;
+            else if(cow.tickCount>=confirmAt && crossing.distanceSq(cow.getX(),cow.getZ())>2.25){
+                Places next=places.contradict(crossing,now,mode);
+                if(next!=places){
+                    safeVisits++;
+                    save(next);
+                }
+                crossing=null;
+            }
+            return;
+        }
+        for(var site:places.sites()){
+            if(site.kind()==Places.Kind.HURT && site.dimension().equals(dim)
+                && site.y()==cow.getBlockY() && site.distanceSq(cow.getX(),cow.getZ())<=1
+                && now-site.tick()>2400 && site.weight(now,mode)>0){
+                crossing=site;
+                confirmAt=cow.tickCount+40;
+                break;
+            }
+        }
+    }
+    void observe(ServerLevel level,BlockPos food,boolean ate,boolean safe){
+        long now=level.getServer().overworld().getGameTime();
+        String dim=level.dimension().identifier().toString();
+        checkSafety(dim,now,safe);
+        if(ate && !dining){
+            meals++;
+            visit(Places.Kind.FOOD,food,dim,now);
+            retryAfter=0;
+        }
+        dining=ate;
+        if(food!=null)checking=null;
+    }
+    Places.Site recall(ServerLevel level){
+        long now=level.getServer().overworld().getGameTime();
+        if(now<retryAfter)return null;
+        String dim=level.dimension().identifier().toString();
+        var site=places.food(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode);
+        if(site!=null){
+            // SEARCH found no food even underfoot. Never query a distant block.
+            BlockPos here=cow.blockPosition();
+            if(cow.onGround() && site.x()==here.getX() && site.z()==here.getZ()
+                && (site.y()==here.getY() || site.y()==here.getY()-1)){
+                misses++;
+                save(places.contradict(site,now,mode));
+                retryAfter=now+80;
+                checking=null;
+                return null;
+            }
+            double d=site.distanceSq(cow.getX(),cow.getZ());
+            if(site!=checking || d+.25<closest){
+                closest=d;
+                progressAt=now;
+            }else if(now-progressAt>=100){
+                // A blocked route is not evidence that food disappeared.
+                retryAfter=now+100;
+                site=null;
+            }
+        }
+        return checking=site;
+    }
+    void interrupt(){checking=null;}
+    void reset(){checking=crossing=null;detourTarget=null;dining=false;retryAfter=0;}
+    float detour(String dim,long now,float heading,BlockPos food){
+        // Turning away from danger can take the visible patch outside the ray fan.
+        // Retain only a short search waypoint. Never set Brain.food or authorize EAT.
+        if(food!=null)detourTarget=null;
+        if(detourTarget!=null && (now>detourUntil || detourTarget.distSqr(cow.blockPosition())<=1))
+            detourTarget=null;
+        if(detourTarget!=null)
+            heading=(float)Math.toDegrees(Math.atan2(cow.getX()-detourTarget.getX()-.5,detourTarget.getZ()+.5-cow.getZ()));
+        BlockPos target=food!=null?food:detourTarget;
+        double range=target!=null?Math.hypot(cow.getX()-target.getX()-.5,cow.getZ()-target.getZ()-.5)
+            :checking!=null?Math.sqrt(checking.distanceSq(cow.getX(),cow.getZ())):0;
+        float course=places.detour(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode,heading,range);
+        if(course!=heading && food!=null){
+            detourTarget=food;
+            detourUntil=now+60;
+        }
+        return course;
+    }
+    double cost(String dim,double x,double z,long now){
+        return places.hazard(dim,x,cow.getBlockY(),z,now,mode);
+    }
+    String info(){
+        long now=((ServerLevel)cow.level()).getServer().overworld().getGameTime();
+        long count=places.sites().stream().filter(s->s.weight(now,mode)>0).count();
+        return " places="+count+" recall="+(checking==null?"none":"food")+" misses="+misses
+            +" safe_visits="+safeVisits+" learned_meals="+meals+" learned_hurts="+hits;
+    }
+}

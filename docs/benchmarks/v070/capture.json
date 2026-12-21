@@ -1,0 +1,320 @@
+[
+  {
+    "seed": 2701,
+    "rows": 308,
+    "players": 0,
+    "sources": {
+      "villager": {
+        "rows": 60,
+        "damage_events": 1
+      },
+      "cow": {
+        "rows": 8,
+        "damage_events": 2
+      },
+      "wolf": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "zombie": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "slime": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "bat": {
+        "rows": 60,
+        "damage_events": 0
+      }
+    },
+    "ticks": 305,
+    "dropped": 0,
+    "model": "1797769274401/planner",
+    "active_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "scenario": "species-arena",
+    "actors": {
+      "villager": {
+        "uuid": "4a455032-0000-4000-8000-000010000000",
+        "pose": [
+          -11.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "zombie": {
+        "uuid": "4a455032-0000-4000-8004-000010000004",
+        "pose": [
+          -11.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "cow": {
+        "uuid": "4a455032-0000-4000-8002-000010000002",
+        "pose": [
+          12.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "wolf": {
+        "uuid": "4a455032-0000-4000-8003-000010000003",
+        "pose": [
+          12.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "slime": {
+        "uuid": "4a455032-0000-4000-8005-000010000005",
+        "pose": [
+          0.5,
+          190,
+          12.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "bat": {
+        "uuid": "4a455032-0000-4000-8006-000010000006",
+        "pose": [
+          0.5,
+          192,
+          -11.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      }
+    },
+    "recording_sha256": "7419be98d4548920dffabb366bb7b5646b5c3550d0cabd92f557cb6db379e636",
+    "jar_sha256": "9139fa9d4b3a8e1e6d649436e3ba5f61701faacd25f36ee4d84f079862919143"
+  },
+  {
+    "seed": 2702,
+    "rows": 308,
+    "players": 0,
+    "sources": {
+      "villager": {
+        "rows": 60,
+        "damage_events": 1
+      },
+      "cow": {
+        "rows": 8,
+        "damage_events": 2
+      },
+      "wolf": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "zombie": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "slime": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "bat": {
+        "rows": 60,
+        "damage_events": 0
+      }
+    },
+    "ticks": 305,
+    "dropped": 0,
+    "model": "1797769274401/planner",
+    "active_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "scenario": "species-arena",
+    "actors": {
+      "villager": {
+        "uuid": "4a455032-0000-4000-8000-000010000000",
+        "pose": [
+          -11.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "zombie": {
+        "uuid": "4a455032-0000-4000-8004-000010000004",
+        "pose": [
+          -11.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "cow": {
+        "uuid": "4a455032-0000-4000-8002-000010000002",
+        "pose": [
+          12.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "wolf": {
+        "uuid": "4a455032-0000-4000-8003-000010000003",
+        "pose": [
+          12.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "slime": {
+        "uuid": "4a455032-0000-4000-8005-000010000005",
+        "pose": [
+          0.5,
+          190,
+          12.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "bat": {
+        "uuid": "4a455032-0000-4000-8006-000010000006",
+        "pose": [
+          0.5,
+          192,
+          -11.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      }
+    },
+    "recording_sha256": "120c6c64c43967842e71d871cebca1b6548bcd0a9fccf31d8888dc8ab6a1512d",
+    "jar_sha256": "9139fa9d4b3a8e1e6d649436e3ba5f61701faacd25f36ee4d84f079862919143"
+  },
+  {
+    "seed": 2703,
+    "rows": 308,
+    "players": 0,
+    "sources": {
+      "villager": {
+        "rows": 60,
+        "damage_events": 1
+      },
+      "cow": {
+        "rows": 8,
+        "damage_events": 2
+      },
+      "wolf": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "zombie": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "slime": {
+        "rows": 60,
+        "damage_events": 0
+      },
+      "bat": {
+        "rows": 60,
+        "damage_events": 0
+      }
+    },
+    "ticks": 305,
+    "dropped": 0,
+    "model": "1797769274401/planner",
+    "active_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "scenario": "species-arena",
+    "actors": {
+      "villager": {
+        "uuid": "4a455032-0000-4000-8000-000010000000",
+        "pose": [
+          -11.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "zombie": {
+        "uuid": "4a455032-0000-4000-8004-000010000004",
+        "pose": [
+          -11.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "cow": {
+        "uuid": "4a455032-0000-4000-8002-000010000002",
+        "pose": [
+          12.5,
+          190,
+          0.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "wolf": {
+        "uuid": "4a455032-0000-4000-8003-000010000003",
+        "pose": [
+          12.5,
+          190,
+          1.5,
+          180
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "slime": {
+        "uuid": "4a455032-0000-4000-8005-000010000005",
+        "pose": [
+          0.5,
+          190,
+          12.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      },
+      "bat": {
+        "uuid": "4a455032-0000-4000-8006-000010000006",
+        "pose": [
+          0.5,
+          192,
+          -11.5,
+          0
+        ],
+        "hunger": 0,
+        "fatigue": 0
+      }
+    },
+    "recording_sha256": "600b71f69b46d0a22c6e6b2c2c13d856fec7d96c39427d0df723074f00c2fe0a",
+    "jar_sha256": "9139fa9d4b3a8e1e6d649436e3ba5f61701faacd25f36ee4d84f079862919143"
+  }
+]

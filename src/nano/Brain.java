@@ -29,6 +29,11 @@ final class Brain {
     private Needs needs;
     private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
     private BlockPos food;
+    private boolean foodSeen;
+    private CowMemory history;
+    void memoryMode(Places.Mode mode){
+        history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
+    }
     private String motion="idle", seen="none";
     private double bestRisk;
     private int decisions,changed,hits,doors,jumps,damage;
@@ -56,6 +61,7 @@ final class Brain {
     }
     void reset(){
         skills.stop();
+        if(history!=null)history.reset();
         memory.clear();sight.clear();health=bot.getHealth();speed=0;vertical=0;
         launch=false;nextTurn=0;panicUntil=0;food=null;
         activeTicks=0;goal=goals.best=Goal.IDLE;
@@ -65,6 +71,7 @@ final class Brain {
         mind=mind.hurt(cause,level.dimension().identifier().toString(),bot.getX(),bot.getZ(),
             level.getServer().overworld().getGameTime());
         Lineages.save(bot,mind);
+        if(history!=null)history.hurt(mind.dimension(),mind.when());
     }
     void sensePain(){sensePain(null);}
     void sensePain(String cause){
@@ -83,7 +90,9 @@ final class Brain {
             species.id(),species.rays,species.memory,species.depth,species.interval,goal.name().toLowerCase(Locale.ROOT),seen,motion,
             decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
-            goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted;
+            goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
+            +" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
+            +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
     void setNeeds(Needs value){
         if(value.equals(needs))return;
@@ -122,12 +131,14 @@ final class Brain {
             || bot.getAirSupply()<0;
         boolean safe=!emergency && !bot.isInWater() && (species.flies() || bot.onGround());
         BlockPos previousFood=food;
+        foodSeen=sight.food!=null;
         food=findFood(level,now);
         boolean near=food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;
         boolean eating=safe && goal==Goal.EAT && near && food.equals(previousFood);
         boolean resting=safe && (goal==Goal.REST || skills.resting());
         if(resting)restTicks+=activeTicks;
         if(eating)eatTicks+=activeTicks;
+        int hungerBefore=needs.hunger();
         setNeeds(needs.advance(activeTicks,species.metabolism,speed>0 || skills.active()?species.effort:1,
             goal==Goal.FLEE,resting,eating));
         activeTicks=0;
@@ -141,6 +152,14 @@ final class Brain {
         goal=goals.best;
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
+        if(history!=null){
+            if(goal!=Goal.SEARCH)history.interrupt();
+            history.observe(level,food,eating && needs.hunger()<hungerBefore,safe && !urgent());
+            if(goal==Goal.SEARCH && !emergency && !skills.active()){
+                var site=history.recall(level);
+                if(site!=null)return (float)Math.toDegrees(Math.atan2(bot.getX()-site.x()-.5,site.z()+.5-bot.getZ()));
+            }
+        }
         if(skills.active())return bot.getYRot();
         if(goal==Goal.FLEE && bot.isSleeping())bot.stopSleeping();
         switch(goal){
@@ -281,7 +300,6 @@ final class Brain {
             return;
         }
         float pitch=bot.getXRot();
-        float offset=wrap(desired-yaw);
         boolean stationary=goal==Goal.REST || goal==Goal.EAT;
         boolean contact=stationary || (goal==Goal.PURSUE && attack(level,action)) || open(level,obs,action);
         boolean blocked=bot.horizontalCollision || ((obs[58]==1 || obs[59]==1) && obs[56]<.09);
@@ -302,6 +320,10 @@ final class Brain {
         double baseline=Double.NEGATIVE_INFINITY;
         String dimension=level.dimension().identifier().toString();
         long clock=level.getServer().overworld().getGameTime();
+        boolean avoid=history!=null && !urgent() && !contact;
+        if(avoid && (goal==Goal.FORAGE || goal==Goal.SEARCH))
+            desired=history.detour(dimension,clock,desired,food);
+        float offset=wrap(desired-yaw);
         for(int i=0;i<input.count;i++){
             float[] candidate=input.actions[i];
             boolean wait=i==3 || contact;
@@ -329,6 +351,7 @@ final class Brain {
                 if(sight.priority==4 && Math.abs(turn)<40)base-=.1*mind.attacks();
             }
             if(blocked && Math.abs(turn)<30 && !jump && !wait)base-=1;
+            if(avoid)base-=3*history.cost(dimension,px,pz,clock);
             input.bases[i]=base;
             if(base>baseline){baseline=base;input.reflex=i;}
         }

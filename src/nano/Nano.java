@@ -71,7 +71,9 @@ public final class Nano implements DedicatedServerModInitializer {
             Mind mind=Lineages.join(mob,type,fresh);
             ((Managed)mob).jepaStopGoals();
             mob.getNavigation().stop();mob.setTarget(null);
-            actors.put(mob,new Actor(mob,mind));
+            Actor actor=new Actor(mob,mind);
+            actor.brain.memoryMode(settings.memory());
+            actors.put(mob,actor);
             if(fresh && mind.life()>1)reborn++;
         }
     }
@@ -83,6 +85,23 @@ public final class Nano implements DedicatedServerModInitializer {
         for(var world:src.getServer().getAllLevels())for(var e:world.getAllEntities())
             if(e instanceof Mob m)reconcile(m,false);
         return command(src,"rebirth");
+    }
+    private int memory(CommandSourceStack src,Places.Mode mode){
+        if(collect){
+            src.sendFailure(Component.literal("[JEPA] stop NPC collection before switching memory"));
+            return 0;
+        }
+        if(mode!=settings.memory()){
+            Settings next=settings.memory(mode);
+            try{next.write();}catch(IOException e){src.sendFailure(Component.literal(e.toString()));return 0;}
+            settings=next;
+            for(Actor a:actors.values())if(a.brain.species==Species.COW){
+                scheduler.cancel(a.ticket);
+                a.reset();
+                a.brain.memoryMode(mode);
+            }
+        }
+        return command(src,"memory");
     }
     private int performance(CommandSourceStack src,Settings next){
         try{next.write();}catch(IOException e){src.sendFailure(Component.literal(e.toString()));return 0;}
@@ -139,7 +158,7 @@ public final class Nano implements DedicatedServerModInitializer {
         UseEntityCallback.EVENT.register((p,w,h,e,r)->mark(p,13));
         CommandRegistrationCallback.EVENT.register((d,ctx,env)->{
             var root=literal("jepa");
-            for(String name:List.of("spawn","clear","look","stats","inspect","needs","performance","mode","rebirth","reload","rollback","collect","record")) {
+            for(String name:List.of("spawn","clear","look","stats","inspect","needs","memory","performance","mode","rebirth","reload","rollback","collect","record")) {
                 var node=literal(name);
                 if(!name.equals("record"))node.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_ADMIN)));
                 if(name.equals("record") || name.equals("collect")) {
@@ -159,6 +178,9 @@ public final class Nano implements DedicatedServerModInitializer {
                             return command(src,"inspect");
                         })));
                 } else node.executes(c->command(c.getSource(),name));
+                if(name.equals("memory"))for(Places.Mode mode:Places.Mode.values())
+                    node.then(literal(mode.name().toLowerCase(Locale.ROOT))
+                        .executes(c->memory(c.getSource(),mode)));
                 if(name.equals("spawn")) for(Species kind:Species.values())
                     node.then(literal(kind.id()).executes(c->command(c.getSource(),name,kind)));
                 if(name.equals("performance")){
@@ -293,6 +315,10 @@ public final class Nano implements DedicatedServerModInitializer {
     private int command(CommandSourceStack s,String cmd,Species kind) {
         try {
             switch(cmd) {
+                case "memory" -> {
+                    String message="[JEPA] memory_mode="+settings.memory().name().toLowerCase(Locale.ROOT)+" species=cow";
+                    s.sendSuccess(()->Component.literal(message),false);return 1;
+                }
                 case "performance" -> {
                     String summary="[JEPA] "+performanceStats();
                     s.sendSuccess(()->Component.literal(summary),false);return 1;

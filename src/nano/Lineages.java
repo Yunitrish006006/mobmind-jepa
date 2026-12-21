@@ -17,6 +17,12 @@ final class Lineages {
         Identifier.fromNamespaceAndPath("mc_jepa_nano","body_v1"),Codec.INT.xmap(Needs::unpack,Needs::pack));
     static Needs body(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(BODY,Needs.FRESH);}
     static void saveBody(Mob mob,Needs n){((AttachmentTarget)mob).setAttached(BODY,n);}
+    // This history belongs to a single living animal. It never enters WAITING.
+    private static final AttachmentType<Places> PLACES=AttachmentRegistry.createPersistent(
+        Identifier.fromNamespaceAndPath("mc_jepa_nano","places_v1"),
+        Codec.STRING.xmap(s->JSON.fromJson(s,Places.class),JSON::toJson));
+    static Places places(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(PLACES,Places.EMPTY);}
+    static void savePlaces(Mob mob,Places places){((AttachmentTarget)mob).setAttached(PLACES,places);}
     private static final AttachmentType<Mind> INDIVIDUAL=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","mind_v1"),CODEC);
     private static final AttachmentType<List<Mind>> WAITING=AttachmentRegistry.createPersistent(
