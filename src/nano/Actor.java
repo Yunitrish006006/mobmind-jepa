@@ -1,0 +1,136 @@
+package nano;
+
+import java.util.Arrays;
+import java.util.Locale;
+import nano.Scheduler.Tier;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.phys.Vec3;
+
+final class Actor {
+    final LivingEntity entity;
+    final boolean player;
+    final Brain brain;
+    final float[] action=new float[16];
+    float[] obs=new float[128],next=new float[128];
+    private ServerLevel last;
+    private int phase,untilDecision;
+    private float yaw,pitch;
+    private Vec3 start;
+    final Scheduler.Ticket ticket=new Scheduler.Ticket();
+    Tier tier=Tier.NEAR;
+    private int rays,depth,interval,scans;
+    private boolean priority,collided;
+    String info(){
+        return "tier="+tier.name().toLowerCase(Locale.ROOT)+" rays_now="+rays
+            +" depth_now="+depth+" interval_now="+interval+" deferrals="+ticket.deferrals
+            +" wait_now="+ticket.waits;
+    }
+    private Tier costTier(Nano owner,ServerLevel level,boolean pin){
+        if(pin || owner.profile()==Scheduler.Profile.FULL)return Tier.NEAR;
+        double nearest=Double.POSITIVE_INFINITY;
+        if(!level.players().isEmpty()){
+            var viewer=level.getNearestPlayer(entity,57);
+            nearest=viewer==null?Double.MAX_VALUE:entity.distanceToSqr(viewer);
+        }
+        return Scheduler.tier(owner.profile(),owner.population(),nearest,false);
+    }
+    private boolean schedule(Nano owner,ServerLevel level,boolean recording){
+        boolean danger=brain.urgent();
+        boolean pin=danger || recording || brain.responsive();
+        // Changes of threat and nearby players may shorten a remote interval.
+        // Never cut a five-tick training pair short.
+        if(!recording && untilDecision>0){
+            if(danger && !priority || pin && tier!=Tier.NEAR)untilDecision=0;
+            else if(entity.horizontalCollision && !collided && tier!=Tier.NEAR)
+                untilDecision=Math.min(untilDecision,2);
+            else if(tier!=Tier.NEAR && (entity.tickCount+entity.getId())%5==0
+                && costTier(owner,level,pin).ordinal()<tier.ordinal())untilDecision=0;
+        }
+        collided=entity.horizontalCollision;
+        priority=danger;
+        if(untilDecision!=0){
+            brain.receive(owner,action);
+            return true;
+        }
+        brain.cancelPlan();
+        boolean bypass=recording || danger || owner.profile()==Scheduler.Profile.FULL;
+        if(!owner.scheduler.admit(ticket,bypass)){
+            brain.move(ticket.waits>5);
+            return false;
+        }
+        tier=costTier(owner,level,pin);
+        var species=brain.species;
+        // Periodically restore vertical coverage, and keep it while foraging.
+        rays=tier.rays(species.rays,brain.seekingFood() || (++scans&3)==0);
+        depth=Math.min(species.depth,tier.depth);
+        interval=tier.interval(species.interval);
+        return true;
+    }
+    Actor(LivingEntity e,Mind mind){
+        entity=e;player=e instanceof ServerPlayer;
+        brain=player?null:new Brain((Mob)e,mind);
+    }
+    void reset(){phase=untilDecision=0;if(!player)brain.cancelPlan();}
+    void event(int index){if(phase!=0)action[index]=1;}
+    void tick(Nano owner) {
+        ServerLevel level=(ServerLevel)entity.level();
+        if(level!=last || entity.isSpectator() || !level.isPositionEntityTicking(entity.blockPosition())) {
+            // Damage can arrive between entity load and the first AI tick.
+            if(last!=null && level!=last && !player)brain.reset();
+            owner.scheduler.cancel(ticket);last=level;reset();return;
+        }
+        if(!player){brain.sensePain();brain.skills.targets();}
+        if(phase>0 && player) {
+            var key=((ServerPlayer)entity).getLastClientInput();
+            if(key.forward())action[0]+=.2f;
+            if(key.backward())action[1]+=.2f;
+            if(key.left())action[2]+=.2f;
+            if(key.right())action[3]+=.2f;
+            if(key.jump())action[4]=1;
+            if(key.shift())action[5]=1;
+            if(key.sprint())action[6]=1;
+            if(entity.isUsingItem())action[11]=1;
+        }
+        // Five-tick training pairs even when an animal thinks less often.
+        boolean record=player || owner.collecting();
+        if(!player && !schedule(owner,level,record))return;
+        if(untilDecision==0 || (record && phase==5)) {
+            long begin=System.nanoTime();
+            if(!player)brain.sight.seekFood=untilDecision==0 && brain.seekingFood();
+            boolean ready=player?Vision.read(level,entity,next)
+                :Vision.read(level,entity,next,brain.species,brain.sight,rays);
+            if(!ready){reset();return;}
+            if(record && phase==5 && (player || !brain.skills.active()) && start.distanceToSqr(entity.position())<64) {
+                if(player) {
+                    action[7]=(float)Math.IEEEremainder(entity.getYRot()-yaw,360)/180;
+                    action[8]=(entity.getXRot()-pitch)/180;
+                }
+                owner.sample(this,level);
+            }
+            float[] old=obs;obs=next;next=old;
+            phase=0;start=entity.position();
+            yaw=entity.getYRot();pitch=entity.getXRot();
+            if(untilDecision==0) {
+                Arrays.fill(action,0);
+                if(!player){
+                    brain.decide(owner,level,obs,action,rays,depth);
+                    // A threat or native task may have just appeared in this observation.
+                    boolean urgentNow=brain.urgent();
+                    // Clear a finished alert, but retain the next-tick near
+                    // rescan for danger newly detected on this observation.
+                    priority&=urgentNow;
+                    if(urgentNow || brain.responsive())interval=brain.species.interval;
+                }
+                untilDecision=player?5:interval;
+            } else {
+                action[4]=action[7]=action[8]=action[10]=action[12]=0;
+            }
+            Brain.facing(action,yaw);
+            if(!player)brain.sight.clear();
+            owner.total.add(System.nanoTime()-begin);
+        }
+        if(!player)brain.move(false);
+        phase++;untilDecision--;
+    }
+}

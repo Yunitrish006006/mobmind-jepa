@@ -1,0 +1,364 @@
+package nano;
+
+import java.util.Arrays;
+import java.util.Locale;
+import net.minecraft.core.BlockPos;
+import nano.Goals.Goal;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.phys.*;
+
+// Species constraints, motivation and a small, shared-model receding-horizon planner.
+final class Brain {
+    final Mob bot;
+    Mind mind;
+    private int nextPath;
+    final Species species;
+    final Skills skills;
+    final Memory memory;
+    final Vision.Sight sight=new Vision.Sight();
+    private final Vec3 home;
+    private int cooldown, nextTurn;
+    private float health, wander, speed, vertical;
+    private final Goals goals=new Goals();
+    private Goal goal=Goal.IDLE;
+    private Needs needs;
+    private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
+    private BlockPos food;
+    private String motion="idle", seen="none";
+    private double bestRisk;
+    private int decisions,changed,hits,doors,jumps,damage;
+    private boolean launch;
+    boolean urgent(){
+        return bot.tickCount<panicUntil || bot.isOnFire() || bot.isInLava() || bot.getAirSupply()<0
+            || bot.getTarget()!=null || goal==Goal.FLEE || goal==Goal.PURSUE || goal==Goal.COMBAT
+            || goal==Goal.DEFEND;
+    }
+    boolean responsive(){
+        return skills.active() || goal==Goal.EAT || goal==Goal.FORAGE || goal==Goal.REST
+            || bot.isInWater() || bot.isSleeping() || bot.isBaby()
+            || bot instanceof Wolf wolf && wolf.isTame()
+            || bot instanceof net.minecraft.world.entity.animal.Animal animal && animal.isInLove()
+            || bot instanceof net.minecraft.world.entity.npc.villager.Villager v && v.isTrading();
+    }
+
+    Brain(Mob bot,Mind mind) {
+        this.mind=mind;
+        this.bot=bot;species=Species.of(bot);
+        skills=new Skills(bot,species);
+        memory=new Memory(species.memory);
+        needs=Lineages.body(bot);
+        home=bot.position();health=bot.getHealth();
+    }
+    void reset(){
+        skills.stop();
+        memory.clear();sight.clear();health=bot.getHealth();speed=0;vertical=0;
+        launch=false;nextTurn=0;panicUntil=0;food=null;
+        activeTicks=0;goal=goals.best=Goal.IDLE;
+    }
+    void injury(String cause) {
+        var level=(ServerLevel)bot.level();
+        mind=mind.hurt(cause,level.dimension().identifier().toString(),bot.getX(),bot.getZ(),
+            level.getServer().overworld().getGameTime());
+        Lineages.save(bot,mind);
+    }
+    void sensePain(){sensePain(null);}
+    void sensePain(String cause){
+        if(bot.getHealth()<health){
+            memory.put(Memory.PAIN,bot.getX(),bot.getZ(),bot.tickCount);
+            var source=bot.getLastDamageSource();
+            injury(cause!=null?cause:source==null?"unknown":source.getMsgId());
+            damage++;
+            panicUntil=bot.tickCount+40;
+        }
+        health=bot.getHealth();
+    }
+    String info(){
+        return String.format(Locale.ROOT,
+            "species=%s rays=%d memory=%d depth=%d interval=%d goal=%s seen=%s motion=%s decisions=%d model_changed=%d risk=%.5f hits=%d doors=%d jumps=%d damage=%d hp=%.1f hunger=%.1f fatigue=%.1f score=%d runner=%s runner_score=%d eat_ticks=%d rest_ticks=%d bites=%d",
+            species.id(),species.rays,species.memory,species.depth,species.interval,goal.name().toLowerCase(Locale.ROOT),seen,motion,
+            decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
+            needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
+            goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted;
+    }
+    void setNeeds(Needs value){
+        if(value.equals(needs))return;
+        needs=value;
+        Lineages.saveBody(bot,needs);
+    }
+    boolean seekingFood(){return species.grazes() && goals.wantsFood(needs);}
+
+    // Check the ground at the animal and already-seen food only. A downward
+    // ray can lose a nearby block as the animal walks over it.
+    private BlockPos findFood(ServerLevel level,int now){
+        if(!seekingFood())return null;
+        var here=bot.blockPosition();
+        if(species.food(level.getBlockState(here)))return here;
+        if(bot.onGround() && species.food(level.getBlockState(here.below())))return here.below();
+        if(sight.food!=null){
+            foodUntil=now+40;
+            return sight.food;
+        }
+        if(food!=null && now<=foodUntil && food.distSqr(here)<144 && species.food(level.getBlockState(food))){
+            var hit=level.clip(new ClipContext(bot.getEyePosition(),Vec3.atCenterOf(food),
+                ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,bot));
+            if(hit.getType()==HitResult.Type.BLOCK && hit.getBlockPos().equals(food))return food;
+        }
+        return null;
+    }
+    private float goalYaw(ServerLevel level){
+        int now=bot.tickCount;
+        LivingEntity target=sight.target;
+        seen=target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
+        boolean tame=bot instanceof Wolf wolf && wolf.isTame();
+        if(sight.priority==4 || (sight.priority==3 && !tame && Nano.managed(target)))
+            memory.put(sight.priority==4?Memory.DANGER:Memory.FOOD,target.getX(),target.getZ(),now);
+        int danger=memory.recent(Memory.DANGER,now),prey=memory.recent(Memory.FOOD,now);
+        boolean emergency=danger>=0 || now<panicUntil || bot.isOnFire() || bot.isInLava()
+            || bot.getAirSupply()<0;
+        boolean safe=!emergency && !bot.isInWater() && (species.flies() || bot.onGround());
+        BlockPos previousFood=food;
+        food=findFood(level,now);
+        boolean near=food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;
+        boolean eating=safe && goal==Goal.EAT && near && food.equals(previousFood);
+        boolean resting=safe && (goal==Goal.REST || skills.resting());
+        if(resting)restTicks+=activeTicks;
+        if(eating)eatTicks+=activeTicks;
+        setNeeds(needs.advance(activeTicks,species.metabolism,speed>0 || skills.active()?species.effort:1,
+            goal==Goal.FLEE,resting,eating));
+        activeTicks=0;
+        LivingEntity owner=tame?((Wolf)bot).getOwner():null;
+        Vec3 back=(owner!=null?owner.position():tame?bot.position():home).subtract(bot.position());
+        boolean group=sight.priority==2 && sight.distance>16-7.5*mind.social();
+        Goal previous=goal;
+        goals.choose(needs,emergency,safe,!tame && prey>=0,group,back.horizontalDistanceSqr(),
+            food!=null,near,mind.social(),mind.curiosity());
+        skills.compete(goals,level,needs);
+        goal=goals.best;
+        if(goal!=previous && !skills.active())bot.getNavigation().stop();
+        skills.select(goal);
+        if(skills.active())return bot.getYRot();
+        if(goal==Goal.FLEE && bot.isSleeping())bot.stopSleeping();
+        switch(goal){
+            case FLEE -> {
+                if(danger>=0)return (float)memory.bearing(danger,bot.getX(),bot.getZ())+180;
+                int pain=memory.recent(Memory.PAIN,now);
+                if(pain>=0)return (float)memory.bearing(pain,bot.getX(),bot.getZ())+180;
+                return bot.getYRot();
+            }
+            case PURSUE -> {return (float)memory.bearing(prey,bot.getX(),bot.getZ());}
+            case GROUP -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-target.getX(),target.getZ()-bot.getZ()));}
+            case RETURN -> {return (float)Math.toDegrees(Math.atan2(-back.x,back.z));}
+            case FORAGE -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-food.getX()-.5,food.getZ()+.5-bot.getZ()));}
+            case EAT, REST -> {return bot.getYRot();}
+            default -> {}
+        }
+        if(now>=nextTurn || bot.horizontalCollision){
+            wander=bot.getYRot()+(bot.getRandom().nextFloat()-.5f)*(bot.horizontalCollision?240:52);
+            nextTurn=now+10+(int)(20*(1-mind.curiosity()))+bot.getRandom().nextInt(40);
+        }
+        return wander;
+    }
+
+    void release(){
+        skills.stop();
+        bot.getNavigation().stop();bot.setZza(0);bot.setXxa(0);bot.setJumping(false);
+    }
+    // Runs during serverAiStep. Vanilla LivingEntity.aiStep performs travel exactly once.
+    void move(boolean hold) {
+        activeTicks++;
+        if(skills.active()){skills.tick();return;}
+        // Avoid following a stale heading indefinitely under a very low budget.
+        if(hold){speed=vertical=0;launch=false;}
+        double rad=Math.toRadians(bot.getYRot());
+        double dx=-Math.sin(rad),dz=Math.cos(rad);
+        if(species.mayWalk()){
+            var path=bot.getNavigation();
+            if(speed==0)path.stop();
+            if(speed>0 && bot.horizontalCollision && bot.tickCount>=nextPath){
+                nextPath=bot.tickCount+20;
+                path.moveTo(bot.getX()+dx*3,bot.getY(),bot.getZ()+dz*3,speed/.16);
+            }
+            if(!path.isDone())path.tick();
+            else if(speed>0)bot.getMoveControl().setWantedPosition(bot.getX()+dx,bot.getY(),bot.getZ()+dz,speed/.16);
+            if(launch && bot.onGround()){bot.getJumpControl().jump();jumps++;}
+            if(bot.isInWater())bot.getJumpControl().jump();
+            bot.getMoveControl().tick();
+            bot.getJumpControl().tick();
+            bot.getLookControl().setLookAt(bot.getX()+dx*2,bot.getEyeY(),bot.getZ()+dz*2);
+            bot.getLookControl().tick();
+        } else {
+            if(species.flies())((Bat)bot).setResting(false);
+            else if(launch && bot.onGround()){bot.jumpFromGround();jumps++;}
+            double up=species.flies()?vertical:bot.isInWater()?.1:bot.getDeltaMovement().y;
+            float pace=species.flies() || !bot.onGround()?speed:0;
+            if(bot.hurtTime<8)bot.setDeltaMovement(dx*pace,up,dz*pace);
+        }
+        launch=false;
+    }
+
+    // Native attacks enter through Fabric damage events. JEPA melee is counted
+    // here in attack() instead, so neither impact nor feeding is counted twice.
+    void nativeHit(LivingEntity victim){
+        if(!skills.active())return;
+        hits++;
+        if(goal==Goal.COMBAT && species.hunts(victim.getType()) && needs.hunger()>0){
+            setNeeds(needs.bite());bites++;
+        }
+    }
+    private boolean attack(ServerLevel level,float[] a) {
+        LivingEntity target=sight.target;
+        if(target==null || !species.hunts(target.getType()) || !Nano.managed(target)
+            || bot.tickCount<cooldown || !bot.isWithinMeleeAttackRange(target)
+            || !bot.hasLineOfSight(target) || !bot.canAttack(target))return false;
+        cooldown=bot.tickCount+20;
+        bot.swingForAttack(net.minecraft.world.InteractionHand.MAIN_HAND);
+        if(bot.doHurtTarget(level,target)){
+            hits++;
+            if(needs.hunger()>0){setNeeds(needs.bite());bites++;}
+        }
+        a[10]=1;
+        return true;
+    }
+    private boolean open(ServerLevel level,float[] obs,float[] a) {
+        if(!species.opens() || obs[59]!=1 || obs[56]>.2f)return false;
+        Vec3 eye=bot.getEyePosition();
+        var hit=level.clip(new ClipContext(eye,eye.add(Vec3.directionFromRotation(bot.getXRot(),bot.getYRot()).scale(2.4)),
+                ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,bot));
+        if(hit.getType()!=HitResult.Type.BLOCK)return false;
+        var block=level.getBlockState(hit.getBlockPos());
+        if(!(block.getBlock() instanceof DoorBlock door) || !DoorBlock.isWoodenDoor(block) || door.isOpen(block))return false;
+        door.setOpen(bot,level,block,hit.getBlockPos(),true);
+        a[12]=1;doors++;
+        return true;
+    }
+    private static float wrap(float degrees){return (float)Math.IEEEremainder(degrees,360);}
+    static void facing(float[] action,float yaw){
+        action[14]=(float)Math.sin(Math.toRadians(yaw));
+        action[15]=(float)Math.cos(Math.toRadians(yaw));
+    }
+    // The ticket is held only by the server. Workers cannot navigate to a Mob,
+    // level, goal, memory or recorder from their detached numeric snapshot.
+    private final Inference.Ticket pending=new Inference.Ticket();
+    private double requestX,requestY,requestZ;
+    private float expectedYaw;
+    private boolean grounded;
+    private long accepted;
+    void cancelPlan(){pending.cancel();}
+    boolean planning(){return pending.pending();}
+    void receive(Nano owner,float[] action){
+        if(!pending.pending())return;
+        if(urgent() || responsive() || owner.collecting() || bot.horizontalCollision
+            || bot.onGround()!=grounded || bot.distanceToSqr(requestX,requestY,requestZ)>1
+            || Math.abs(wrap(bot.getYRot()-expectedYaw))>5){
+            cancelPlan();return;
+        }
+        Inference.Job job=owner.inference.take(pending);
+        if(job==null)return;
+        accepted++;
+        bestRisk=job.risk;
+        if(job.index!=job.in.reflex)changed++;
+        System.arraycopy(job.in.actions[job.index],0,action,0,16);
+        act(action,job.in.yaw,true);
+    }
+    private void act(float[] action,float yaw,boolean mayLaunch){
+        float angle=yaw+action[7]*180;
+        bot.setYRot(angle);bot.setYHeadRot(angle);bot.setYBodyRot(angle);bot.setXRot(0);
+        speed=action[0]==0?0:species.speed*(action[6]==1?1.3f:1);
+        launch=mayLaunch && action[4]>0 && !species.flies();
+        motion=goal==Goal.REST?"rest":goal==Goal.EAT?"eat":action[10]>0?"attack":action[12]>0?"open":speed==0?"wait":species.flies()?"fly":launch?"jump":species.mayWalk()?"walk":"hop";
+    }
+    void decide(Nano owner,ServerLevel level,float[] obs,float[] action,int rays,int depth) {
+        decisions++;
+        float yaw=bot.getYRot(),desired=goalYaw(level);
+        if(skills.active()){
+            speed=vertical=0;launch=false;bestRisk=0;
+            motion=goal.name().toLowerCase(Locale.ROOT);
+            return;
+        }
+        float pitch=bot.getXRot();
+        float offset=wrap(desired-yaw);
+        boolean stationary=goal==Goal.REST || goal==Goal.EAT;
+        boolean contact=stationary || (goal==Goal.PURSUE && attack(level,action)) || open(level,obs,action);
+        boolean blocked=bot.horizontalCollision || ((obs[58]==1 || obs[59]==1) && obs[56]<.09);
+        boolean fly=species.flies();
+        if(fly){
+            if(stationary)vertical=0;
+            else if(goal==Goal.FORAGE)vertical=(float)Math.clamp(food.getY()+.5-bot.getY(),-.10,.10);
+            else if(bot.verticalCollision || bot.onGround())vertical=bot.verticalCollisionBelow?.10f:-.10f;
+            else if(Math.abs(home.y-bot.getY())>2)vertical=bot.getY()<home.y?.08f:-.08f;
+            else if(decisions%4==1)vertical=bot.getRandom().nextBoolean()?.07f:-.07f;
+        }
+        Planner.Input input=owner.input;
+        Model model=contact?null:owner.model();
+        input.count=contact?1:species.mayWalk() && bot.onGround()?5:4;
+        input.depth=depth;input.yaw=yaw;input.curiosity=mind.curiosity();input.aversion=mind.aversion();
+        input.reflex=0;
+        bestRisk=0;
+        double baseline=Double.NEGATIVE_INFINITY;
+        String dimension=level.dimension().identifier().toString();
+        long clock=level.getServer().overworld().getGameTime();
+        for(int i=0;i<input.count;i++){
+            float[] candidate=input.actions[i];
+            boolean wait=i==3 || contact;
+            float turn=contact?0:wrap(offset+(i==1?-60:i==2?60:0));
+            float heading=yaw+turn;
+            boolean jump=!wait && (i==4 || (species==Species.SLIME && bot.onGround()));
+            Arrays.fill(candidate,0);
+            if(contact)System.arraycopy(action,0,candidate,0,16);
+            candidate[0]=wait?0:1;
+            candidate[4]=jump || (!fly && bot.isInWater())?1:0;
+            candidate[6]=!wait && goal==Goal.FLEE?1:0;
+            candidate[7]=turn/180;
+            candidate[8]=-pitch/180;
+            facing(candidate,yaw);
+            double rad=Math.toRadians(heading);
+            double stride=wait?0:species.speed*species.interval;
+            double px=bot.getX()-Math.sin(rad)*stride,pz=bot.getZ()+Math.cos(rad)*stride;
+            double cost=Math.max(memory.cost(px,pz,bot.tickCount),mind.echo(dimension,px,pz,clock));
+            double base=-(i==1 || i==2?(goal==Goal.EXPLORE || goal==Goal.SEARCH?.025:.5):wait?.4:i==4?.08:0)-cost*1.5;
+            // Learned species-independent aversions only use currently sampled rays.
+            if(!wait && Math.abs(turn)<=75){
+                int ray=8*(12+Math.clamp(Math.round(turn/30),-2,2));
+                if(obs[ray+5]>0)base-=.2*mind.heat();
+                if(obs[ray+1]>0 && !fly && rays>5)base-=.08*mind.falls();
+                if(sight.priority==4 && Math.abs(turn)<40)base-=.1*mind.attacks();
+            }
+            if(blocked && Math.abs(turn)<30 && !jump && !wait)base-=1;
+            input.bases[i]=base;
+            if(base>baseline){baseline=base;input.reflex=i;}
+        }
+        if(model!=null)System.arraycopy(obs,0,input.obs,0,input.obs.length);
+        int chosen=input.reflex;
+        boolean queued=false;
+        if(model!=null){
+            if(owner.inference.workers>0 && model.scored && !owner.collecting()
+                && owner.profile()!=Scheduler.Profile.FULL && !urgent() && !responsive()
+                // A grounded slime's only way to move is a committed jump.
+                && !(species==Species.SLIME && bot.onGround())
+                && !bot.horizontalCollision){
+                // Bounded overload policy: continue with the best legal rule
+                // command. Never run queued work on the server as backpressure.
+                queued=owner.inference.submit(pending,model,input);
+            }else{
+                long begin=System.nanoTime();
+                chosen=owner.planner.choose(model,input);
+                bestRisk=owner.planner.risk;
+                owner.infer.add(System.nanoTime()-begin);
+                if(chosen!=input.reflex)changed++;
+            }
+        }
+        System.arraycopy(input.actions[chosen],0,action,0,16);
+        // While waiting, follow the legal reflex direction without committing
+        // to a jump. Attacks/door use and other one-shot effects never queue.
+        act(action,yaw,!queued);
+        if(queued){
+            requestX=bot.getX();requestY=bot.getY();requestZ=bot.getZ();
+            expectedYaw=bot.getYRot();grounded=bot.onGround();
+        }
+    }
+}

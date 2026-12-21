@@ -1,0 +1,1 @@
+{"required":true,"package":"labproxy","compatibilityLevel":"JAVA_21","mixins":["DiscoveryProxy"],"injectors":{"defaultRequire":1}}

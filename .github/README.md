@@ -1,0 +1,64 @@
+# MobMind JEPA
+
+Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.6.1
+
+村民遇到殭屍會逃跑，牛會在吃草和休息之間選擇，狼可以追獵或跟隨主人。MobMind JEPA 讓生物依據需求、視線、個性和受傷經驗選擇目標，再用一份 15,618 參數的世界模型比較可行動作。碰撞、傷害、死亡與專屬任務沿用 Minecraft 原生機制。
+
+**[下載 v0.6.1 安裝包](../dist/mobmind-jepa-v0.6.1-mc26.4.zip)** · [安裝與指令手冊](../README.md) · [測試結果](../RESULTS.md) · [架構與效能圖表](../docs/inference.pdf)
+
+## 安裝
+
+已有 Minecraft Java 26.4 獨立伺服器時，請使用 JDK 25、Fabric Loader 0.20.1 與 Fabric API 0.169.4+26.4。玩家端可以使用原版客戶端。
+
+1. 正常關服並備份世界、設定與模型。
+2. 全新安裝請解壓安裝包，將 `mods/` 與 `jepa/` 放入伺服器根目錄。從 v0.3 到 v0.6 升級時只替換 `mods/nano.jar`，保留舊權重與設定。
+3. 重新啟動後，以管理員身分執行 `/jepa stats`，確認模型版本與推論統計。
+
+**預設會接管六種生物**，包括村民、牛、狼、殭屍、史萊姆和蝙蝠。符合條件的死亡有 30% 機率進入同物種轉生佇列。轉生保留個性與學到的危險偏好，前世的受傷地點記憶會淡化。
+
+初次試用建議使用獨立測試世界。只想控制手動生成的測試生物時，可依序執行下列指令。
+
+```mcfunction
+/jepa mode test
+/jepa spawn cow
+/jepa inspect
+/jepa performance
+```
+
+使用 `/jepa clear` 清除已載入的測試生物，`/jepa mode full` 恢復六物種接管。模組保留 MC-JEPA Nano 的識別碼 `mc_jepa_nano` 和 `/jepa` 指令，舊存檔可沿用。
+
+## 生物怎麼做決定
+
+![主執行緒與 JEPA 背景推論的分工](inference.png)
+
+一般決策可在背景執行。主執行緒負責讀取世界、檢查結果和實際動作。受傷與戰鬥優先處理。調整背景執行緒數可用 `/jepa performance workers auto`，改成 `0` 會切回同步模式。
+
+<details>
+<summary>查看 1,000 隻生物的 TPS 測試</summary>
+
+![1,000 隻生物的實測 TPS 與耗時分布](tps.png)
+
+測試使用兩個可用處理器，牛和村民各半，沒有玩家或戰鬥。短期測試兩種模式平均都約 20 TPS，重複加速測試的耗時有波動。請參考[測試條件及限制](../RESULTS.md)與[原始量測資料](../docs/benchmarks/v061/)。
+
+</details>
+
+## 開發
+
+Linux x86_64 環境需要 JDK 25、Bash、curl、unzip。設定 `JAVA_HOME` 後，在專案根目錄執行 `./setup.sh`。執行模型測試還需要 Python 3.12 與 uv，使用以下指令準備環境。
+
+```bash
+./setup.sh --training
+./test.sh
+```
+
+首次啟動前請閱讀 [Minecraft EULA](https://www.minecraft.net/eula)，同意後才將 `server/eula.txt` 設定為 `eula=true`，執行 `./start.sh`。預設僅綁定本機。
+
+| 目錄 | 內容 |
+|---|---|
+| [src](../src/) | Fabric 模組、物種規則、世界模型推論與排程 |
+| [training](../training/) | PyTorch 離線訓練、評估與模型更新 |
+| [tests](../tests/) | 模型一致性、記憶、需求和執行緒測試 |
+| [tools](../tools/) | Minecraft 整合測試、效能量測及打包工具 |
+| [server/jepa](../server/jepa/) | 預設設定、模型與六份純 NPC 訓練資料 |
+
+訓練資料來自六段村民模擬記錄，共 133,115 筆。模型沿用村民訓練權重，物種差異也由規則與個體狀態決定。請勿提交正式伺服器的記錄、存檔或玩家資料。

@@ -1,0 +1,12 @@
+* text=auto
+*.java text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.bin binary
+*.jep binary
+*.parity binary
+*.zip binary
+*.png binary
+*.pdf binary

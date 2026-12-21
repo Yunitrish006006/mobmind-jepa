@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+.venv/bin/python tests/test_training.py
+tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
+tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
+tools/jdk/bin/java -ea -cp build/test nano.MindTest
+tools/jdk/bin/javac -d build/test src/nano/Needs.java src/nano/Goals.java tests/NeedsTest.java
+tools/jdk/bin/java -ea -cp build/test nano.NeedsTest
+for input in server/jepa/reports/*.parity; do
+    if test -f "$input"; then
+        tools/jdk/bin/java -cp build/test nano.Parity "${input%.parity}.bin" "$input"
+    fi
+done
+tools/jdk/bin/javac -d build/test src/nano/Scheduler.java tests/SchedulerTest.java
+tools/jdk/bin/java -ea -cp build/test nano.SchedulerTest
+tools/jdk/bin/javac -cp build/test -d build/test tests/ChoiceTest.java
+for weights in server/jepa/active.bin server/jepa/previous.bin; do
+    if test -f "$weights"; then
+        tools/jdk/bin/java -ea -cp build/test nano.ChoiceTest "$weights"
+    fi
+done
+tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java
+tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTest
+tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
+tools/jdk/bin/java -ea -cp build/test nano.PlannerTest server/jepa/active.bin server/jepa/previous.bin
+tools/jdk/bin/java -ea -cp build/test nano.InferenceTest server/jepa/active.bin

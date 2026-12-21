@@ -1,0 +1,50 @@
+package nano;
+
+import com.google.gson.*;
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.*;
+
+record Settings(Mode mode,Set<Species> species,int chance,Scheduler.Profile profile,int budget,
+                Integer workers,int limit) {
+    Settings(Mode mode,Set<Species> species,int chance){
+        this(mode,species,chance,Scheduler.Profile.AUTO,Scheduler.DEFAULT_BUDGET,null,Inference.DEFAULT_LIMIT);
+    }
+    Settings performance(Scheduler.Profile next,int budget){return new Settings(mode,species,chance,next,budget,workers,limit);}
+    Settings pool(Integer count,int limit){return new Settings(mode,species,chance,profile,budget,count,limit);}
+    Settings mode(Mode next){return new Settings(next,species,chance,profile,budget,workers,limit);}
+    Settings chance(int next){return new Settings(mode,species,next,profile,budget,workers,limit);}
+    int poolSize(){
+        return workers==null?Math.clamp(Runtime.getRuntime().availableProcessors()/2,1,4):workers;
+    }
+    enum Mode { TEST, HYBRID, FULL }
+    static final Path FILE=Path.of("jepa","settings.json");
+    private static final Gson JSON=new GsonBuilder().setPrettyPrinting().create();
+    Settings {
+        Objects.requireNonNull(mode);
+        if(profile==null)profile=Scheduler.Profile.AUTO;
+        if(budget==0)budget=Scheduler.DEFAULT_BUDGET;
+        if(budget<1 || budget>Scheduler.MAX_BUDGET)throw new IllegalArgumentException("invalid decision budget");
+        // Absent workers selects auto, explicit zero preserves synchronous inference.
+        if(workers!=null && (workers<0 || workers>Inference.MAX_WORKERS))
+            throw new IllegalArgumentException("invalid worker count");
+        if(limit==0)limit=Inference.DEFAULT_LIMIT;
+        if(limit<1 || limit>Inference.MAX_LIMIT)throw new IllegalArgumentException("invalid inference limit");
+        species=Set.copyOf(species);
+        if(chance<0 || chance>100)throw new IllegalArgumentException("chance must be 0..100");
+    }
+    boolean enabled(Species kind){
+        return mode==Mode.FULL || (mode==Mode.HYBRID && species.contains(kind));
+    }
+    static Settings read() throws IOException {
+        if(Files.exists(FILE))return Objects.requireNonNull(JSON.fromJson(Files.readString(FILE),Settings.class));
+        var settings=new Settings(Mode.FULL,EnumSet.of(Species.COW,Species.WOLF,Species.VILLAGER),30);
+        settings.write();return settings;
+    }
+    void write() throws IOException {
+        Files.createDirectories(FILE.getParent());
+        var temp=FILE.resolveSibling("settings.json.tmp");
+        Files.writeString(temp,JSON.toJson(this)+"\n");
+        Files.move(temp,FILE,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+    }
+}

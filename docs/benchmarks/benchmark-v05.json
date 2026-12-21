@@ -1,0 +1,165 @@
+{
+  "label": "v05",
+  "version": "0.5.0",
+  "jar_sha256": "79c14eb0b9db19f23dfb58b1f233472dce4ea4412802d727c17a83bb2f65f644",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "mode": "FULL",
+  "profile": null,
+  "players": 0,
+  "seed": 6301,
+  "warmup": 200,
+  "ticks_per_sample": 160,
+  "scene": "50% cow, 50% villager, cumulative populations, ordinary summon, glass walls",
+  "runs": [
+    {
+      "actors": 100,
+      "minimum_decisions": 69,
+      "median_mspt": 3.83,
+      "mean_predictions_per_tick": 15.113871635610765,
+      "samples": [
+        {
+          "mspt": 6.3,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 15.527950310559007,
+          "stats": {
+            "actors": "100",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "5500",
+            "infer_p95": "0.0699ms",
+            "total_p95": "0.1467ms"
+          }
+        },
+        {
+          "mspt": 3.83,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 14.906832298136646,
+          "stats": {
+            "actors": "100",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "7900",
+            "infer_p95": "0.0730ms",
+            "total_p95": "0.1844ms"
+          }
+        },
+        {
+          "mspt": 2.86,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 14.906832298136646,
+          "stats": {
+            "actors": "100",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "10300",
+            "infer_p95": "0.0757ms",
+            "total_p95": "0.1239ms"
+          }
+        }
+      ]
+    },
+    {
+      "actors": 300,
+      "minimum_decisions": 69,
+      "median_mspt": 6.65,
+      "mean_predictions_per_tick": 45.23809523809524,
+      "samples": [
+        {
+          "mspt": 6.59,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 45.962732919254655,
+          "stats": {
+            "actors": "300",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "26700",
+            "infer_p95": "0.0495ms",
+            "total_p95": "0.1046ms"
+          }
+        },
+        {
+          "mspt": 7.34,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 45.03105590062112,
+          "stats": {
+            "actors": "300",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "33950",
+            "infer_p95": "0.0529ms",
+            "total_p95": "0.1305ms"
+          }
+        },
+        {
+          "mspt": 6.65,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 44.72049689440994,
+          "stats": {
+            "actors": "300",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "41150",
+            "infer_p95": "0.0507ms",
+            "total_p95": "0.0957ms"
+          }
+        }
+      ]
+    },
+    {
+      "actors": 600,
+      "minimum_decisions": 69,
+      "median_mspt": 17.64,
+      "mean_predictions_per_tick": 90.47619047619048,
+      "samples": [
+        {
+          "mspt": 15.98,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 91.30434782608695,
+          "stats": {
+            "actors": "600",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "73850",
+            "infer_p95": "0.0827ms",
+            "total_p95": "0.1442ms"
+          }
+        },
+        {
+          "mspt": 17.64,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 90.06211180124224,
+          "stats": {
+            "actors": "600",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "88350",
+            "infer_p95": "0.0903ms",
+            "total_p95": "0.2118ms"
+          }
+        },
+        {
+          "mspt": 19.88,
+          "elapsed_ticks": 161,
+          "predictions_per_tick": 90.06211180124224,
+          "stats": {
+            "actors": "600",
+            "rows": "0",
+            "dropped": "0",
+            "model": "1797769274401/planner",
+            "predictions": "102850",
+            "infer_p95": "0.0591ms",
+            "total_p95": "0.1321ms"
+          }
+        }
+      ]
+    }
+  ]
+}

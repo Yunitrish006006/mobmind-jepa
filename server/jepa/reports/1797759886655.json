@@ -1,0 +1,74 @@
+{
+  "version": 1797759886655,
+  "rows": 10838,
+  "epoch": 50,
+  "sources": [
+    {
+      "session": "1797759790000.jep",
+      "split": "train",
+      "players": 0,
+      "rows": 10838
+    },
+    {
+      "session": "1797759819147.jep",
+      "split": "valid",
+      "players": 0,
+      "rows": 11582
+    },
+    {
+      "session": "1797759856089.jep",
+      "split": "test",
+      "players": 0,
+      "rows": 11002
+    }
+  ],
+  "validation": {
+    "model": {
+      "mse": 0.042092252522706985,
+      "distance_mae_blocks": 1.8447099924087524,
+      "hit_accuracy": 0.8029068112373352,
+      "self_mae": 0.06442509591579437
+    },
+    "hold": {
+      "mse": 0.06448663026094437,
+      "distance_mae_blocks": 1.77120041847229,
+      "hit_accuracy": 0.775772750377655,
+      "self_mae": 0.08099997043609619
+    },
+    "no_action": {
+      "mse": 0.04573624208569527,
+      "distance_mae_blocks": 2.083481550216675,
+      "hit_accuracy": 0.7957923412322998,
+      "self_mae": 0.09414669871330261
+    },
+    "latent_mse": 0.6290345191955566,
+    "latent_hold": 1.0717504024505615,
+    "latent_std": 1.0394294261932373,
+    "effective_rank": 20.654069900512695
+  },
+  "test": {
+    "model": {
+      "mse": 0.041398871690034866,
+      "distance_mae_blocks": 1.9425544738769531,
+      "hit_accuracy": 0.8049687743186951,
+      "self_mae": 0.058317575603723526
+    },
+    "hold": {
+      "mse": 0.06513683497905731,
+      "distance_mae_blocks": 1.8862277269363403,
+      "hit_accuracy": 0.7759982943534851,
+      "self_mae": 0.081698939204216
+    },
+    "no_action": {
+      "mse": 0.04496629908680916,
+      "distance_mae_blocks": 2.166250467300415,
+      "hit_accuracy": 0.7985941767692566,
+      "self_mae": 0.08977213501930237
+    },
+    "latent_mse": 0.6285684704780579,
+    "latent_hold": 1.1099694967269897,
+    "latent_std": 1.0099282264709473,
+    "effective_rank": 20.770750045776367
+  },
+  "approved": true
+}

@@ -1,0 +1,29 @@
+# Local development
+/.venv/
+/build/
+/logs/
+/tools/jdk
+/tools/jdk.*
+/tools/installer.jar*
+__pycache__/
+*.py[cod]
+*.log
+*.class
+*.jar
+*.tmp
+*.part
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep local Minecraft worlds, user identities, credentials, downloaded
+# libraries, server configuration, and future captures out of Git.
+# Only the reviewed model/data snapshot is explicitly tracked.
+/server/

@@ -1,0 +1,65 @@
+{
+  "version": 1797769274401,
+  "base": 1797760072885,
+  "sources": [
+    {
+      "session": "1797759790000.jep",
+      "split": "train",
+      "players": 0,
+      "rows": 10838
+    },
+    {
+      "session": "1797759819147.jep",
+      "split": "valid",
+      "players": 0,
+      "rows": 11582
+    },
+    {
+      "session": "1797759856089.jep",
+      "split": "test",
+      "players": 0,
+      "rows": 11002
+    },
+    {
+      "session": "1797759899935.jep",
+      "split": "train",
+      "players": 0,
+      "rows": 33852
+    },
+    {
+      "session": "1797759947174.jep",
+      "split": "train",
+      "players": 0,
+      "rows": 29157
+    },
+    {
+      "session": "1797760006343.jep",
+      "split": "train",
+      "players": 0,
+      "rows": 36684
+    }
+  ],
+  "readout": {
+    "validation": {
+      "n": 11582,
+      "damage_events": 18,
+      "brier": 0.0012029996141791344,
+      "constant_brier": 0.001552379922941327,
+      "estimated_risk_on_damage": 0.23613762855529785,
+      "estimated_risk_on_no_damage": 0.000851196120493114,
+      "clearance_mae": 1.8265517950057983,
+      "constant_clearance_mae": 3.4882450103759766
+    },
+    "test": {
+      "n": 11002,
+      "damage_events": 22,
+      "brier": 0.0014865967677906156,
+      "constant_brier": 0.001997219631448388,
+      "estimated_risk_on_damage": 0.28002458810806274,
+      "estimated_risk_on_no_damage": 0.001080511836335063,
+      "clearance_mae": 1.9291688203811646,
+      "constant_clearance_mae": 3.538344383239746
+    },
+    "pass": true
+  }
+}

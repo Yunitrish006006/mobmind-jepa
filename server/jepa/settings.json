@@ -1,0 +1,8 @@
+{
+  "mode": "FULL",
+  "species": ["COW", "WOLF", "VILLAGER"],
+  "chance": 30,
+  "profile": "AUTO",
+  "budget": 48,
+  "limit": 96
+}
