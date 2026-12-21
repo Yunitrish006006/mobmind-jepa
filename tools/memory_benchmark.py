@@ -143,8 +143,11 @@ def measure(scenario, row):
     inside = False
     last = None
     outcome = 'timeout'
-    for t in range(INTERVAL, LIMIT + 1, INTERVAL):
-        step(INTERVAL)
+    # A new threat forces another scan next tick, often already facing away.
+    interval = 1 if scenario == 'wolf' else INTERVAL
+    row['sample_interval'] = interval
+    for t in range(interval, LIMIT + 1, interval):
+        step(interval)
         row['elapsed'] = t
         lines = batch(*probes, f'execute as {COW} run jepa inspect')
         if any('on_patch' in s for s in lines):
@@ -178,6 +181,9 @@ def measure(scenario, row):
             row['actions'].append(dict(tick=t, **action))
             last = action
         if scenario == 'wolf':
+            if int(state['decisions']) != int(start['decisions']) + 1:
+                raise RuntimeError('missed first wolf decision')
+            row['focused'] = state.get('focused') == 'true'
             outcome = 'seen' if state['seen'] == 'wolf' else 'blind_spot'
             break
         if fed(start, state):

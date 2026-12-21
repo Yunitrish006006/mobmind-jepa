@@ -1,0 +1,60 @@
+{
+  "memory": "off",
+  "seed": 6301,
+  "windows": [
+    {
+      "scene": "nearby",
+      "actors": 64,
+      "survivors": 64,
+      "ticks": 120,
+      "p95_ms": 9.3,
+      "p99_ms": 11.7,
+      "sample": 100,
+      "submitted": 831,
+      "stale": 48,
+      "rejected": 0,
+      "applied": 768,
+      "predictions": 831,
+      "stale_per_submitted": 0.05776173285198556,
+      "near": 64
+    },
+    {
+      "scene": "combat",
+      "actors": 24,
+      "survivors": 16,
+      "ticks": 120,
+      "p95_ms": 8.3,
+      "p99_ms": 137.2,
+      "sample": 100,
+      "submitted": 69,
+      "stale": 1,
+      "rejected": 0,
+      "applied": 65,
+      "predictions": 327,
+      "stale_per_submitted": 0.014492753623188406,
+      "bites": 29,
+      "hurt_at_10": 12
+    },
+    {
+      "scene": "recall",
+      "actors": 32,
+      "survivors": 32,
+      "ticks": 120,
+      "p95_ms": 3.3,
+      "p99_ms": 3.9,
+      "sample": 100,
+      "submitted": 123,
+      "stale": 0,
+      "rejected": 0,
+      "applied": 123,
+      "predictions": 200,
+      "stale_per_submitted": 0.0,
+      "recalling_at_10": 0,
+      "second_meals": 16,
+      "eating_at_120": 0,
+      "second_meals_at_300": 16
+    }
+  ],
+  "jar_sha256": "005e79bda5b8eab96e5c7c6133041a09b65518d282903eac61e026c99702d1c8",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8"
+}

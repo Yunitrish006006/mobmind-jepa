@@ -65,8 +65,8 @@ def test():
     print('PASS rest and damage preemption')
     # A cow's horizontal ray starts 1.3 blocks up, above the 0.85-high wolf.
     # At 3 blocks on flat ground the downward ray has already hit the floor.
-    # Exercise both actual sight lines without relying on random wolf movement.
-    for distance, height in [(3,191), (1.75,190)]:
+    # Check both original sight lines plus the extra close-range sight line.
+    for distance, height in [(3,191), (1.75,190), (3,190)]:
         reset()
         step(22)
         batch('kill @e[type=item]', 'fill -3 189 -3 3 189 3 grass_block',

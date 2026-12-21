@@ -1,0 +1,24 @@
+{
+  "071": {
+    "jar_sha256": "82d808dd7287236cc04b7494e0152a51f7c5d007c576b6b144dc5648ed4de834",
+    "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "server_samples": 6534,
+    "nano_drive": 1181,
+    "vision": 544,
+    "visibility": 326,
+    "path": 422,
+    "movement": 3067,
+    "live_ticks": 401
+  },
+  "072": {
+    "jar_sha256": "005e79bda5b8eab96e5c7c6133041a09b65518d282903eac61e026c99702d1c8",
+    "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "server_samples": 6543,
+    "nano_drive": 1217,
+    "vision": 288,
+    "visibility": 6,
+    "path": 414,
+    "movement": 2972,
+    "live_ticks": 399
+  }
+}

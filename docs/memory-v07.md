@@ -20,6 +20,18 @@
 
 移走食物後的第一次尋找仍是原驗收項目。另外記錄一次回訪，觀察牛已經吃過新地點的食物後，能否修正下一次選擇。第一次找到新食物後休息 100 刻，讓短期食物快取與空跑冷卻結束。從舊址西方 8 格、面向西方再次出發，兩片草地的方向已經分開。以 `return_trip.actions` 首次決策的 `recall` 和 `food_seen` 區分回憶與直接看見。首次沒有吃到新食物者標為 `ineligible`，仍列入兩趟皆成功的總分母。第二趟的時間與空跑次數只比較 PLACES 和 ADAPTIVE 都達到資格的同一種子，不用第二趟的結果替代原門檻。
 
+## v0.7.2 的感知和效能對照
+
+`perception_test.py` 在 127.0.0.1:25577 建立獨立平坦世界，關閉地點記憶與背景工作。FULL 和 ECO 分別測 9 條與 5 條既有射線，逐刻取得第一次決策。正前、斜前 30 度的 3 格野狼應引起逃跑。牆後、羊後、背後、隱形、已馴服和前方 5 格的狼則不應因補看而觸發逃生。測試檢查狼的座標、靜止標記、適用的效果或主人資料，以及牛的朝向、決策次數、感知和目標。另在相鄰區段放大一隻羊至 16 倍，驗證碰撞箱跨區段時仍能看見牠。
+
+三模式對照使用 7501–7503。狼的場景改成每刻查詢，避免牛轉身後的第二次掃描覆蓋第一次結果。其餘場景仍每 5 刻記錄一次。首次反應單列，不將這項共用感知修正視為地點記憶的改善。
+
+效能使用同一台主機、同一模型與測試設定，依序啟動舊版、新版、新版、舊版。各自使用獨立世界。以第一對和反向的第二對分開看變化。JVM 剖析與行為測試另場執行。新增的同機對照不取代 v0.6.1 預設啟用門檻。
+
+## JVM 診斷重現方式
+
+另場執行下方的加速及正常速度測試，於該次 Python 命令前設定 `JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=$PWD/build/diagnostic.jfr,settings=profile,dumponexit=true"`。在兩版間更換 JAR、標籤與輸出檔名。用 `tools/jdk/bin/jfr print --events jdk.ExecutionSample --stack-depth 65 build/diagnostic.jfr` 讀取樣本。只計 `sampledThread` 為 `Server thread` 的事件，每個分類每事件最多一次。感知包含 `nano.Vision` 的內部類別。使用有限深度的取樣可能漏掉較深層的呼叫者。不要公開原始 JFR，內含執行環境資料。
+
 ## 在本機重現
 
 先依使用手冊完成 `./setup.sh --training` 和伺服器 EULA 設定。以下工具只在 `build/` 下使用可丟棄的測試世界，請依序執行，尤其量測效能時應避免其他工作負載。
@@ -27,6 +39,8 @@
 ```bash
 ./test.sh
 python3 tools/places_test.py
+python3 tools/perception_test.py
+python3 tools/memory_benchmark.py --seeds 7501 7502 7503
 python3 tools/memory_benchmark.py --baseline --seeds 7100
 python3 tools/memory_benchmark.py --seeds 7201 7202 7203
 python3 tools/memory_benchmark.py --seeds 7301 7302 7303 --scenarios hazard
@@ -35,12 +49,20 @@ python3 tools/memory_report.py docs/benchmarks/v071/trials-7400.json
 python3 tools/capture_species.py capture 2701:305 2702:305 2703:305
 python3 tools/memory_load.py --memory off
 python3 tools/memory_load.py --memory adaptive
-python3 tools/scale_test.py --label v071 --profile auto --workers 1 --memory adaptive --large --realtime 20
-python3 tools/scale_test.py --label v071-off --profile auto --workers 1 --memory off --large --realtime 20
+# 以下對照另需將 v0.7.1 的 JAR 存在 build/v071.jar
+python3 tools/perception_test.py --jar build/v071.jar --baseline
+for label in paired071 paired072 paired072b paired071b; do
+    jar=build/nano.jar
+    if [[ $label == paired071* ]]; then jar=build/v071.jar; fi
+    python3 tools/scale_test.py --jar "$jar" --label "$label" --profile auto --workers 1 --memory adaptive --large --realtime 20
+done
+python3 tools/scale_compare.py build/v061/benchmark-paired071.json build/v061/benchmark-paired072.json
+python3 tools/scale_compare.py build/v061/benchmark-paired071b.json build/v061/benchmark-paired072b.json
 ```
 
 - `places_test.py` 在 25571 檢查地點記憶的生命週期。`memory_benchmark.py` 預設使用 25572，也可指定 `--port`，每次啟動會印出專屬目錄。結果檔為 `memory-baseline.json` 或 `memory-comparison.json`。可用 `memory_report.py` 讀取一或多份完整比較結果，以 `--out` 合併。工具會檢查 JAR、模型、設定、世界、個體和場景配對。以 `trials` 分析所有配對，`actions` 只保留取樣時有變化的動作。場景結束後另做一次無傷通過的受控探測，將牛放入再移出原傷害區，`cleared_probe` 只驗證記憶修正機制，不能當成主動回訪。
 - `capture_species.py` 在 25570 為每個種子建立獨立世界。使用 `capture --dry-run 2701:305` 預覽，或用 `summarize` 加上既有 JEP2 路徑檢查來源、種子和受傷標籤。錄製資料保留在各自的 `seed-*/jepa/data/`，不能直接混入正式資料或當成六物種模型已驗證。原版任務依舊略過錄製。
 - `memory_load.py` 在 25573 透過獨立測試模組加入 Mojang GameTest 模擬玩家，記錄玩家附近、狼與牛交戰及集體回訪。各場景的效能窗口為 120 刻，末段取樣 100 刻。集體回訪另追蹤到第 300 刻，以進食累積增加且飢餓下降計算真正吃到的數量。測試模組只安裝在本次測試世界。模擬玩家不代表真實客戶端的網路或繪圖負載。
+- `scale_compare.py` 以舊版、新版的順序接受兩份包含正常速度階段的報告。檢查設定、模型、各階段樣本數和背景工作後，列出新舊耗時變化百分比、背景失效及拒絕率變化的百分點，以及各次觀測 TPS。耗時與比例的正值代表增加。
 - `scale_test.py` 在 25569 量測大規模負載，沿用 `build/v061/` 輸出路徑。隔離世界使用 `sync-chunk-writes=false`，不更動正式伺服器設定。以 `--jar` 指向 v0.6.1 模組做對照時，移除 `--memory adaptive` 並更換標籤。失效比例採 `stale / submitted`，槽滿比例採 `rejected / (submitted + rejected)`。工作跨越量測窗口時分子與分母會有邊界誤差。
 - `./test.sh` 會在獨立測試 JVM 以 Instrumentation 量測八筆記憶反序列化後的物件圖，以及同一份資料的 UTF-8 JSON 位元組。這是地點資料本身，未計入 Minecraft 實體、控制器、Fabric 附加資料容器及 NBT 標頭，與整個區域檔壓縮後的增量不同。

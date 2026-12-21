@@ -16,7 +16,7 @@ import net.minecraft.world.phys.*;
 final class Brain {
     final Mob bot;
     Mind mind;
-    private int nextPath;
+    private final PathRetry paths=new PathRetry();
     final Species species;
     final Skills skills;
     final Memory memory;
@@ -29,7 +29,7 @@ final class Brain {
     private Needs needs;
     private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
     private BlockPos food;
-    private boolean foodSeen;
+    private boolean foodSeen,focused;
     private CowMemory history;
     void memoryMode(Places.Mode mode){
         history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
@@ -61,6 +61,7 @@ final class Brain {
     }
     void reset(){
         skills.stop();
+        paths.reset();
         if(history!=null)history.reset();
         memory.clear();sight.clear();health=bot.getHealth();speed=0;vertical=0;
         launch=false;nextTurn=0;panicUntil=0;food=null;
@@ -91,7 +92,7 @@ final class Brain {
             decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
             goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
-            +" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
+            +" focused="+focused+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
     void setNeeds(Needs value){
@@ -131,6 +132,7 @@ final class Brain {
             || bot.getAirSupply()<0;
         boolean safe=!emergency && !bot.isInWater() && (species.flies() || bot.onGround());
         BlockPos previousFood=food;
+        focused=sight.focused;
         foodSeen=sight.food!=null;
         food=findFood(level,now);
         boolean near=food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;
@@ -198,8 +200,8 @@ final class Brain {
         if(species.mayWalk()){
             var path=bot.getNavigation();
             if(speed==0)path.stop();
-            if(speed>0 && bot.horizontalCollision && bot.tickCount>=nextPath){
-                nextPath=bot.tickCount+20;
+            if(speed>0 && bot.horizontalCollision
+                && paths.allow(bot.tickCount,bot.blockPosition().asLong(),goal,urgent())){
                 path.moveTo(bot.getX()+dx*3,bot.getY(),bot.getZ()+dz*3,speed/.16);
             }
             if(!path.isDone())path.tick();

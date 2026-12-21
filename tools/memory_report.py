@@ -1,4 +1,4 @@
-"""Check and summarize paired cow trials from one or more v0.7.1 test servers."""
+"""Check and summarize paired cow trials from one or more v0.7.1+ test servers."""
 import argparse
 import json
 from pathlib import Path

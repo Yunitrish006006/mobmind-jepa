@@ -1,5 +1,5 @@
 {
-  "schemaVersion":1, "id":"mc_jepa_nano","name":"MC-JEPA Nano","version":"0.7.1",
+  "schemaVersion":1, "id":"mc_jepa_nano","name":"MC-JEPA Nano","version":"0.7.2",
   "mixins":["nano.mixins.json"],"environment":"server","entrypoints":{"server":["nano.Nano"]},
   "depends":{"fabricloader":">=0.20.1","minecraft":"26.4","java":">=25","fabric-api":"*"}
 }

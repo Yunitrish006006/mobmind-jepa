@@ -57,6 +57,32 @@ public final class VisionTest {
         bound.reset(start);bound.extend(end);
         assert graze.clip(start,end).isPresent() && bound.overlaps(graze);
         assert skipped>0 && hits>0;
+        // A cow at y=190 has a horizontal view above the wolf. None of its
+        // nine original rays sees the low body at three blocks on flat ground.
+        Vec3 eye=new Vec3(.5,191.3,.5);
+        AABB wolf=new AABB(.2,190,3.2,.8,190.85,3.8);
+        Vec3 center=wolf.getCenter();
+        Vision.Bounds flat=new Vision.Bounds();
+        flat.reset(eye);
+        for(int r=0;r<15;r++){
+            if(Vision.slots(9)[r]!=r)continue;
+            Vec3 endRay=eye.add(Vec3.directionFromRotation((r/5-1)*30,(r%5-2)*30).scale(12));
+            assert wolf.clip(eye,endRay).isEmpty();
+            if(r/5==1)flat.extend(endRay);
+        }
+        assert !flat.overlaps(wolf);
+        flat.includeCloseRange(eye);
+        assert flat.overlaps(wolf);
+        assert Vision.inFocus(eye,center,0,0);
+        assert Vision.inFocus(eye,center,359,0);
+        assert Vision.inFocus(eye,center,55,0);
+        assert !Vision.inFocus(eye,center,65,0);
+        assert !Vision.inFocus(eye,center,180,0);
+        assert !Vision.inFocus(eye,center,0,-25);
+        assert !Vision.inFocus(eye,center.add(0,0,2),0,0);
+        assert !Vision.inFocus(eye,eye,0,0);
+        assert Vision.inFocus(eye,eye.add(0,0,4),0,0);
+        assert !Vision.inFocus(eye,eye.add(0,0,4.01),0,0);
         System.out.println("Vision broad phase checked="+checked+" native_hits="+hits+" skipped="+skipped);
     }
 }
