@@ -69,9 +69,9 @@ def setup(seed, mode, scenario):
     return state
 
 
-def reposition(z, yaw):
-    batch(f'tp {COW} 0.5 190 {z} {yaw} 0',
-          f'data merge entity {COW} {{Motion:[0d,0d,0d],OnGround:1b}}', needs(100))
+def reposition(z, yaw, x=0.5, body=None):
+    batch(f'tp {COW} {x} 190 {z} {yaw} 0',
+          f'data merge entity {COW} {{Motion:[0d,0d,0d],OnGround:1b}}', body or needs(100))
 
 
 def fed(before, after):
@@ -83,6 +83,8 @@ def trial(seed, mode, scenario):
     initial = setup(seed, mode, scenario)
     row = dict(seed=seed, mode=mode, scenario=scenario, uuid=initial['lineage'],
                zone_entries=0, actions=[], elapsed=0, arrived=False, repeat_hurt=False)
+    if scenario == 'moved':
+        row['return_trip'] = dict(outcome='ineligible')
     if scenario == 'wolf':
         batch('summon wolf 0.5 190 3.5 {Tags:["hunter"],NoAI:1b,PersistenceRequired:1b}')
         if not any('wolf_ready' in line for line in batch(
@@ -111,11 +113,25 @@ def trial(seed, mode, scenario):
             batch('fill -1 189 -1 1 189 1 stone', 'fill -2 189 5 2 189 7 grass_block')
         reposition(-7.5, 180)
 
+    result = measure(scenario, row)
+    # Only an actual second meal gives a cow a new location to remember.
+    # Approach from the side on the next visit, after cache and cooldown expire.
+    if scenario == 'moved' and result['outcome'] == 'meal':
+        batch(needs(0, 100))
+        step(100)
+        reposition(0.5, 90, x=-7.5)
+        result['return_trip'] = measure(scenario, dict(zone_entries=0, actions=[], elapsed=0,
+                                                      arrived=False, repeat_hurt=False))
+    return result
+
+
+def measure(scenario, row):
     start = actor('subject')
     if not start:
         return dict(row, outcome='setup_death')
     if float(start['hunger']) != 100 or float(start['fatigue']) != 0:
         raise RuntimeError(f'needs reset failed {start}')
+    row['start_places'] = int(start['places'])
     # Count physical contact with the food area separately from eating.
     bounds = {'food': '-1 189 -1 2 2 2', 'moved': '-2 189 5 4 2 2', 'hazard': '-3 189 1 6 2 3'}
     probes = []
@@ -169,16 +185,28 @@ def trial(seed, mode, scenario):
             break
     if scenario == 'hazard' and outcome != 'death':
         # Remove the scripted danger, give all modes an identical safe crossing.
+        before_probe = int(state['safe_visits'])
         batch(needs(0, 100))
         step(2450)
-        batch(f'tp {COW} 0.5 190 0.5 0 0', needs(0, 100))
+        # Let the cow settle before teleporting. An inherited walk or jump
+        # can otherwise move it out of range before its first grounded check.
+        batch(needs(0, 100))
+        step(25)
+        reposition(0.5, 0, body=needs(0, 100))
         step(25)
         entered = actor('subject')
-        batch(f'tp {COW} 0.5 190 -4.5 0 0')
+        if not any('at_center' in s for s in batch(
+                'execute if entity @e[tag=subject,x=0.5,y=190,z=0.5,distance=..1] run say at_center')):
+            raise RuntimeError('probe did not settle inside the old danger zone')
+        reposition(-4.5, 0, body=needs(0, 100))
         step(60)
         exited = actor('subject')
+        if not any('outside' in s for s in batch(
+                'execute if entity @e[tag=subject,x=0.5,y=190,z=0.5,distance=1.51..] run say outside')):
+            raise RuntimeError('probe did not leave the old danger zone')
         row['cleared_probe'] = dict(before=int(entered['places']), after=int(exited['places']),
-                                    safe_visits=int(exited['safe_visits']))
+                                    safe_visits=int(exited['safe_visits']) - int(entered['safe_visits']),
+                                    during_wait=int(entered['safe_visits']) - before_probe)
     return dict(row, outcome=outcome)
 
 

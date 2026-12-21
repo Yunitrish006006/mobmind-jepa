@@ -38,18 +38,33 @@ public class PlacesTest {
         for(int i=1;i<=Places.LIMIT;i++)
             crowded=crowded.recordVisit(HURT,dim,10*i,64,0,200+i,ADAPTIVE);
         assert crowded.sites().size()==Places.LIMIT && crowded.sites().contains(strong);
-        assert crowded.hazard(dim,10.5,64,.5,300,ADAPTIVE)==0; // weakest evicted
-        double danger=crowded.hazard(dim,20.5,64,.5,300,ADAPTIVE);
-        assert danger>.9 && danger>crowded.hazard(dim,22,64,.5,300,ADAPTIVE);
-        assert crowded.hazard(dim,20.5,64,.5,300,PLACES)>0;
-        assert crowded.hazard(dim,20.5,64,.5,300,OFF)==0;
-        assert crowded.hazard("other",20.5,64,.5,300,ADAPTIVE)==0;
-        assert crowded.hazard(dim,20.5,64,.5,300+Places.DAY,ADAPTIVE)==0;
+        assert crowded.hazard(dim,10.5,64,.5,300,ADAPTIVE,false)==0; // weakest evicted
+        double danger=crowded.hazard(dim,20.5,64,.5,300,ADAPTIVE,false);
+        assert danger>.9 && danger>crowded.hazard(dim,22,64,.5,300,ADAPTIVE,false);
+        assert crowded.hazard(dim,20.5,64,.5,300,PLACES,false)>0;
+        assert crowded.hazard(dim,20.5,64,.5,300,OFF,false)==0;
+        assert crowded.hazard("other",20.5,64,.5,300,ADAPTIVE,false)==0;
+        assert crowded.hazard(dim,20.5,64,.5,300+Places.DAY,ADAPTIVE,false)==0;
+        assert Math.abs(crowded.hazard(dim,20.5,64,.5,300,ADAPTIVE,true)-danger)<1e-12;
+        assert crowded.hazard(dim,22,64,.5,300,ADAPTIVE,true)>0;
+        assert crowded.hazard(dim,22.75,64,.5,300,ADAPTIVE,true)==0;
+        assert crowded.hazard(dim,22.75,64,.5,300,ADAPTIVE,false)>0;
+        assert crowded.hazard(dim,20.5,64,.5,300,OFF,true)==0;
         // A remembered danger lies directly north of the cow, between it and food.
         assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,180,6)!=180;
         assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,180,1)==180;
         assert crowded.detour(dim,20.5,64,2.1,300,ADAPTIVE,0,6)==0;
         assert crowded.detour(dim,20.5,64,2.1,300,OFF,180,6)==180;
+        // A walker on the tangent must gain nothing by turning another 60
+        // degrees away. Turning inward still carries an immediate penalty.
+        double x=20.5,z=3.5,step=1.4;
+        double turn=Math.toRadians(crowded.detour(dim,x,64,z,300,ADAPTIVE,180,6));
+        assert crowded.hazard(dim,x-Math.sin(turn)*step,64,z+Math.cos(turn)*step,300,ADAPTIVE,true)==0;
+        assert crowded.hazard(dim,x,64,z-step,300,ADAPTIVE,true)>0;
+        assert crowded.detour(dim,x,64,z,300+Places.DAY,ADAPTIVE,180,6)==180;
+        assert crowded.detour("other",x,64,z,300,ADAPTIVE,180,6)==180;
+        assert crowded.detour(dim,x,70,z,300,ADAPTIVE,180,6)==180;
+        assert crowded.detour(dim,x,64,10,300,ADAPTIVE,180,12)==180;
         assert Places.EMPTY.sites().isEmpty();
         System.out.println("Place confidence, expiry, bounds, modes, isolation and eviction OK");
     }

@@ -1,0 +1,90 @@
+"""Check and summarize paired cow trials from one or more v0.7.1 test servers."""
+import argparse
+import json
+from pathlib import Path
+
+if __package__:
+    from .memory_benchmark import MODES, SCENARIOS
+else:
+    from memory_benchmark import MODES, SCENARIOS
+
+
+def combine(reports):
+    """Require disjoint worlds, identical test settings and complete paired rows."""
+    common = None
+    worlds = {}
+    for report in reports:
+        settings = {k: v for k, v in report.items() if k not in ('seeds', 'trials')}
+        if not settings.get('jar_sha256') or not settings.get('model_sha256'):
+            raise ValueError('missing build or model identity')
+        if common is not None and settings != common:
+            raise ValueError('different builds, models or test settings')
+        common = settings
+        if tuple(settings['modes']) != MODES:
+            raise ValueError('comparison requires all memory modes')
+        seeds = report['seeds']
+        if len(set(seeds)) != len(seeds) or worlds.keys() & set(seeds):
+            raise ValueError('duplicate seed')
+        worlds.update({seed: {} for seed in seeds})
+        for row in report['trials']:
+            seed, key = row['seed'], (row['scenario'], row['mode'])
+            if seed not in seeds or key in worlds[seed]:
+                raise ValueError(f'unexpected or duplicate trial {seed} {key}')
+            if row['scenario'] == 'moved':
+                trip = row['return_trip']
+                eligible = row['outcome'] == 'meal'
+                if eligible != (trip['outcome'] != 'ineligible'):
+                    raise ValueError(f'inconsistent return trip {seed} {key}')
+            worlds[seed][key] = row
+    if not worlds:
+        raise ValueError('no worlds')
+    expected = {(s, m) for s in SCENARIOS for m in MODES}
+    for seed, rows in worlds.items():
+        if rows.keys() != expected:
+            raise ValueError(f'incomplete scenario matrix for {seed}')
+        for scenario in SCENARIOS:
+            if len({rows[scenario, mode]['uuid'] for mode in MODES}) != 1:
+                raise ValueError(f'unpaired cow for {seed} {scenario}')
+    return dict(common, seeds=sorted(worlds),
+                trials=[r for seed in sorted(worlds) for r in worlds[seed].values()])
+
+
+def summarize(data):
+    rows = {(r['seed'], r['scenario'], r['mode']): r for r in data['trials']}
+    seeds = data['seeds']
+    for mode in MODES:
+        print(mode)
+        for scenario in SCENARIOS:
+            trials = [rows[seed, scenario, mode] for seed in seeds]
+            print(' ', scenario, [r['elapsed'] if r['outcome'] == 'meal' else r['outcome']
+                                  for r in trials], 'zone entries', sum(r['zone_entries'] for r in trials))
+            if scenario == 'moved':
+                trips = [r['return_trip'] for r in trials]
+                print('  both meals', sum(t['outcome'] == 'meal' for t in trips), '/', len(seeds),
+                      'eligible', sum(t['outcome'] != 'ineligible' for t in trips))
+            if scenario == 'hazard':
+                print('  repeat injuries', sum(r['repeat_hurt'] for r in trials))
+    for trip in (False, True):
+        eligible, wins = [], []
+        for seed in seeds:
+            a, b = (rows[seed, 'moved', mode] for mode in ('places', 'adaptive'))
+            if trip:
+                a, b = a['return_trip'], b['return_trip']
+                if 'ineligible' in (a['outcome'], b['outcome']):
+                    continue
+            eligible.append(seed)
+            old = a['elapsed'] if a['outcome'] == 'meal' else data['limit']
+            if b['outcome'] == 'meal' and (old - b['elapsed'] >= 20 or b['zone_entries'] < a['zone_entries']):
+                wins.append(seed)
+        print('return' if trip else 'moved', 'paired', eligible, 'adaptive faster or fewer visits', wins)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('reports', nargs='+', type=Path)
+    parser.add_argument('--out', type=Path, help='save the combined trials')
+    args = parser.parse_args()
+    comparison = combine(json.loads(path.read_text()) for path in args.reports)
+    summarize(comparison)
+    if args.out:
+        args.out.write_text(json.dumps(comparison, indent=2) + '\n')

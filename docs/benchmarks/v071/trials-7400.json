@@ -1,0 +1,1971 @@
+{
+  "modes": [
+    "off",
+    "places",
+    "adaptive"
+  ],
+  "profile": "AUTO",
+  "budget": 48,
+  "interval": 5,
+  "limit": 300,
+  "hunger": 100,
+  "fatigue": 0,
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "jar_sha256": "82d808dd7287236cc04b7494e0152a51f7c5d007c576b6b144dc5648ed4de834",
+  "seeds": [
+    7401,
+    7402,
+    7403
+  ],
+  "trials": [
+    {
+      "seed": 7401,
+      "mode": "off",
+      "scenario": "food",
+      "uuid": "233bd1f8-2d1c-5cb9-9a31-9c6a9a326479",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "training_eat_ticks": 20,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7401,
+      "mode": "places",
+      "scenario": "food",
+      "uuid": "233bd1f8-2d1c-5cb9-9a31-9c6a9a326479",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "adaptive",
+      "scenario": "food",
+      "uuid": "233bd1f8-2d1c-5cb9-9a31-9c6a9a326479",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "off",
+      "scenario": "moved",
+      "uuid": "d4c89b46-2c79-5b8d-a899-0e2edba35c01",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "return_trip": {
+        "outcome": "ineligible"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7401,
+      "mode": "places",
+      "scenario": "moved",
+      "uuid": "d4c89b46-2c79-5b8d-a899-0e2edba35c01",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 175,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 180,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 2,
+        "actions": [
+          {
+            "tick": 10,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 110,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 175,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 240,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "false"
+          }
+        ],
+        "elapsed": 300,
+        "arrived": false,
+        "repeat_hurt": false,
+        "start_places": 2,
+        "hp": 10.0,
+        "hunger": 100.0,
+        "eat_ticks": 0,
+        "damage": 0,
+        "misses": 2,
+        "places": 2,
+        "learned_meals": 2,
+        "learned_hurts": 0,
+        "outcome": "timeout"
+      },
+      "training_eat_ticks": 20,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "adaptive",
+      "scenario": "moved",
+      "uuid": "d4c89b46-2c79-5b8d-a899-0e2edba35c01",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 175,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 180,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 0,
+        "actions": [
+          {
+            "tick": 10,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 90,
+            "goal": "forage",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          },
+          {
+            "tick": 115,
+            "goal": "eat",
+            "motion": "eat",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          }
+        ],
+        "elapsed": 125,
+        "arrived": true,
+        "repeat_hurt": false,
+        "start_places": 1,
+        "hp": 10.0,
+        "hunger": 85.0,
+        "eat_ticks": 10,
+        "damage": 0,
+        "misses": 0,
+        "places": 2,
+        "learned_meals": 3,
+        "learned_hurts": 0,
+        "outcome": "meal"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 1,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "off",
+      "scenario": "hazard",
+      "uuid": "6266d1fb-4b55-5dbe-ba74-cc9bbe20bc25",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 15,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 20,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 45,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": true,
+      "start_places": 0,
+      "hp": 8.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 1,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "cleared_probe": {
+        "before": 0,
+        "after": 0,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7401,
+      "mode": "places",
+      "scenario": "hazard",
+      "uuid": "6266d1fb-4b55-5dbe-ba74-cc9bbe20bc25",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 3,
+        "after": 3,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "adaptive",
+      "scenario": "hazard",
+      "uuid": "6266d1fb-4b55-5dbe-ba74-cc9bbe20bc25",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 3,
+        "after": 2,
+        "safe_visits": 1,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7401,
+      "mode": "off",
+      "scenario": "wolf",
+      "uuid": "4b0c8dd7-04dd-52f8-9c3f-90de6054e78b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7401,
+      "mode": "places",
+      "scenario": "wolf",
+      "uuid": "4b0c8dd7-04dd-52f8-9c3f-90de6054e78b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7401,
+      "mode": "adaptive",
+      "scenario": "wolf",
+      "uuid": "4b0c8dd7-04dd-52f8-9c3f-90de6054e78b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7402,
+      "mode": "off",
+      "scenario": "food",
+      "uuid": "e9c7f9b3-04f9-511b-8691-aefc1897730b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "training_eat_ticks": 20,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7402,
+      "mode": "places",
+      "scenario": "food",
+      "uuid": "e9c7f9b3-04f9-511b-8691-aefc1897730b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "adaptive",
+      "scenario": "food",
+      "uuid": "e9c7f9b3-04f9-511b-8691-aefc1897730b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "off",
+      "scenario": "moved",
+      "uuid": "794af7c0-88df-5862-baaf-1e1159f3844a",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "return_trip": {
+        "outcome": "ineligible"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7402,
+      "mode": "places",
+      "scenario": "moved",
+      "uuid": "794af7c0-88df-5862-baaf-1e1159f3844a",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 175,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 180,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 2,
+        "actions": [
+          {
+            "tick": 10,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 110,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 175,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 240,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "false"
+          }
+        ],
+        "elapsed": 300,
+        "arrived": false,
+        "repeat_hurt": false,
+        "start_places": 2,
+        "hp": 10.0,
+        "hunger": 100.0,
+        "eat_ticks": 0,
+        "damage": 0,
+        "misses": 2,
+        "places": 2,
+        "learned_meals": 2,
+        "learned_hurts": 0,
+        "outcome": "timeout"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "adaptive",
+      "scenario": "moved",
+      "uuid": "794af7c0-88df-5862-baaf-1e1159f3844a",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 175,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 180,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 0,
+        "actions": [
+          {
+            "tick": 10,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 90,
+            "goal": "forage",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          },
+          {
+            "tick": 115,
+            "goal": "eat",
+            "motion": "eat",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          }
+        ],
+        "elapsed": 125,
+        "arrived": true,
+        "repeat_hurt": false,
+        "start_places": 1,
+        "hp": 10.0,
+        "hunger": 85.0,
+        "eat_ticks": 10,
+        "damage": 0,
+        "misses": 0,
+        "places": 2,
+        "learned_meals": 3,
+        "learned_hurts": 0,
+        "outcome": "meal"
+      },
+      "training_eat_ticks": 20,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 1,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "off",
+      "scenario": "hazard",
+      "uuid": "6031cdbe-3321-5689-a51a-77b8a1f1ac9f",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 15,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 20,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 45,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": true,
+      "start_places": 0,
+      "hp": 8.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 1,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "cleared_probe": {
+        "before": 0,
+        "after": 0,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7402,
+      "mode": "places",
+      "scenario": "hazard",
+      "uuid": "6031cdbe-3321-5689-a51a-77b8a1f1ac9f",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 2,
+        "after": 2,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "adaptive",
+      "scenario": "hazard",
+      "uuid": "6031cdbe-3321-5689-a51a-77b8a1f1ac9f",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 3,
+        "after": 2,
+        "safe_visits": 1,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7402,
+      "mode": "off",
+      "scenario": "wolf",
+      "uuid": "78f7340d-895e-5e52-9dfb-3d27680033df",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7402,
+      "mode": "places",
+      "scenario": "wolf",
+      "uuid": "78f7340d-895e-5e52-9dfb-3d27680033df",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7402,
+      "mode": "adaptive",
+      "scenario": "wolf",
+      "uuid": "78f7340d-895e-5e52-9dfb-3d27680033df",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7403,
+      "mode": "off",
+      "scenario": "food",
+      "uuid": "cada4873-eaab-5df0-a9aa-faad84a93eff",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "training_eat_ticks": 30,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7403,
+      "mode": "places",
+      "scenario": "food",
+      "uuid": "cada4873-eaab-5df0-a9aa-faad84a93eff",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 20,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "adaptive",
+      "scenario": "food",
+      "uuid": "cada4873-eaab-5df0-a9aa-faad84a93eff",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 65,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 90,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 100,
+      "arrived": true,
+      "repeat_hurt": false,
+      "training_eat_ticks": 20,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "off",
+      "scenario": "moved",
+      "uuid": "c87005b5-6dba-5805-ad4e-055c3c0c0c12",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": false,
+      "return_trip": {
+        "outcome": "ineligible"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7403,
+      "mode": "places",
+      "scenario": "moved",
+      "uuid": "c87005b5-6dba-5805-ad4e-055c3c0c0c12",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 165,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 175,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 1,
+        "actions": [
+          {
+            "tick": 5,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 105,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 170,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 205,
+            "goal": "forage",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          },
+          {
+            "tick": 230,
+            "goal": "eat",
+            "motion": "eat",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          }
+        ],
+        "elapsed": 240,
+        "arrived": true,
+        "repeat_hurt": false,
+        "start_places": 2,
+        "hp": 10.0,
+        "hunger": 85.0,
+        "eat_ticks": 10,
+        "damage": 0,
+        "misses": 1,
+        "places": 2,
+        "learned_meals": 3,
+        "learned_hurts": 0,
+        "outcome": "meal"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 2,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "adaptive",
+      "scenario": "moved",
+      "uuid": "c87005b5-6dba-5805-ad4e-055c3c0c0c12",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "food",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 115,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 140,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 175,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 180,
+      "arrived": true,
+      "repeat_hurt": false,
+      "return_trip": {
+        "zone_entries": 0,
+        "actions": [
+          {
+            "tick": 10,
+            "goal": "search",
+            "motion": "walk",
+            "recall": "food",
+            "seen": "none",
+            "food_seen": "false"
+          },
+          {
+            "tick": 85,
+            "goal": "forage",
+            "motion": "walk",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          },
+          {
+            "tick": 110,
+            "goal": "eat",
+            "motion": "eat",
+            "recall": "none",
+            "seen": "none",
+            "food_seen": "true"
+          }
+        ],
+        "elapsed": 115,
+        "arrived": true,
+        "repeat_hurt": false,
+        "start_places": 1,
+        "hp": 10.0,
+        "hunger": 85.0,
+        "eat_ticks": 10,
+        "damage": 0,
+        "misses": 0,
+        "places": 1,
+        "learned_meals": 3,
+        "learned_hurts": 0,
+        "outcome": "meal"
+      },
+      "training_eat_ticks": 30,
+      "start_places": 1,
+      "hp": 10.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 1,
+      "places": 1,
+      "learned_meals": 2,
+      "learned_hurts": 0,
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "off",
+      "scenario": "hazard",
+      "uuid": "c6a71383-2eaf-582a-8743-f559696c429e",
+      "zone_entries": 1,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 15,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 20,
+          "goal": "flee",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 45,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 300,
+      "arrived": false,
+      "repeat_hurt": true,
+      "start_places": 0,
+      "hp": 8.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 1,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "cleared_probe": {
+        "before": 0,
+        "after": 0,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "timeout"
+    },
+    {
+      "seed": 7403,
+      "mode": "places",
+      "scenario": "hazard",
+      "uuid": "c6a71383-2eaf-582a-8743-f559696c429e",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 3,
+        "after": 3,
+        "safe_visits": 0,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "adaptive",
+      "scenario": "hazard",
+      "uuid": "c6a71383-2eaf-582a-8743-f559696c429e",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 10,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "false"
+        },
+        {
+          "tick": 20,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "detour",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 35,
+          "goal": "forage",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        },
+        {
+          "tick": 55,
+          "goal": "eat",
+          "motion": "eat",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "true"
+        }
+      ],
+      "elapsed": 60,
+      "arrived": true,
+      "repeat_hurt": false,
+      "start_places": 1,
+      "hp": 9.0,
+      "hunger": 85.0,
+      "eat_ticks": 10,
+      "damage": 0,
+      "misses": 0,
+      "places": 2,
+      "learned_meals": 1,
+      "learned_hurts": 1,
+      "cleared_probe": {
+        "before": 2,
+        "after": 1,
+        "safe_visits": 1,
+        "during_wait": 0
+      },
+      "outcome": "meal"
+    },
+    {
+      "seed": 7403,
+      "mode": "off",
+      "scenario": "wolf",
+      "uuid": "4a777853-2fc7-5f2b-a23a-8a5e0d09509b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7403,
+      "mode": "places",
+      "scenario": "wolf",
+      "uuid": "4a777853-2fc7-5f2b-a23a-8a5e0d09509b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    },
+    {
+      "seed": 7403,
+      "mode": "adaptive",
+      "scenario": "wolf",
+      "uuid": "4a777853-2fc7-5f2b-a23a-8a5e0d09509b",
+      "zone_entries": 0,
+      "actions": [
+        {
+          "tick": 5,
+          "goal": "search",
+          "motion": "walk",
+          "recall": "none",
+          "seen": "none",
+          "food_seen": "false"
+        }
+      ],
+      "elapsed": 5,
+      "arrived": false,
+      "repeat_hurt": false,
+      "start_places": 0,
+      "hp": 10.0,
+      "hunger": 100.0,
+      "eat_ticks": 0,
+      "damage": 0,
+      "misses": 0,
+      "places": 0,
+      "learned_meals": 0,
+      "learned_hurts": 0,
+      "outcome": "blind_spot"
+    }
+  ]
+}

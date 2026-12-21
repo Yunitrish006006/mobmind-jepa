@@ -77,6 +77,10 @@ record Places(List<Site> sites) {
         return result;
     }
 
+    private static double clearanceRadius(double weight){
+        return 2.25*Math.min(1,weight*1.5);
+    }
+
     // Steer along the tangent of the nearest remembered danger on the food route.
     // Scoring only the next position can otherwise make waiting win forever.
     float detour(String dim,double x,int y,double z,long now,Mode mode,float desired,double range){
@@ -84,7 +88,7 @@ record Places(List<Site> sites) {
         float heading=desired;
         for(Site s:sites){
             if(s.kind!=Kind.HURT || !s.nearLevel(dim,y))continue;
-            double radius=2.25*Math.min(1,s.weight(now,mode)*1.5);
+            double radius=clearanceRadius(s.weight(now,mode));
             double distance=Math.sqrt(s.distanceSq(x,z));
             if(radius<=0 || distance>=nearest || distance<.01)continue;
             double bearing=Math.toDegrees(Math.atan2(x-s.x-.5,s.z+.5-z));
@@ -97,12 +101,18 @@ record Places(List<Site> sites) {
         return heading;
     }
 
-    double hazard(String dim,double x,int y,double z,long now,Mode mode){
+    // Once steering around a site, reward clearance only up to the tangent.
+    // Otherwise the wider avoidance gradient keeps pushing the animal away.
+    double hazard(String dim,double x,int y,double z,long now,Mode mode,boolean guided){
         double cost=0;
         for(Site s:sites){
             if(s.kind!=Kind.HURT || !s.nearLevel(dim,y))continue;
             double d=s.distanceSq(x,z);
-            if(d<25)cost=Math.max(cost,s.weight(now,mode)*(25-d)/(25+6*d));
+            if(d>=25)continue;
+            double weight=s.weight(now,mode);
+            double radius=guided?clearanceRadius(weight):5;
+            double r2=radius*radius;
+            if(d<r2)cost=Math.max(cost,weight*(r2-d)/(r2+6*d));
         }
         return cost;
     }

@@ -320,9 +320,15 @@ final class Brain {
         double baseline=Double.NEGATIVE_INFINITY;
         String dimension=level.dimension().identifier().toString();
         long clock=level.getServer().overworld().getGameTime();
-        boolean avoid=history!=null && !urgent() && !contact;
-        if(avoid && (goal==Goal.FORAGE || goal==Goal.SEARCH))
-            desired=history.detour(dimension,clock,desired,food);
+        boolean avoid=history!=null && history.hasDanger() && !urgent() && !contact;
+        boolean detouring=false;
+        if(avoid && (goal==Goal.FORAGE || goal==Goal.SEARCH)){
+            float direct=desired;
+            desired=history.detour(dimension,clock,direct,food);
+            detouring=desired!=direct || history.followingDetour();
+        }
+        // An unrelated or expired injury must not change SEARCH turn preferences.
+        boolean exploring=goal==Goal.EXPLORE || (goal==Goal.SEARCH && !detouring);
         float offset=wrap(desired-yaw);
         for(int i=0;i<input.count;i++){
             float[] candidate=input.actions[i];
@@ -342,7 +348,7 @@ final class Brain {
             double stride=wait?0:species.speed*species.interval;
             double px=bot.getX()-Math.sin(rad)*stride,pz=bot.getZ()+Math.cos(rad)*stride;
             double cost=Math.max(memory.cost(px,pz,bot.tickCount),mind.echo(dimension,px,pz,clock));
-            double base=-(i==1 || i==2?(goal==Goal.EXPLORE || goal==Goal.SEARCH?.025:.5):wait?.4:i==4?.08:0)-cost*1.5;
+            double base=-(i==1 || i==2?(exploring?.025:.5):wait?.4:i==4?.08:0)-cost*1.5;
             // Learned species-independent aversions only use currently sampled rays.
             if(!wait && Math.abs(turn)<=75){
                 int ray=8*(12+Math.clamp(Math.round(turn/30),-2,2));
@@ -351,7 +357,7 @@ final class Brain {
                 if(sight.priority==4 && Math.abs(turn)<40)base-=.1*mind.attacks();
             }
             if(blocked && Math.abs(turn)<30 && !jump && !wait)base-=1;
-            if(avoid)base-=3*history.cost(dimension,px,pz,clock);
+            if(avoid)base-=3*history.cost(dimension,px,pz,clock,detouring || goal==Goal.FORAGE);
             input.bases[i]=base;
             if(base>baseline){baseline=base;input.reflex=i;}
         }

@@ -9,6 +9,8 @@ final class CowMemory {
     private final Mob cow;
     final Places.Mode mode;
     private Places places;
+    private boolean hasDanger;
+    private String detourDimension;
     private Places.Site checking;
     private boolean dining;
     private Places.Site crossing;
@@ -23,11 +25,17 @@ final class CowMemory {
     CowMemory(Mob cow,Places.Mode mode){
         this.cow=cow;
         this.mode=mode;
-        places=Lineages.places(cow);
+        setPlaces(Lineages.places(cow));
+    }
+    private void setPlaces(Places next){
+        places=next;
+        hasDanger=false;
+        for(var site:next.sites())if(site.kind()==Places.Kind.HURT){hasDanger=true;break;}
+        if(!hasDanger)detourTarget=null;
     }
     private void save(Places next){
         if(next==places)return;
-        places=next;
+        setPlaces(next);
         Lineages.savePlaces(cow,next);
     }
     private void visit(Places.Kind kind,BlockPos pos,String dim,long now){
@@ -71,7 +79,7 @@ final class CowMemory {
     void observe(ServerLevel level,BlockPos food,boolean ate,boolean safe){
         long now=level.getServer().overworld().getGameTime();
         String dim=level.dimension().identifier().toString();
-        checkSafety(dim,now,safe);
+        if(hasDanger)checkSafety(dim,now,safe);
         if(ate && !dining){
             meals++;
             visit(Places.Kind.FOOD,food,dim,now);
@@ -82,7 +90,7 @@ final class CowMemory {
     }
     Places.Site recall(ServerLevel level){
         long now=level.getServer().overworld().getGameTime();
-        if(now<retryAfter)return null;
+        if(places.sites().isEmpty() || now<retryAfter)return null;
         String dim=level.dimension().identifier().toString();
         var site=places.food(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode);
         if(site!=null){
@@ -108,13 +116,16 @@ final class CowMemory {
         }
         return checking=site;
     }
-    void interrupt(){checking=null;}
+    void interrupt(){checking=null;detourTarget=null;}
+    boolean hasDanger(){return hasDanger;}
+    boolean followingDetour(){return detourTarget!=null;}
     void reset(){checking=crossing=null;detourTarget=null;dining=false;retryAfter=0;}
     float detour(String dim,long now,float heading,BlockPos food){
         // Turning away from danger can take the visible patch outside the ray fan.
         // Retain only a short search waypoint. Never set Brain.food or authorize EAT.
         if(food!=null)detourTarget=null;
-        if(detourTarget!=null && (now>detourUntil || detourTarget.distSqr(cow.blockPosition())<=1))
+        if(detourTarget!=null && (now>=detourUntil || !dim.equals(detourDimension)
+            || detourTarget.distSqr(cow.blockPosition())<=1 || detourTarget.distSqr(cow.blockPosition())>144))
             detourTarget=null;
         if(detourTarget!=null)
             heading=(float)Math.toDegrees(Math.atan2(cow.getX()-detourTarget.getX()-.5,detourTarget.getZ()+.5-cow.getZ()));
@@ -124,17 +135,18 @@ final class CowMemory {
         float course=places.detour(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode,heading,range);
         if(course!=heading && food!=null){
             detourTarget=food;
-            detourUntil=now+60;
+            detourDimension=dim;
+            detourUntil=now+120;
         }
         return course;
     }
-    double cost(String dim,double x,double z,long now){
-        return places.hazard(dim,x,cow.getBlockY(),z,now,mode);
+    double cost(String dim,double x,double z,long now,boolean guided){
+        return places.hazard(dim,x,cow.getBlockY(),z,now,mode,guided);
     }
     String info(){
         long now=((ServerLevel)cow.level()).getServer().overworld().getGameTime();
         long count=places.sites().stream().filter(s->s.weight(now,mode)>0).count();
-        return " places="+count+" recall="+(checking==null?"none":"food")+" misses="+misses
+        return " places="+count+" recall="+(detourTarget!=null?"detour":checking==null?"none":"food")+" misses="+misses
             +" safe_visits="+safeVisits+" learned_meals="+meals+" learned_hurts="+hits;
     }
 }
