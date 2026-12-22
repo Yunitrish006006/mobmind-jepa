@@ -36,6 +36,16 @@ class MemoryReportTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             combine([data])
 
+    def test_isolated_threat(self):
+        data = dict(report(1), wolf_hunger=0)
+        for row in data['trials']:
+            row.update(start_hunger=0 if row['scenario']=='wolf' else 100,
+                       start_fatigue=0, sample_interval=2, elapsed=2)
+        combine([data])
+        next(row for row in data['trials'] if row['scenario']=='wolf')['start_hunger']=100
+        with self.assertRaises(ValueError):
+            combine([data])
+
     def test_return_requires_meal(self):
         data = report(1)
         moved = next(r for r in data['trials'] if r['scenario'] == 'moved')

@@ -61,7 +61,7 @@ def setup(seed, mode, scenario):
     batch('kill @e[type=item]', 'fill -5 189 -5 5 189 8 stone', f'jepa memory {mode}',
           'summon cow 0.5 190 0.5 {Tags:["subject"],PersistenceRequired:1b,'
           f'OnGround:1b,Rotation:[0f,0f],UUID:[I;{parts}]}}',
-          needs(0 if scenario == 'hazard' else 100))
+          needs(0 if scenario in ('hazard', 'wolf') else 100))
     state = actor('subject')
     if (not state or state['lineage'] != str(identity) or state['memory_mode'].lower() != mode
             or int(state['places']) or int(state['decisions'])):
@@ -129,7 +129,9 @@ def measure(scenario, row):
     start = actor('subject')
     if not start:
         return dict(row, outcome='setup_death')
-    if float(start['hunger']) != 100 or float(start['fatigue']) != 0:
+    row['start_hunger'] = int(float(start['hunger']))
+    row['start_fatigue'] = int(float(start['fatigue']))
+    if float(start['hunger']) != (0 if scenario == 'wolf' else 100) or float(start['fatigue']) != 0:
         raise RuntimeError(f'needs reset failed {start}')
     row['start_places'] = int(start['places'])
     # Count physical contact with the food area separately from eating.
@@ -144,12 +146,19 @@ def measure(scenario, row):
     last = None
     outcome = 'timeout'
     # A new threat forces another scan next tick, often already facing away.
-    interval = 1 if scenario == 'wolf' else INTERVAL
+    # The first managed tick initializes Actor. A frozen 26.4 sprint
+    # advances one extra tick. Check game time instead of assuming it.
+    interval = 2 if scenario == 'wolf' else INTERVAL
+    def game_time(lines):
+        return next(int(m[1]) for line in lines if (m := re.search(r'The game time is (\d+)', line)))
+    origin = game_time(batch('time query gametime'))
     row['sample_interval'] = interval
     for t in range(interval, LIMIT + 1, interval):
-        step(interval)
+        step(interval - 1)
         row['elapsed'] = t
-        lines = batch(*probes, f'execute as {COW} run jepa inspect')
+        lines = batch(*probes, f'execute as {COW} run jepa inspect', 'time query gametime')
+        if game_time(lines)-origin != t:
+            raise RuntimeError(f'Unexpected game time at sample {t}')
         if any('on_patch' in s for s in lines):
             row['arrived'] = True
         state = next((dict(re.findall(r'(\w+)=([\w.\-]+)', s))
@@ -232,7 +241,7 @@ def main():
     name = 'baseline' if args.baseline else 'comparison'
     path = c.lab / f'memory-{name}.json'
     report = dict(seeds=args.seeds, modes=modes, profile='AUTO', budget=48,
-                  interval=INTERVAL, limit=LIMIT, hunger=100, fatigue=0,
+                  interval=INTERVAL, limit=LIMIT, hunger=100, wolf_hunger=0, fatigue=0,
                   model_sha256=hashlib.sha256((c.lab / 'jepa/active.bin').read_bytes()).hexdigest(),
                   jar_sha256=hashlib.sha256((c.lab / 'mods/nano.jar').read_bytes()).hexdigest(),
                   trials=[])

@@ -30,9 +30,22 @@ def combine(reports):
             seed, key = row['seed'], (row['scenario'], row['mode'])
             if seed not in seeds or key in worlds[seed]:
                 raise ValueError(f'unexpected or duplicate trial {seed} {key}')
+            # Older reports used hungry cows even for the threat probe.
+            # Never merge those controls with the isolated protocol.
+            if 'wolf_hunger' in settings:
+                wolf = row['scenario'] == 'wolf'
+                expected_hunger = 0 if wolf else 100
+                if (settings['wolf_hunger'] != 0 or row.get('start_hunger') != expected_hunger
+                        or row.get('start_fatigue') != 0):
+                    raise ValueError(f'uncontrolled needs {seed} {key}')
+                if wolf and (row.get('sample_interval') != 2 or row.get('elapsed') != 2):
+                    raise ValueError(f'missing first decision {seed} {key}')
             if row['scenario'] == 'moved':
                 trip = row['return_trip']
                 eligible = row['outcome'] == 'meal'
+                if eligible and 'wolf_hunger' in settings and (
+                        trip.get('start_hunger') != 100 or trip.get('start_fatigue') != 0):
+                    raise ValueError(f'uncontrolled return trip {seed} {key}')
                 if eligible != (trip['outcome'] != 'ineligible'):
                     raise ValueError(f'inconsistent return trip {seed} {key}')
             worlds[seed][key] = row
