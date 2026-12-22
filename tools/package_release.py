@@ -12,7 +12,7 @@ with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.6-26.4.zip','w',zipfile.ZIP_DEFLATE
 with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.7.6-Project.zip','w',zipfile.ZIP_DEFLATED) as out:
     for name in ['README.md','RESULTS.md','docs/survival.pdf','docs/skills.pdf','docs/performance.pdf','docs/inference.pdf','docs/memory-v07.md','setup.sh','build.sh','test.sh','start.sh','server/mods/nano.jar',
                  'server/jepa/active.bin','server/jepa/settings.json','server/jepa/approved.bin','server/jepa/previous.bin',
-                 'tools/terrain.py','tools/capture.py','tools/species_test.py','tools/rebirth_test.py','tools/chance_test.py','tools/needs_test.py','tools/skills_test.py','tools/tier_test.py','tools/async_test.py','tools/scale_test.py','tools/scale_compare.py','tools/spatial_benchmark.py','tools/navigation_test.py','tools/SpatialProfile.java','tools/package_release.py',
+                 'tools/terrain.py','tools/capture.py','tools/species_test.py','tools/rebirth_test.py','tools/chance_test.py','tools/needs_test.py','tools/skills_test.py','tools/tier_test.py','tools/async_test.py','tools/scale_test.py','tools/scale_compare.py','tools/spatial_benchmark.py','tools/navigation_test.py','tools/navigation_diagnosis.py','tools/SpatialProfile.java','tools/package_release.py',
                  'tools/perception_test.py','tools/places_test.py','tools/memory_benchmark.py','tools/memory_report.py','tools/memory_load.py','tools/capture_species.py']:
         out.write(root/name,'nano/'+name)
     for base in ['docs/benchmarks','src','training','tools/cloud','tests','server/jepa/reports','server/jepa/data']:

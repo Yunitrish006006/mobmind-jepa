@@ -141,40 +141,55 @@ def compare(off, on):
     return checks
 
 
-def herd(bench, report):
+def herd_arena(bench):
     # Matched 10x10 field of pillars. Commands and entity replacement are
-    # outside each timed window. Reuse this JVM and warm both modes first.
+    # outside each timed window.
     rows = list(range(-50, 50, 10))
     layout = [(x, z) for z in rows for x in range(-36, 44, 8)]
     bench.batch('scoreboard objectives add navcheck dummy', 'kill @e[type=!player]', 'forceload add -48 -64 47 79')
     bench.sprint(620)
     bench.batch('fill -44 189 -56 44 189 73 stone', 'fill -5 190 -4 5 192 28 air',
                 *(f'fill {x} 190 {z} {x} 191 {z} stone' for x, z in layout))
+    return rows, layout
+
+
+def spawn_herd(bench, rows, layout, mode, managed=True, home_distance=22):
+    bench.batch('kill @e[tag=herd]')
+    bench.sprint(25)
+    bench.batch('kill @e[type=item]', f'jepa performance navigation {mode}')
+    bench.expected['navigation'] = mode
+    bench.stats(0)
+    for row, z in enumerate(rows):
+        bench.batch(*(f'summon cow {x+.5} 190 {z-1.25+home_distance} '
+                      f'{{UUID:[I;7602,{j},0,1],Tags:["herd","row{row}"],'
+                      'PersistenceRequired:1b,OnGround:1b,Rotation:[0f,0f]}'
+                      for j, (x, z0) in enumerate(layout) if z0 == z))
+    bench.batch(f'execute as @e[tag=herd] at @s run tp @s ~ ~ ~-{home_distance} 0 0')
+    if managed:
+        bench.batch('execute as @e[tag=herd] run jepa needs 0 0')
+
+
+def score_herd(bench, rows):
+    bench.batch(*(f'tag @e[tag=row{row},x=-44,y=189,z={z+2},dx=88,dy=4,dz=7] add crossed'
+                  for row, z in enumerate(rows)),
+                'execute store result score passed navcheck if entity @e[tag=crossed]')
+    passed = int(query(bench, 'scoreboard players get passed navcheck', 'passed has ').split()[0])
+    query(bench, 'execute unless entity @e[tag=herd,nbt=!{Health:10.0f}] run say herd_healthy',
+          'herd_healthy')
+    return passed
+
+
+def herd(bench, report):
+    rows, layout = herd_arena(bench)
     report['herd'] = []
     for i, mode in enumerate(('off', 'on') + ('off', 'on', 'on', 'off') * 2):
-        bench.batch('kill @e[tag=herd]')
-        bench.sprint(25)
-        bench.batch('kill @e[type=item]', f'jepa performance navigation {mode}')
-        bench.expected['navigation'] = mode
-        bench.stats(0)
-        for row, z in enumerate(rows):
-            bench.batch(*(f'summon cow {x+.5} 190 {z+20.75} '
-                          f'{{UUID:[I;7602,{j},0,1],Tags:["herd","row{row}"],'
-                          'PersistenceRequired:1b,OnGround:1b,Rotation:[0f,0f]}'
-                          for j, (x, z0) in enumerate(layout) if z0 == z))
-        bench.batch('execute as @e[tag=herd] at @s run tp @s ~ ~ ~-22 0 0',
-                    'execute as @e[tag=herd] run jepa needs 0 0')
+        spawn_herd(bench, rows, layout, mode)
         before = bench.stats(len(layout))
         t0 = bench.game_time()
         mspt = bench.sprint(79)
         elapsed = bench.game_time() - t0
         after = bench.stats(len(layout))
-        bench.batch(*(f'tag @e[tag=row{row},x=-44,y=189,z={z+2},dx=88,dy=4,dz=7] add crossed'
-                      for row, z in enumerate(rows)),
-                    'execute store result score passed navcheck if entity @e[tag=crossed]')
-        passed = int(query(bench, 'scoreboard players get passed navcheck', 'passed has ').split()[0])
-        query(bench, 'execute unless entity @e[tag=herd,nbt=!{Health:10.0f}] run say herd_healthy',
-              'herd_healthy')
+        passed = score_herd(bench, rows)
         delta = {key: int(after[key]) - int(before[key]) for key in COUNTERS}
         result = dict(warmup=i < 2, navigation=mode, actors=len(layout), elapsed_ticks=elapsed,
                       mspt=mspt, crossed=passed, full_health=True, counter_delta=delta)
