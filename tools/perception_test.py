@@ -174,16 +174,16 @@ def trial(bench, row, report, number):
             and state['damage'] == '0' and (case == 'tame' or state['seen'] == row['expected']['seen']))
 
 
-def install_spatial_probe(lab):
+def install_probe(lab, name, mod_id):
     classes = lab / 'probe-classes'
     cp = f"{lab}/mods/nano.jar:{ROOT}/build/cp/*:{lab}/libraries/net/fabricmc/fabric-loader/0.20.1/*"
     subprocess.run([ROOT / 'tools/jdk/bin/javac', '--release', '25', '-proc:none', '-cp', cp,
-                    '-d', classes, ROOT / 'tests/SpatialProbe.java'], check=True)
-    with zipfile.ZipFile(lab / 'mods/spatial-probe.jar', 'w') as jar:
+                    '-d', classes, ROOT / f'tests/{name}.java'], check=True)
+    with zipfile.ZipFile(lab / f'mods/{mod_id}.jar', 'w') as jar:
         jar.writestr('fabric.mod.json', json.dumps(dict(
-            schemaVersion=1, id='spatial_probe', version='1.0.0', environment='server',
-            entrypoints={'server': ['nano.SpatialProbe']})))
-        jar.write(classes / 'nano/SpatialProbe.class', 'nano/SpatialProbe.class')
+            schemaVersion=1, id=mod_id, version='1.0.0', environment='server',
+            entrypoints={'server': [f'nano.{name}']})))
+        jar.write(classes / f'nano/{name}.class', f'nano/{name}.class')
 
 
 def run(lab, report):
@@ -193,7 +193,7 @@ def run(lab, report):
         command.insert(1, '-Djepa.depthBands=true')
     if report['spatial']:
         command.insert(1, '-Djepa.spatialCache=' + report['spatial'])
-        install_spatial_probe(lab)
+        install_probe(lab, 'SpatialProbe', 'spatial_probe')
     path = lab / 'perception.json'
     with (lab / 'server.log').open('w', buffering=1) as logfile:
         proc = subprocess.Popen(command, cwd=lab, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

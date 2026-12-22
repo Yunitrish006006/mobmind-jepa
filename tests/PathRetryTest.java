@@ -5,6 +5,16 @@ import static nano.Goals.Goal.*;
 public final class PathRetryTest {
     public static void main(String[] args){
         PathRetry retry=new PathRetry();
+        for(var goal:nano.Goals.Goal.values())
+            assert PathRetry.routine(goal)==(goal==RETURN || goal==SEARCH || goal==EXPLORE || goal==GROUP);
+        // Planning a sidestep never commits the fallback search budget.
+        for(int i=0;i<60;i++)assert retry.ready(0,17,RETURN);
+        assert retry.allow(0,17,RETURN,false);
+        assert !retry.ready(19,18,GROUP);
+        assert retry.ready(20,17,RETURN) && retry.allow(20,17,RETURN,false);
+        assert !retry.ready(40,17,RETURN) && retry.ready(40,18,RETURN) && retry.ready(40,17,GROUP);
+        assert retry.ready(60,17,RETURN) && retry.allow(60,17,RETURN,false);
+        retry.reset();
         int attempts=0;
         for(int t=0;t<200;t++)if(retry.allow(t,17,SEARCH,false)){
             assert t==0 || t==20 || t==60 || t==140;

@@ -29,6 +29,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private long deaths,queued,reborn;
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
     SpatialCache spatial;
+    Terrain terrain;
     final Scheduler scheduler=new Scheduler();
     // Server-only scratch for assembling observations and synchronous decisions.
     final Planner.Input input=new Planner.Input();
@@ -42,7 +43,7 @@ public final class Nano implements DedicatedServerModInitializer {
     int population(){return actors.size();}
     private Actor detach(LivingEntity entity){
         Actor a=actors.remove(entity);
-        if(a!=null){scheduler.cancel(a.ticket);a.brain.cancelPlan();}
+        if(a!=null){scheduler.cancel(a.ticket);a.brain.cancelPlan();a.brain.stopSteering(terrain);}
         return a;
     }
     static boolean test(Mob mob){return mob.entityTags().contains("jepa_nano");}
@@ -55,7 +56,7 @@ public final class Nano implements DedicatedServerModInitializer {
         mob.setNoActionTime(mob.getNoActionTime()+1);
         mob.getSensing().tick();
         if(!mob.isPassenger() && (!mob.isSleeping() || a.brain.species==Species.VILLAGER))a.tick(instance);
-        else {instance.scheduler.cancel(a.ticket);a.reset();}
+        else {instance.scheduler.cancel(a.ticket);a.reset(instance);}
         instance.tiers[a.tier.ordinal()]++;
         instance.aiNs+=System.nanoTime()-start;
         return true;
@@ -98,7 +99,7 @@ public final class Nano implements DedicatedServerModInitializer {
             settings=next;
             for(Actor a:actors.values())if(a.brain.species==Species.COW){
                 scheduler.cancel(a.ticket);
-                a.reset();
+                a.reset(this);
                 a.brain.memoryMode(mode);
             }
         }
@@ -111,7 +112,7 @@ public final class Nano implements DedicatedServerModInitializer {
             inference.configure(next.poolSize(),next.limit());
             for(Actor a:actors.values()){
                 scheduler.cancel(a.ticket);
-                if(!collect)a.reset();
+                if(!collect)a.reset(this);
             }
             scheduler.peakNormal=scheduler.maxWait=0;
         }
@@ -146,6 +147,7 @@ public final class Nano implements DedicatedServerModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
             spatial=SpatialCache.configured();
+            terrain=new Terrain();
             try{settings=Settings.read();}
             catch(Exception e){
                 settings=new Settings(Settings.Mode.TEST,Set.of(),0);
@@ -197,6 +199,15 @@ public final class Nano implements DedicatedServerModInitializer {
                         }));
                     }
                     node.then(cache);
+                    var navigation=literal("navigation").executes(c->command(c.getSource(),"performance"));
+                    for(String mode:List.of("off","on")){
+                        navigation.then(literal(mode).executes(c->{
+                            terrain.select(mode.equals("on"));
+                            if(!terrain.enabled)for(Actor a:actors.values())a.brain.stopSteering(terrain);
+                            return command(c.getSource(),"performance");
+                        }));
+                    }
+                    node.then(navigation);
                     node.then(literal("workers")
                         .then(literal("auto").executes(c->performance(c.getSource(),settings.pool(null,settings.limit()))))
                         .then(argument("count",IntegerArgument.integer(0,Inference.MAX_WORKERS)).executes(c->
@@ -321,7 +332,7 @@ public final class Nano implements DedicatedServerModInitializer {
             "profile=%s budget=%d near=%d mid=%d far=%d pending_ai=%d normal=%d priority=%d deferred=%d peak_normal=%d max_wait=%d ai_tick_p95=%.4fms",
             profile(),settings.budget(),lastTiers[0],lastTiers[1],lastTiers[2],scheduler.waiting,
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
-            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats();
+            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats();
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);
@@ -376,7 +387,7 @@ public final class Nano implements DedicatedServerModInitializer {
                 case "clear" -> clearBots();
                 case "collect start" -> {
                     startRecording();collect=true;
-                    for(Actor a:actors.values()){scheduler.cancel(a.ticket);a.reset();}
+                    for(Actor a:actors.values()){scheduler.cancel(a.ticket);a.reset(this);}
                 }
                 case "collect stop" -> {collect=false;if(!hasPlayers())stopRecording();}
                 case "record on" -> {

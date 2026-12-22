@@ -1,0 +1,1627 @@
+{
+  "port": 25576,
+  "requested_ticks": 100,
+  "sample_ticks": 10,
+  "uuid": "[I;7601,1,0,1]",
+  "jar_sha256": "f89bd53fb170427996e075b4693fb19ad08c7d3512a09441d14d47600e3afeb2",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "trials": [
+    {
+      "case": "bypass",
+      "navigation": "off",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 30,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.800000011920929,
+      "max_lateral": 0.0,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "valid": true
+    },
+    {
+      "case": "bypass",
+      "navigation": "on",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            1.0263279825058185,
+            190.0,
+            2.3636979220258345
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 30,
+          "position": [
+            1.566091187298516,
+            190.0,
+            2.4981452259519226
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 40,
+          "position": [
+            1.5753589194975022,
+            190.0,
+            3.1595309568547667
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 50,
+          "position": [
+            1.5753589194975022,
+            190.0,
+            3.8340594797179444
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 60,
+          "position": [
+            1.5753589194975022,
+            190.0,
+            4.508618949296804
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 70,
+          "position": [
+            1.5589185996327208,
+            190.0,
+            5.182323148230281
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            1.5421616418776003,
+            190.0,
+            5.8558766059840375
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            1.52507340829813,
+            190.0,
+            6.529389928500043
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            1.5076216736488666,
+            190.0,
+            7.202858961972017
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": 60,
+      "max_forward": 5.452858961972017,
+      "max_lateral": 1.0753589194975022,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 1,
+        "nav_completed": 1,
+        "nav_aborts": 0,
+        "terrain_hits": 1168,
+        "terrain_misses": 2
+      },
+      "valid": true
+    },
+    {
+      "case": "closed",
+      "navigation": "off",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 30,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.800000011920929,
+      "max_lateral": 0.0,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "valid": true
+    },
+    {
+      "case": "closed",
+      "navigation": "on",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 30,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.800000011920929,
+      "max_lateral": 0.0,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 38,
+        "terrain_misses": 2
+      },
+      "valid": true
+    },
+    {
+      "case": "near",
+      "navigation": "off",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            2.5
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.5
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 30,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.050000011920928955,
+      "max_lateral": 0.0,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "valid": true
+    },
+    {
+      "case": "near",
+      "navigation": "on",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            2.5
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.5
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            1.0263279825058185,
+            190.0,
+            2.5
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 30,
+          "position": [
+            1.566091187298516,
+            190.0,
+            2.634447303926088
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 40,
+          "position": [
+            1.5753589194975022,
+            190.0,
+            3.295833034828932
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 50,
+          "position": [
+            1.5753589194975022,
+            190.0,
+            3.97036155769211
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 60,
+          "position": [
+            1.5721423957017717,
+            190.0,
+            4.644813438835499
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            1.5556375737787738,
+            190.0,
+            5.318432474277989
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            1.538798528251222,
+            190.0,
+            5.991976068362572
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            1.5216370059741697,
+            190.0,
+            6.665480560804205
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            1.5041237133961078,
+            190.0,
+            7.338941456977543
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": 60,
+      "max_forward": 4.838941456977543,
+      "max_lateral": 1.0753589194975022,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 1,
+        "nav_completed": 1,
+        "nav_aborts": 0,
+        "terrain_hits": 1114,
+        "terrain_misses": 2
+      },
+      "valid": true
+    },
+    {
+      "case": "changed",
+      "navigation": "off",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 30,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            0.5,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            0.5,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.800000011920929,
+      "max_lateral": 0.0,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "valid": true
+    },
+    {
+      "case": "changed",
+      "navigation": "on",
+      "samples": [
+        {
+          "tick": 0,
+          "position": [
+            0.5,
+            190.0,
+            1.75
+          ],
+          "goal": "idle",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 0,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 10,
+          "position": [
+            0.5,
+            190.0,
+            2.219622943855727
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 1,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 20,
+          "position": [
+            1.0263279825058185,
+            190.0,
+            2.3636979220258345
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 2,
+          "memory": "off",
+          "steering": true
+        },
+        {
+          "tick": 30,
+          "position": [
+            1.1414607020815026,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 3,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 40,
+          "position": [
+            1.1567306695949091,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 4,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 50,
+          "position": [
+            1.1549773034662818,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 5,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 60,
+          "position": [
+            1.1548726248917294,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 6,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 70,
+          "position": [
+            1.1531248768687719,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 7,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 80,
+          "position": [
+            1.1530205337035122,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 8,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 90,
+          "position": [
+            1.1512784037862245,
+            190.79673560066868,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 9,
+          "memory": "off",
+          "steering": false
+        },
+        {
+          "tick": 100,
+          "position": [
+            1.1511743960302576,
+            190.0,
+            2.550000011920929
+          ],
+          "goal": "return",
+          "damage": 0,
+          "health": 10.0,
+          "decisions": 10,
+          "memory": "off",
+          "steering": false
+        }
+      ],
+      "elapsed_ticks": 100,
+      "first_crossing": null,
+      "max_forward": 0.800000011920929,
+      "max_lateral": 0.6567306695949091,
+      "damage": 0,
+      "health_lost": 0.0,
+      "counter_delta": {
+        "nav_paths": 4,
+        "nav_steers": 1,
+        "nav_completed": 0,
+        "nav_aborts": 1,
+        "terrain_hits": 342,
+        "terrain_misses": 2
+      },
+      "valid": true
+    }
+  ],
+  "checks": {
+    "bypass": {
+      "valid_trials": true,
+      "same_duration": true,
+      "off_unused": true,
+      "terrain_sampled": true,
+      "steered": true,
+      "fewer_paths": true,
+      "no_crossing_regression": true
+    },
+    "closed": {
+      "valid_trials": true,
+      "same_duration": true,
+      "off_unused": true,
+      "terrain_sampled": true,
+      "blocked": true,
+      "no_steer": true,
+      "native_fallback": true
+    },
+    "near": {
+      "valid_trials": true,
+      "same_duration": true,
+      "off_unused": true,
+      "terrain_sampled": true,
+      "steered": true,
+      "fewer_paths": true,
+      "no_crossing_regression": true
+    },
+    "changed": {
+      "valid_trials": true,
+      "same_duration": true,
+      "off_unused": true,
+      "terrain_sampled": true,
+      "started": true,
+      "cancelled": true,
+      "aborted": true,
+      "blocked": true
+    },
+    "herd": {
+      "progress": true,
+      "fewer_paths": true,
+      "steered": true
+    }
+  },
+  "probe": true,
+  "herd": [
+    {
+      "warmup": true,
+      "navigation": "off",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 9.55,
+      "crossed": 0,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 300,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": true,
+      "navigation": "on",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 4.14,
+      "crossed": 100,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 100,
+        "nav_completed": 100,
+        "nav_aborts": 0,
+        "terrain_hits": 116998,
+        "terrain_misses": 2
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "off",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 2.84,
+      "crossed": 0,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 300,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "on",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 2.61,
+      "crossed": 100,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 100,
+        "nav_completed": 100,
+        "nav_aborts": 0,
+        "terrain_hits": 116998,
+        "terrain_misses": 2
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "on",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 2.48,
+      "crossed": 100,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 100,
+        "nav_completed": 100,
+        "nav_aborts": 0,
+        "terrain_hits": 117000,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "off",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 1.46,
+      "crossed": 0,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 300,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "off",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 2.03,
+      "crossed": 0,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 300,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "on",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 1.67,
+      "crossed": 100,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 100,
+        "nav_completed": 100,
+        "nav_aborts": 0,
+        "terrain_hits": 116998,
+        "terrain_misses": 2
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "on",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 1.58,
+      "crossed": 100,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 0,
+        "nav_steers": 100,
+        "nav_completed": 100,
+        "nav_aborts": 0,
+        "terrain_hits": 117000,
+        "terrain_misses": 0
+      }
+    },
+    {
+      "warmup": false,
+      "navigation": "off",
+      "actors": 100,
+      "elapsed_ticks": 80,
+      "mspt": 1.0,
+      "crossed": 0,
+      "full_health": true,
+      "counter_delta": {
+        "nav_paths": 300,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      }
+    }
+  ]
+}

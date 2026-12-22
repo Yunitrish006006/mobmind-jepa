@@ -56,7 +56,7 @@ final class Actor {
         brain.cancelPlan();
         boolean bypass=recording || danger || owner.profile()==Scheduler.Profile.FULL;
         if(!owner.scheduler.admit(ticket,bypass)){
-            brain.move(ticket.waits>5);
+            brain.move(owner,ticket.waits>5);
             return false;
         }
         tier=costTier(owner,level,pin);
@@ -71,16 +71,20 @@ final class Actor {
         entity=e;player=e instanceof ServerPlayer;
         brain=player?null:new Brain((Mob)e,mind);
     }
-    void reset(){phase=untilDecision=0;if(!player)brain.cancelPlan();}
+    void reset(Nano owner){
+        phase=untilDecision=0;
+        if(!player){brain.cancelPlan();brain.stopSteering(owner.terrain);}
+    }
     void event(int index){if(phase!=0)action[index]=1;}
     void tick(Nano owner) {
         ServerLevel level=(ServerLevel)entity.level();
         if(level!=last || entity.isSpectator() || !level.isPositionEntityTicking(entity.blockPosition())) {
             // Damage can arrive between entity load and the first AI tick.
+            reset(owner);
             if(last!=null && level!=last && !player)brain.reset();
-            owner.scheduler.cancel(ticket);last=level;reset();return;
+            owner.scheduler.cancel(ticket);last=level;return;
         }
-        if(!player){brain.sensePain();brain.skills.targets();}
+        if(!player){brain.restoreHeading();brain.sensePain();brain.skills.targets();}
         if(phase>0 && player) {
             var key=((ServerPlayer)entity).getLastClientInput();
             if(key.forward())action[0]+=.2f;
@@ -100,7 +104,7 @@ final class Actor {
             if(!player)brain.sight.seekFood=untilDecision==0 && brain.seekingFood();
             boolean ready=player?Vision.read(level,entity,next)
                 :Vision.read(level,entity,next,brain.species,brain.sight,rays,record?null:owner.spatial);
-            if(!ready){reset();return;}
+            if(!ready){reset(owner);return;}
             if(record && phase==5 && (player || !brain.skills.active()) && start.distanceToSqr(entity.position())<64) {
                 if(player) {
                     action[7]=(float)Math.IEEEremainder(entity.getYRot()-yaw,360)/180;
@@ -130,7 +134,7 @@ final class Actor {
             if(!player)brain.sight.clear();
             owner.total.add(System.nanoTime()-begin);
         }
-        if(!player)brain.move(false);
+        if(!player)brain.move(owner,false);
         phase++;untilDecision--;
     }
 }

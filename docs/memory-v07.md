@@ -136,3 +136,21 @@ python3 tools/scale_compare.py build/v061/benchmark-paired071b.json build/v061/b
 - `scale_compare.py` 以舊版、新版的順序接受兩份包含正常速度階段的報告。檢查設定、模型、各階段樣本數和背景工作後，列出新舊耗時變化百分比、背景失效及拒絕率變化的百分點，以及各次觀測 TPS。耗時與比例的正值代表增加。
 - `scale_test.py` 在 25569 量測大規模負載，沿用 `build/v061/` 輸出路徑。隔離世界使用 `sync-chunk-writes=false`，不更動正式伺服器設定。以 `--jar` 指向 v0.6.1 模組做對照時，移除 `--memory adaptive` 並更換標籤。失效比例採 `stale / submitted`，槽滿比例採 `rejected / (submitted + rejected)`。工作跨越量測窗口時分子與分母會有邊界誤差。
 - `./test.sh` 會在獨立測試 JVM 以 Instrumentation 量測八筆記憶反序列化後的物件圖，以及同一份資料的 UTF-8 JSON 位元組。這是地點資料本身，未計入 Minecraft 實體、控制器、Fabric 附加資料容器及 NBT 標頭，與整個區域檔壓縮後的增量不同。
+
+## v0.7.6 地形分類與局部避障
+
+在已完成本機安裝、同意 Minecraft EULA 的環境執行。以下三個實機腳本分別使用 `build/` 下的隔離世界。量測導航耗時時讓其他測試服先結束。
+
+```sh
+./build.sh
+./test.sh
+JDK_JAVA_OPTIONS=-Djepa.navigation=on python3 -B tools/perception_test.py --spatial on --port 25579
+NANO_LIFE_TEST=1 JDK_JAVA_OPTIONS=-Djepa.navigation=on python3 -B tools/species_test.py
+python3 -B tools/navigation_test.py --herd
+```
+
+導航測試只監聽 `127.0.0.1:25576`。以 FULL、背景推論 0、地點記憶 OFF、轉生機率 0，讓牛先在遠方生成並記住家，再移到石柱前朝正 Z 返回。每場都以相同 UUID 重建、重設需求。每 10 個實際遊戲刻採樣一次，前後用 `time query gametime` 驗證總計 100 刻。首次通過為取樣時中心 Z 達到 4.5 的第一筆。目標是通過可繞的石柱、減少碰撞尋路呼叫、沒有受傷，長牆的回退次數與關閉時一致。另於第 20 刻封住正在使用的側路，要求下一次採樣時側繞已中止且無穿牆。
+
+測試專用模組 `NavigationProbe` 在獨立平台使用牛、狼與同一份地形分類快取，檢查方向還原、換目標、負座標、同刻拆地板、反向側路、半磚、流體、細雪、柵欄、邊緣碰撞箱、離地、停滯和未知區塊。它只安裝在導航實驗的臨時世界。
+
+加上 `--herd` 後，同一個 JVM 以 10 × 10 排列的 100 隻牛各自面對一根石柱。先關、開各暖機一場，再依關、開、開、關的順序量兩輪。每場重建相同個體並執行一次 79 刻衝刺，凍結模式會另推進一刻，因此計數差和末刻位置涵蓋 80 個遊戲刻，MSPT 使用伺服器回報的衝刺均值。逐列統計整個碰撞箱已越過石柱的牛，確認所有牛在結束時滿血。結果位於 `build/navigation-*/navigation.json`。跨模式比較同時包含移動、查詢、尋路和其他伺服器成本，無法單獨歸因給快取。

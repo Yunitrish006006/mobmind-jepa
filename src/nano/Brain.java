@@ -17,6 +17,7 @@ final class Brain {
     final Mob bot;
     Mind mind;
     private final PathRetry paths=new PathRetry();
+    private LocalSteer steer;
     final Species species;
     final Skills skills;
     final Memory memory;
@@ -94,6 +95,7 @@ final class Brain {
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
             goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
+            +" steering="+(steer!=null && steer.active())
             +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
     void setNeeds(Needs value){
@@ -192,10 +194,34 @@ final class Brain {
         skills.stop();
         bot.getNavigation().stop();bot.setZza(0);bot.setXxa(0);bot.setJumping(false);
     }
+    void restoreHeading(){
+        if(steer!=null)steer.restore(bot);
+    }
+    void stopSteering(Terrain terrain){
+        if(steer!=null){
+            steer.restore(bot);
+            steer.stop(terrain);
+            steer=null;
+        }
+    }
+    private boolean steer(Nano owner,double dx,double dz){
+        Terrain terrain=owner.terrain;
+        if(steer==null || !steer.active()){
+            if(!bot.horizontalCollision && !launch)return false;
+            if(steer!=null && steer.needsPath(bot.tickCount))return false;
+            if(!paths.ready(bot.tickCount,bot.blockPosition().asLong(),goal))return false;
+        }
+        if(speed==0 || !bot.getNavigation().isDone() || !PathRetry.routine(goal)
+            || urgent() || responsive() || owner.collecting()){
+            stopSteering(terrain);return false;
+        }
+        if(steer==null)steer=new LocalSteer();
+        return steer.tick(bot,terrain,goal,dx,dz,speed/.16);
+    }
     // Runs during serverAiStep. Vanilla LivingEntity.aiStep performs travel exactly once.
-    void move(boolean hold) {
+    void move(Nano owner,boolean hold) {
         activeTicks++;
-        if(skills.active()){skills.tick();return;}
+        if(skills.active()){stopSteering(owner.terrain);skills.tick();return;}
         // Avoid following a stale heading indefinitely under a very low budget.
         if(hold){speed=vertical=0;launch=false;}
         double rad=Math.toRadians(bot.getYRot());
@@ -203,13 +229,16 @@ final class Brain {
         if(species.mayWalk()){
             var path=bot.getNavigation();
             if(speed==0)path.stop();
-            if(speed>0 && bot.horizontalCollision
+            boolean local=owner.terrain.enabled && steer(owner,dx,dz);
+            if(!local && speed>0 && bot.horizontalCollision
                 && paths.allow(bot.tickCount,bot.blockPosition().asLong(),goal,urgent())){
+                owner.terrain.paths++;
+                if(steer!=null)steer.attemptedPath();
                 path.moveTo(bot.getX()+dx*3,bot.getY(),bot.getZ()+dz*3,speed/.16);
             }
             if(!path.isDone())path.tick();
-            else if(speed>0)bot.getMoveControl().setWantedPosition(bot.getX()+dx,bot.getY(),bot.getZ()+dz,speed/.16);
-            if(launch && bot.onGround()){bot.getJumpControl().jump();jumps++;}
+            else if(!local && speed>0)bot.getMoveControl().setWantedPosition(bot.getX()+dx,bot.getY(),bot.getZ()+dz,speed/.16);
+            if(!local && launch && bot.onGround()){bot.getJumpControl().jump();jumps++;}
             if(bot.isInWater())bot.getJumpControl().jump();
             bot.getMoveControl().tick();
             bot.getJumpControl().tick();
