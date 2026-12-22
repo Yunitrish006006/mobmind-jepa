@@ -103,7 +103,7 @@ def trial(bench, lab, rows, layout, mode, seq):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar', type=Path, default=ROOT / 'build/nano.jar')
+    parser.add_argument('--jar', type=Path, required=True, help='historical 0.7.6 JAR. For fixed targets run completion_test.py')
     args = parser.parse_args()
     lab = Path(tempfile.mkdtemp(prefix='nav-trace-', dir=ROOT / 'build'))
     print(lab, flush=True)

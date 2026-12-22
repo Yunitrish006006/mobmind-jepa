@@ -43,7 +43,7 @@ public final class Nano implements DedicatedServerModInitializer {
     int population(){return actors.size();}
     private Actor detach(LivingEntity entity){
         Actor a=actors.remove(entity);
-        if(a!=null){scheduler.cancel(a.ticket);a.brain.cancelPlan();a.brain.stopSteering(terrain);}
+        if(a!=null){scheduler.cancel(a.ticket);a.reset(this);}
         return a;
     }
     static boolean test(Mob mob){return mob.entityTags().contains("jepa_nano");}

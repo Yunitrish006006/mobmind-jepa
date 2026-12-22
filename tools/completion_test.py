@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from threading import Timer
 import zipfile
+from uuid import UUID
 
 from navigation_test import query, spawn_herd
 from scale_test import Bench, ROOT, prepare
@@ -24,7 +25,7 @@ BARRIERS = {
     'slope': [], 'water': [],
 }
 LIMIT = 600
-MODES = ('vanilla', 'off', 'on')
+MODES = ('exact', 'travel')
 
 
 def shortest(case, length):
@@ -128,9 +129,8 @@ def summarize(data, optimum):
     cpu = sum(r['cpu'] for r in data)/1e6
     def middle(values):
         return round(median(values), 4) if values else None
-    return dict(count=len(data), near=sum(bool(r['near']) for r in data), arrived=len(arrivals),
+    row = dict(count=len(data), near=sum(bool(r['near']) for r in data), arrived=len(arrivals),
                 goals=dict(Counter(r['arrivalGoal'] for r in arrivals)),
-                ever_return=sum(bool(r['firstReturn']) for r in data),
                 near_tick=middle([r['near'] for r in data if r['near']]),
                 arrival_tick=middle([r['arrival'] for r in arrivals]),
                 path=middle([r['path'] for r in arrivals]),
@@ -140,14 +140,38 @@ def summarize(data, optimum):
                 cpu_ms_per_success=round(cpu/len(arrivals), 4) if arrivals else None,
                 damaged=sum(r['health']<10 for r in data))
 
+    if 'firstReturn' in data[0]:  # Archived 0.7.6 labs
+        row['ever_return'] = sum(bool(r['firstReturn']) for r in data)
+    else:
+        row.update(states=dict(Counter(r.get('state','VANILLA') for r in data)),
+                   conflicts=sum(bool(r['firstConflict']) for r in data),
+                   max_hunger=max(r['maxHunger'] for r in data), max_fatigue=max(r['maxFatigue'] for r in data),
+                   entered_water=sum(bool(r['waterTicks']) for r in data),
+                   searches=sum(r['attempts'] for r in data), rejected=sum(r['rejected'] for r in data),
+                   partial=sum(r['partial'] for r in data))
+    return row
+
+
+def verify_intent(data, mode):
+    for r in data:
+        if r['firstConflict'] or r['maxHunger']>=5400 or r['maxFatigue']>=7200 or r['health']<10:
+            raise RuntimeError(f'Uncontrolled motive or hazard: {r}')
+        if r['arrival'] and r['arrivalGoal']!=('TRAVEL' if mode=='travel' else 'VANILLA'):
+            raise RuntimeError(f'Wrong driver at arrival: {r}')
+        if mode=='travel':
+            allowed = {'ACTIVE', 'STALLED'} if not r['arrival'] else {'ARRIVED'}
+            if r['arrival']==r['ticks']:
+                allowed.add('ACTIVE')  # crossing on last physics tick
+            if (r['state'] not in allowed or
+                    r['state']=='ARRIVED' and r['stoppedAt']!=r['arrival']+1):
+                raise RuntimeError(f'Unexplained task transition: {r}')
+
 
 def trial(b, lab, case, mode, seq, ticks):
-    managed = mode in ('off', 'on')
+    managed = mode=='travel'
     length = 22 if case == 'long' else 14
     b.batch('jepa mode ' + ('full' if managed else 'test'))
-    spawn_herd(b, ROWS, LAYOUT, 'on' if mode == 'on' else 'off', managed, length)
-    if mode == 'exact':
-        b.batch('tag @e[tag=herd] add exact_home')
+    spawn_herd(b, ROWS, LAYOUT, 'off', managed, home_distance=0)
     count = len(LAYOUT) if managed else 0
     b.stats(count)
     query(b, f'completionprobe run{length}', 'Completion started 100')
@@ -166,10 +190,40 @@ def trial(b, lab, case, mode, seq, ticks):
         if (r['ticks']!=ticks or r['steps']!=(r['arrival'] or ticks) or r['cpu']<=0
             or (r['arrival'] and (not r['near'] or r['path']+.0001<optimum))):
             raise RuntimeError(f'Invalid samples: {r}')
+    verify_intent(data, mode)
     row = dict(case=case, mode=mode, length=length, ticks=ticks, shortest=round(optimum, 5),
                **summarize(data, optimum))
     print(seq, json.dumps(row), flush=True)
     return row, [r['uuid'] for r in data]
+
+
+def interruption(b, lab):
+    # Deliberately break isolation in a separate run only, after 20 clean ticks.
+    b.batch('jepa mode full')
+    spawn_herd(b, ROWS, LAYOUT, 'off', True, home_distance=0)
+    b.stats(100)
+    query(b, 'completionprobe run14', 'Completion started 100')
+    b.sprint(19)
+    b.batch('execute as @e[tag=herd,tag=row0] run damage @s 1 minecraft:generic',
+            'execute as @e[tag=herd,tag=!row0] run jepa needs 100 0')
+    b.sprint(19)
+    query(b, 'completionprobe end', 'Completion saved 100')
+    saved = lab / 'interruption.json'
+    (lab / 'tasks.json').replace(saved)
+    data = json.loads(saved.read_text())
+    return verify_interruption(data)
+
+
+def verify_interruption(data):
+    counts = Counter(r.get('afterInterrupt') for r in data)
+    # The second UUID word is the lane index. Only the first row took damage.
+    lanes = {(UUID(r['uuid']).int >> 64) & 0xffffffff: r['afterInterrupt'] for r in data}
+    expected = {i:'FLEE' if i<10 else 'SEARCH' for i in range(100)}
+    if (lanes!=expected or len(data)!=100 or any(r['arrival'] or r['state']!='INTERRUPTED'
+            or r['ticks']!=40 or not 20<r['stoppedAt']<=30 or 0<r['firstConflict']<=20 for r in data)):
+        raise RuntimeError(f'Interruptions: {counts}, {data[:2]}')
+    return {g:dict(count=n, max_delay=max(r['stoppedAt']-20 for r in data if r['afterInterrupt']==g))
+            for g,n in counts.items()}
 
 
 def run(b, lab, report, modes):
@@ -189,12 +243,66 @@ def run(b, lab, report, modes):
         b.batch('kill @e[tag=herd]')
         b.sprint(25)
         terrain(b, case, True)
+    if 'travel' in modes:
+        report['interruption'] = interruption(b, lab)
+
+
+def checks(b, lab, report):
+    arena(b)
+    b.batch('jepa mode full')
+    # A complete wall must produce a bounded failure, even when vanilla
+    # supplies a usable path to an intermediate node.
+    b.batch(*(f'fill -60 190 {z+3} 60 193 {z+3} stone' for z in ROWS))
+    spawn_herd(b, ROWS, LAYOUT, 'off', True, home_distance=0)
+    b.stats(100)
+    query(b, 'completionprobe run14', 'Completion started 100')
+    b.sprint(299)
+    query(b, 'completionprobe end', 'Completion saved 100')
+    saved = lab / 'sealed.json'
+    (lab / 'tasks.json').replace(saved)
+    blocked = json.loads(saved.read_text())
+    verify_intent(blocked, 'travel')
+    if len({r['uuid'] for r in blocked})!=100 or len(blocked)!=100 or any(r['state']!='STALLED' or r['arrival'] or r['ticks']!=300
+            or not 1<=r['attempts']<=math.ceil(r['stoppedAt']/20) for r in blocked):
+        raise RuntimeError('Unexpected arrival or unbounded retries')
+    report['sealed'] = dict(count=len(blocked), max_stopped_tick=max(r['stoppedAt'] for r in blocked),
+                            max_searches=max(r['attempts'] for r in blocked),
+                            partial=sum(r['partial'] for r in blocked))
+
+    # Start all actors together under recording, then release the bypass.
+    # Every actor keeps its route while only one normal decision is admitted per tick.
+    b.batch('kill @e[tag=herd]', 'jepa performance eco', 'jepa performance budget 1',
+            *(f'fill -59 190 {z+3} 59 193 {z+3} air' for z in ROWS))
+    b.batch(*(f'fill {x} 190 -139 {x} 193 161 stone' for x in range(-60,61,12)))
+    b.expected.update(profile='ECO', budget='1')
+    spawn_herd(b, ROWS, LAYOUT, 'off', True, home_distance=0)
+    before=b.stats(100)
+    b.batch('jepa collect start')
+    query(b, 'completionprobe run14', 'Completion started 100')
+    b.sprint(19)
+    b.batch('jepa collect stop')
+    b.sprint(279)
+    query(b, 'completionprobe end', 'Completion saved 100')
+    after=b.stats(100)
+    saved=lab/'budget.json'
+    (lab/'tasks.json').replace(saved)
+    data=json.loads(saved.read_text())
+    verify_intent(data, 'travel')
+    if (len({r['uuid'] for r in data})!=100 or len(data)!=100 or any(r['state']!='ARRIVED' or r['ticks']!=300 for r in data)
+            or after['rows']!=before['rows'] or after['dropped']!=before['dropped']
+            or int(after['deferred'])<=int(before['deferred'])):
+        raise RuntimeError('Expected deferred route completion without training labels')
+    report['budget'] = dict(arrived=len(data), max_wait=int(after['max_wait']),
+                            decisions_per_tick=1, recording_ticks=20, recorded=0, dropped=0)
+    print(report, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar', type=Path, default=ROOT / 'build/nano.jar')
-    parser.add_argument('--exact', action='store_true', help='run the additional zero-tolerance vanilla control')
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument('--exact', action='store_true', help='only run the zero-tolerance vanilla control')
+    variant.add_argument('--checks', action='store_true', help='separate stalled path, recording and budget checks')
     args = parser.parse_args()
     lab = Path(tempfile.mkdtemp(prefix='completion-', dir=ROOT / 'build'))
     print(lab, flush=True)
@@ -202,10 +310,12 @@ def main():
     install(lab)
     props = lab / 'server.properties'
     settings = dict(line.split('=', 1) for line in props.read_text().splitlines())
-    settings.update({'server-ip': '127.0.0.1', 'server-port': '25582', 'white-list': 'true'})
+    settings.update({'server-ip': '127.0.0.1', 'server-port': '25583' if args.checks else '25582', 'white-list': 'true'})
     props.write_text(''.join(f'{key}={value}\n' for key, value in settings.items()))
     report = dict(jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest(),
                   model_sha256=hashlib.sha256((lab / 'jepa/active.bin').read_bytes()).hexdigest(),
+                  task='single fixed destination from spawn, 3D radius 1, no home teleport',
+                  isolation='stone lanes, no spawns, no players, no recall, fresh needs, check each active tick',
                   cpu='server thread serverAiStep ns through arrival or deadline', trials=[])
     command = [str(ROOT / 'tools/jdk/bin/java'), '-Xms1G', '-Xmx3G', '-XX:ActiveProcessorCount=2']
     if (lab / 'mods/workspace_proxy.jar').is_file():
@@ -218,7 +328,10 @@ def main():
         watchdog = Timer(900, proc.kill)
         watchdog.start()
         try:
-            run(bench, lab, report, ('exact',) if args.exact else MODES)
+            if args.checks:
+                checks(bench, lab, report)
+            else:
+                run(bench, lab, report, ('exact',) if args.exact else MODES)
         finally:
             (lab / 'completion.json').write_text(json.dumps(report, indent=2) + '\n')
             try:

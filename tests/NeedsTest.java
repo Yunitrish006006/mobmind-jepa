@@ -48,6 +48,18 @@ public final class NeedsTest {
         g.offer(FOLLOW_PARENT,82);
         assert g.best==FOLLOW_PARENT;
         assert g.choose(Needs.FRESH,false,true,false,false,0,false,false,1,1)==EXPLORE;
+        // A single dispatch survives the normal range trigger. Higher
+        // priorities may still interrupt it without the caller reissuing it.
+        for(int distance:new int[]{0,4,100,121,400})
+            assert g.choose(Needs.FRESH,false,true,false,false,distance,false,false,0,1,TRAVEL)==TRAVEL;
+        assert g.choose(Needs.FRESH,true,false,false,false,400,false,false,0,1,TRAVEL)==FLEE;
+        assert g.choose(Needs.percent(45,0),false,true,false,false,400,false,false,0,1,TRAVEL)==SEARCH;
+        assert g.choose(Needs.percent(0,60),false,true,false,false,400,false,false,0,1,TRAVEL)==REST;
+        assert g.choose(Needs.FRESH,false,true,false,false,0,false,false,0,1,TRAVEL)==TRAVEL;
+        g.offer(TEMPT,150);
+        assert g.best==TEMPT;
+        assert g.choose(Needs.FRESH,false,true,false,false,81,false,false,0,1,RETURN)==RETURN;
+        assert g.choose(Needs.FRESH,false,true,false,false,1,false,false,0,1)==EXPLORE;
         System.out.println("Native task priority, emergency interruption and release OK");
         System.out.println("Needs bounds, body round-trip, timing, competition, interruption and recovery OK");
     }

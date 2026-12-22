@@ -1,0 +1,3123 @@
+{
+  "runs": [
+    {
+      "scene": "eat",
+      "navigation": "on",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.217,
+              "displacement_blocks": 9.184
+            }
+          },
+          "success": true,
+          "completion_tick": 25,
+          "subject_cpu_ns": 4518452,
+          "subject_ticks": 25,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                -87.66196546245607,
+                190.0,
+                5.287345000736991
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.087,
+              "displacement_blocks": 8.563
+            }
+          },
+          "success": true,
+          "completion_tick": 55,
+          "subject_cpu_ns": 10947709,
+          "subject_ticks": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                -51.172174259128994,
+                190.0,
+                8.236030147938527
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.201,
+              "displacement_blocks": 8.897
+            }
+          },
+          "success": true,
+          "completion_tick": 65,
+          "subject_cpu_ns": 9772322,
+          "subject_ticks": 65,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                5.2168103299568775,
+                190.0,
+                8.583404013125987
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 8.922,
+              "displacement_blocks": 8.286
+            }
+          },
+          "success": true,
+          "completion_tick": 75,
+          "subject_cpu_ns": 12809687,
+          "subject_ticks": 75,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                49.655734290638684,
+                190.0,
+                8.501178182059007
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 13.271,
+              "displacement_blocks": 13.125
+            }
+          },
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 12654466,
+          "subject_ticks": 200,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                106.8931967547244,
+                190.0,
+                8.51496903370509
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "search",
+              "memory_mode": "off",
+              "hunger": 99.8
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 13,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 4,
+        "trials": 5,
+        "success_rate": 0.8,
+        "median_completion_ticks": 60.0,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 9.201,
+            "displacement_blocks": 8.897
+          }
+        },
+        "cpu_ms": 50.702636,
+        "cpu_ms_per_success": 12.675659
+      },
+      "timed": true
+    },
+    {
+      "scene": "eat",
+      "navigation": "off",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.212,
+              "displacement_blocks": 9.124
+            }
+          },
+          "success": true,
+          "completion_tick": 25,
+          "subject_cpu_ns": 2101890,
+          "subject_ticks": 25,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                -90.65124134077888,
+                190.0,
+                8.22889937625435
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.083,
+              "displacement_blocks": 8.42
+            }
+          },
+          "success": true,
+          "completion_tick": 55,
+          "subject_cpu_ns": 5042711,
+          "subject_ticks": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                -52.489259705896856,
+                190.0,
+                7.283049847211129
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.228,
+              "displacement_blocks": 9.226
+            }
+          },
+          "success": true,
+          "completion_tick": 55,
+          "subject_cpu_ns": 3263743,
+          "subject_ticks": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                1.4160196403076175,
+                190.0,
+                9.726075144750004
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.222,
+              "displacement_blocks": 9.22
+            }
+          },
+          "success": true,
+          "completion_tick": 55,
+          "subject_cpu_ns": 2945609,
+          "subject_ticks": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                47.6510859148271,
+                190.0,
+                9.718309972067065
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 60,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 8.3
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 13.259,
+              "displacement_blocks": 12.436
+            }
+          },
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 14031519,
+          "subject_ticks": 200,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": [
+                103.90924094025756,
+                190.0,
+                10.488174514107735
+              ],
+              "health": 10.0,
+              "decisions": 20,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "search",
+              "memory_mode": "off",
+              "hunger": 99.8
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 9,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 4,
+        "trials": 5,
+        "success_rate": 0.8,
+        "median_completion_ticks": 55.0,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 9.222,
+            "displacement_blocks": 9.22
+          }
+        },
+        "cpu_ms": 27.385472,
+        "cpu_ms_per_success": 6.846368
+      },
+      "timed": true
+    },
+    {
+      "scene": "escape",
+      "navigation": "off",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.664,
+              "displacement_blocks": 11.664
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.872,
+              "displacement_blocks": 1.759
+            }
+          },
+          "separation_blocks": {
+            "initial": 2.75,
+            "maximum": 2.75,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 6956992,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -95.5,
+                190.0,
+                3.25
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -95.19596246524118,
+                190.0,
+                1.5176622966813929
+              ],
+              "health": 8.0,
+              "decisions": 41,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.55,
+              "displacement_blocks": 12.55
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.65,
+              "displacement_blocks": 1.661
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.25,
+            "maximum": 3.25,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 5016970,
+          "subject_ticks": 78,
+          "death_tick": 60,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -47.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -48.7850962760888,
+                190.0,
+                2.697271030773185
+              ],
+              "health": 8.0,
+              "decisions": 41,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.475,
+              "displacement_blocks": 11.475
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.359,
+              "displacement_blocks": 2.9
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.0,
+            "maximum": 3.0,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 4330932,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                1.5,
+                190.0,
+                3.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                1.228038832617563,
+                190.0,
+                6.38680343305543
+              ],
+              "health": 8.0,
+              "decisions": 42,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.517,
+              "displacement_blocks": 12.517
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.811,
+              "displacement_blocks": 1.363
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.4,
+            "maximum": 3.4,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 5042398,
+          "subject_ticks": 78,
+          "death_tick": 60,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                48.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                49.08608969492244,
+                190.0,
+                4.981012170977118
+              ],
+              "health": 8.0,
+              "decisions": 42,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 25.0
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.493,
+              "displacement_blocks": 6.197
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.365,
+              "displacement_blocks": 2.539
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.0,
+            "maximum": 3.0,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 7255820,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                96.5,
+                190.0,
+                3.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                94.1604458862039,
+                190.0,
+                4.485933484620612
+              ],
+              "health": 8.0,
+              "decisions": 41,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 12,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 0,
+        "trials": 5,
+        "success_rate": 0.0,
+        "median_completion_ticks": null,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 11.664,
+            "displacement_blocks": 11.664
+          },
+          "wolf": {
+            "sampled_path_blocks": 49.65,
+            "displacement_blocks": 1.759
+          }
+        },
+        "cpu_ms": 28.603112,
+        "cpu_ms_per_success": null
+      },
+      "timed": true
+    },
+    {
+      "scene": "escape",
+      "navigation": "on",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.664,
+              "displacement_blocks": 11.664
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.872,
+              "displacement_blocks": 1.839
+            }
+          },
+          "separation_blocks": {
+            "initial": 2.75,
+            "maximum": 2.75,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 4203237,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -95.5,
+                190.0,
+                3.25
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -94.54540330469861,
+                190.0,
+                1.6777041448815782
+              ],
+              "health": 8.0,
+              "decisions": 41,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.55,
+              "displacement_blocks": 12.55
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.904,
+              "displacement_blocks": 1.957
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.25,
+            "maximum": 3.25,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 3481708,
+          "subject_ticks": 78,
+          "death_tick": 60,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -47.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -46.32125284745743,
+                190.0,
+                2.187514678302962
+              ],
+              "health": 8.0,
+              "decisions": 41,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.475,
+              "displacement_blocks": 11.475
+            },
+            "wolf": {
+              "sampled_path_blocks": 50.689,
+              "displacement_blocks": 1.985
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.0,
+            "maximum": 3.0,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 2969459,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                1.5,
+                190.0,
+                3.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                2.323957753913151,
+                190.0,
+                1.6944216765695894
+              ],
+              "health": 8.0,
+              "decisions": 42,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.156,
+              "displacement_blocks": 12.15
+            },
+            "wolf": {
+              "sampled_path_blocks": 49.354,
+              "displacement_blocks": 1.02
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.4,
+            "maximum": 3.4,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 3293779,
+          "subject_ticks": 78,
+          "death_tick": 60,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                48.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                48.79626147574955,
+                190.0,
+                2.7737283529654286
+              ],
+              "health": 8.0,
+              "decisions": 42,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 25.0
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 9.493,
+              "displacement_blocks": 6.197
+            },
+            "wolf": {
+              "sampled_path_blocks": 50.028,
+              "displacement_blocks": 1.661
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.0,
+            "maximum": 3.0,
+            "final": null
+          },
+          "cow_survived": false,
+          "success": false,
+          "completion_tick": null,
+          "subject_cpu_ns": 5008106,
+          "subject_ticks": 73,
+          "death_tick": 55,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                96.5,
+                190.0,
+                3.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 200,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                94.95263991941626,
+                190.0,
+                4.102645499071617
+              ],
+              "health": 8.0,
+              "decisions": 42,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 24.9
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 12,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 0,
+        "trials": 5,
+        "success_rate": 0.0,
+        "median_completion_ticks": null,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 11.664,
+            "displacement_blocks": 11.664
+          },
+          "wolf": {
+            "sampled_path_blocks": 49.904,
+            "displacement_blocks": 1.839
+          }
+        },
+        "cpu_ms": 18.956289,
+        "cpu_ms_per_success": null
+      },
+      "timed": true
+    },
+    {
+      "scene": "hunt",
+      "navigation": "on",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 10.615,
+              "displacement_blocks": 10.615
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.432,
+              "displacement_blocks": 7.458
+            }
+          },
+          "separation_blocks": {
+            "initial": 2.25,
+            "maximum": 2.25,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 50,
+          "success": true,
+          "completion_tick": 10,
+          "subject_cpu_ns": 1846107,
+          "subject_ticks": 10,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -95.5,
+                190.0,
+                2.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -96.48964760806605,
+                190.0,
+                10.141789414195646
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.092,
+              "displacement_blocks": 11.07
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.06,
+              "displacement_blocks": 10.079
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.25,
+            "maximum": 3.25,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 55,
+          "success": true,
+          "completion_tick": 15,
+          "subject_cpu_ns": 2322927,
+          "subject_ticks": 15,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -47.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -43.252970093605846,
+                190.0,
+                12.8910457962722
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.781,
+              "displacement_blocks": 11.78
+            },
+            "wolf": {
+              "sampled_path_blocks": 78.447,
+              "displacement_blocks": 8.937
+            }
+          },
+          "separation_blocks": {
+            "initial": 4.0,
+            "maximum": 4.0,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 60,
+          "success": true,
+          "completion_tick": 20,
+          "subject_cpu_ns": 2933995,
+          "subject_ticks": 20,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                1.5,
+                190.0,
+                4.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                4.35552341918083,
+                190.0,
+                -3.968897565371642
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.202,
+              "displacement_blocks": 12.201
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.804,
+              "displacement_blocks": 7.846
+            }
+          },
+          "separation_blocks": {
+            "initial": 5.099,
+            "maximum": 5.099,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 65,
+          "success": true,
+          "completion_tick": 25,
+          "subject_cpu_ns": 3180469,
+          "subject_ticks": 25,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                48.5,
+                190.0,
+                5.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                49.24017726674079,
+                190.0,
+                13.31093870249943
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.871,
+              "displacement_blocks": 12.86
+            },
+            "wolf": {
+              "sampled_path_blocks": 78.001,
+              "displacement_blocks": 1.333
+            }
+          },
+          "separation_blocks": {
+            "initial": 6.0,
+            "maximum": 6.0,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 75,
+          "success": true,
+          "completion_tick": 35,
+          "subject_cpu_ns": 3568584,
+          "subject_ticks": 35,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                96.5,
+                190.0,
+                6.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                96.87286667490775,
+                190.0,
+                7.779856441442238
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.5
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 18,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 5,
+        "trials": 5,
+        "success_rate": 1.0,
+        "median_completion_ticks": 20,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 11.781,
+            "displacement_blocks": 11.78
+          },
+          "wolf": {
+            "sampled_path_blocks": 79.06,
+            "displacement_blocks": 7.846
+          }
+        },
+        "prey_deaths": 5,
+        "cpu_ms": 13.852082,
+        "cpu_ms_per_success": 2.7704164
+      },
+      "timed": true
+    },
+    {
+      "scene": "hunt",
+      "navigation": "off",
+      "results": [
+        {
+          "case": 1,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 10.707,
+              "displacement_blocks": 10.699
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.087,
+              "displacement_blocks": 6.749
+            }
+          },
+          "separation_blocks": {
+            "initial": 2.25,
+            "maximum": 2.303,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 50,
+          "success": true,
+          "completion_tick": 10,
+          "subject_cpu_ns": 1294933,
+          "subject_ticks": 10,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -95.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -95.5,
+                190.0,
+                2.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -95.49286565412162,
+                190.0,
+                9.498659565097315
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 2,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.128,
+              "displacement_blocks": 11.116
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.697,
+              "displacement_blocks": 7.851
+            }
+          },
+          "separation_blocks": {
+            "initial": 3.25,
+            "maximum": 3.25,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 55,
+          "success": true,
+          "completion_tick": 15,
+          "subject_cpu_ns": 1328827,
+          "subject_ticks": 15,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                -47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                -47.5,
+                190.0,
+                3.75
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                -42.72731975190381,
+                190.0,
+                9.983130430546039
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 3,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 11.749,
+              "displacement_blocks": 11.748
+            },
+            "wolf": {
+              "sampled_path_blocks": 77.897,
+              "displacement_blocks": 9.767
+            }
+          },
+          "separation_blocks": {
+            "initial": 4.0,
+            "maximum": 4.0,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 60,
+          "success": true,
+          "completion_tick": 20,
+          "subject_cpu_ns": 1807665,
+          "subject_ticks": 20,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                1.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                1.5,
+                190.0,
+                4.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                1.4537956385834492,
+                190.0,
+                14.26711858320338
+              ],
+              "health": 8.0,
+              "decisions": 61,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        },
+        {
+          "case": 4,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 12.034,
+              "displacement_blocks": 12.022
+            },
+            "wolf": {
+              "sampled_path_blocks": 79.063,
+              "displacement_blocks": 8.627
+            }
+          },
+          "separation_blocks": {
+            "initial": 5.099,
+            "maximum": 5.099,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 65,
+          "success": true,
+          "completion_tick": 25,
+          "subject_cpu_ns": 2128556,
+          "subject_ticks": 25,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                47.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                48.5,
+                190.0,
+                5.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                45.81407785612083,
+                190.0,
+                13.698665775823205
+              ],
+              "health": 8.0,
+              "decisions": 62,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "explore",
+              "memory_mode": "off",
+              "hunger": 27.5
+            }
+          }
+        },
+        {
+          "case": 5,
+          "movement": {
+            "cow": {
+              "sampled_path_blocks": 13.653,
+              "displacement_blocks": 13.643
+            },
+            "wolf": {
+              "sampled_path_blocks": 76.686,
+              "displacement_blocks": 5.288
+            }
+          },
+          "separation_blocks": {
+            "initial": 6.0,
+            "maximum": 6.339,
+            "final": null
+          },
+          "prey_died": true,
+          "prey_death_tick": 90,
+          "success": true,
+          "completion_tick": 50,
+          "subject_cpu_ns": 3803489,
+          "subject_ticks": 50,
+          "initial": {
+            "tick": 0,
+            "cow": {
+              "position": [
+                96.5,
+                190.0,
+                0.5
+              ],
+              "health": 10.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "cow",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 0.0
+            },
+            "wolf": {
+              "position": [
+                96.5,
+                190.0,
+                6.5
+              ],
+              "health": 8.0,
+              "decisions": 0,
+              "eat_ticks": 0,
+              "hits": 0,
+              "bites": 0,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "idle",
+              "memory_mode": "off",
+              "hunger": 95.0
+            }
+          },
+          "last": {
+            "tick": 300,
+            "cow": {
+              "position": null,
+              "health": null
+            },
+            "wolf": {
+              "position": [
+                99.10305264036292,
+                190.0,
+                1.8971759987061556
+              ],
+              "health": 8.0,
+              "decisions": 61,
+              "eat_ticks": 0,
+              "hits": 3,
+              "bites": 3,
+              "damage": 0,
+              "species": "wolf",
+              "goal": "return",
+              "memory_mode": "off",
+              "hunger": 27.4
+            }
+          }
+        }
+      ],
+      "counter_delta": {
+        "nav_paths": 19,
+        "nav_steers": 0,
+        "nav_completed": 0,
+        "nav_aborts": 0,
+        "terrain_hits": 0,
+        "terrain_misses": 0
+      },
+      "summary": {
+        "successes": 5,
+        "trials": 5,
+        "success_rate": 1.0,
+        "median_completion_ticks": 20,
+        "median_movement": {
+          "cow": {
+            "sampled_path_blocks": 11.749,
+            "displacement_blocks": 11.748
+          },
+          "wolf": {
+            "sampled_path_blocks": 79.063,
+            "displacement_blocks": 7.851
+          }
+        },
+        "prey_deaths": 5,
+        "cpu_ms": 10.36347,
+        "cpu_ms_per_success": 2.072694
+      },
+      "timed": true
+    }
+  ],
+  "jar_sha256": "59701a6672cee5770eeaeb0770af0c6fc22572dbc32f7ad0434cb52321c14433",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "settings": {
+    "mode": "FULL",
+    "profile": "FULL",
+    "workers": 0,
+    "memory": "off",
+    "rebirth_chance": 0,
+    "players": 0,
+    "seed": 6301
+  },
+  "scenarios": {
+    "eat": [
+      {
+        "case": 1,
+        "center_x": -96,
+        "food_patch": [
+          -2,
+          -2,
+          2,
+          2
+        ],
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0001-0000-000100000001",
+            "uuid_words": [
+              7603,
+              1,
+              1,
+              1
+            ],
+            "position": [
+              -95.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      },
+      {
+        "case": 2,
+        "center_x": -48,
+        "food_patch": [
+          -3,
+          2,
+          3,
+          6
+        ],
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0001-0000-000200000001",
+            "uuid_words": [
+              7603,
+              1,
+              2,
+              1
+            ],
+            "position": [
+              -47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      },
+      {
+        "case": 3,
+        "center_x": 0,
+        "food_patch": [
+          -3,
+          3,
+          3,
+          7
+        ],
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0001-0000-000300000001",
+            "uuid_words": [
+              7603,
+              1,
+              3,
+              1
+            ],
+            "position": [
+              1.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      },
+      {
+        "case": 4,
+        "center_x": 48,
+        "food_patch": [
+          -5,
+          3,
+          1,
+          7
+        ],
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0001-0000-000400000001",
+            "uuid_words": [
+              7603,
+              1,
+              4,
+              1
+            ],
+            "position": [
+              47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      },
+      {
+        "case": 5,
+        "center_x": 96,
+        "food_patch": [
+          -2,
+          5,
+          2,
+          9
+        ],
+        "stone_post": [
+          0,
+          2
+        ],
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0001-0000-000500000001",
+            "uuid_words": [
+              7603,
+              1,
+              5,
+              1
+            ],
+            "position": [
+              96.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      }
+    ],
+    "escape": [
+      {
+        "case": 1,
+        "center_x": -96,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0002-0000-000100000001",
+            "uuid_words": [
+              7603,
+              2,
+              1,
+              1
+            ],
+            "position": [
+              -95.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0002-0000-000100000002",
+            "uuid_words": [
+              7603,
+              2,
+              1,
+              2
+            ],
+            "position": [
+              -95.5,
+              190,
+              3.25
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 2,
+        "center_x": -48,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0002-0000-000200000001",
+            "uuid_words": [
+              7603,
+              2,
+              2,
+              1
+            ],
+            "position": [
+              -47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0002-0000-000200000002",
+            "uuid_words": [
+              7603,
+              2,
+              2,
+              2
+            ],
+            "position": [
+              -47.5,
+              190,
+              3.75
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 3,
+        "center_x": 0,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0002-0000-000300000001",
+            "uuid_words": [
+              7603,
+              2,
+              3,
+              1
+            ],
+            "position": [
+              1.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0002-0000-000300000002",
+            "uuid_words": [
+              7603,
+              2,
+              3,
+              2
+            ],
+            "position": [
+              1.5,
+              190,
+              3.5
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 4,
+        "center_x": 48,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0002-0000-000400000001",
+            "uuid_words": [
+              7603,
+              2,
+              4,
+              1
+            ],
+            "position": [
+              47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0002-0000-000400000002",
+            "uuid_words": [
+              7603,
+              2,
+              4,
+              2
+            ],
+            "position": [
+              48.5,
+              190,
+              3.75
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 5,
+        "center_x": 96,
+        "food_patch": null,
+        "stone_post": [
+          0,
+          -3
+        ],
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0002-0000-000500000001",
+            "uuid_words": [
+              7603,
+              2,
+              5,
+              1
+            ],
+            "position": [
+              96.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 0
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0002-0000-000500000002",
+            "uuid_words": [
+              7603,
+              2,
+              5,
+              2
+            ],
+            "position": [
+              96.5,
+              190,
+              3.5
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      }
+    ],
+    "hunt": [
+      {
+        "case": 1,
+        "center_x": -96,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0003-0000-000100000001",
+            "uuid_words": [
+              7603,
+              3,
+              1,
+              1
+            ],
+            "position": [
+              -95.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 180
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0003-0000-000100000002",
+            "uuid_words": [
+              7603,
+              3,
+              1,
+              2
+            ],
+            "position": [
+              -95.5,
+              190,
+              2.75
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 2,
+        "center_x": -48,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0003-0000-000200000001",
+            "uuid_words": [
+              7603,
+              3,
+              2,
+              1
+            ],
+            "position": [
+              -47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 180
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0003-0000-000200000002",
+            "uuid_words": [
+              7603,
+              3,
+              2,
+              2
+            ],
+            "position": [
+              -47.5,
+              190,
+              3.75
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 3,
+        "center_x": 0,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0003-0000-000300000001",
+            "uuid_words": [
+              7603,
+              3,
+              3,
+              1
+            ],
+            "position": [
+              1.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 180
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0003-0000-000300000002",
+            "uuid_words": [
+              7603,
+              3,
+              3,
+              2
+            ],
+            "position": [
+              1.5,
+              190,
+              4.5
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 4,
+        "center_x": 48,
+        "food_patch": null,
+        "stone_post": null,
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0003-0000-000400000001",
+            "uuid_words": [
+              7603,
+              3,
+              4,
+              1
+            ],
+            "position": [
+              47.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 180
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0003-0000-000400000002",
+            "uuid_words": [
+              7603,
+              3,
+              4,
+              2
+            ],
+            "position": [
+              48.5,
+              190,
+              5.5
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      },
+      {
+        "case": 5,
+        "center_x": 96,
+        "food_patch": null,
+        "stone_post": [
+          0,
+          3
+        ],
+        "actors": {
+          "cow": {
+            "uuid": "00001db3-0000-0003-0000-000500000001",
+            "uuid_words": [
+              7603,
+              3,
+              5,
+              1
+            ],
+            "position": [
+              96.5,
+              190,
+              0.5
+            ],
+            "species": "cow",
+            "needs": [
+              0,
+              0
+            ],
+            "yaw": 180
+          },
+          "wolf": {
+            "uuid": "00001db3-0000-0003-0000-000500000002",
+            "uuid_words": [
+              7603,
+              3,
+              5,
+              2
+            ],
+            "position": [
+              96.5,
+              190,
+              6.5
+            ],
+            "species": "wolf",
+            "needs": [
+              95,
+              0
+            ],
+            "yaw": 180
+          }
+        }
+      }
+    ]
+  },
+  "criteria": {
+    "eat": "Cow hunger below initial hunger and positive delta in eat_ticks",
+    "escape": "Both alive with horizontal separation >= 8 blocks and gain >= 4 blocks for 10 sampled ticks; cow alive at deadline",
+    "hunt": "Wolf hits and bites increase and the paired cow loses health; record attainment and prey death separately"
+  },
+  "arena": {
+    "x_half_width": 18,
+    "floor_y": 189,
+    "z_bounds": [
+      -22,
+      26
+    ],
+    "wall_height": 3,
+    "floor": "stone",
+    "natural_spawns": false,
+    "random_ticks": false
+  },
+  "sample_ticks": 5,
+  "limitations": [
+    "Completion time is the first qualifying sample in game ticks.",
+    "Movement is horizontal distance between sampled positions.",
+    "UUIDs and start states are paired; entity RNG and runtime IDs are not fixed.",
+    "Five layouts per scene in one seed; no population inference."
+  ]
+}

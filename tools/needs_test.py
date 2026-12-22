@@ -17,7 +17,7 @@ def reset():
 
 def test():
     # Loaded chunks can still be waiting for entity ticking on fresh worlds.
-    batch('time set midnight','jepa rebirth chance 0','fill -13 189 -13 13 189 13 stone')
+    batch('gamerule minecraft:spawn_mobs false','time set midnight','jepa rebirth chance 0','fill -13 189 -13 13 189 13 stone')
     batch('execute positioned 0.5 190 0.5 run jepa spawn cow','tag @e[tag=jepa_nano] add probe')
     for _ in range(40):
         step(100)
@@ -69,8 +69,10 @@ def test():
     for distance, height in [(3,191), (1.75,190), (3,190)]:
         reset()
         step(22)
+        # Test only the wolf interrupting a meal. Fatigue can otherwise win
+        # the auction before the wolf appears as hunger falls during eating.
         batch('kill @e[type=item]', 'fill -3 189 -3 3 189 3 grass_block',
-              spawn('trial'),set_body('trial',100,100))
+              spawn('trial'),set_body('trial',100,0))
         step(34)
         eating=actor('trial')
         assert eating['goal']=='eat',eating

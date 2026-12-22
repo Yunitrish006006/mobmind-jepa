@@ -1,6 +1,6 @@
-"""Compare local collision avoidance on a disposable Fabric server.
+"""Historical 0.7.6 home motivation experiment. For navigation use completion_test.py.
 
-Run python3 tools/navigation_test.py [--jar build/nano.jar]. The configured
+Run python3 tools/navigation_test.py --jar build/v076.jar. The configured
 server, bundled Java, and accepted EULA used by scale_test.py are required.
 The JSON report and server log are kept under build/navigation-*.
 """
@@ -164,7 +164,8 @@ def spawn_herd(bench, rows, layout, mode, managed=True, home_distance=22):
                       f'{{UUID:[I;7602,{j},0,1],Tags:["herd","row{row}"],'
                       'PersistenceRequired:1b,OnGround:1b,Rotation:[0f,0f]}'
                       for j, (x, z0) in enumerate(layout) if z0 == z))
-    bench.batch(f'execute as @e[tag=herd] at @s run tp @s ~ ~ ~-{home_distance} 0 0')
+    if home_distance:
+        bench.batch(f'execute as @e[tag=herd] at @s run tp @s ~ ~ ~-{home_distance} 0 0')
     if managed:
         bench.batch('execute as @e[tag=herd] run jepa needs 0 0')
 
@@ -209,7 +210,7 @@ def herd(bench, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jar', type=Path, default=ROOT / 'build/nano.jar')
+    parser.add_argument('--jar', type=Path, required=True, help='historical 0.7.6 JAR. For fixed targets run completion_test.py')
     parser.add_argument('--herd', action='store_true', help='also time paired 100-cow trials')
     args = parser.parse_args()
     if not args.jar.is_file():

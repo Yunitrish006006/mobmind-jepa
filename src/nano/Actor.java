@@ -71,9 +71,14 @@ final class Actor {
         entity=e;player=e instanceof ServerPlayer;
         brain=player?null:new Brain((Mob)e,mind);
     }
+    Destination assign(Vec3 point){
+        if(last==null)last=(ServerLevel)entity.level();
+        phase=untilDecision=0;
+        return brain.assign(point);
+    }
     void reset(Nano owner){
         phase=untilDecision=0;
-        if(!player){brain.cancelPlan();brain.stopSteering(owner.terrain);}
+        if(!player){brain.cancelRoute();brain.cancelPlan();brain.stopSteering(owner.terrain);}
     }
     void event(int index){if(phase!=0)action[index]=1;}
     void tick(Nano owner) {
@@ -84,7 +89,12 @@ final class Actor {
             if(last!=null && level!=last && !player)brain.reset();
             owner.scheduler.cancel(ticket);last=level;return;
         }
-        if(!player){brain.restoreHeading();brain.sensePain();brain.skills.targets();}
+        if(!player){
+            brain.restoreHeading();brain.sensePain();brain.skills.targets();
+            // Never label native route movement as a JEPA action. A fresh
+            // emergency also ends a recording window before the next decision.
+            if(brain.checkRoute() || brain.navigating() && brain.urgent())phase=untilDecision=0;
+        }
         if(phase>0 && player) {
             var key=((ServerPlayer)entity).getLastClientInput();
             if(key.forward())action[0]+=.2f;
@@ -105,7 +115,7 @@ final class Actor {
             boolean ready=player?Vision.read(level,entity,next)
                 :Vision.read(level,entity,next,brain.species,brain.sight,rays,record?null:owner.spatial);
             if(!ready){reset(owner);return;}
-            if(record && phase==5 && (player || !brain.skills.active()) && start.distanceToSqr(entity.position())<64) {
+            if(record && phase==5 && (player || !brain.skills.active() && !brain.navigating()) && start.distanceToSqr(entity.position())<64) {
                 if(player) {
                     action[7]=(float)Math.IEEEremainder(entity.getYRot()-yaw,360)/180;
                     action[8]=(entity.getXRot()-pitch)/180;

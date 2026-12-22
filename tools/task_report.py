@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from completion_test import BARRIERS, LIMIT, shortest, summarize
+from completion_test import BARRIERS, LIMIT, MODES, shortest, summarize, verify_intent, verify_interruption
 from survival_trials import DEADLINES, SCENES, score, summary
 
 
@@ -20,10 +20,18 @@ def navigation(lab, modes, report):
     cases = defaultdict(list)
     order = [(scenario, mode) for scenario in BARRIERS for mode in modes+modes[::-1]]
     check([(r['case'], r['mode']) for r in meta['trials']] == order, 'Missing or unordered runs')
+    reference = None
     for seq, row in enumerate(meta['trials']):
         case, mode = order[seq]
         data = json.loads((lab/f'{seq}-{case}-{mode}.json').read_text())
+        check(row['length']==(22 if case=='long' else 14) and row['ticks']==LIMIT, 'Different course')
         route = shortest(case, row['length'])
+        ids = {r['uuid'] for r in data}
+        if reference is None:
+            reference = ids
+        check(ids==reference, 'Mismatched herd')
+        if modes==MODES:
+            verify_intent(data, mode)
         check(len(data) == len({r['uuid'] for r in data}) == 100, 'Expected 100 unique cows')
         check(all(r['ticks'] == LIMIT and r['steps'] == (r['arrival'] or LIMIT)
                   and r['cpu'] > 0 and (not r['arrival'] or r['path']+.0001 >= route)
@@ -71,11 +79,54 @@ def survival(lab, timed, report):
         report['runs'].append(t)
 
 
+def destination(lab, checks, output, timed=None):
+    meta = json.loads((lab/'completion.json').read_text())
+    extra = json.loads((checks/'completion.json').read_text())
+    nav = dict(by_case={}, runs=[], task=meta['task'], isolation=meta['isolation'],
+               cpu='serverAiStep CPU ms through first arrival or timeout, path in horizontal blocks, times in ticks')
+    navigation(lab, MODES, nav)
+    check_hashes(extra, nav)
+    interruption = verify_interruption(json.loads((lab/'interruption.json').read_text()))
+    check(interruption==meta['interruption'], 'Interruptions differ')
+    nav['interruption'] = interruption
+    for key, state in [('budget','ARRIVED'),('sealed','STALLED')]:
+        data=json.loads((checks/(key+'.json')).read_text())
+        verify_intent(data, 'travel')
+        check(len(data)==len({r['uuid'] for r in data})==100 and
+              all(r['state']==state and r['ticks']==300 for r in data), key)
+        stats=extra[key]
+        if key=='sealed':
+            check(stats==dict(count=len(data),max_stopped_tick=max(r['stoppedAt'] for r in data),
+                              max_searches=max(r['attempts'] for r in data),
+                              partial=sum(r['partial'] for r in data)), 'Sealed summary differs')
+        else:
+            check(stats['arrived']==len(data) and stats['max_wait']>0 and stats['recorded']==stats['dropped']==0,
+                  'Missing recording or scheduling verification')
+        nav[key]=stats
+    output.mkdir(parents=True,exist_ok=True)
+    if timed:
+        tasks = dict(runs=[])
+        survival(timed, True, tasks)
+        check_hashes(tasks, nav)
+        (output/'survival.json').write_text(json.dumps(tasks, indent=2)+'\n')
+    (output/'destination.json').write_text(json.dumps(nav, indent=2)+'\n')
+    for case, modes in nav['by_case'].items():
+        print(case, {k:(m['arrived'],m['goals'],m['conflicts']) for k,m in modes.items()})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('navigation', 'exact', 'survival', 'timed', 'output'):
-        parser.add_argument(name, type=Path)
-    args = parser.parse_args()
+    parser.add_argument('paths', nargs='+', type=Path, help='completion lab, checks lab, output directory')
+    parser.add_argument('--survival', type=Path, help='also check and save a separate timed survival lab')
+    options = parser.parse_args()
+    paths = options.paths
+    if len(paths)==3:
+        return destination(*paths, timed=options.survival)
+    if options.survival:
+        parser.error('--survival is for fixed destination reports')
+    if len(paths)!=5:
+        parser.error('Expected three paths, or five paths for archived 0.7.6 reports')
+    args = argparse.Namespace(**dict(zip(('navigation','exact','survival','timed','output'),paths)))
     nav = dict(by_case={}, runs=[], note='CPU in ms; path and closest in horizontal blocks; times in ticks')
     navigation(args.navigation, ('vanilla','off','on'), nav)
     navigation(args.exact, ('exact',), nav)

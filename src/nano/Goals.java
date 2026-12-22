@@ -5,7 +5,7 @@ package nano;
 final class Goals {
     enum Goal { IDLE, FLEE, PURSUE, GROUP, RETURN, EXPLORE, SEARCH, FORAGE, EAT, REST,
         TEMPT, FOLLOW_PARENT, BREED, SIT, FOLLOW_OWNER, BEG, DEFEND, AVOID,
-        COMBAT, SWIM, ROOST, TRADE, VILLAGE, SLEEP, BREAK_DOOR, TRAMPLE_EGG }
+        COMBAT, SWIM, ROOST, TRADE, VILLAGE, SLEEP, BREAK_DOOR, TRAMPLE_EGG, TRAVEL }
     Goal best=Goal.IDLE,runner=Goal.IDLE;
     private Goal previous=Goal.IDLE;
     int score,second;
@@ -23,13 +23,21 @@ final class Goals {
     }
     Goal choose(Needs n,boolean danger,boolean safeToStop,boolean prey,boolean group,
                 double homeDistSq,boolean foodVisible,boolean inReach,float social,float curiosity){
+        return choose(n,danger,safeToStop,prey,group,homeDistSq,foodVisible,inReach,social,curiosity,Goal.IDLE);
+    }
+    Goal choose(Needs n,boolean danger,boolean safeToStop,boolean prey,boolean group,
+                double homeDistSq,boolean foodVisible,boolean inReach,float social,float curiosity,Goal route){
         boolean feed=wantsFood(n);
         previous=best;
         best=runner=Goal.IDLE;
         score=second=0;
         offer(Goal.EXPLORE,12+(int)(8*curiosity));
         if(group)offer(Goal.GROUP,31+(int)(15*social));
-        if(homeDistSq>100)offer(Goal.RETURN,28+(int)Math.min(32,homeDistSq/18));
+        // A dispatched walker is allowed to travel beyond its usual range.
+        // A return journey keeps its destination after entering that range.
+        if(route==Goal.TRAVEL){
+            if(!feed && n.fatigue()<7200)offer(Goal.TRAVEL,68);
+        }else if(route==Goal.RETURN || homeDistSq>100)offer(Goal.RETURN,28+(int)Math.min(32,homeDistSq/18));
         if(prey)offer(Goal.PURSUE,56+n.hunger()/240);
         if(feed){
             if(inReach && safeToStop)offer(Goal.EAT,60+n.hunger()/160);

@@ -18,6 +18,44 @@ final class Brain {
     Mind mind;
     private final PathRetry paths=new PathRetry();
     private LocalSteer steer;
+    private Destination route;
+    private int retryRoute;
+    boolean navigating(){return route!=null && route.active();}
+    Destination assign(Vec3 point){
+        if(!species.mayWalk() || !Double.isFinite(point.lengthSqr()))throw new IllegalArgumentException();
+        cancelRoute();
+        cancelPlan();
+        return route=new Destination(Goal.TRAVEL,point,bot.tickCount);
+    }
+    void cancelRoute(){
+        if(navigating())route.finish(bot,Destination.State.INTERRUPTED);
+    }
+    boolean checkRoute(){
+        if(!navigating() || !route.check(bot))return false;
+        if(route.state==Destination.State.STALLED)retryRoute=bot.tickCount+80;
+        speed=0;
+        return true;
+    }
+    private boolean follow(Nano owner,ServerLevel level){
+        if(!species.mayWalk() || skills.active())return false;
+        Vec3 target;
+        if(goal==Goal.TRAVEL)target=route.point;
+        else if(goal==Goal.RETURN && !(bot instanceof Wolf w && w.isTame()))target=home;
+        else if(goal==Goal.FORAGE && (history==null || !history.hasDanger())){
+            // Stand above solid food, or in the same cell as edible plants.
+            target=Vec3.atBottomCenterOf(level.getBlockState(food).isSolidRender()?food.above():food);
+        }else return false;
+        if(!navigating() || !route.matches(goal,target)){
+            if(bot.tickCount<retryRoute || bot.distanceToSqr(target)<=1)return false;
+            cancelRoute();
+            bot.getNavigation().stop();
+            route=new Destination(goal,target,bot.tickCount);
+        }
+        stopSteering(owner.terrain);
+        speed=species.speed;vertical=0;launch=false;bestRisk=0;
+        motion="navigate";
+        return true;
+    }
     final Species species;
     final Skills skills;
     final Memory memory;
@@ -62,6 +100,7 @@ final class Brain {
         home=bot.position();health=bot.getHealth();
     }
     void reset(){
+        cancelRoute();route=null;retryRoute=0;
         skills.stop();
         paths.reset();
         if(history!=null)history.reset();
@@ -95,6 +134,7 @@ final class Brain {
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
             goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
+            +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
             +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
@@ -154,9 +194,10 @@ final class Brain {
         boolean group=sight.priority==2 && sight.distance>16-7.5*mind.social();
         Goal previous=goal;
         goals.choose(needs,emergency,safe,!tame && prey>=0,group,back.horizontalDistanceSqr(),
-            food!=null,near,mind.social(),mind.curiosity());
+            food!=null,near,mind.social(),mind.curiosity(),navigating()?route.owner:Goal.IDLE);
         skills.compete(goals,level,needs);
         goal=goals.best;
+        if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
         if(history!=null){
@@ -180,7 +221,7 @@ final class Brain {
             case GROUP -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-target.getX(),target.getZ()-bot.getZ()));}
             case RETURN -> {return (float)Math.toDegrees(Math.atan2(-back.x,back.z));}
             case FORAGE -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-food.getX()-.5,food.getZ()+.5-bot.getZ()));}
-            case EAT, REST -> {return bot.getYRot();}
+            case EAT, REST, TRAVEL -> {return bot.getYRot();}
             default -> {}
         }
         if(now>=nextTurn || bot.horizontalCollision){
@@ -191,6 +232,7 @@ final class Brain {
     }
 
     void release(){
+        cancelRoute();
         skills.stop();
         bot.getNavigation().stop();bot.setZza(0);bot.setXxa(0);bot.setJumping(false);
     }
@@ -222,6 +264,10 @@ final class Brain {
     void move(Nano owner,boolean hold) {
         activeTicks++;
         if(skills.active()){stopSteering(owner.terrain);skills.tick();return;}
+        if(navigating()){
+            if(goal==route.owner)route.tick(bot,owner.terrain,species.speed/.16);
+            return;
+        }
         // Avoid following a stale heading indefinitely under a very low budget.
         if(hold){speed=vertical=0;launch=false;}
         double rad=Math.toRadians(bot.getYRot());
@@ -230,7 +276,7 @@ final class Brain {
             var path=bot.getNavigation();
             if(speed==0)path.stop();
             boolean local=owner.terrain.enabled && steer(owner,dx,dz);
-            if(!local && speed>0 && bot.horizontalCollision
+            if(!local && speed>0 && bot.horizontalCollision && path.isDone() && (bot.onGround() || bot.isInWater())
                 && paths.allow(bot.tickCount,bot.blockPosition().asLong(),goal,urgent())){
                 owner.terrain.paths++;
                 if(steer!=null)steer.attemptedPath();
@@ -305,7 +351,7 @@ final class Brain {
     boolean planning(){return pending.pending();}
     void receive(Nano owner,float[] action){
         if(!pending.pending())return;
-        if(urgent() || responsive() || owner.collecting() || bot.horizontalCollision
+        if(navigating() || urgent() || responsive() || owner.collecting() || bot.horizontalCollision
             || bot.onGround()!=grounded || bot.distanceToSqr(requestX,requestY,requestZ)>1
             || Math.abs(wrap(bot.getYRot()-expectedYaw))>5){
             cancelPlan();return;
@@ -328,6 +374,8 @@ final class Brain {
     void decide(Nano owner,ServerLevel level,float[] obs,float[] action,int rays,int depth) {
         decisions++;
         float yaw=bot.getYRot(),desired=goalYaw(level);
+        if(follow(owner,level))return;
+        cancelRoute();
         if(skills.active()){
             speed=vertical=0;launch=false;bestRisk=0;
             motion=goal.name().toLowerCase(Locale.ROOT);

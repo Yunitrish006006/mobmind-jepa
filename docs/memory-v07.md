@@ -146,7 +146,7 @@ python3 tools/scale_compare.py build/v061/benchmark-paired071b.json build/v061/b
 ./test.sh
 JDK_JAVA_OPTIONS=-Djepa.navigation=on python3 -B tools/perception_test.py --spatial on --port 25579
 NANO_LIFE_TEST=1 JDK_JAVA_OPTIONS=-Djepa.navigation=on python3 -B tools/species_test.py
-python3 -B tools/navigation_test.py --herd
+python3 -B tools/navigation_test.py --jar build/v076.jar --herd
 ```
 
 導航測試只監聽 `127.0.0.1:25576`。以 FULL、背景推論 0、地點記憶 OFF、轉生機率 0，讓牛先在遠方生成並記住家，再移到石柱前朝正 Z 返回。每場都以相同 UUID 重建、重設需求。每 10 個實際遊戲刻採樣一次，前後用 `time query gametime` 驗證總計 100 刻。首次通過為取樣時中心 Z 達到 4.5 的第一筆。目標是通過可繞的石柱、減少碰撞尋路呼叫、沒有受傷，長牆的回退次數與關閉時一致。另於第 20 刻封住正在使用的側路，要求下一次採樣時側繞已中止且無穿牆。
@@ -157,7 +157,7 @@ python3 -B tools/navigation_test.py --herd
 
 ### 重現 0/100 的導航診斷
 
-使用 0.7.6 的 JAR，執行 `python3 -B tools/navigation_diagnosis.py`。沿用前述安裝條件和 100 根石柱的場地。腳本在 `build/nav-trace-*/` 配置只監聽 `127.0.0.1:25578` 的測試服，將 `tests/navigation/` 編譯成獨立的 Fabric 測試模組。正式 JAR 不載入這些 mixin。每場的逐牛紀錄留在該目錄，`diagnosis.json` 彙整統計和每組同一隻牛的逐刻樣本。這是行為診斷，探針本身有成本，不比較 MSPT。
+使用 0.7.6 的 JAR，執行 `python3 -B tools/navigation_diagnosis.py --jar build/v076.jar`。沿用前述安裝條件和 100 根石柱的場地。腳本在 `build/nav-trace-*/` 配置只監聽 `127.0.0.1:25578` 的測試服，將 `tests/navigation/` 編譯成獨立的 Fabric 測試模組。正式 JAR 不載入這些 mixin。每場的逐牛紀錄留在該目錄，`diagnosis.json` 彙整統計和每組同一隻牛的逐刻樣本。這是行為診斷，探針本身有成本，不比較 MSPT。
 
 每組以相同 UUID 和位置重建 100 隻牛，量測 80 個遊戲刻，依下列順序跑一次，再反序跑一次。每場檢查起點、遊戲時間、個體刻數、JEPA 接管數和結束時的生命值。每頭牛的起點距石柱近面 1.25 格，原場地的家在起點前方 22 格。後排石柱與其中 80 個家重疊，另測起點前方 14 格、全部落在空地的家。
 
@@ -175,7 +175,9 @@ python3 -B tools/navigation_test.py --herd
 
 座標請求和已建好的路徑都會進入 `moveTo(Path, speed)`。分別記錄地面導航的 `canUpdatePath`、真正呼叫 `PathFinder.findPath` 的次數、回傳路徑節點數、終點、`canReach` 及是否受理。`canReach` 指路徑達到原版容許範圍，實際通行另看越線紀錄。對已完成或不存在的路徑呼叫 `stop` 歸入 `idle_stops`，只有尚有路徑可走時才記作 `active_stops` 並追蹤呼叫來源。測試返家目標發出的請求是 `requests` 的子集，另列於 `home`，可排除同刻啟動的隨機漫遊。`suppressed` 只統計 keep 組攔下的停步次數。額外重送的請求單列於 `landing`，不計入 JEPA 的 `nav_paths`。
 
-### 600 刻抵達與生存任務
+### 600 刻抵達與生存任務（歷史版本）
+
+以下用法和返家實驗只適用於 `ad02865` 的程式與 JAR。目前版本請使用下方的定點測試。
 
 在相同安裝環境執行下列命令。使用 `build/nano.jar`、`build/cp/` 和本機已接受的 EULA。兩個測試服只監聽 `127.0.0.1`，導航使用 25582，生存使用 25581。分開量測以減少干擾。每個命令都會列出自己的隔離目錄。
 
@@ -196,3 +198,21 @@ python3 -B tools/survival_trials.py --cpu
 **生存標準。** 每種任務有五種起點或障礙配置，配對測試導航開、關，第二輪反轉順序。每 5 刻取樣。進食要求 200 刻內牛的進食刻數增加且飢餓低於初始值。逃生要求距狼至少 8 格、比開始時多至少 4 格，連續取樣維持 10 刻，牛在第 200 刻仍存活。追獵要求 300 刻內狼的命中與進食次數增加，配對牛同時失血，另列獵物死亡。生存位移取完整觀測期內相鄰取樣位置的水平距離總和，會低估取樣間折返。
 
 **運算成本。** 額外安裝的測試模組以 `ThreadMXBean` 量測主執行緒每次 `serverAiStep` 呼叫的 CPU 時間，涵蓋目標、推論和導航，不含外層物理移動、世界模擬和背景執行緒。每次成功成本為整組成功與失敗嘗試的主體 CPU 總和除以成功次數，零成功顯示空值。同一頭牛重複參加兩輪，分母計嘗試次數。導航計至首次抵達或逾時，生存只量第二輪，以進食與逃生的牛、追獵的狼為主體，計至成功取樣、死亡或逾時。逃生要確認存活至時限。這是量測條件下的 CPU 成本，包含讀取時鐘的開銷，不能換算成整服 MSPT 或玩家上限。
+
+## v0.7.7 定點導航
+
+在已設定伺服器並接受 EULA 的工作目錄執行。兩個測試各自建立臨時世界，分別只監聽 `127.0.0.1` 的 25582 和 25583。將兩次印出的目錄依序交給彙總工具。
+
+```sh
+export TMPDIR="$PWD/build"
+./build.sh
+python3 -B tools/completion_test.py
+python3 -B tools/completion_test.py --checks
+python3 -B tools/task_report.py "$MAIN_LAB" "$CHECKS_LAB" build/v077-report
+```
+
+每場 100 隻成年牛，固定 UUID、朝向與起點，分隔在石牆跑道。直接在起點生成，終點設在前方 14 格，遠柱為 22 格。無玩家、自然生成、草、記憶召回與轉生。JEPA 使用 FULL、同步、局部側繞關，從飢餓與疲勞皆零開始，自然累積。每刻檢查需求、健康、威脅、技能與任務。飢餓達 45%、疲勞達 60%、發生目標切換或控制失效都會讓整場驗證失敗。原始報表中兩個需求刻度各為 0 到 12,000。
+
+測試模組只指派一次 `TRAVEL`，保留正常評分和安全中斷。原版對照使用專屬移動目標，兩邊都用相同速度和原版尋路精度 0。各暖機 150 刻後，七種地形依原版、新版、新版、原版各跑 600 刻。首次在正確任務下進入終點三維 1 格內才算成功，另查核任務完成狀態。逾時和停滯列入分母。近端 10 格只是路程標記。路程和 CPU 計算沿用上述方法，時鐘範圍只含主執行緒的 `serverAiStep`。原始逐牛紀錄留在各場目錄，彙總工具重新計算並核對兩批 JAR 和模型雜湊。
+
+另場在第 20 刻後讓 10 隻牛受傷，90 隻牛飢餓升到 100%，核對逃跑與搜尋的接管延遲。`--checks` 先封死跑道測試停滯和重試上限，再以開放跑道測試首 20 刻錄製不產生錯誤樣本，接著切回每刻一個一般決策的配額。這些資料單獨報告。自然進食、逃生和追獵可另跑 `python3 -B tools/survival_trials.py --cpu`，彙總時加上 `--survival "$SURVIVAL_LAB"` 即可核對並另存 `survival.json`。結果不併入定點導航。

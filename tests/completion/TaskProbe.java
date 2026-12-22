@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.ai.goal.Goal;
 import static net.minecraft.commands.Commands.literal;
 
@@ -23,7 +24,7 @@ import static net.minecraft.commands.Commands.literal;
 public final class TaskProbe implements DedicatedServerModInitializer {
     private static final Map<Object,Trial> herd=new IdentityHashMap<>();
     private static final ThreadMXBean clock=ManagementFactory.getThreadMXBean();
-    private static final VarHandle instance,actors,home,goal;
+    private static final VarHandle instance,actors,home,goal,needs;
     static {
         try{
             var lookup=MethodHandles.privateLookupIn(Nano.class,MethodHandles.lookup());
@@ -31,6 +32,7 @@ public final class TaskProbe implements DedicatedServerModInitializer {
             actors=lookup.findVarHandle(Nano.class,"actors",Map.class);
             lookup=MethodHandles.privateLookupIn(Brain.class,MethodHandles.lookup());
             home=lookup.findVarHandle(Brain.class,"home",net.minecraft.world.phys.Vec3.class);
+            needs=lookup.findVarHandle(Brain.class,"needs",Needs.class);
             goal=lookup.findVarHandle(Brain.class,"goal",Goals.Goal.class);
         }catch(ReflectiveOperationException e){throw new ExceptionInInitializerError(e);}
     }
@@ -49,12 +51,16 @@ public final class TaskProbe implements DedicatedServerModInitializer {
     private static final class Trial {
         final transient Mob cow;
         final transient Brain brain;
+        transient Destination task;
+        transient RouteGoal control;
         final transient double x,z;
         final transient int start;
         transient double lastX,lastZ;
         transient long begin;
         final String uuid;
-        int ticks,steps,near,arrival,returnTicks,firstReturn,firstExit;
+        int ticks,steps,near,arrival,firstConflict,waterTicks,attempts,rejected,partial;
+        int maxHunger,maxFatigue,stoppedAt;
+        String state,conflict,afterInterrupt;
         long cpu;
         // Survival scenes compute success from paired actors after the run.
         // Keep cumulative costs to truncate them at the same sampled tick.
@@ -73,8 +79,26 @@ public final class TaskProbe implements DedicatedServerModInitializer {
             closest=length;
             start=cow.tickCount;
             if(length==0)cumulative=new long[301];
-            else if(brain!=null && ((net.minecraft.world.phys.Vec3)home.get(brain)).distanceToSqr(x,190,z)>.000001)
-                throw new IllegalStateException("Home changed");
+            else if(brain!=null){
+                if(!((Vec3)home.get(brain)).equals(cow.position()) || !Needs.FRESH.equals(needs.get(brain)))
+                    throw new IllegalStateException("Expected rested, fed cow at original spawn");
+                task=actor.assign(new Vec3(x,190,z));
+            }else{
+                control=new RouteGoal(this);
+                ((Managed)cow).jepaActions().addGoal(0,control);
+            }
+        }
+        void conflict(String reason){
+            if(conflict==null){firstConflict=ticks;conflict=reason;}
+        }
+        void snapshot(){
+            if(task==null)return;
+            state=task.state.name();
+            attempts=task.attempts;rejected=task.rejected;partial=task.partial;
+            if(!task.active() && stoppedAt==0){
+                stoppedAt=ticks;
+                afterInterrupt=goal.get(brain).toString();
+            }
         }
         void sample(){
             int age=cow.tickCount-start;
@@ -86,7 +110,19 @@ public final class TaskProbe implements DedicatedServerModInitializer {
             }
             if(age!=ticks+1)throw new IllegalStateException("Nonconsecutive ticks");
             ticks=age;
-            if(arrival>0)return;
+            snapshot();
+            if(arrival>0 || stoppedAt>0)return;
+            if(cow.isInWater())waterTicks++;
+            if(cow.getHealth()!=cow.getMaxHealth() || cow.isOnFire() || cow.isInLava() ||
+                cow.getTarget()!=null || cow.getAirSupply()<0)conflict("health or danger");
+            if(brain!=null){
+                Needs body=(Needs)needs.get(brain);
+                maxHunger=Math.max(maxHunger,body.hunger());
+                maxFatigue=Math.max(maxFatigue,body.fatigue());
+                if(maxHunger>=5400 || maxFatigue>=7200 || brain.urgent() || brain.skills.active()
+                    || brain.memory.recent(Memory.DANGER,cow.tickCount)>=0)conflict("competing need");
+                if(goal.get(brain)!=Goals.Goal.TRAVEL)conflict(goal.get(brain).toString());
+            }else if(!control.running)conflict("control inactive");
             health=cow.getHealth();
             path+=Math.hypot(cow.getX()-lastX,cow.getZ()-lastZ);
             lastX=cow.getX();lastZ=cow.getZ();
@@ -94,29 +130,28 @@ public final class TaskProbe implements DedicatedServerModInitializer {
             closest=Math.min(closest,d);
             if(near==0 && d<=10)near=ticks;
             var current=brain==null?null:(Goals.Goal)goal.get(brain);
-            if(current==Goals.Goal.RETURN){
-                if(firstReturn==0)firstReturn=ticks;
-                returnTicks++;
-            }else if(firstReturn>0 && firstExit==0)firstExit=ticks;
             if(cow.distanceToSqr(x,190,z)<=1){
                 arrival=ticks;
                 arrivalGoal=current==null?"VANILLA":current.name();
             }
         }
     }
-    private static final class HomeGoal extends Goal {
+    private static final class RouteGoal extends Goal {
         private final Trial t;
         private int next;
-        private final boolean exact;
-        HomeGoal(Trial t){this.t=t;exact=t.cow.entityTags().contains("exact_home");setFlags(EnumSet.of(Flag.MOVE));}
+        private boolean running;
+        RouteGoal(Trial t){this.t=t;setFlags(EnumSet.of(Flag.MOVE));}
+        public void start(){running=true;}
+        public void stop(){running=false;t.cow.getNavigation().stop();}
         public boolean canUse(){return t.arrival==0;}
         public boolean requiresUpdateEveryTick(){return true;}
         public void tick(){
             var nav=t.cow.getNavigation();
             if(nav.isDone() && t.cow.tickCount>=next){
                 next=t.cow.tickCount+20;
-                if(exact)nav.moveTo(t.x,190,t.z,0,Species.COW.speed/.16);
-                else nav.moveTo(t.x,190,t.z,Species.COW.speed/.16);
+                t.attempts++;
+                if(!nav.moveTo(t.x,190,t.z,0,Species.COW.speed/.16))t.rejected++;
+                else if(nav.getPath()!=null && !nav.getPath().canReach())t.partial++;
             }
         }
     }
@@ -126,7 +161,6 @@ public final class TaskProbe implements DedicatedServerModInitializer {
         for(var e:server.overworld().getAllEntities()){
             if(!(e instanceof Mob cow) || !cow.entityTags().contains(length==0?"survival_trial":"herd"))continue;
             Trial t=new Trial(cow,length);
-            if(length>0 && t.brain==null)((Managed)cow).jepaActions().addGoal(1,new HomeGoal(t));
             herd.put(cow,t);
         }
         System.out.println("Completion started "+herd.size());

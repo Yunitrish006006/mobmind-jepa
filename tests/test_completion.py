@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from completion_test import shortest, summarize
+from completion_test import shortest, summarize, verify_intent
 
 
 class CompletionTest(unittest.TestCase):
@@ -15,6 +15,16 @@ class CompletionTest(unittest.TestCase):
             math.hypot(.8, .95) + 1.9 + math.hypot(11.30, .95) - 1)
         self.assertAlmostEqual(shortest('maze', 14),
             math.hypot(1.8, 1.95) + 3*1.9 + 2*math.hypot(2.1, 3.9) + math.hypot(2.3, 1.95) - 1)
+
+    def test_isolated_motive(self):
+        r = dict(firstConflict=0, maxHunger=150, maxFatigue=100, health=10, arrival=55,
+                 arrivalGoal='TRAVEL', state='ARRIVED', ticks=600, stoppedAt=56)
+        verify_intent([r], 'travel')
+        for bad in (dict(firstConflict=3),dict(maxHunger=5400),dict(maxFatigue=7200),
+                    dict(health=9),dict(stoppedAt=110),dict(arrivalGoal='EXPLORE'),dict(state='INTERRUPTED')):
+            with self.assertRaises(RuntimeError):
+                verify_intent([dict(r, **bad)], 'travel')
+        verify_intent([dict(r, arrival=0, state='STALLED')], 'travel')
 
     def test_failures_count_toward_cost(self):
         miss = dict(cpu=2_000_000, arrival=0, near=50, firstReturn=2, closest=4, health=10)

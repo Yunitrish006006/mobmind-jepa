@@ -1,0 +1,1323 @@
+{
+  "by_case": {
+    "flat": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 62.0,
+        "arrival_tick": 195.0,
+        "path": 13.0293,
+        "efficiency": 0.9978,
+        "closest": 0.9707,
+        "cpu_ms": 690.9625,
+        "cpu_ms_per_attempt": 3.4548,
+        "cpu_ms_per_success": 3.4548,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 62.0,
+        "arrival_tick": 195.0,
+        "path": 13.0293,
+        "efficiency": 0.9978,
+        "closest": 0.9707,
+        "cpu_ms": 1134.9934,
+        "cpu_ms_per_attempt": 5.675,
+        "cpu_ms_per_success": 5.675,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 570,
+        "max_fatigue": 380,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      }
+    },
+    "pillar": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 94.0,
+        "arrival_tick": 230.0,
+        "path": 13.7832,
+        "efficiency": 0.9781,
+        "closest": 0.9957,
+        "cpu_ms": 350.7971,
+        "cpu_ms_per_attempt": 1.754,
+        "cpu_ms_per_success": 1.754,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 94.0,
+        "arrival_tick": 230.0,
+        "path": 13.7832,
+        "efficiency": 0.9781,
+        "closest": 0.9957,
+        "cpu_ms": 478.5647,
+        "cpu_ms_per_attempt": 2.3928,
+        "cpu_ms_per_success": 2.3928,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 660,
+        "max_fatigue": 440,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      }
+    },
+    "long": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 213.0,
+        "arrival_tick": 350.0,
+        "path": 21.8091,
+        "efficiency": 0.9842,
+        "closest": 0.971,
+        "cpu_ms": 824.9545,
+        "cpu_ms_per_attempt": 4.1248,
+        "cpu_ms_per_success": 4.1248,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 400,
+        "rejected": 0,
+        "partial": 200
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 213.0,
+        "arrival_tick": 350.0,
+        "path": 21.8091,
+        "efficiency": 0.9842,
+        "closest": 0.971,
+        "cpu_ms": 1036.2092,
+        "cpu_ms_per_attempt": 5.181,
+        "cpu_ms_per_success": 5.181,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 1020,
+        "max_fatigue": 680,
+        "entered_water": 0,
+        "searches": 400,
+        "rejected": 0,
+        "partial": 200
+      }
+    },
+    "multiple": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 94.0,
+        "arrival_tick": 230.0,
+        "path": 13.7832,
+        "efficiency": 0.985,
+        "closest": 0.9957,
+        "cpu_ms": 578.5857,
+        "cpu_ms_per_attempt": 2.8929,
+        "cpu_ms_per_success": 2.8929,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 94.0,
+        "arrival_tick": 230.0,
+        "path": 13.7832,
+        "efficiency": 0.985,
+        "closest": 0.9957,
+        "cpu_ms": 691.7701,
+        "cpu_ms_per_attempt": 3.4589,
+        "cpu_ms_per_success": 3.4589,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 660,
+        "max_fatigue": 440,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      }
+    },
+    "maze": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 105.0,
+        "arrival_tick": 374.0,
+        "path": 19.905,
+        "efficiency": 0.966,
+        "closest": 0.9854,
+        "cpu_ms": 899.6321,
+        "cpu_ms_per_attempt": 4.4982,
+        "cpu_ms_per_success": 4.4982,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 600,
+        "rejected": 0,
+        "partial": 400
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 105.0,
+        "arrival_tick": 374.0,
+        "path": 19.905,
+        "efficiency": 0.966,
+        "closest": 0.9854,
+        "cpu_ms": 995.1248,
+        "cpu_ms_per_attempt": 4.9756,
+        "cpu_ms_per_success": 4.9756,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 1110,
+        "max_fatigue": 740,
+        "entered_water": 0,
+        "searches": 600,
+        "rejected": 0,
+        "partial": 400
+      }
+    },
+    "slope": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 70.0,
+        "arrival_tick": 219.0,
+        "path": 13.1106,
+        "efficiency": 0.9916,
+        "closest": 0.9698,
+        "cpu_ms": 434.9626,
+        "cpu_ms_per_attempt": 2.1748,
+        "cpu_ms_per_success": 2.1748,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 70.0,
+        "arrival_tick": 219.0,
+        "path": 13.1106,
+        "efficiency": 0.9916,
+        "closest": 0.9698,
+        "cpu_ms": 443.53,
+        "cpu_ms_per_attempt": 2.2177,
+        "cpu_ms_per_success": 2.2177,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 630,
+        "max_fatigue": 420,
+        "entered_water": 0,
+        "searches": 200,
+        "rejected": 0,
+        "partial": 0
+      }
+    },
+    "water": {
+      "exact": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "VANILLA": 200
+        },
+        "near_tick": 65.0,
+        "arrival_tick": 374.0,
+        "path": 13.0606,
+        "efficiency": 0.9954,
+        "closest": 0.9394,
+        "cpu_ms": 1735.7494,
+        "cpu_ms_per_attempt": 8.6787,
+        "cpu_ms_per_success": 8.6787,
+        "damaged": 0,
+        "states": {
+          "VANILLA": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 0,
+        "max_fatigue": 0,
+        "entered_water": 200,
+        "searches": 400,
+        "rejected": 0,
+        "partial": 200
+      },
+      "travel": {
+        "count": 200,
+        "near": 200,
+        "arrived": 200,
+        "goals": {
+          "TRAVEL": 200
+        },
+        "near_tick": 65.0,
+        "arrival_tick": 333.0,
+        "path": 13.0606,
+        "efficiency": 0.9954,
+        "closest": 0.9394,
+        "cpu_ms": 1742.5724,
+        "cpu_ms_per_attempt": 8.7129,
+        "cpu_ms_per_success": 8.7129,
+        "damaged": 0,
+        "states": {
+          "ARRIVED": 200
+        },
+        "conflicts": 0,
+        "max_hunger": 990,
+        "max_fatigue": 660,
+        "entered_water": 200,
+        "searches": 400,
+        "rejected": 0,
+        "partial": 200
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "flat",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 62.0,
+      "arrival_tick": 195.0,
+      "path": 13.0293,
+      "efficiency": 0.9978,
+      "closest": 0.9707,
+      "cpu_ms": 392.7063,
+      "cpu_ms_per_attempt": 3.9271,
+      "cpu_ms_per_success": 3.9271,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "flat",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 62.0,
+      "arrival_tick": 195.0,
+      "path": 13.0293,
+      "efficiency": 0.9978,
+      "closest": 0.9707,
+      "cpu_ms": 736.453,
+      "cpu_ms_per_attempt": 7.3645,
+      "cpu_ms_per_success": 7.3645,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 570,
+      "max_fatigue": 380,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "flat",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 62.0,
+      "arrival_tick": 195.0,
+      "path": 13.0293,
+      "efficiency": 0.9978,
+      "closest": 0.9707,
+      "cpu_ms": 398.5404,
+      "cpu_ms_per_attempt": 3.9854,
+      "cpu_ms_per_success": 3.9854,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 570,
+      "max_fatigue": 380,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "flat",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 62.0,
+      "arrival_tick": 195.0,
+      "path": 13.0293,
+      "efficiency": 0.9978,
+      "closest": 0.9707,
+      "cpu_ms": 298.2562,
+      "cpu_ms_per_attempt": 2.9826,
+      "cpu_ms_per_success": 2.9826,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "pillar",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.48184,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.9781,
+      "closest": 0.9957,
+      "cpu_ms": 173.1098,
+      "cpu_ms_per_attempt": 1.7311,
+      "cpu_ms_per_success": 1.7311,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "pillar",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.48184,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.9781,
+      "closest": 0.9957,
+      "cpu_ms": 276.791,
+      "cpu_ms_per_attempt": 2.7679,
+      "cpu_ms_per_success": 2.7679,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 660,
+      "max_fatigue": 440,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "pillar",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.48184,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.9781,
+      "closest": 0.9957,
+      "cpu_ms": 201.7737,
+      "cpu_ms_per_attempt": 2.0177,
+      "cpu_ms_per_success": 2.0177,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 660,
+      "max_fatigue": 440,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "pillar",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.48184,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.9781,
+      "closest": 0.9957,
+      "cpu_ms": 177.6873,
+      "cpu_ms_per_attempt": 1.7769,
+      "cpu_ms_per_success": 1.7769,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "long",
+      "mode": "exact",
+      "length": 22,
+      "ticks": 600,
+      "shortest": 21.46534,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 213.0,
+      "arrival_tick": 350.0,
+      "path": 21.8091,
+      "efficiency": 0.9842,
+      "closest": 0.971,
+      "cpu_ms": 367.5314,
+      "cpu_ms_per_attempt": 3.6753,
+      "cpu_ms_per_success": 3.6753,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "long",
+      "mode": "travel",
+      "length": 22,
+      "ticks": 600,
+      "shortest": 21.46534,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 213.0,
+      "arrival_tick": 350.0,
+      "path": 21.8091,
+      "efficiency": 0.9842,
+      "closest": 0.971,
+      "cpu_ms": 547.4616,
+      "cpu_ms_per_attempt": 5.4746,
+      "cpu_ms_per_success": 5.4746,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 1020,
+      "max_fatigue": 680,
+      "entered_water": 0,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "long",
+      "mode": "travel",
+      "length": 22,
+      "ticks": 600,
+      "shortest": 21.46534,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 213.0,
+      "arrival_tick": 350.0,
+      "path": 21.8091,
+      "efficiency": 0.9842,
+      "closest": 0.971,
+      "cpu_ms": 488.7476,
+      "cpu_ms_per_attempt": 4.8875,
+      "cpu_ms_per_success": 4.8875,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 1020,
+      "max_fatigue": 680,
+      "entered_water": 0,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "long",
+      "mode": "exact",
+      "length": 22,
+      "ticks": 600,
+      "shortest": 21.46534,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 213.0,
+      "arrival_tick": 350.0,
+      "path": 21.8091,
+      "efficiency": 0.9842,
+      "closest": 0.971,
+      "cpu_ms": 457.423,
+      "cpu_ms_per_attempt": 4.5742,
+      "cpu_ms_per_success": 4.5742,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "multiple",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.576,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.985,
+      "closest": 0.9957,
+      "cpu_ms": 233.1355,
+      "cpu_ms_per_attempt": 2.3314,
+      "cpu_ms_per_success": 2.3314,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "multiple",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.576,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.985,
+      "closest": 0.9957,
+      "cpu_ms": 355.9344,
+      "cpu_ms_per_attempt": 3.5593,
+      "cpu_ms_per_success": 3.5593,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 660,
+      "max_fatigue": 440,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "multiple",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.576,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.985,
+      "closest": 0.9957,
+      "cpu_ms": 335.8357,
+      "cpu_ms_per_attempt": 3.3584,
+      "cpu_ms_per_success": 3.3584,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 660,
+      "max_fatigue": 440,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "multiple",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.576,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 94.0,
+      "arrival_tick": 230.0,
+      "path": 13.7832,
+      "efficiency": 0.985,
+      "closest": 0.9957,
+      "cpu_ms": 345.4502,
+      "cpu_ms_per_attempt": 3.4545,
+      "cpu_ms_per_success": 3.4545,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "maze",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 19.22804,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 105.0,
+      "arrival_tick": 374.0,
+      "path": 19.905,
+      "efficiency": 0.966,
+      "closest": 0.9854,
+      "cpu_ms": 508.3737,
+      "cpu_ms_per_attempt": 5.0837,
+      "cpu_ms_per_success": 5.0837,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 300,
+      "rejected": 0,
+      "partial": 200
+    },
+    {
+      "case": "maze",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 19.22804,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 105.0,
+      "arrival_tick": 374.0,
+      "path": 19.905,
+      "efficiency": 0.966,
+      "closest": 0.9854,
+      "cpu_ms": 506.1412,
+      "cpu_ms_per_attempt": 5.0614,
+      "cpu_ms_per_success": 5.0614,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 1110,
+      "max_fatigue": 740,
+      "entered_water": 0,
+      "searches": 300,
+      "rejected": 0,
+      "partial": 200
+    },
+    {
+      "case": "maze",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 19.22804,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 105.0,
+      "arrival_tick": 374.0,
+      "path": 19.905,
+      "efficiency": 0.966,
+      "closest": 0.9854,
+      "cpu_ms": 488.9835,
+      "cpu_ms_per_attempt": 4.8898,
+      "cpu_ms_per_success": 4.8898,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 1110,
+      "max_fatigue": 740,
+      "entered_water": 0,
+      "searches": 300,
+      "rejected": 0,
+      "partial": 200
+    },
+    {
+      "case": "maze",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 19.22804,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 105.0,
+      "arrival_tick": 374.0,
+      "path": 19.905,
+      "efficiency": 0.966,
+      "closest": 0.9854,
+      "cpu_ms": 391.2585,
+      "cpu_ms_per_attempt": 3.9126,
+      "cpu_ms_per_success": 3.9126,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 300,
+      "rejected": 0,
+      "partial": 200
+    },
+    {
+      "case": "slope",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 70.0,
+      "arrival_tick": 219.0,
+      "path": 13.1106,
+      "efficiency": 0.9916,
+      "closest": 0.9698,
+      "cpu_ms": 184.7631,
+      "cpu_ms_per_attempt": 1.8476,
+      "cpu_ms_per_success": 1.8476,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "slope",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 70.0,
+      "arrival_tick": 219.0,
+      "path": 13.1106,
+      "efficiency": 0.9916,
+      "closest": 0.9698,
+      "cpu_ms": 216.8548,
+      "cpu_ms_per_attempt": 2.1685,
+      "cpu_ms_per_success": 2.1685,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 630,
+      "max_fatigue": 420,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "slope",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 70.0,
+      "arrival_tick": 219.0,
+      "path": 13.1106,
+      "efficiency": 0.9916,
+      "closest": 0.9698,
+      "cpu_ms": 226.6752,
+      "cpu_ms_per_attempt": 2.2668,
+      "cpu_ms_per_success": 2.2668,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 630,
+      "max_fatigue": 420,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "slope",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 70.0,
+      "arrival_tick": 219.0,
+      "path": 13.1106,
+      "efficiency": 0.9916,
+      "closest": 0.9698,
+      "cpu_ms": 250.1994,
+      "cpu_ms_per_attempt": 2.502,
+      "cpu_ms_per_success": 2.502,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 0,
+      "searches": 100,
+      "rejected": 0,
+      "partial": 0
+    },
+    {
+      "case": "water",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 65.0,
+      "arrival_tick": 373.5,
+      "path": 13.0606,
+      "efficiency": 0.9954,
+      "closest": 0.9394,
+      "cpu_ms": 1236.585,
+      "cpu_ms_per_attempt": 12.3659,
+      "cpu_ms_per_success": 12.3659,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 100,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "water",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 65.0,
+      "arrival_tick": 333.0,
+      "path": 13.0606,
+      "efficiency": 0.9954,
+      "closest": 0.9394,
+      "cpu_ms": 1092.2982,
+      "cpu_ms_per_attempt": 10.923,
+      "cpu_ms_per_success": 10.923,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 990,
+      "max_fatigue": 660,
+      "entered_water": 100,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "water",
+      "mode": "travel",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "TRAVEL": 100
+      },
+      "near_tick": 65.0,
+      "arrival_tick": 333.0,
+      "path": 13.0606,
+      "efficiency": 0.9954,
+      "closest": 0.9394,
+      "cpu_ms": 650.2742,
+      "cpu_ms_per_attempt": 6.5027,
+      "cpu_ms_per_success": 6.5027,
+      "damaged": 0,
+      "states": {
+        "ARRIVED": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 990,
+      "max_fatigue": 660,
+      "entered_water": 100,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    },
+    {
+      "case": "water",
+      "mode": "exact",
+      "length": 14,
+      "ticks": 600,
+      "shortest": 13.0,
+      "count": 100,
+      "near": 100,
+      "arrived": 100,
+      "goals": {
+        "VANILLA": 100
+      },
+      "near_tick": 65.0,
+      "arrival_tick": 374.0,
+      "path": 13.0606,
+      "efficiency": 0.9954,
+      "closest": 0.9394,
+      "cpu_ms": 499.1644,
+      "cpu_ms_per_attempt": 4.9916,
+      "cpu_ms_per_success": 4.9916,
+      "damaged": 0,
+      "states": {
+        "VANILLA": 100
+      },
+      "conflicts": 0,
+      "max_hunger": 0,
+      "max_fatigue": 0,
+      "entered_water": 100,
+      "searches": 200,
+      "rejected": 0,
+      "partial": 100
+    }
+  ],
+  "task": "single fixed destination from spawn, 3D radius 1, no home teleport",
+  "isolation": "stone lanes, no spawns, no players, no recall, fresh needs, check each active tick",
+  "cpu": "serverAiStep CPU ms through first arrival or timeout, path in horizontal blocks, times in ticks",
+  "jar_sha256": "59701a6672cee5770eeaeb0770af0c6fc22572dbc32f7ad0434cb52321c14433",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "interruption": {
+    "SEARCH": {
+      "count": 90,
+      "max_delay": 1
+    },
+    "FLEE": {
+      "count": 10,
+      "max_delay": 1
+    }
+  },
+  "budget": {
+    "arrived": 100,
+    "max_wait": 99,
+    "decisions_per_tick": 1,
+    "recording_ticks": 20,
+    "recorded": 0,
+    "dropped": 0
+  },
+  "sealed": {
+    "count": 100,
+    "max_stopped_tick": 216,
+    "max_searches": 10,
+    "partial": 200
+  }
+}
