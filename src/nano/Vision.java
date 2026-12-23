@@ -28,10 +28,15 @@ final class Vision {
         int priority,focusRays,groundRays,pruned;
         double distance,foodDistance;
         BlockPos food,followFood;
-        boolean seekFood,focused;
+        boolean seekFood,preferNearFood,followPlant,focused;
         Places.Site checkSite,emptySite;
         int sweepPitch;
         void clear(){emptySite=null;focused=false;target=null;food=null;priority=focusRays=groundRays=pruned=0;distance=foodDistance=Double.POSITIVE_INFINITY;}
+        // Grazing reach is measured from the feet to the block center. Two
+        // rays hitting different points on a flat surface may have equal length.
+        double foodScore(Vec3 feet,BlockPos pos,double rayDistance){
+            return preferNearFood?Vec3.atCenterOf(pos).distanceToSqr(feet):rayDistance;
+        }
         void see(Species self, LivingEntity e,double d) {
             int p=self.fears(e.getType()) && !(e instanceof Wolf wolf && wolf.isTame())?4:self.hunts(e.getType())?3:self.follows(e.getType())?2:1;
             if(p>priority || (p==priority && d<distance)){target=e;priority=p;distance=d;}
@@ -159,6 +164,11 @@ final class Vision {
         if(forward<=0 || 4*forward*forward<horizontal)return false;
         return Math.abs(Math.toDegrees(Math.atan2(-dy,Math.sqrt(horizontal)))-pitch)<=30;
     }
+    // A single downward glance at a previously seen surface as it passes
+    // below the normal rays. Keep the same yaw limits and occlusion checks.
+    static boolean grazingView(Vec3 eye,Vec3 top,float yaw,float pitch){
+        return top.y<eye.y && inView(eye,top,yaw,pitch+30,9);
+    }
     private static void focusWolf(ServerLevel level,LivingEntity actor,Vec3 eye,float yaw,float pitch,
                                   List<Entity> near,byte[] visibility,Sight sight,Bounds bounds){
         Wolf wolf=null;
@@ -218,7 +228,7 @@ final class Vision {
         if(sight.followFood!=null){
             if(Species.COW.food(state)){
                 sight.food=pos;
-                sight.foodDistance=eye.distanceToSqr(hit.getLocation());
+                sight.foodDistance=sight.foodScore(actor.position(),pos,eye.distanceToSqr(hit.getLocation()));
             }
         }else if(!Species.COW.food(state))sight.emptySite=sight.checkSite;
     }
@@ -234,7 +244,7 @@ final class Vision {
             if(hit.getType()!=HitResult.Type.BLOCK)continue;
             var state=level.getBlockState(hit.getBlockPos());
             if(!state.getFluidState().isEmpty() || !Species.COW.food(state))continue;
-            double d=eye.distanceToSqr(hit.getLocation());
+            double d=sight.foodScore(actor.position(),hit.getBlockPos(),eye.distanceToSqr(hit.getLocation()));
             if(d>=sight.foodDistance || occluded(eye,hit.getLocation(),null,near,visibility,bounds))continue;
             sight.food=hit.getBlockPos();
             sight.foodDistance=d;
@@ -282,9 +292,12 @@ final class Vision {
         if(focus && sight.seekFood && (sight.followFood!=null || sight.checkSite!=null)){
             var site=sight.checkSite;
             boolean following=sight.followFood!=null;
-            Vec3 top=following?Vec3.atCenterOf(sight.followFood).add(0,.499,0)
+            // A short plant's outline ends below the block's top face.
+            // Choose the aim point using only the previous observation.
+            Vec3 top=following?Vec3.atCenterOf(sight.followFood).add(0,sight.followPlant?0:.499,0)
                 :new Vec3(site.x()+.5,site.y()+.999,site.z()+.5);
-            if(inView(eye,top,yaw,pitch,following?144:16)){
+            if(inView(eye,top,yaw,pitch,following?144:16)
+                || following && sight.preferNearFood && grazingView(eye,top,yaw,pitch)){
                 patch=top;
                 bounds.extend(top);
             }
@@ -346,8 +359,11 @@ final class Vision {
                 else if(b instanceof DoorBlock || b instanceof LeverBlock || b instanceof ButtonBlock
                     || b instanceof ChestBlock || b instanceof CraftingTableBlock || b instanceof TrapDoorBlock)kind=2;
                 else kind=1;
-                if(sight!=null && sight.seekFood && kind==1 && d<sight.foodDistance && self.food(s)){
-                    sight.food=pos;sight.foodDistance=d;
+                if(sight!=null && sight.seekFood && kind==1 && self.food(s)){
+                    double score=sight.foodScore(actor.position(),pos,d);
+                    if(score<sight.foodDistance){
+                        sight.food=pos;sight.foodDistance=score;
+                    }
                 }
             }
             if(sight!=null && visible!=null)sight.see(self,visible,d);
@@ -356,7 +372,9 @@ final class Vision {
         }
         if(sight!=null && scan!=null)sight.pruned=scan.pruned;
         if(focus && sight.priority<4)focusWolf(level,actor,eye,yaw,pitch,near,visibility,sight,bounds);
-        if(patch!=null && sight.food==null && sight.priority<4)
+        if(patch!=null && sight.priority<4 && (sight.food==null
+            || sight.preferNearFood && sight.followFood!=null && !sight.followFood.equals(sight.food)
+                && Vec3.atCenterOf(sight.followFood).distanceToSqr(actor.position())<=sight.foodDistance))
             checkPatch(level,actor,eye,patch,near,visibility,sight,bounds);
         if(ground!=null && sight.food==null && sight.priority<4)
             sweepGround(level,actor,eye,ground,near,visibility,sight,bounds);

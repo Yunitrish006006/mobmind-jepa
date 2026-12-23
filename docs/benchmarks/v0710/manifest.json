@@ -1,0 +1,1107 @@
+{
+  "reserved": 27104,
+  "minimum": 5,
+  "splits": {
+    "train": {
+      "plan": {
+        "version": 1,
+        "split": "train",
+        "seed": 27101,
+        "actors": {
+          "villager": {
+            "source": 0,
+            "uuid": "4a455032-0000-4000-8000-000010000000",
+            "center": [
+              -16,
+              -9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              -11.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "cow": {
+            "source": 2,
+            "uuid": "4a455032-0000-4000-8002-000010000002",
+            "center": [
+              0,
+              -9
+            ],
+            "pose": [
+              0.5,
+              190,
+              -11.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "wolf": {
+            "source": 3,
+            "uuid": "4a455032-0000-4000-8003-000010000003",
+            "center": [
+              16,
+              -9
+            ],
+            "pose": [
+              16.5,
+              190,
+              -11.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "zombie": {
+            "source": 4,
+            "uuid": "4a455032-0000-4000-8004-000010000004",
+            "center": [
+              -16,
+              9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              6.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "slime": {
+            "source": 5,
+            "uuid": "4a455032-0000-4000-8005-000010000005",
+            "center": [
+              0,
+              9
+            ],
+            "pose": [
+              0.5,
+              190,
+              6.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "bat": {
+            "source": 6,
+            "uuid": "4a455032-0000-4000-8006-000010000006",
+            "center": [
+              16,
+              9
+            ],
+            "pose": [
+              16.5,
+              192,
+              6.5,
+              -20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          }
+        },
+        "settings": {
+          "mode": "TEST",
+          "species": [],
+          "chance": 0,
+          "workers": 0
+        },
+        "ticks": 240,
+        "obstacle_offset": -1,
+        "scenes": [
+          "flat-control",
+          "flat-damage",
+          "obstacles-control",
+          "obstacles-damage"
+        ],
+        "damage": {
+          "type": "minecraft:generic",
+          "amount": 0.1,
+          "ticks": [
+            30,
+            60,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        }
+      },
+      "port": 25581,
+      "model": "1797769274401/planner",
+      "rows": 1115,
+      "dropped": 0,
+      "players": 0,
+      "totals": {
+        "villager": {
+          "rows": 175,
+          "damage_events": 14,
+          "no_damage": 161,
+          "motion_rows": 103
+        },
+        "cow": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 178
+        },
+        "wolf": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 109
+        },
+        "zombie": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 172
+        },
+        "slime": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 44
+        },
+        "bat": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 183
+        }
+      },
+      "sessions": [
+        {
+          "seed": 27101,
+          "rows": 277,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 42,
+              "damage_events": 0,
+              "no_damage": 42,
+              "motion_rows": 41
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 44
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            }
+          },
+          "scene": "flat-control",
+          "sha256": "a3015dc88b77149e92b29c0e7bd579b0bc8ec7404ad540364df4c3da229a868f"
+        },
+        {
+          "seed": 27101,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 9
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 44
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 10
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 41
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 46
+            }
+          },
+          "scene": "flat-damage",
+          "sha256": "1b382fbb99ffad9a79c1a246128fb992561b37158e59ee25aa71d580639a83c3"
+        },
+        {
+          "seed": 27101,
+          "rows": 274,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 39,
+              "damage_events": 0,
+              "no_damage": 39,
+              "motion_rows": 38
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 44
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            }
+          },
+          "scene": "obstacles-control",
+          "sha256": "cf3f4ac1c4cb0f499334020fa64ca11d756dc72a410f5ffb2d6ad66f42a7c65d"
+        },
+        {
+          "seed": 27101,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 15
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 44
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 9
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 39
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 45
+            }
+          },
+          "scene": "obstacles-damage",
+          "sha256": "6f949fe3634a2f01ca4b5de9a071c5b5a816ae77bb8db8770c4703db7e2813be"
+        }
+      ],
+      "log_sha256": "096448515b7e5a9f134c0893618f66408a0e3c9c5e39479e39e01fddfda5a5f7",
+      "hashes": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "abc229abdd13354c2508bcb136dcdfa5de8ab35d379820cb6cc10aa3924223a5",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "collector_sha256": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff",
+      "helper_sha256": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+      "repeat": "python3 tools/species_dataset.py capture train --port 25581"
+    },
+    "valid": {
+      "plan": {
+        "version": 1,
+        "split": "valid",
+        "seed": 27102,
+        "actors": {
+          "villager": {
+            "source": 0,
+            "uuid": "4a455032-0000-4000-8000-000010000000",
+            "center": [
+              -16,
+              -9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              -11.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "cow": {
+            "source": 2,
+            "uuid": "4a455032-0000-4000-8002-000010000002",
+            "center": [
+              0,
+              -9
+            ],
+            "pose": [
+              0.5,
+              190,
+              -11.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "wolf": {
+            "source": 3,
+            "uuid": "4a455032-0000-4000-8003-000010000003",
+            "center": [
+              16,
+              -9
+            ],
+            "pose": [
+              16.5,
+              190,
+              -11.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "zombie": {
+            "source": 4,
+            "uuid": "4a455032-0000-4000-8004-000010000004",
+            "center": [
+              -16,
+              9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              6.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "slime": {
+            "source": 5,
+            "uuid": "4a455032-0000-4000-8005-000010000005",
+            "center": [
+              0,
+              9
+            ],
+            "pose": [
+              0.5,
+              190,
+              6.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "bat": {
+            "source": 6,
+            "uuid": "4a455032-0000-4000-8006-000010000006",
+            "center": [
+              16,
+              9
+            ],
+            "pose": [
+              16.5,
+              192,
+              6.5,
+              0
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          }
+        },
+        "settings": {
+          "mode": "TEST",
+          "species": [],
+          "chance": 0,
+          "workers": 0
+        },
+        "ticks": 240,
+        "obstacle_offset": 0,
+        "scenes": [
+          "flat-control",
+          "flat-damage",
+          "obstacles-control",
+          "obstacles-damage"
+        ],
+        "damage": {
+          "type": "minecraft:generic",
+          "amount": 0.1,
+          "ticks": [
+            30,
+            60,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        }
+      },
+      "port": 25582,
+      "model": "1797769274401/planner",
+      "rows": 1099,
+      "dropped": 0,
+      "players": 0,
+      "totals": {
+        "villager": {
+          "rows": 166,
+          "damage_events": 14,
+          "no_damage": 152,
+          "motion_rows": 87
+        },
+        "cow": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 172
+        },
+        "wolf": {
+          "rows": 181,
+          "damage_events": 14,
+          "no_damage": 167,
+          "motion_rows": 131
+        },
+        "zombie": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 175
+        },
+        "slime": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 44
+        },
+        "bat": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 181
+        }
+      },
+      "sessions": [
+        {
+          "seed": 27102,
+          "rows": 261,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 33,
+              "damage_events": 0,
+              "no_damage": 33,
+              "motion_rows": 32
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "wolf": {
+              "rows": 40,
+              "damage_events": 0,
+              "no_damage": 40,
+              "motion_rows": 39
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 45
+            }
+          },
+          "scene": "flat-control",
+          "sha256": "c132e693667e744763a5d628200827233d81813af422bbdf61779e9cae8a7c35"
+        },
+        {
+          "seed": 27102,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 13
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 42
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 20
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 41
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 46
+            }
+          },
+          "scene": "flat-damage",
+          "sha256": "4026a3db90a13c131c11573e2f42258c652cc55c865fd6e5776a21546bb2825d"
+        },
+        {
+          "seed": 27102,
+          "rows": 274,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 39,
+              "damage_events": 0,
+              "no_damage": 39,
+              "motion_rows": 31
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 42
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            }
+          },
+          "scene": "obstacles-control",
+          "sha256": "abbbb1822eeb93ed4a50358cb808bc59ffed30860b9a926f6bbfd4366b8aa256"
+        },
+        {
+          "seed": 27102,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 42
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 26
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 42
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 44
+            }
+          },
+          "scene": "obstacles-damage",
+          "sha256": "9cf851a9c836847db5695f9b22fe372c0bd5f8b666d91c2acfec2ec670644b10"
+        }
+      ],
+      "log_sha256": "0588f86b0d3839b98fe6316c952990511719f04388bd3dcfaf52a068f52b0b38",
+      "hashes": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "abc229abdd13354c2508bcb136dcdfa5de8ab35d379820cb6cc10aa3924223a5",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "collector_sha256": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff",
+      "helper_sha256": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+      "repeat": "python3 tools/species_dataset.py capture valid --port 25582"
+    },
+    "test": {
+      "plan": {
+        "version": 1,
+        "split": "test",
+        "seed": 27103,
+        "actors": {
+          "villager": {
+            "source": 0,
+            "uuid": "4a455032-0000-4000-8000-000010000000",
+            "center": [
+              -16,
+              -9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              -11.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "cow": {
+            "source": 2,
+            "uuid": "4a455032-0000-4000-8002-000010000002",
+            "center": [
+              0,
+              -9
+            ],
+            "pose": [
+              0.5,
+              190,
+              -11.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "wolf": {
+            "source": 3,
+            "uuid": "4a455032-0000-4000-8003-000010000003",
+            "center": [
+              16,
+              -9
+            ],
+            "pose": [
+              16.5,
+              190,
+              -11.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "zombie": {
+            "source": 4,
+            "uuid": "4a455032-0000-4000-8004-000010000004",
+            "center": [
+              -16,
+              9
+            ],
+            "pose": [
+              -15.5,
+              190,
+              6.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "slime": {
+            "source": 5,
+            "uuid": "4a455032-0000-4000-8005-000010000005",
+            "center": [
+              0,
+              9
+            ],
+            "pose": [
+              0.5,
+              190,
+              6.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          },
+          "bat": {
+            "source": 6,
+            "uuid": "4a455032-0000-4000-8006-000010000006",
+            "center": [
+              16,
+              9
+            ],
+            "pose": [
+              16.5,
+              192,
+              6.5,
+              20
+            ],
+            "hunger": 0,
+            "fatigue": 0
+          }
+        },
+        "settings": {
+          "mode": "TEST",
+          "species": [],
+          "chance": 0,
+          "workers": 0
+        },
+        "ticks": 240,
+        "obstacle_offset": 1,
+        "scenes": [
+          "flat-control",
+          "flat-damage",
+          "obstacles-control",
+          "obstacles-damage"
+        ],
+        "damage": {
+          "type": "minecraft:generic",
+          "amount": 0.1,
+          "ticks": [
+            30,
+            60,
+            90,
+            120,
+            150,
+            180,
+            210
+          ]
+        }
+      },
+      "port": 25583,
+      "model": "1797769274401/planner",
+      "rows": 1107,
+      "dropped": 0,
+      "players": 0,
+      "totals": {
+        "villager": {
+          "rows": 179,
+          "damage_events": 14,
+          "no_damage": 165,
+          "motion_rows": 90
+        },
+        "cow": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 163
+        },
+        "wolf": {
+          "rows": 176,
+          "damage_events": 14,
+          "no_damage": 162,
+          "motion_rows": 124
+        },
+        "zombie": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 169
+        },
+        "slime": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 44
+        },
+        "bat": {
+          "rows": 188,
+          "damage_events": 14,
+          "no_damage": 174,
+          "motion_rows": 176
+        }
+      },
+      "sessions": [
+        {
+          "seed": 27103,
+          "rows": 261,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 38,
+              "damage_events": 0,
+              "no_damage": 38,
+              "motion_rows": 37
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "wolf": {
+              "rows": 35,
+              "damage_events": 0,
+              "no_damage": 35,
+              "motion_rows": 34
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 45
+            }
+          },
+          "scene": "flat-control",
+          "sha256": "508f4c4b3a0285c365beabe139fcc7121a7efe739f23a2dc1fd703da19665c31"
+        },
+        {
+          "seed": 27103,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 42
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 19
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 42
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 41
+            }
+          },
+          "scene": "flat-damage",
+          "sha256": "ae9baaef2c167ac549e48cacd38a96dbfe80397d3b6d47001efee19fe628eab1"
+        },
+        {
+          "seed": 27103,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 34
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 38
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 46
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 40
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 0,
+              "no_damage": 47,
+              "motion_rows": 44
+            }
+          },
+          "scene": "obstacles-control",
+          "sha256": "2d37c005488c695ff973b40f976afac6902b7389d61b28b5231cf26bd1b4a1af"
+        },
+        {
+          "seed": 27103,
+          "rows": 282,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 8
+            },
+            "cow": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 37
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 25
+            },
+            "zombie": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 41
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 11
+            },
+            "bat": {
+              "rows": 47,
+              "damage_events": 7,
+              "no_damage": 40,
+              "motion_rows": 46
+            }
+          },
+          "scene": "obstacles-damage",
+          "sha256": "f15222b5385ea4a3522f62fa37dd1494e41471264ee1491365fbb9ad1470227b"
+        }
+      ],
+      "log_sha256": "994070a8321cf4fc7f3425c857aa739e82b803997fc0e6051b2ac13db8d41872",
+      "hashes": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "abc229abdd13354c2508bcb136dcdfa5de8ab35d379820cb6cc10aa3924223a5",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "collector_sha256": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff",
+      "helper_sha256": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+      "repeat": "python3 tools/species_dataset.py capture test --port 25583"
+    }
+  }
+}

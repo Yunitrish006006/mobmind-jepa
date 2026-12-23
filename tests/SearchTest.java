@@ -15,6 +15,12 @@ public final class SearchTest {
             }
         }
 
+        assert FlatFloor.trustedRoot("fabric-api") && FlatFloor.trustedRoot("mc_jepa_nano");
+        assert !FlatFloor.trustedRoot("fabric-api-addon") && !FlatFloor.trustedRoot("other");
+        FlatFloor floor=new FlatFloor();
+        assert !floor.select("unknown") && floor.select("verify") && floor.verify();
+        assert floor.select("off") && !floor.verify();
+
         PathMemo memo=new PathMemo();
         assert !memo.active() && memo.enter() && memo.active();
         assert !memo.enter();

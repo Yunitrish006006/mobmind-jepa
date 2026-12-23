@@ -215,6 +215,8 @@ class Bench:
         if report.get('spatial'):
             self.expected['spatial'] = report['spatial']
         initial = self.stats(0)
+        if 'floor' in initial:
+            report['floor'] = initial['floor']
         # Legacy releases have no worker fields. Verify all available settings
         # stay fixed throughout the run, even when the CLI uses server defaults.
         self.expected = {k: initial[k] for k in ('profile','budget','workers','limit') if k in initial}
@@ -260,6 +262,15 @@ class Bench:
                         median_mspt=statistics.median(s['mspt'] for s in samples),
                         mean_predictions_per_tick=statistics.mean(s['predictions_per_tick'] for s in samples),
                         initial_stats=initial_stats,samples=samples)
+            if 'floor' in report:
+                for sample in samples:
+                    stats = sample['stats']
+                    if stats['floor'] != report['floor'] or int(stats['floor_mismatch']):
+                        raise RuntimeError('flat movement mismatch or mode changed')
+                hits = int(after['floor_hits']) - int(initial_stats['floor_hits'])
+                checked = int(after['floor_checked']) - int(initial_stats['floor_checked'])
+                if (hits > 0) != (report['floor'] != 'off') or checked != (hits if report['floor'] == 'verify' else 0):
+                    raise RuntimeError('unexpected flat movement counters')
             if 'workers' in initial_stats:
                 item['worker_delta'] = worker_delta(initial_stats,after)
             report['runs'].append(item)
@@ -273,6 +284,10 @@ class Bench:
                 print('  ', ' '.join(f'{k}={v}' for k,v in item['worker_delta'].items()),flush=True)
         if report.get('realtime_seconds'):
             report['realtime']=self.realtime(count,report['realtime_seconds'])
+            if 'floor' in report:
+                final = report['realtime']['final_stats']
+                if final['floor'] != report['floor'] or int(final['floor_mismatch']):
+                    raise RuntimeError('flat movement mismatch during real time measurement')
             if report.get('spatial'):
                 check_spatial(report['realtime']['final_stats'], report['spatial'])
             output.write_text(json.dumps(report,indent=2)+'\n')

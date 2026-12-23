@@ -88,6 +88,15 @@ class Load(Bench):
             result[key] = int(after[key]) - int(before[key])
         result['stale_per_submitted'] = (result['stale'] / result['submitted']
                                          if result['submitted'] else None)
+        if 'floor' in before:
+            result['floor'] = before['floor']
+            for key in ('floor_attempts', 'floor_hits', 'floor_checked', 'floor_mismatch'):
+                result[key] = int(after[key]) - int(before[key])
+            if (before['floor'] != after['floor'] or int(after['floor_mismatch']) != 0
+                    or (result['floor_hits'] > 0) != (before['floor'] != 'off')
+                    or result['floor_checked'] != (result['floor_hits'] if before['floor'] == 'verify' else 0)):
+                raise RuntimeError(f'invalid floor collision checks {result}')
+
         def fed(group):
             return sum(int(a['eat_ticks']) > self.meals[a['lineage']]
                        and float(a['hunger']) < 100 for a in group)

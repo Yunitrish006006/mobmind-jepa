@@ -13,6 +13,7 @@ tools/jdk/bin/jar cfm build/size.jar build/size.mf -C build/test nano/PlacesSize
 tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util=ALL-UNNAMED \
     --add-opens java.base/java.lang=ALL-UNNAMED -cp 'build/test:build/cp/*' nano.PlacesSize
 .venv/bin/python -m unittest discover -s tests -p test_capture_species.py
+.venv/bin/python -m unittest discover -s tests -p test_species_dataset.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
 .venv/bin/python -m unittest discover -s tests -p test_spatial_benchmark.py

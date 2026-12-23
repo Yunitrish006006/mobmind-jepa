@@ -186,6 +186,47 @@ def check_rescan():
         print('PASS empty patch rescan', case)
 
 
+def check_grazing():
+    # Start with a real, visible FORAGE target. Reposition to a controlled
+    # distance to isolate the downward glance from navigation variability.
+    batch('jepa memory adaptive', 'jepa performance full', 'jepa performance workers 0',
+          'jepa rebirth chance 0', 'gamerule minecraft:spawn_mobs false')
+    for case in ('open', 'removed', 'wall', 'water', 'body', 'hurt', 'late_removal', 'plant'):
+        batch('kill @e[type=!player]', 'fill -9 189 -9 9 189 9 stone', 'fill -9 190 -9 9 193 9 air')
+        step(25)
+        batch('kill @e[type=item]', 'setblock 0 189 2 grass_block')
+        if case == 'plant':
+            batch('setblock 0 189 2 dirt', 'setblock 0 190 2 short_grass')
+        batch(spawn('grazer'), set_body('grazer', 100, 0))
+        step(2)
+        target = actor('grazer')
+        assert target['goal'] == 'forage' and target['food_seen'] == 'true', target
+        batch('tp @e[tag=grazer] 0.5 190 1.25 0 0',
+              'data merge entity @e[tag=grazer,limit=1] {Motion:[0d,0d,0d],OnGround:1b}')
+        if case in ('removed', 'wall', 'water', 'body', 'hurt'):
+            batch(dict(removed='setblock 0 189 2 stone', wall='setblock 0 190 2 stone',
+                       water='setblock 0 190 2 water',
+                       body='summon sheep 0.5 190 2.25 {NoAI:1b,PersistenceRequired:1b}',
+                       hurt='damage @e[tag=grazer,limit=1] 1 minecraft:generic')[case])
+        step(2)
+        check = actor('grazer')
+        assert int(check['decisions']) > int(target['decisions']), (case, check)
+        assert check['eat_ticks'] == '0' and check['hunger'] == '100.0', (case, check)
+        if case in ('open', 'late_removal', 'plant'):
+            assert check['goal'] == 'eat' and check['food_seen'] == 'true', check
+            if case == 'late_removal':
+                batch('setblock 0 189 2 stone')
+            step(10)
+            after = actor('grazer')
+            assert (int(after['eat_ticks']) > 0) == (case != 'late_removal'), (case, after)
+            assert (float(after['hunger']) < 100) == (case != 'late_removal'), (case, after)
+        elif case == 'hurt':
+            assert check['goal'] == 'flee', check
+        else:
+            assert check['goal'] != 'eat' and check['food_seen'] == 'false', (case, check)
+        print('PASS close food confirmation', case)
+
+
 if __name__ == '__main__':
     begin()
     try:
@@ -197,5 +238,6 @@ if __name__ == '__main__':
     try:
         restart(*lineage)
         check_rescan()
+        check_grazing()
     finally:
         c.stop()

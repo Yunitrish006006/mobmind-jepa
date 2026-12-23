@@ -325,3 +325,37 @@ python3 -B tools/scale_compare.py build/v061/benchmark-{before0791b,after0791b}.
 每種查詢先跑 8 對暖機，再取 12 對。每批 64 次，計時區間不含比對結果的成本。逐一比對工作站有無、尋路接受與否、可達性、節點總數、每個節點的位置、類型及移動懲罰。透過 Java `ThreadMXBean` 量測伺服器主執行緒消耗的 CPU 時間和配置的位元組數。配置量代表期間內建立的物件總量，與常駐記憶體用量不同。這個測試用來分辨局部程式成本，整體效能仍以完整伺服器測試為準。
 
 探針接著清空測試場，在同一伺服器依照混合負載的座標召喚 500 隻牛和 500 名村民。以最終版 JAR 的 `/jepa performance search` 切換兩種模式，關閉和開啟各暖機一次，之後依「關、開、開、關」跑三輪。每段加速 110 刻。指令可能在伺服器刻開始與結束事件之間生效，測試只保留每段最後 110 個有推進世界時間的完整樣本。測試在牛最早進入飢餓搜尋前結束。兩種模式共享持續移動的同一群生物，各段開始的位置與活動會變化。主執行緒計時從 Fabric 伺服器刻開始事件到結束事件，排除等待下一刻的時間。每段保留 CPU、配置量、經過時間和快取命中數，確認關閉時命中數不增加。分開報告每種模式的六個區段，避免把同一群生物當成多個獨立世界。
+
+## v0.7.10 平地碰撞與接近食物
+
+**先固定測法。** 使用 7920 開發試跑，7921、7922、7923 各跑四個場景和三種記憶模式。保留 v0.7.9 的時間、區域與觀察步距，另以近距確認測例隔離食物移除、液體、實體、牆和傷害。最早依舊必須在同一食物格連續兩次確認後才能計入進食。進食距離維持腳部至方塊中心 1.5 格，與原本的 EAT 判斷相同。驗收沿用首次搬遷至少兩場提早 20 刻或少一次空跑的門檻。
+
+### 平地檢查
+
+原版先收集這次移動可能撞到的實體。若清單非空，或有上下台階、離地、入水、邊界、未知方塊等情形，沿用原版方塊碰撞。快速路徑只接受腳部在整數高度、向下移動不超過半格、水平每軸移動不超過半格，且碰撞箱寬度不超過一格、高度不超過兩格的接管牛與村民。檢查整個掃過範圍及外圍一格所在區段的方塊種類，遇到可能伸出方塊的碰撞形狀或活動活塞就退回原版。逐格確認下層是已知的完整方塊，上方是空氣或洞穴空氣。只有在這些條件都成立時才保留水平位移、將向下位移歸零，後續移動及物理效果仍由原版處理。
+
+`python3 -B tools/search_probe.py --feature floor` 沿用 v0.7.9.1 的同服交替程序，固定 search 關閉，只切換 floor。另加 130 刻 verify，比對同一次移動的三軸結果。最後另做跨正負區塊邊界、不同寬度、極小位移共 5,145 組幾何檢查，並在同一刻放置或拆除障礙，檢查落差、流體、半磚、柵欄、蜘蛛網、實體碰撞及跳躍的回退。實驗室不包含第三方碰撞改寫模組，不能由此推定這些模組的相容性。
+
+### 重現
+
+使用已建置的本機伺服器，依次執行計時工作。混合負載使用原始 0.6.1 發行包和新版本，分開測試各自的記憶模式。短場景含有測試服模擬玩家模組，須明確指定平地優化模式。驗證用逐次比對、錄製和計時場次分開。
+
+```bash
+set -eu
+./build.sh
+./test.sh
+python3 -B tools/places_test.py
+python3 -B tools/perception_test.py
+JDK_JAVA_OPTIONS=-Djepa.floor=verify python3 -B tools/memory_benchmark.py --seeds 7921 7922 7923
+python3 -B tools/search_probe.py --feature floor
+unzip -p dist/mobmind-jepa-v0.6.1-mc26.4.zip mods/nano.jar >build/v061.jar
+python3 -B tools/scale_test.py --label base0792 --profile auto --workers 1 --large --realtime 20 --jar build/v061.jar
+python3 -B tools/scale_test.py --label adaptive0792 --profile auto --workers 1 --large --realtime 20 --memory adaptive
+python3 -B tools/scale_compare.py build/v061/benchmark-{base0792,adaptive0792}.json --memory-gate
+JDK_JAVA_OPTIONS=-Djepa.floor=on python3 -B tools/memory_load.py --memory off
+JDK_JAVA_OPTIONS=-Djepa.floor=on python3 -B tools/memory_load.py --memory adaptive
+```
+
+使用 `tools/memory_report.py` 讀取實際輸出的 `memory-comparison.json`。分開啟動三個種子時可一次傳入三個檔案，附加 `--out` 匯出合併報告。封存的 7921–7923 與同服交替記錄來自 0.7.9.2 候選版。後續 0.7.10 加入安裝環境檢查和短草瞄準修正，兩版的 JAR 雜湊不同。
+
+最終版另以 7931、7932、7933 各跑完整四場和三種模式，採自動平地模式。測試使用相同的原有條件，沒有調整搬遷門檻。可用 `python3 -B tools/memory_benchmark.py --seeds 7931 7932 7933` 重跑。兩輪的幾何場景相同，不能視為六種不同地形。

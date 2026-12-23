@@ -1,4 +1,5 @@
 """Compare CPU, allocation and results of paired searches in an isolated 26.4 world."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def install(lab):
     classes = lab / 'probe-classes'
     cp = f'{lab}/mods/nano.jar:{BUILD}/cp/*:{lab}/libraries/net/fabricmc/fabric-loader/0.20.1/*'
     subprocess.run([JDK / 'javac', '--release', '25', '-proc:none', '-cp', cp,
-                    '-d', classes, ROOT / 'tests/SearchProbe.java'], check=True)
+                    '-d', classes, ROOT / 'tests/SearchProbe.java', ROOT / 'tests/FloorProbe.java'], check=True)
     with zipfile.ZipFile(lab / 'mods/search-probe.jar', 'w') as jar:
         jar.writestr('fabric.mod.json', json.dumps(dict(
             schemaVersion=1, id='search_probe', version='1.0.0', environment='server',
@@ -71,7 +72,7 @@ def measure(bench, lab):
                 jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest())
 
 
-def mixed(bench, lab):
+def mixed(bench, lab, feature):
     # Remove the microbenchmark scene. All drives start fresh and this entire
     # sequence stays below the earliest food threshold (1,800 cow ticks).
     bench.batch('jepa rebirth chance 0', 'kill @e[type=!player]', 'fill -50 190 -50 50 192 54 air',
@@ -80,7 +81,8 @@ def mixed(bench, lab):
                 'jepa memory adaptive', 'jepa performance auto', 'jepa performance workers 1',
                 'jepa performance budget 48', 'jepa rebirth chance 0', 'time set noon')
     bench.sprint(25)
-    assert bench.stats(0)['search'] == 'off'
+    bench.batch('jepa performance search off', 'jepa performance floor off')
+    assert bench.stats(0)[feature] == 'off'
     commands = iter(summons())
     for _ in range(50):
         bench.batch(*(next(commands) for _ in range(20)))
@@ -88,17 +90,20 @@ def mixed(bench, lab):
     start = bench.game_time()
     windows = []
     for mode in ['off', 'on'] + ['off', 'on', 'on', 'off']*3:
-        bench.batch('jepa performance search '+mode)
+        bench.batch('jepa performance '+feature+' '+mode)
         before = bench.stats(1000)
-        assert before['search'] == mode
+        assert before[feature] == mode
         bench.batch('measure_window')
         mspt = bench.sprint(110)
         bench.batch('measure_window')
         after = bench.stats(1000)
         delta = {key: int(after[key])-int(before[key])
-                 for key in ('predictions', 'nav_paths', 'path_hits', 'path_misses', 'rejected')}
+                 for key in ('predictions', 'nav_paths', 'path_hits', 'path_misses', 'rejected',
+                             'floor_attempts', 'floor_hits', 'floor_checked', 'floor_mismatch')}
         assert delta['predictions'] > 0 and delta['nav_paths'] > 0
-        assert (delta['path_hits'] > 0) == (mode == 'on') and after['search'] == mode
+        assert after[feature] == mode and int(after['floor_mismatch']) == 0
+        assert (delta['path_hits'] > 0) == (feature == 'search' and mode == 'on')
+        assert (delta['floor_hits'] > 0) == (feature == 'floor' and mode == 'on')
         samples = json.loads((lab / 'window.json').read_text())
         assert 110 <= len(samples) <= 112, len(samples)
         costs = {k: [row[k] for row in samples] for k in ('cpuNs', 'bytes', 'wallNs')}
@@ -122,7 +127,10 @@ def save_report(result, output):
 
 
 def main():
-    output = BUILD / 'search-probe.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--feature', choices=('search', 'floor'), default='search')
+    feature = parser.parse_args().feature
+    output = BUILD / f'{feature}-probe.json'
     with tempfile.TemporaryDirectory(prefix='search-probe-', dir=BUILD) as folder:
         lab = Path(folder)
         prepare(lab, BUILD / 'nano.jar')
@@ -137,7 +145,21 @@ def main():
             bench = Bench(proc, log)
             try:
                 result = measure(bench, lab)
-                result["mixed"] = mixed(bench, lab)
+                result['feature'] = feature
+                result['mixed'] = mixed(bench, lab, feature)
+                if feature == 'floor':
+                    bench.batch('jepa performance floor verify')
+                    before = bench.stats(1000)
+                    bench.sprint(130)
+                    after = bench.stats(1000)
+                    checked = int(after['floor_checked']) - int(before['floor_checked'])
+                    assert checked == int(after['floor_hits']) - int(before['floor_hits']) > 0
+                    assert int(after['floor_mismatch']) == 0
+                    result['checked'] = checked
+                    bench.batch('kill @e[type=!player]', 'summon cow 0.5 190 0.5 {OnGround:1b,Tags:["floor_probe"]}',
+                                'measure_floor')
+                    result['geometry'] = int((lab / 'floor-count').read_text())
+                    assert result['geometry'] == 5145
             finally:
                 if proc.poll() is None:
                     bench.send('stop')

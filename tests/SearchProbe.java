@@ -113,6 +113,21 @@ public final class SearchProbe implements DedicatedServerModInitializer {
     }
 
     public void onInitializeServer(){
+        CommandRegistrationCallback.EVENT.register((d,ctx,env)->d.register(Commands.literal("measure_floor")
+            .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
+            .executes(c->{
+                var level=c.getSource().getServer().overworld();
+                for(var entity:level.getAllEntities()){
+                    if(entity instanceof Mob mob && mob.entityTags().contains("floor_probe")){
+                        int count=FloorProbe.check(level,mob);
+                        try{
+                            Files.writeString(java.nio.file.Path.of("floor-count"),Integer.toString(count));
+                        }catch(IOException e){throw new UncheckedIOException(e);}
+                        return 1;
+                    }
+                }
+                throw new IllegalStateException("missing floor probe");
+            })));
         ServerTickEvents.START_SERVER_TICK.register(server->{
             if(!recording)return;
             time=server.overworld().getGameTime();

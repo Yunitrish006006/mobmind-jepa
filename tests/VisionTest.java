@@ -1,6 +1,7 @@
 package nano;
 
 import java.util.Random;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -172,6 +173,23 @@ public final class VisionTest {
         assert !Vision.inView(eye,eye.add(0,-1,12),0,0,144);
         assert Vision.inFocus(eye,eye.add(0,0,4),0,0);
         assert !Vision.inFocus(eye,eye.add(0,0,4.01),0,0);
+        Vec3 surface=eye.add(0,-1.301,1.4);
+        assert !Vision.inView(eye,surface,0,0,144);
+        assert Vision.grazingView(eye,surface,0,0);
+        assert !Vision.grazingView(eye,surface,65,0);
+        assert !Vision.grazingView(eye,surface,180,0);
+        assert !Vision.grazingView(eye,eye.add(0,-3,2),0,0);
+        assert !Vision.grazingView(eye,eye.add(0,-1.3,.5),0,0);
+        assert !Vision.grazingView(eye,eye.add(0,.1,1),0,0);
+        var sight=new Vision.Sight();
+        Vec3 feet=new Vec3(.5,190,.5);
+        var nearGrass=new BlockPos(0,189,1);
+        var farGrass=new BlockPos(0,189,2);
+        assert sight.foodScore(feet,nearGrass,4)==4;
+        assert sight.foodScore(feet,farGrass,4)==4;
+        sight.preferNearFood=true;
+        assert sight.foodScore(feet,nearGrass,4)==1.25;
+        assert sight.foodScore(feet,farGrass,4)==4.25;
         System.out.println("Vision broad phase checked="+checked+" native_hits="+hits+" skipped="+skipped);
     }
 }

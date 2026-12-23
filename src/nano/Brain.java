@@ -30,8 +30,19 @@ final class Brain {
     void cancelRoute(){
         if(navigating())route.finish(bot,Destination.State.INTERRUPTED);
     }
+    private boolean adaptiveApproach(){
+        return history!=null && history.mode==Places.Mode.ADAPTIVE && !history.hasDanger() && !urgent();
+    }
+    private boolean inReach(){
+        return food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;
+    }
     boolean checkRoute(){
-        if(!navigating() || !route.check(bot))return false;
+        if(!navigating())return false;
+        // Reaching the last visible food can end navigation before reaching
+        // the walking node. The normal scheduled observation must confirm it.
+        if(route.owner==Goal.FORAGE && adaptiveApproach() && bot.onGround() && !bot.isInWater() && inReach())
+            route.finish(bot,Destination.State.ARRIVED);
+        else if(!route.check(bot))return false;
         if(route.state==Destination.State.STALLED)retryRoute=bot.tickCount+80;
         speed=0;
         return true;
@@ -148,7 +159,9 @@ final class Brain {
         boolean search=sight.seekFood && history!=null && !urgent();
         sight.checkSite=search?history.checkSite():null;
         sight.sweepPitch=search?history.sweepPitch():0;
-        sight.followFood=search && history.mode==Places.Mode.ADAPTIVE && goal==Goal.FORAGE?food:null;
+        sight.preferNearFood=search && adaptiveApproach();
+        sight.followFood=search && history.mode==Places.Mode.ADAPTIVE
+            && (goal==Goal.FORAGE || sight.preferNearFood && goal==Goal.EAT)?food:null;
     }
     boolean seekingFood(){return species.grazes() && goals.wantsFood(needs);}
 
@@ -189,7 +202,8 @@ final class Brain {
         pruned=sight.pruned;
         foodSeen=sight.food!=null;
         food=findFood(level,now);
-        boolean near=food!=null && Vec3.atCenterOf(food).distanceToSqr(bot.position())<=2.25;
+        sight.followPlant=sight.preferNearFood && food!=null && !level.getBlockState(food).isSolidRender();
+        boolean near=inReach();
         boolean eating=safe && goal==Goal.EAT && near && food.equals(previousFood);
         boolean resting=safe && (goal==Goal.REST || skills.resting());
         if(resting)restTicks+=activeTicks;

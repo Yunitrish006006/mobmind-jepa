@@ -30,6 +30,8 @@ public final class Nano implements DedicatedServerModInitializer {
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
     SpatialCache spatial;
     Terrain terrain;
+    private FlatFloor floor;
+    static FlatFloor floor(){return instance==null?null:instance.floor;}
     final Scheduler scheduler=new Scheduler();
     // Server-only scratch for assembling observations and synchronous decisions.
     final Planner.Input input=new Planner.Input();
@@ -149,6 +151,7 @@ public final class Nano implements DedicatedServerModInitializer {
             instance=this;
             spatial=SpatialCache.configured();
             terrain=new Terrain();
+            floor=FlatFloor.configured();
             try{settings=Settings.read();}
             catch(Exception e){
                 settings=new Settings(Settings.Mode.TEST,Set.of(),0);
@@ -217,6 +220,17 @@ public final class Nano implements DedicatedServerModInitializer {
                         }));
                     }
                     node.then(search);
+                    var step=literal("floor").executes(c->command(c.getSource(),"performance"));
+                    for(String mode:List.of("off","on","verify")){
+                        step.then(literal(mode).executes(c->{
+                            if(!floor.select(mode)){
+                                c.getSource().sendFailure(Component.literal("[JEPA] flat floor disabled after mismatch until restart"));
+                                return 0;
+                            }
+                            return command(c.getSource(),"performance");
+                        }));
+                    }
+                    node.then(step);
                     node.then(literal("workers")
                         .then(literal("auto").executes(c->performance(c.getSource(),settings.pool(null,settings.limit()))))
                         .then(argument("count",IntegerArgument.integer(0,Inference.MAX_WORKERS)).executes(c->
@@ -341,7 +355,7 @@ public final class Nano implements DedicatedServerModInitializer {
             "profile=%s budget=%d near=%d mid=%d far=%d pending_ai=%d normal=%d priority=%d deferred=%d peak_normal=%d max_wait=%d ai_tick_p95=%.4fms",
             profile(),settings.budget(),lastTiers[0],lastTiers[1],lastTiers[2],scheduler.waiting,
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
-            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats();
+            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats()+floor.stats();
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);
