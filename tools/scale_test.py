@@ -60,6 +60,27 @@ def check_spatial(stats, mode):
         raise RuntimeError('Incomplete spatial verification')
 
 
+def check_floor(before, after):
+    mode = before['floor']
+    if after['floor'] != mode or int(after['floor_mismatch']):
+        raise RuntimeError('flat movement mismatch or mode changed')
+    hits = int(after['floor_hits']) - int(before['floor_hits'])
+    checked = int(after['floor_checked']) - int(before['floor_checked'])
+    if mode == 'sample':
+        # All steps up to 1000, then one random position per window of 1000.
+        def bounds(data):
+            n = int(data['floor_sample_hits'])
+            return min(n, 1000) + max(n-1000, 0)//1000, int(n > 1000 and n % 1000 != 0)
+        low0, partial0 = bounds(before)
+        low1, partial1 = bounds(after)
+        valid = (int(after['floor_sample_hits']) - int(before['floor_sample_hits']) == hits
+                 and low1-low0-partial0 <= checked <= low1-low0+partial1)
+    else:
+        valid = mode in ('verify', 'on', 'off') and checked == (hits if mode == 'verify' else 0)
+    if hits < 0 or checked < 0 or checked > hits or (hits > 0) != (mode != 'off') or not valid:
+        raise RuntimeError(f'unexpected flat movement counters mode={mode} hits={hits} checked={checked}')
+
+
 def prepare(lab, jar):
     # Use private copies, including Fabric dependencies and settings. The world
     # above the spawn is disposable and is never linked to server/world.
@@ -267,10 +288,7 @@ class Bench:
                     stats = sample['stats']
                     if stats['floor'] != report['floor'] or int(stats['floor_mismatch']):
                         raise RuntimeError('flat movement mismatch or mode changed')
-                hits = int(after['floor_hits']) - int(initial_stats['floor_hits'])
-                checked = int(after['floor_checked']) - int(initial_stats['floor_checked'])
-                if (hits > 0) != (report['floor'] != 'off') or checked != (hits if report['floor'] == 'verify' else 0):
-                    raise RuntimeError('unexpected flat movement counters')
+                check_floor(initial_stats, after)
             if 'workers' in initial_stats:
                 item['worker_delta'] = worker_delta(initial_stats,after)
             report['runs'].append(item)

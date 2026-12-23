@@ -1,0 +1,303 @@
+{
+  "server_samples": 14989,
+  "samples_per_sprint": [
+    3732,
+    5872,
+    5385
+  ],
+  "groups": [
+    {
+      "category": "travel_other",
+      "samples": 3422,
+      "percent": 22.83,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.BlockCollisions.computeNext": 1053,
+        "net.minecraft.world.level.chunk.LevelChunkSection.getBlockState": 279,
+        "it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet.contains": 157,
+        "net.minecraft.world.level.LevelReader.getChunk": 156,
+        "net.minecraft.server.level.ServerChunkCache.getChunk": 143
+      }
+    },
+    {
+      "category": "entity_tick_other",
+      "samples": 3322,
+      "percent": 22.16,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.BlockGetter.forEachBlockIntersectedBetween": 366,
+        "it.unimi.dsi.fastutil.longs.LongOpenHashSet.add": 301,
+        "net.minecraft.world.level.chunk.LevelChunkSection.getBlockState": 288,
+        "java.util.ArrayList.addAll": 200,
+        "net.minecraft.world.entity.EntityEquipment.get": 181
+      }
+    },
+    {
+      "category": "pathfinding",
+      "samples": 1930,
+      "percent": 12.88,
+      "top_leaf_methods": {
+        "it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet.contains": 333,
+        "net.minecraft.world.level.pathfinder.WalkNodeEvaluator.checkNeighbourBlocks": 304,
+        "net.minecraft.world.level.pathfinder.PathTypeCache.getOrCompute": 138,
+        "java.util.IdentityHashMap.get": 123,
+        "net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getFloorLevel": 104
+      }
+    },
+    {
+      "category": "entity_collisions",
+      "samples": 1793,
+      "percent": 11.96,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.Level.lambda$getEntities$0": 849,
+        "net.minecraft.world.level.entity.EntitySection.getEntities": 312,
+        "com.google.common.collect.Iterators$1.hasNext": 140,
+        "it.unimi.dsi.fastutil.longs.LongAVLTreeSet$Entry.next": 112,
+        "java.util.ArrayList$Itr.next": 104
+      }
+    },
+    {
+      "category": "pushing",
+      "samples": 908,
+      "percent": 6.06,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.Level.lambda$getEntities$0": 312,
+        "net.minecraft.world.level.entity.EntitySection.getEntities": 99,
+        "java.util.ArrayList$Itr.next": 83,
+        "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get": 71,
+        "it.unimi.dsi.fastutil.longs.LongAVLTreeSet$Entry.next": 70
+      }
+    },
+    {
+      "category": "perception",
+      "samples": 905,
+      "percent": 6.04,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.Level.lambda$getEntities$0": 175,
+        "net.minecraft.world.level.LevelReader.getChunk": 83,
+        "net.minecraft.world.level.entity.EntitySection.getEntities": 82,
+        "nano.Vision.read": 56,
+        "net.minecraft.server.level.ServerChunkCache.getChunk": 56
+      }
+    },
+    {
+      "category": "other",
+      "samples": 608,
+      "percent": 4.06,
+      "top_leaf_methods": {
+        "it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get": 93,
+        "net.minecraft.server.level.ServerEntity.sendChanges": 83,
+        "net.minecraft.world.level.entity.EntityTickList.forEach": 75,
+        "net.minecraft.core.SectionPos.of": 62,
+        "net.minecraft.world.level.LevelAccessor.getDifficulty": 33
+      }
+    },
+    {
+      "category": "navigation",
+      "samples": 524,
+      "percent": 3.5,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.LevelReader.getChunk": 158,
+        "net.minecraft.world.phys.Vec3.atBottomCenterOf": 48,
+        "nano.Brain.move": 46,
+        "net.minecraft.world.entity.ai.control.StandardLookControl.getYRotD": 43,
+        "net.minecraft.world.level.chunk.LevelChunkSection.getBlockState": 42
+      }
+    },
+    {
+      "category": "village_search",
+      "samples": 503,
+      "percent": 3.36,
+      "top_leaf_methods": {
+        "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get": 204,
+        "java.util.stream.ReferencePipeline$7$1FlatMap.cancellationRequested": 78,
+        "java.util.stream.Sink$ChainedReference.cancellationRequested": 44,
+        "java.util.stream.ReferencePipeline$2$1.accept": 35,
+        "java.util.stream.IntPipeline$1$1.accept": 19
+      }
+    },
+    {
+      "category": "jepa_other",
+      "samples": 471,
+      "percent": 3.14,
+      "top_leaf_methods": {
+        "nano.Nano.drive": 106,
+        "nano.Brain.checkRoute": 50,
+        "java.util.IdentityHashMap.get": 46,
+        "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get": 29,
+        "nano.Actor.tick": 28
+      }
+    },
+    {
+      "category": "flat_floor",
+      "samples": 453,
+      "percent": 3.02,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.chunk.LinearPalette.maybeHas": 95,
+        "nano.FlatFloor.clear": 78,
+        "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getCollisionShape": 72,
+        "net.minecraft.world.level.chunk.LevelChunkSection.getBlockState": 60,
+        "net.minecraft.world.level.saveddata.SavedDataType.equals": 33
+      }
+    },
+    {
+      "category": "block_collisions",
+      "samples": 114,
+      "percent": 0.76,
+      "top_leaf_methods": {
+        "net.minecraft.world.level.BlockCollisions.computeNext": 38,
+        "net.minecraft.world.phys.shapes.VoxelShape.get": 17,
+        "net.minecraft.world.phys.shapes.VoxelShape.collideX": 11,
+        "net.minecraft.world.phys.shapes.OffsetDoubleList.getDouble": 9,
+        "net.minecraft.world.phys.shapes.Shapes.create": 6
+      }
+    },
+    {
+      "category": "inference_planning",
+      "samples": 21,
+      "percent": 0.14,
+      "top_leaf_methods": {
+        "nano.Model.dense": 6,
+        "java.util.concurrent.locks.LockSupport.unpark": 3,
+        "nano.Inference.flush": 3,
+        "nano.Planner$Input.copyFrom": 2,
+        "nano.Inference.begin": 2
+      }
+    },
+    {
+      "category": "goals_skills",
+      "samples": 15,
+      "percent": 0.1,
+      "top_leaf_methods": {
+        "nano.Goals.choose": 7,
+        "nano.Skills.animalOrDoor": 2,
+        "net.minecraft.world.entity.ai.attributes.AttributeInstance.getValue": 1,
+        "net.minecraft.world.entity.Mob.asValidTarget": 1,
+        "com.google.common.collect.RegularImmutableMap.get": 1
+      }
+    },
+    {
+      "category": "unknown",
+      "samples": 0,
+      "percent": 0.0,
+      "top_leaf_methods": {}
+    }
+  ],
+  "jar_sha256": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "seed": 6301,
+  "cows": 500,
+  "villagers": 500,
+  "players": 0,
+  "mode": "FULL",
+  "memory": "off",
+  "settings": {
+    "profile": "AUTO",
+    "budget": 48,
+    "workers": 1,
+    "limit": 96
+  },
+  "flags": [
+    "-Xms1G",
+    "-Xmx3G",
+    "-XX:ActiveProcessorCount=2",
+    "-Djepa.floor=auto"
+  ],
+  "warmup": 200,
+  "sprint_ticks": 160,
+  "mspt": [
+    52.77,
+    115.19,
+    96.75
+  ],
+  "elapsed_ticks": 483,
+  "minimum_decisions": 17,
+  "counters": {
+    "predictions": 9589,
+    "nav_paths": 4314,
+    "nav_steers": 0,
+    "path_hits": 0,
+    "path_misses": 0,
+    "floor_attempts": 483000,
+    "floor_hits": 471661,
+    "floor_checked": 0,
+    "floor_mismatch": 0
+  },
+  "worker_delta": {
+    "submitted": 9475,
+    "completed": 9475,
+    "applied": 9122,
+    "stale": 377,
+    "rejected": 0,
+    "batches": 1398,
+    "worker_cpu_ms": 819.549
+  },
+  "modes": {
+    "floor": "on",
+    "spatial": "off",
+    "navigation": "off",
+    "search": "off"
+  },
+  "rule_priority": [
+    "pathfinding",
+    "navigation",
+    "perception",
+    "village_search",
+    "goals_skills",
+    "inference_planning",
+    "flat_floor",
+    "jepa_other",
+    "pushing",
+    "entity_collisions",
+    "block_collisions",
+    "travel_other",
+    "entity_tick_other"
+  ],
+  "limitations": "Flat stone arena, no players. Server thread execution samples at requested 2 ms period within sprint command windows. First stack match wins (64 frames). Excludes workers and waiting. JFR perturbs timing. Shares are diagnostic, not wall time or predicted speedups.",
+  "detail": {
+    "server_samples": 15062,
+    "scope": "Entire JFR including intervals between sprints",
+    "methods": [
+      {
+        "group": "entity_tick_other",
+        "method": "net.minecraft.world.entity.Entity.applyEffectsFromBlocks",
+        "samples": 1822,
+        "percent": 12.1
+      },
+      {
+        "group": "travel_other",
+        "method": "net.minecraft.world.entity.Entity.checkSupportingBlock",
+        "samples": 1795,
+        "percent": 11.92
+      },
+      {
+        "group": "entity_collisions",
+        "method": "net.minecraft.world.level.Level.getEntities",
+        "samples": 1779,
+        "percent": 11.81
+      },
+      {
+        "group": "pathfinding",
+        "method": "net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors",
+        "samples": 1567,
+        "percent": 10.4
+      },
+      {
+        "group": "pushing",
+        "method": "net.minecraft.world.level.Level.getEntities",
+        "samples": 854,
+        "percent": 5.67
+      },
+      {
+        "group": "perception",
+        "method": "nano.SpatialCache.query",
+        "samples": 370,
+        "percent": 2.46
+      },
+      {
+        "group": "perception",
+        "method": "net.minecraft.world.level.BlockGetter.clip",
+        "samples": 337,
+        "percent": 2.24
+      }
+    ]
+  }
+}

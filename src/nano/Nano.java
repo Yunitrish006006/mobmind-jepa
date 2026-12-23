@@ -221,7 +221,7 @@ public final class Nano implements DedicatedServerModInitializer {
                     }
                     node.then(search);
                     var step=literal("floor").executes(c->command(c.getSource(),"performance"));
-                    for(String mode:List.of("off","on","verify")){
+                    for(String mode:List.of("auto","off","on","verify")){
                         step.then(literal(mode).executes(c->{
                             if(!floor.select(mode)){
                                 c.getSource().sendFailure(Component.literal("[JEPA] flat floor disabled after mismatch until restart"));

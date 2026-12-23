@@ -1,12 +1,12 @@
 # MobMind JEPA
 
-Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.7.10 開發版
+Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.7.11 開發版
 
 村民遇到殭屍會逃跑，牛會在吃草和休息之間選擇，狼可以追獵或跟隨主人。MobMind JEPA 讓生物依據需求、視線、個性和受傷經驗選擇目標，再用一份 15,618 參數的世界模型比較可行動作。碰撞、傷害、死亡與專屬任務沿用 Minecraft 原生機制。
 
 **[下載 v0.6.1 安裝包](../dist/mobmind-jepa-v0.6.1-mc26.4.zip)** · [安裝與指令手冊](../README.md) · [測試結果](../RESULTS.md) · [架構與效能圖表](../docs/inference.pdf)
 
-v0.7.10 加入牛與村民的平地碰撞檢查，並讓使用 ADAPTIVE 記憶的牛在接近草地時優先確認近處的食物。用 `/jepa performance floor` 查看狀態，另見[測試結果](../RESULTS.md)與[六物種錄製規格](../docs/species-dataset.md)。
+v0.7.11 在多模組環境檢查碰撞相關的改寫，通過後抽樣核對牛與村民的平地位移。用 `/jepa performance floor` 查看狀態，另見[測試結果](../RESULTS.md)與[六物種錄製規格](../docs/species-dataset.md)。
 
 v0.7.9.1 可用 `/jepa performance search on` 減少尋路時重複的方塊分類，縮小村民查找工作站時需要讀取的區段範圍。千隻負載的慢刻仍不穩定，預設關閉。[查看效能對照](../RESULTS.md)。
 

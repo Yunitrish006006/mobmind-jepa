@@ -1,7 +1,7 @@
 package nano;
 
 import java.util.List;
-import net.fabricmc.loader.api.FabricLoader;
+import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -24,19 +24,17 @@ public final class FlatFloor {
     private String mode="off";
     private long attempts,hits,checked,mismatch;
 
-    // Other mods can supply virtual walls, replace block shapes or wrap
-    // collideBoundingBox. Never bypass those extensions by default.
+    static final int WARMUP=1000, INTERVAL=1000;
+    private final FloorCompatibility policy;
+    private long sampledHits;
+    private int slot;
+
+    FlatFloor(){this(new FloorCompatibility("off","unconfigured"));}
+    FlatFloor(FloorCompatibility policy){this.policy=policy;}
     static FlatFloor configured(){
-        var floor=new FlatFloor();
-        String setting=System.getProperty("jepa.floor","auto");
-        if(setting.equals("auto")){
-            for(var mod:FabricLoader.getInstance().getAllMods()){
-                var root=mod.getContainingMod().orElse(mod);
-                if(!trustedRoot(root.getMetadata().getId()))return floor;
-            }
-            setting="on";
-        }
-        floor.select(setting);
+        var floor=new FlatFloor(FloorCompatibility.inspect());
+        floor.select(System.getProperty("jepa.floor","auto"));
+        System.out.println("[JEPA]"+floor.stats());
         return floor;
     }
     static boolean trustedRoot(String id){
@@ -46,12 +44,15 @@ public final class FlatFloor {
         };
     }
     boolean select(String next){
-        if(!next.equals("off") && (mismatch!=0 || !(next.equals("on") || next.equals("verify"))))return false;
+        if(!next.equals("off") && mismatch!=0)return false;
+        if(next.equals("auto"))next=policy.mode();
+        else if(!next.equals("off") && !next.equals("on") && !next.equals("verify"))return false;
         mode=next;
         return true;
     }
     String stats(){
-        return " floor="+mode+" floor_attempts="+attempts+" floor_hits="+hits
+        return " floor="+mode+" floor_auto="+policy.mode()+" floor_reason="+(mismatch!=0?"mismatch":policy.reason())
+            +" floor_sample_hits="+sampledHits+" floor_attempts="+attempts+" floor_hits="+hits
             +" floor_checked="+checked+" floor_mismatch="+mismatch;
     }
 
@@ -62,13 +63,25 @@ public final class FlatFloor {
         var floor=Nano.floor();
         return floor==null || floor.mode.equals("off") || !Nano.managed(mob)?null:floor;
     }
-    public boolean verify(){return mode.equals("verify");}
-    public void compare(Vec3 expected,Vec3 actual){
+    // Called exactly once per eligible step. Randomize within each window
+    // so a fixed order of entities cannot always select the same animal.
+    public boolean needsCheck(){
+        if(!mode.equals("sample"))return mode.equals("verify");
+        long index=sampledHits++;
+        if(index<WARMUP)return true;
+        int offset=(int)((index-WARMUP)%INTERVAL);
+        if(offset==0)slot=ThreadLocalRandom.current().nextInt(INTERVAL);
+        return offset==slot;
+    }
+    public void compare(Entity entity,Vec3 expected,Vec3 actual){
         checked++;
         if(!expected.equals(actual)){
             mismatch++;
+            String previous=mode;
             mode="off";
-            System.err.println("[JEPA] Flat step mismatch, disabling until restart");
+            System.err.println("[JEPA] Flat step mismatch, disabled until restart. mode="+previous
+                +" policy="+policy.reason()+" type="+entity.getType()+" dimension="+entity.level().dimension()
+                +" pos="+entity.blockPosition()+" predicted="+expected+" actual="+actual);
         }
     }
 

@@ -3,12 +3,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import statistics
 import subprocess
 import tempfile
 import zipfile
 
-from scale_test import Bench, ROOT, SEED, prepare, summons
+from scale_test import Bench, ROOT, SEED, check_floor, prepare, summons
 
 BUILD = ROOT / 'build'
 JDK = ROOT / 'tools/jdk/bin'
@@ -72,7 +73,7 @@ def measure(bench, lab):
                 jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest())
 
 
-def mixed(bench, lab, feature):
+def mixed(bench, lab, feature, sampled=False):
     # Remove the microbenchmark scene. All drives start fresh and this entire
     # sequence stays below the earliest food threshold (1,800 cow ticks).
     bench.batch('jepa rebirth chance 0', 'kill @e[type=!player]', 'fill -50 190 -50 50 192 54 air',
@@ -90,9 +91,11 @@ def mixed(bench, lab, feature):
     start = bench.game_time()
     windows = []
     for mode in ['off', 'on'] + ['off', 'on', 'on', 'off']*3:
-        bench.batch('jepa performance '+feature+' '+mode)
+        active = 'sample' if sampled and mode == 'on' else mode
+        command = 'auto' if active == 'sample' else mode
+        bench.batch('jepa performance '+feature+' '+command)
         before = bench.stats(1000)
-        assert before[feature] == mode
+        assert before[feature] == active
         bench.batch('measure_window')
         mspt = bench.sprint(110)
         bench.batch('measure_window')
@@ -101,13 +104,15 @@ def mixed(bench, lab, feature):
                  for key in ('predictions', 'nav_paths', 'path_hits', 'path_misses', 'rejected',
                              'floor_attempts', 'floor_hits', 'floor_checked', 'floor_mismatch')}
         assert delta['predictions'] > 0 and delta['nav_paths'] > 0
-        assert after[feature] == mode and int(after['floor_mismatch']) == 0
+        assert after[feature] == active and int(after['floor_mismatch']) == 0
         assert (delta['path_hits'] > 0) == (feature == 'search' and mode == 'on')
         assert (delta['floor_hits'] > 0) == (feature == 'floor' and mode == 'on')
+        if sampled:
+            check_floor(before, after)
         samples = json.loads((lab / 'window.json').read_text())
         assert 110 <= len(samples) <= 112, len(samples)
         costs = {k: [row[k] for row in samples] for k in ('cpuNs', 'bytes', 'wallNs')}
-        windows.append(dict(mode=mode, mspt=mspt, delta=delta, ticks=costs))
+        windows.append(dict(mode=active, mspt=mspt, delta=delta, ticks=costs))
         print('mixed', mode, mspt, round(statistics.mean(costs['cpuNs'][-110:])/1e6, 3))
     assert bench.game_time() - start < 1800
     return dict(actors=1000, memory='adaptive', model_sha256=hashlib.sha256(
@@ -129,12 +134,19 @@ def save_report(result, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--feature', choices=('search', 'floor'), default='search')
-    feature = parser.parse_args().feature
-    output = BUILD / f'{feature}-probe.json'
+    parser.add_argument('--sample', action='store_true', help='Compare floor off with auto on a modded server')
+    parser.add_argument('--extra', type=Path, action='append', default=[])
+    options = parser.parse_args()
+    feature = options.feature
+    if (options.sample and feature != 'floor') or (options.extra and not options.sample):
+        parser.error('Extra mods require --feature floor --sample')
+    output = BUILD / ('floor-sample-probe.json' if options.sample else f'{feature}-probe.json')
     with tempfile.TemporaryDirectory(prefix='search-probe-', dir=BUILD) as folder:
         lab = Path(folder)
         prepare(lab, BUILD / 'nano.jar')
         install(lab)
+        for i, jar in enumerate(options.extra):
+            shutil.copyfile(jar, lab / f'mods/extra-{i}.jar')
         args = [JDK / 'java', '-Xms1G', '-Xmx3G', '-XX:ActiveProcessorCount=2']
         if (lab / 'mods/workspace_proxy.jar').exists():
             args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
@@ -146,7 +158,9 @@ def main():
             try:
                 result = measure(bench, lab)
                 result['feature'] = feature
-                result['mixed'] = mixed(bench, lab, feature)
+                if options.sample:
+                    result['extra'] = {jar.name: hashlib.sha256(jar.read_bytes()).hexdigest() for jar in options.extra}
+                result['mixed'] = mixed(bench, lab, feature, options.sample)
                 if feature == 'floor':
                     bench.batch('jepa performance floor verify')
                     before = bench.stats(1000)

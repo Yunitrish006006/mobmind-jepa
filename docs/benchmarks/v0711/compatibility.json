@@ -1,0 +1,206 @@
+[
+  {
+    "auto": {
+      "floor": "on",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 8704,
+      "floor_hits": 8095,
+      "floor_checked": 0,
+      "floor_mismatch": 0
+    },
+    "verify": {
+      "floor": "verify",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 12608,
+      "floor_hits": 11805,
+      "floor_checked": 3710,
+      "floor_mismatch": 0
+    },
+    "restored": {
+      "floor": "on",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 13312,
+      "floor_hits": 12472,
+      "floor_checked": 3710,
+      "floor_mismatch": 0
+    },
+    "case": "base",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "nano.jar": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd"
+    }
+  },
+  {
+    "auto": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 8010,
+      "floor_attempts": 8704,
+      "floor_hits": 8010,
+      "floor_checked": 1007,
+      "floor_mismatch": 0
+    },
+    "verify": {
+      "floor": "verify",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 8010,
+      "floor_attempts": 12608,
+      "floor_hits": 11644,
+      "floor_checked": 4641,
+      "floor_mismatch": 0
+    },
+    "restored": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 8673,
+      "floor_attempts": 13312,
+      "floor_hits": 12307,
+      "floor_checked": 4642,
+      "floor_mismatch": 0
+    },
+    "case": "benign",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "f85939777419f76c43c378105a7374531e5de9eabe2d615f55968edaf1e865eb",
+      "nano.jar": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd"
+    }
+  },
+  {
+    "auto": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 7881,
+      "floor_attempts": 8704,
+      "floor_hits": 7881,
+      "floor_checked": 1007,
+      "floor_mismatch": 0
+    },
+    "verify": {
+      "floor": "verify",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 7881,
+      "floor_attempts": 12608,
+      "floor_hits": 11528,
+      "floor_checked": 4654,
+      "floor_mismatch": 0
+    },
+    "restored": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 8557,
+      "floor_attempts": 13312,
+      "floor_hits": 12204,
+      "floor_checked": 4654,
+      "floor_mismatch": 0
+    },
+    "extra": [
+      "totem-core-0.7.25.jar",
+      "totem-vanilla-tweaks-0.1.33.jar"
+    ],
+    "case": "custom",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "extra-0.jar": "a32ce8f25ad0970ae492893d643ce2645cae949f365f6cc53a51d39fad866d56",
+      "extra-1.jar": "a010705ef808973c0d91b9a1b2d0691d2c0d98ae93fe7ef4f10eb09289c3a169",
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "nano.jar": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd"
+    }
+  },
+  {
+    "auto": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mixin:fixture.mixin.FloorConflictMixin:Entity",
+      "floor_sample_hits": 0,
+      "floor_attempts": 0,
+      "floor_hits": 0,
+      "floor_checked": 0,
+      "floor_mismatch": 0
+    },
+    "verify": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 0,
+      "floor_attempts": 2,
+      "floor_hits": 2,
+      "floor_checked": 2,
+      "floor_mismatch": 1
+    },
+    "restored": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 0,
+      "floor_attempts": 2,
+      "floor_hits": 2,
+      "floor_checked": 2,
+      "floor_mismatch": 1
+    },
+    "case": "conflict",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "79db7904a2605d8fa08c41de995f9f6c2fada7d6c2b55cc89efaaf758f84ce30",
+      "nano.jar": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd"
+    }
+  },
+  {
+    "auto": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 253,
+      "floor_attempts": 320,
+      "floor_hits": 253,
+      "floor_checked": 253,
+      "floor_mismatch": 0
+    },
+    "detected": {
+      "floor": "off",
+      "floor_auto": "sample",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 1259,
+      "floor_attempts": 1337,
+      "floor_hits": 1259,
+      "floor_checked": 1001,
+      "floor_mismatch": 1
+    },
+    "locked": {
+      "floor": "off",
+      "floor_auto": "sample",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 1259,
+      "floor_attempts": 1337,
+      "floor_hits": 1259,
+      "floor_checked": 1001,
+      "floor_mismatch": 1
+    },
+    "case": "fault",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "3e05f031890f22f1700eb032bfa977de02b1584b44b4886cbccda8bfcabef13c",
+      "nano.jar": "d1433cf2a91cd3166a930e8268a7b5f07221f2a0a910ff6065c6e8e5df88ecdd"
+    }
+  }
+]
