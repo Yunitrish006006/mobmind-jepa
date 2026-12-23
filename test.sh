@@ -35,8 +35,9 @@ for weights in server/jepa/active.bin server/jepa/previous.bin; do
         tools/jdk/bin/java -ea -cp build/test nano.ChoiceTest "$weights"
     fi
 done
-tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java
+tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java tests/SearchTest.java
 tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTest
+tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SearchTest
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
 tools/jdk/bin/java -ea -cp build/test nano.PlannerTest server/jepa/active.bin server/jepa/previous.bin
 tools/jdk/bin/java -ea -cp build/test nano.InferenceTest server/jepa/active.bin

@@ -196,11 +196,15 @@ class Load(Bench):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--memory', choices=('off', 'adaptive'), required=True)
-    mode = parser.parse_args().memory
+    parser.add_argument('--jar', type=Path, default=BUILD / 'nano.jar')
+    options = parser.parse_args()
+    mode = options.memory
     output = BUILD / f'memory-load-{mode}.json'
     with tempfile.TemporaryDirectory(prefix='memory-load-', dir=BUILD) as folder:
         lab = Path(folder)
-        prepare(lab, BUILD / 'nano.jar')
+        prepare(lab, options.jar)
+        jar_hash = hashlib.sha256((lab / "mods/nano.jar").read_bytes()).hexdigest()
+        model_hash = hashlib.sha256((lab / "jepa/active.bin").read_bytes()).hexdigest()
         player_mod(lab)
         props = lab / 'server.properties'
         props.write_text(re.sub(r'server-port=\d+', f'server-port={PORT}', props.read_text()))
@@ -222,8 +226,7 @@ def main():
                 if proc.wait():
                     raise RuntimeError(f'Server failed, see {log.name}')
     output.write_text(json.dumps(dict(memory=mode, seed=SEED, windows=windows,
-        jar_sha256=hashlib.sha256((BUILD/'nano.jar').read_bytes()).hexdigest(),
-        model_sha256=hashlib.sha256((ROOT/'server/jepa/active.bin').read_bytes()).hexdigest()), indent=2)+'\n')
+        jar_sha256=jar_hash, model_sha256=model_hash), indent=2)+'\n')
     print(output)
 
 

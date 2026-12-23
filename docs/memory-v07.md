@@ -284,3 +284,44 @@ python3 -B tools/memory_load.py --memory adaptive
 ```
 
 實測時分別在本機埠號 25591、25592、25593 執行單一種子，將三份報告傳給 `memory_report.py` 合併。首次找回食物時，相同的舊址進入次數仍可有不同的確認落空次數。舊址進入是取樣時進入 1.25 格內，`misses` 是已確認無食物的次數。兩者各自列出，沿用原先以進入次數與實際進食時間比較的門檻。
+
+## v0.7.9.1 尋路與村莊查詢
+
+保留 v0.7.9 的 JAR 與現行模型。第一階段新版使用加入開關前的候選 JAR，兩項優化均已開啟。用最終版重測時需加上啟動選項，JAR 雜湊會不同。兩版均設定 FULL 接管、AUTO 分級、每刻 48 次一般決策、1 條推論執行緒與 ADAPTIVE 記憶。伺服器使用相同的 Java 25、2 個可見處理器、1–3 GiB 堆積及種子 6301。每次以獨立本機世界測試，不同時跑兩個計時工作。先測舊版再測新版，第二組交換順序。這次只比較效能修正，v0.6.1 的預設啟用門檻維持原定義。
+
+每個版本各測兩次混合負載和兩次短場景。混合負載累加到 100、300、600、1,000 隻，牛與村民各半，沒有玩家。各階段暖機 200 刻，取三段各 160 刻的加速耗時中位數。最後一階段另外在正常速度計時 20 秒。P95、P99 為最後 100 刻，與 JEPA 內部計時的取樣範圍不同。短場景獨立觀察玩家附近、戰鬥、回訪與搬遷。搬遷在第 100 刻分開列出 EAT 和已實際進食的數量，另追蹤到第 300 刻。
+
+將原版 JAR 存成 `build/v079.jar`，再以 `./build.sh` 建置新版。以下指令從專案根目錄執行。短場景工具每次會覆寫同一份報告，跑完一場立即複製。
+
+```bash
+set -eu
+measure_scale() {
+    python3 -B tools/scale_test.py --label "$1" --jar "$2" --profile auto --memory adaptive --workers 1 --large --realtime 20
+}
+measure_load() {
+    python3 -B tools/memory_load.py --jar "$2" --memory adaptive
+    cp build/memory-load-adaptive.json "build/load-$1.json"
+}
+measure_scale before0791 build/v079.jar
+measure_load before build/v079.jar
+export JDK_JAVA_OPTIONS=-Djepa.search=on
+measure_scale after0791 build/nano.jar
+measure_load after build/nano.jar
+measure_load afterb build/nano.jar
+measure_scale after0791b build/nano.jar
+unset JDK_JAVA_OPTIONS
+measure_scale before0791b build/v079.jar
+measure_load beforeb build/v079.jar
+python3 -B tools/scale_compare.py build/v061/benchmark-{before0791,after0791}.json
+python3 -B tools/scale_compare.py build/v061/benchmark-{before0791b,after0791b}.json
+```
+
+正確性另外以 `JDK_JAVA_OPTIONS="-Djepa.search=on -Djepa.verifySearch=true"` 分別執行 `python3 -B tools/skills_test.py` 和 `python3 -B tools/memory_load.py --memory adaptive`。此模式會以原版方法重新計算每次命中的基礎路徑類型，並核對每次走到區段搜尋的村莊查詢。任一差異即拋出例外。這些場次不計入效能對照。
+
+### 同一世界的查詢成本
+
+`python3 -B tools/search_probe.py` 僅在臨時測試服載入探針。從 64 個固定位置查詢一座工作站，並要求 64 隻牛分別向前方 10 格尋路，一半路上有三格寬的玻璃牆。全程凍結遊戲時間，兩種呼叫順序交替。村莊組比較原版 `PoiManager.find` 和 `Villages.nearby`。尋路組比較直接呼叫原版 `moveTo` 和啟用單次分類快取的 `moveTo`。兩者都用同一個新版 JAR、同一個世界與原版位置快取，原版呼叫也會通過未啟用的快取檢查。
+
+每種查詢先跑 8 對暖機，再取 12 對。每批 64 次，計時區間不含比對結果的成本。逐一比對工作站有無、尋路接受與否、可達性、節點總數、每個節點的位置、類型及移動懲罰。透過 Java `ThreadMXBean` 量測伺服器主執行緒消耗的 CPU 時間和配置的位元組數。配置量代表期間內建立的物件總量，與常駐記憶體用量不同。這個測試用來分辨局部程式成本，整體效能仍以完整伺服器測試為準。
+
+探針接著清空測試場，在同一伺服器依照混合負載的座標召喚 500 隻牛和 500 名村民。以最終版 JAR 的 `/jepa performance search` 切換兩種模式，關閉和開啟各暖機一次，之後依「關、開、開、關」跑三輪。每段加速 110 刻。指令可能在伺服器刻開始與結束事件之間生效，測試只保留每段最後 110 個有推進世界時間的完整樣本。測試在牛最早進入飢餓搜尋前結束。兩種模式共享持續移動的同一群生物，各段開始的位置與活動會變化。主執行緒計時從 Fabric 伺服器刻開始事件到結束事件，排除等待下一刻的時間。每段保留 CPU、配置量、經過時間和快取命中數，確認關閉時命中數不增加。分開報告每種模式的六個區段，避免把同一群生物當成多個獨立世界。

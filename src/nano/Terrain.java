@@ -1,6 +1,7 @@
 package nano;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,8 +14,9 @@ final class Terrain {
     private final BlockState[] keys=new BlockState[SIZE];
     private final byte[] kinds=new byte[SIZE];
     private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
-    private long hits,misses;
+    private long hits,misses,pathHits,pathMisses;
     long paths,steers,completed,aborts;
+    boolean search="on".equals(System.getProperty("jepa.search"));
     boolean enabled="on".equals(System.getProperty("jepa.navigation"));
 
     void select(boolean on){
@@ -24,7 +26,8 @@ final class Terrain {
     }
     String stats(){
         return " navigation="+(enabled?"on":"off")+" nav_paths="+paths+" nav_steers="+steers
-            +" nav_completed="+completed+" nav_aborts="+aborts+" terrain_hits="+hits+" terrain_misses="+misses;
+            +" nav_completed="+completed+" nav_aborts="+aborts+" terrain_hits="+hits+" terrain_misses="+misses
+            +" search="+(search?"on":"off")+" path_hits="+pathHits+" path_misses="+pathMisses;
     }
 
     private byte classify(BlockState state){
@@ -32,12 +35,36 @@ final class Terrain {
         if(keys[slot]==state){hits++;return kinds[slot];}
         misses++;
         keys[slot]=state;
+        return kinds[slot]=kind(state);
+    }
+
+    static boolean known(BlockState state){return kind(state)!=UNKNOWN;}
+    private static byte kind(BlockState state){
         var block=state.getBlock();
-        if(block==Blocks.AIR || block==Blocks.CAVE_AIR)return kinds[slot]=AIR;
+        if(block==Blocks.AIR || block==Blocks.CAVE_AIR)return AIR;
         if(block==Blocks.STONE || block==Blocks.DIRT || block==Blocks.GRASS_BLOCK
             || block==Blocks.COBBLESTONE || block==Blocks.OAK_PLANKS || block==Blocks.GLASS
-            || block==Blocks.DEEPSLATE || block==Blocks.BEDROCK)return kinds[slot]=SOLID;
-        return kinds[slot]=UNKNOWN;
+            || block==Blocks.DEEPSLATE || block==Blocks.BEDROCK)return SOLID;
+        return UNKNOWN;
+    }
+
+    boolean moveTo(Mob mob,double x,double y,double z,double pace,boolean exact){
+        var nav=mob.getNavigation();
+        paths++;
+        if(!search)return exact?nav.moveTo(x,y,z,0,pace):nav.moveTo(x,y,z,pace);
+        var cache=((ServerLevel)mob.level()).getPathTypeCache();
+        var memo=((PathMemo.Access)cache).jepaMemo();
+        boolean entered=memo.enter();
+        try{
+            return exact?nav.moveTo(x,y,z,0,pace):nav.moveTo(x,y,z,pace);
+        }finally{
+            if(entered){
+                pathHits+=memo.hits;
+                pathMisses+=memo.misses;
+                memo.hits=memo.misses=0;
+                memo.exit();
+            }
+        }
     }
 
     boolean column(ServerLevel level,int x,int y,int z,boolean wall){

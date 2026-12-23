@@ -1,0 +1,152 @@
+"""Compare CPU, allocation and results of paired searches in an isolated 26.4 world."""
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import subprocess
+import tempfile
+import zipfile
+
+from scale_test import Bench, ROOT, SEED, prepare, summons
+
+BUILD = ROOT / 'build'
+JDK = ROOT / 'tools/jdk/bin'
+
+
+def install(lab):
+    classes = lab / 'probe-classes'
+    cp = f'{lab}/mods/nano.jar:{BUILD}/cp/*:{lab}/libraries/net/fabricmc/fabric-loader/0.20.1/*'
+    subprocess.run([JDK / 'javac', '--release', '25', '-proc:none', '-cp', cp,
+                    '-d', classes, ROOT / 'tests/SearchProbe.java'], check=True)
+    with zipfile.ZipFile(lab / 'mods/search-probe.jar', 'w') as jar:
+        jar.writestr('fabric.mod.json', json.dumps(dict(
+            schemaVersion=1, id='search_probe', version='1.0.0', environment='server',
+            entrypoints={'server': ['nano.SearchProbe']})))
+        for path in classes.rglob('*.class'):
+            jar.write(path, str(path.relative_to(classes)))
+
+
+def measure(bench, lab):
+    bench.wait('Done (')
+    bench.batch('gamerule minecraft:spawn_mobs false', 'forceload add -80 -80 79 79')
+    for _ in range(50):
+        bench.sprint(200)
+        bench.send('execute if loaded -60 190 -60 if loaded 60 190 60 '
+                   'if loaded -60 190 60 if loaded 60 190 -60 run say ready', 'say checked')
+        ready = False
+        for line in bench.proc.stdout:
+            bench.log.write(line)
+            if 'ready' in line:
+                ready = True
+            if 'checked' in line:
+                break
+        if ready:
+            break
+    else:
+        raise RuntimeError('arena unavailable')
+    bench.batch('tick freeze', 'kill @e[type=!player]', 'fill -52 189 -52 52 189 56 stone',
+                'setblock 0 190 0 composter')
+    for i in range(64):
+        x, z = (i % 8)*12-42, (i // 8)*12-42
+        if i % 2:
+            bench.batch(f'fill {x-1} 190 {z+5} {x+1} 192 {z+5} glass')
+        bench.batch(f'summon cow {x+.5} 190 {z+.5} '
+                    f'{{UUID:[I;{SEED},9,{i},0],OnGround:1b,Tags:["probe"]}}')
+    origin = bench.game_time()
+    bench.batch('measure_search')
+    if origin != bench.game_time():
+        raise RuntimeError('unfrozen scene')
+    pairs = json.loads((lab / 'search.json').read_text())
+    for scene in ('village', 'path'):
+        samples = pairs[scene]
+        assert len(samples) == 12 and [p['optimizedFirst'] for p in samples] == [False, True]*6
+        for p in samples:
+            assert (p['positives'] == 64 if scene == 'path' else 0 < p['positives'] < 64)
+        for key in ('cpuNs', 'bytes'):
+            old, new = (statistics.median(p[variant][key] for p in samples)
+                        for variant in ('original', 'optimized'))
+            assert old > 0 and new >= 0
+            print(scene, key, old, new, round(100*(new/old-1), 2), '%')
+    return dict(seed=SEED, actors=64, warmup_pairs=8, pairs=pairs,
+                jar_sha256=hashlib.sha256((lab / 'mods/nano.jar').read_bytes()).hexdigest())
+
+
+def mixed(bench, lab):
+    # Remove the microbenchmark scene. All drives start fresh and this entire
+    # sequence stays below the earliest food threshold (1,800 cow ticks).
+    bench.batch('jepa rebirth chance 0', 'kill @e[type=!player]', 'fill -50 190 -50 50 192 54 air',
+                'fill -51 190 -51 51 193 -51 glass', 'fill -51 190 51 51 193 51 glass',
+                'fill -51 190 -50 -51 193 50 glass', 'fill 51 190 -50 51 193 50 glass',
+                'jepa memory adaptive', 'jepa performance auto', 'jepa performance workers 1',
+                'jepa performance budget 48', 'jepa rebirth chance 0', 'time set noon')
+    bench.sprint(25)
+    assert bench.stats(0)['search'] == 'off'
+    commands = iter(summons())
+    for _ in range(50):
+        bench.batch(*(next(commands) for _ in range(20)))
+    bench.expected = dict(profile='AUTO', workers='1', budget='48')
+    start = bench.game_time()
+    windows = []
+    for mode in ['off', 'on'] + ['off', 'on', 'on', 'off']*3:
+        bench.batch('jepa performance search '+mode)
+        before = bench.stats(1000)
+        assert before['search'] == mode
+        bench.batch('measure_window')
+        mspt = bench.sprint(110)
+        bench.batch('measure_window')
+        after = bench.stats(1000)
+        delta = {key: int(after[key])-int(before[key])
+                 for key in ('predictions', 'nav_paths', 'path_hits', 'path_misses', 'rejected')}
+        assert delta['predictions'] > 0 and delta['nav_paths'] > 0
+        assert (delta['path_hits'] > 0) == (mode == 'on') and after['search'] == mode
+        samples = json.loads((lab / 'window.json').read_text())
+        assert 110 <= len(samples) <= 112, len(samples)
+        costs = {k: [row[k] for row in samples] for k in ('cpuNs', 'bytes', 'wallNs')}
+        windows.append(dict(mode=mode, mspt=mspt, delta=delta, ticks=costs))
+        print('mixed', mode, mspt, round(statistics.mean(costs['cpuNs'][-110:])/1e6, 3))
+    assert bench.game_time() - start < 1800
+    return dict(actors=1000, memory='adaptive', model_sha256=hashlib.sha256(
+        (lab / 'jepa/active.bin').read_bytes()).hexdigest(), warmup=windows[:2], windows=windows[2:])
+
+
+def save_report(result, output):
+    # A console command can start recording between tick callbacks. Keep the
+    # final 110 complete samples, dropping extra ticks around the command.
+    data = result['mixed']
+    for window in data['warmup'] + data['windows']:
+        for key, values in window['ticks'].items():
+            assert 110 <= len(values) <= 112
+            window['ticks'][key] = values[-110:]
+            assert min(window['ticks'][key]) > 0
+    output.write_text(json.dumps(result, indent=2)+'\n')
+
+
+def main():
+    output = BUILD / 'search-probe.json'
+    with tempfile.TemporaryDirectory(prefix='search-probe-', dir=BUILD) as folder:
+        lab = Path(folder)
+        prepare(lab, BUILD / 'nano.jar')
+        install(lab)
+        args = [JDK / 'java', '-Xms1G', '-Xmx3G', '-XX:ActiveProcessorCount=2']
+        if (lab / 'mods/workspace_proxy.jar').exists():
+            args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
+        with output.with_suffix('.log').open('w', buffering=1) as log:
+            proc = subprocess.Popen([*args, '-jar', 'fabric-server-launch.jar', 'nogui'], cwd=lab,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, text=True)
+            bench = Bench(proc, log)
+            try:
+                result = measure(bench, lab)
+                result["mixed"] = mixed(bench, lab)
+            finally:
+                if proc.poll() is None:
+                    bench.send('stop')
+                    for line in proc.stdout:
+                        log.write(line)
+                if proc.wait():
+                    raise RuntimeError(f'Server failed, see {log.name}')
+    save_report(result, output)
+
+
+if __name__ == '__main__':
+    main()

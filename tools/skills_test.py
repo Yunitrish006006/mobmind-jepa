@@ -93,6 +93,24 @@ def test():
         if int(wild['bites'])>0:break
     check(int(wild['bites'])>0 and float(wild['hunger'])<80,'wild wolf feeds from native sheep hunt',wild)
     clear()
+    # Negative section and inclusive 3D radius. Use fresh villagers so each
+    # observation starts without memories, tickets or a previous POI result.
+    batch('time set noon','setblock -32 190 0 composter')
+    step(5)
+    for x,z,expected in ((1,0,False),(0,1,False),(0,0,True)):
+        batch(summon('villager','boundary',x,z),set_body('boundary',0,0))
+        step(2)
+        v=actor('boundary')
+        check((v['goal']=='village')==expected and int(v['decisions'])>0,
+              f'village POI at offset ({32+x},0,{z})',v)
+        clear()
+    batch('setblock -32 190 0 air')
+    step(5)
+    batch(summon('villager','removed',0),set_body('removed',0,0))
+    step(2)
+    v=actor('removed')
+    check(v['goal']!='village' and int(v['decisions'])>0,'removed POI',v)
+    clear()
     batch('time set noon','setblock 2 190 0 composter',
           'setblock -2 190 0 red_bed[part=foot,facing=north]',
           'setblock -2 190 -1 red_bed[part=head,facing=north]',summon('villager','worker',0))

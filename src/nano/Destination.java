@@ -42,8 +42,7 @@ final class Destination {
         if(nav.isDone() && mob.tickCount>=nextSearch && (mob.onGround() || mob.isInWater())){
             nextSearch=mob.tickCount+20;
             attempts++;
-            stats.paths++;
-            if(!nav.moveTo(point.x,point.y,point.z,0,pace))rejected++;
+            if(!stats.moveTo(mob,point.x,point.y,point.z,pace,true))rejected++;
             else if(nav.getPath()!=null && !nav.getPath().canReach())partial++;
         }
         if(!nav.isDone())nav.tick();

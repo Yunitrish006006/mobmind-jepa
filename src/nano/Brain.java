@@ -291,9 +291,8 @@ final class Brain {
             boolean local=owner.terrain.enabled && steer(owner,dx,dz);
             if(!local && speed>0 && bot.horizontalCollision && path.isDone() && (bot.onGround() || bot.isInWater())
                 && paths.allow(bot.tickCount,bot.blockPosition().asLong(),goal,urgent())){
-                owner.terrain.paths++;
                 if(steer!=null)steer.attemptedPath();
-                path.moveTo(bot.getX()+dx*3,bot.getY(),bot.getZ()+dz*3,speed/.16);
+                owner.terrain.moveTo(bot,bot.getX()+dx*3,bot.getY(),bot.getZ()+dz*3,speed/.16,false);
             }
             if(!path.isDone())path.tick();
             else if(!local && speed>0)bot.getMoveControl().setWantedPosition(bot.getX()+dx,bot.getY(),bot.getZ()+dz,speed/.16);

@@ -1,11 +1,9 @@
 package nano;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.PoiTypeTags;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.cubemob.Slime;
@@ -47,8 +45,8 @@ final class Skills {
             || brain.hasMemoryValue(MemoryModuleType.MEETING_POINT))return true;
         if(v.tickCount>=nextVillageCheck){
             nextVillageCheck=v.tickCount+100;
-            village=level.isVillage(v.blockPosition()) || level.getPoiManager().find(
-                p->p.is(PoiTypeTags.VILLAGE),pos->true,v.blockPosition(),32,PoiManager.Occupancy.ANY).isPresent();
+            var pos=v.blockPosition();
+            village=level.isVillage(pos) || (Nano.fastSearch()?Villages.nearby(level,pos):Villages.original(level,pos));
         }
         return village;
     }

@@ -40,6 +40,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private long aiNs;
     private final int[] tiers=new int[3],lastTiers=new int[3];
     Scheduler.Profile profile(){return settings.profile();}
+    static boolean fastSearch(){return instance!=null && instance.terrain.search;}
     int population(){return actors.size();}
     private Actor detach(LivingEntity entity){
         Actor a=actors.remove(entity);
@@ -208,6 +209,14 @@ public final class Nano implements DedicatedServerModInitializer {
                         }));
                     }
                     node.then(navigation);
+                    var search=literal("search").executes(c->command(c.getSource(),"performance"));
+                    for(String mode:List.of("off","on")){
+                        search.then(literal(mode).executes(c->{
+                            terrain.search=mode.equals("on");
+                            return command(c.getSource(),"performance");
+                        }));
+                    }
+                    node.then(search);
                     node.then(literal("workers")
                         .then(literal("auto").executes(c->performance(c.getSource(),settings.pool(null,settings.limit()))))
                         .then(argument("count",IntegerArgument.integer(0,Inference.MAX_WORKERS)).executes(c->
