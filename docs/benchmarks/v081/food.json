@@ -1,0 +1,334 @@
+{
+  "seeds": [
+    38111,
+    38112,
+    38113
+  ],
+  "sha256": {
+    "jar": "0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26",
+    "original": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "candidate": "d710477785814dd283460b639f62e641608a0dc4d8c4fcc0815c90a81e886e52"
+  },
+  "paired": 102,
+  "groups": {
+    "other": {
+      "rules": {
+        "attempts": 90,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 87
+        },
+        "on": {
+          "success": 87
+        }
+      },
+      "original": {
+        "attempts": 90,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 90
+        },
+        "on": {
+          "success": 90
+        }
+      },
+      "candidate": {
+        "attempts": 90,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 89
+        },
+        "on": {
+          "success": 89
+        }
+      }
+    },
+    "villager": {
+      "rules": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 152,
+          "discovery_ticks": 401,
+          "discovery_decisions": 82,
+          "after_sighting_ticks": 48,
+          "after_sighting_decisions": 10
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 152,
+          "discovery_ticks": 401,
+          "discovery_decisions": 82,
+          "after_sighting_ticks": 48,
+          "after_sighting_decisions": 10
+        }
+      },
+      "original": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 52,
+          "discovery_ticks": 226,
+          "discovery_decisions": 47,
+          "after_sighting_ticks": 38,
+          "after_sighting_decisions": 8
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 52,
+          "discovery_ticks": 226,
+          "discovery_decisions": 47,
+          "after_sighting_ticks": 38,
+          "after_sighting_decisions": 8
+        }
+      },
+      "candidate": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 67,
+          "discovery_ticks": 216,
+          "discovery_decisions": 45,
+          "after_sighting_ticks": 39,
+          "after_sighting_decisions": 8
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 67,
+          "discovery_ticks": 216,
+          "discovery_decisions": 45,
+          "after_sighting_ticks": 39,
+          "after_sighting_decisions": 8
+        }
+      }
+    },
+    "cow": {
+      "rules": {
+        "attempts": 3,
+        "gains": 3,
+        "losses": 0,
+        "off": {
+          "success": 0,
+          "seen": 0,
+          "median_seen_tick": null,
+          "discovery_ticks": 720,
+          "discovery_decisions": 72,
+          "after_sighting_ticks": 0,
+          "after_sighting_decisions": 0
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 12,
+          "discovery_ticks": 36,
+          "discovery_decisions": 6,
+          "after_sighting_ticks": 120,
+          "after_sighting_decisions": 12
+        }
+      },
+      "original": {
+        "attempts": 3,
+        "gains": 3,
+        "losses": 0,
+        "off": {
+          "success": 0,
+          "seen": 0,
+          "median_seen_tick": null,
+          "discovery_ticks": 720,
+          "discovery_decisions": 72,
+          "after_sighting_ticks": 0,
+          "after_sighting_decisions": 0
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 12,
+          "discovery_ticks": 36,
+          "discovery_decisions": 6,
+          "after_sighting_ticks": 120,
+          "after_sighting_decisions": 12
+        }
+      },
+      "candidate": {
+        "attempts": 3,
+        "gains": 3,
+        "losses": 0,
+        "off": {
+          "success": 0,
+          "seen": 1,
+          "median_seen_tick": 232,
+          "discovery_ticks": 712,
+          "discovery_decisions": 72,
+          "after_sighting_ticks": 8,
+          "after_sighting_decisions": 0
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 22,
+          "discovery_ticks": 66,
+          "discovery_decisions": 9,
+          "after_sighting_ticks": 150,
+          "after_sighting_decisions": 15
+        }
+      }
+    },
+    "slime": {
+      "rules": {
+        "attempts": 3,
+        "gains": 3,
+        "losses": 0,
+        "off": {
+          "success": 0,
+          "seen": 0,
+          "median_seen_tick": null,
+          "discovery_ticks": 720,
+          "discovery_decisions": 36,
+          "after_sighting_ticks": 0,
+          "after_sighting_decisions": 0
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 22,
+          "discovery_ticks": 66,
+          "discovery_decisions": 6,
+          "after_sighting_ticks": 120,
+          "after_sighting_decisions": 6
+        }
+      },
+      "original": {
+        "attempts": 3,
+        "gains": 3,
+        "losses": 0,
+        "off": {
+          "success": 0,
+          "seen": 2,
+          "median_seen_tick": 152.0,
+          "discovery_ticks": 544,
+          "discovery_decisions": 29,
+          "after_sighting_ticks": 176,
+          "after_sighting_decisions": 7
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 22,
+          "discovery_ticks": 66,
+          "discovery_decisions": 6,
+          "after_sighting_ticks": 120,
+          "after_sighting_decisions": 6
+        }
+      },
+      "candidate": {
+        "attempts": 3,
+        "gains": 1,
+        "losses": 0,
+        "off": {
+          "success": 2,
+          "seen": 3,
+          "median_seen_tick": 122,
+          "discovery_ticks": 386,
+          "discovery_decisions": 22,
+          "after_sighting_ticks": 218,
+          "after_sighting_decisions": 10
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 42,
+          "discovery_ticks": 166,
+          "discovery_decisions": 11,
+          "after_sighting_ticks": 200,
+          "after_sighting_decisions": 10
+        }
+      }
+    },
+    "bat": {
+      "rules": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 87,
+          "discovery_ticks": 306,
+          "discovery_decisions": 63,
+          "after_sighting_ticks": 130,
+          "after_sighting_decisions": 26
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 87,
+          "discovery_ticks": 306,
+          "discovery_decisions": 63,
+          "after_sighting_ticks": 130,
+          "after_sighting_decisions": 26
+        }
+      },
+      "original": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 132,
+          "discovery_ticks": 396,
+          "discovery_decisions": 81,
+          "after_sighting_ticks": 130,
+          "after_sighting_decisions": 26
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 132,
+          "discovery_ticks": 396,
+          "discovery_decisions": 81,
+          "after_sighting_ticks": 130,
+          "after_sighting_decisions": 26
+        }
+      },
+      "candidate": {
+        "attempts": 3,
+        "gains": 0,
+        "losses": 0,
+        "off": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 137,
+          "discovery_ticks": 396,
+          "discovery_decisions": 81,
+          "after_sighting_ticks": 75,
+          "after_sighting_decisions": 15
+        },
+        "on": {
+          "success": 3,
+          "seen": 3,
+          "median_seen_tick": 137,
+          "discovery_ticks": 396,
+          "discovery_decisions": 81,
+          "after_sighting_ticks": 75,
+          "after_sighting_decisions": 15
+        }
+      }
+    }
+  }
+}

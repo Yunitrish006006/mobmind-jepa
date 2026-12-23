@@ -185,7 +185,7 @@ def run_world(b, lab, seed, challenge):
 
 
 @contextmanager
-def world(root, jar, seed, port):
+def world(root, jar, seed, port, food_search=None):
     lab=root/str(seed)
     lab.mkdir()
     prepare(lab,jar)
@@ -196,6 +196,8 @@ def world(root, jar, seed, port):
                      'white-list':'true','difficulty':'normal'})
     props.write_text(''.join(f'{k}={v}\n' for k,v in settings.items()))
     command=[ROOT/'tools/jdk/bin/java','-Xms1G','-Xmx3G','-XX:ActiveProcessorCount=2']
+    if food_search in ('on','off'):
+        command.append('-Djepa.foodSearch='+food_search)
     if (lab/'mods/workspace_proxy.jar').is_file():
         command.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
     command.extend(['-jar','fabric-server-launch.jar','nogui'])

@@ -15,6 +15,7 @@ abstract class SkillTrialMixin {
     @Shadow @Final private Mob mob;
     @Shadow private WrappedGoal candidate;
     @Shadow private WrappedGoal current;
+    @Shadow abstract String info();
     @Unique private SkillTrial trial;
 
     @Inject(method="animalOrDoor",at=@At("RETURN"))
@@ -25,9 +26,17 @@ abstract class SkillTrialMixin {
         }
     }
 
+    @Inject(method="tick",at=@At("RETURN"))
+    private void observeNavigation(CallbackInfo ci){
+        if(trial!=null)trial.navigation();
+    }
+
     @Inject(method="select",at=@At("RETURN"))
     private void observeSelection(@Coerce Object chosen,CallbackInfo ci){
-        if(trial!=null)trial.selected(chosen,current);
+        if(trial!=null){
+            trial.selected(chosen,current);
+            if(trial.needCount())trial.snapshot(info());
+        }
     }
 
     @Inject(method="info",at=@At("RETURN"),cancellable=true)

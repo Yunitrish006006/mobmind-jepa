@@ -1,0 +1,53 @@
+{
+  "seed": 38107,
+  "rows": 292,
+  "players": 0,
+  "sources": {
+    "villager": {
+      "rows": 16,
+      "damage_events": 0,
+      "moving": 8
+    },
+    "cow": {
+      "rows": 63,
+      "damage_events": 1,
+      "moving": 39
+    },
+    "wolf": {
+      "rows": 45,
+      "damage_events": 2,
+      "moving": 27
+    },
+    "zombie": {
+      "rows": 42,
+      "damage_events": 0,
+      "moving": 38
+    },
+    "slime": {
+      "rows": 63,
+      "damage_events": 1,
+      "moving": 14
+    },
+    "bat": {
+      "rows": 63,
+      "damage_events": 0,
+      "moving": 62
+    }
+  },
+  "scene": "wild",
+  "sha256": "ec674725721d4dc05140fec3d8f4ec02906bca945da7c6b83ce42fffe20f1c8e",
+  "included": false,
+  "reason": "Missing final wolf inspection. Cause unverified. No death counter in this capture.",
+  "log_sha256": "8f17d87379ffa1a6cbef4e9f567bacfd405d1da8de1bae4ce0f943e2bbaa607f",
+  "collector": {
+    "habitats.py": "98557d869531b51612766d6d3a605674df34770232c055d45f99dc911b14bce4",
+    "capture_species.py": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+    "species_dataset.py": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff"
+  },
+  "runtime": {
+    "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+    "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+    "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+  }
+}

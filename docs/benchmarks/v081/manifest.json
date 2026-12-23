@@ -1,0 +1,3799 @@
+{
+  "splits": {
+    "train": [
+      38101,
+      38102,
+      38103
+    ],
+    "valid": [
+      38104,
+      38105
+    ],
+    "test": [
+      38106,
+      38107
+    ]
+  },
+  "reserved": 38108,
+  "ticks": 320,
+  "scenes": [
+    "wild",
+    "meadow-explore",
+    "meadow-food",
+    "meadow-hazard",
+    "meadow-pulse",
+    "terrace-explore",
+    "terrace-food",
+    "terrace-hazard",
+    "terrace-pulse",
+    "brook-explore",
+    "brook-food",
+    "brook-hazard",
+    "brook-pulse"
+  ],
+  "collector": {
+    "habitats.py": "a5348202b00576b7ab36c93c18705419d0d20eba682be060cc5ffd52678687fe",
+    "capture_species.py": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+    "species_dataset.py": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff"
+  },
+  "worlds": [
+    {
+      "seed": 38101,
+      "rows": 4626,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "9b8314f42cd376833189c26a65aa17a84b430cd07b791635b84550506cb86f51",
+      "sessions": [
+        {
+          "seed": 38101,
+          "rows": 311,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 41,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "wolf": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "slime": {
+              "rows": 32,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "6acf70427caee808ed23315e98735b87fe8f994a18c9ef135ad915052c94fa43",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 297,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 41
+            },
+            "cow": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "wolf": {
+              "rows": 36,
+              "damage_events": 0,
+              "moving": 35
+            },
+            "zombie": {
+              "rows": 38,
+              "damage_events": 0,
+              "moving": 37
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "d02fd065c8099f1c4afd7fe2ff6d88185dd292cc249613c5f014636ebe9c774c",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 353,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 46,
+              "damage_events": 0,
+              "moving": 35
+            },
+            "cow": {
+              "rows": 55,
+              "damage_events": 0,
+              "moving": 42
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 13
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "04a3d49281ed29493403e697f3cc01a7707acaaf8b7d4f8a9f40f1b3d08a4532",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 353,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 54,
+              "damage_events": 1,
+              "moving": 45
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "moving": 46
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 57
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "4614553b43ed57b8d26d9e8cd65826babc217a0381c1bb7489f783eeb1141e0c",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 6,
+              "moving": 13
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 54
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 19
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 54
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 62
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "210f363ceb310055cf45acf22859acf956936021b0e53eb75a786d6c10f80a7f",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 363,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 57,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "14933d939e5bbb5eaad69df6399ee2cb008a1ce430291e75036b809d82894dd6",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 361,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 52,
+              "damage_events": 0,
+              "moving": 37
+            },
+            "cow": {
+              "rows": 57,
+              "damage_events": 0,
+              "moving": 52
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 54
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 12
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "91dda5c28cf71e898c80b88f9693cbc3c264e461dc08ad74b54ab3fe2fdf61e3",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 365,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 0,
+              "moving": 54
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 52,
+              "damage_events": 1,
+              "moving": 40
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 60
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "665ce0bf7ae4b31640efdc019b08c884e62a4245db6590863c44002a3bae9f37",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 10
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 54
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "9a60608f21e871da926c27fe6471a310c6001982bc97d60f716a3f947f94209e",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 363,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 28
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 22
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 14
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "0a68da2bff6f7f2a3c4f1955354110718383e830f6511f003149051baa76a62d",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 0,
+              "moving": 21
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 38
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "c142014ae08570b013c46568630e043ea64d64e138effbd6f4fd8d8372347bb4",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 352,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 22
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 1,
+              "moving": 33
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 53
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "924195ee036e1a8cdbf5623393cb0a1c95c9a2ef4bc1547de4f8f246b1926d43",
+          "lost": []
+        },
+        {
+          "seed": 38101,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 30
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 28
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 48
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 58
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "c142250729979be73ebb92e37ade820147284eb9f810c4ce4af919b816a23872",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38102,
+      "rows": 4597,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "130721147ca5ea0b4cc90a71cfc0fa843beebb4b0a18060770330aea96e99cbc",
+      "sessions": [
+        {
+          "seed": 38102,
+          "rows": 307,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 31,
+              "damage_events": 0,
+              "moving": 22
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 24
+            },
+            "wolf": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "slime": {
+              "rows": 39,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "4e80d4f07bd61a7b3a97838c6951dc3e51ddd7851ab458fc942ef99f39e7d2df",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 340,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 47
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 48
+            },
+            "zombie": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "ef758c1660ece2f3d532022e1263c144cddb430c0e72d9838bcb0aa612928e42",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 351,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "cow": {
+              "rows": 57,
+              "damage_events": 0,
+              "moving": 46
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "8d3a15874b38acec2634074edf1bc7592f181fd21547d231a9ad7f6b12c3b126",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 359,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 0,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 59
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 1,
+              "moving": 50
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 58
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "5ac2032858abb342fafe595b029707584b7debecd678286ce7ef97ed4392e8ec",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 6,
+              "moving": 23
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 48
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 39
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 61
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "3b05c9713716164a4f33ef137ef476b27caac0c174742f2260270f68225d976f",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 331,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 55
+            },
+            "zombie": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "bae4978f8643b8b17e4a19c389018a213e4a253caca5635e6af3c422a52692d4",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 370,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 0,
+              "moving": 50
+            },
+            "cow": {
+              "rows": 57,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 46
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "10ce89bab5692c7e0c822238c08a772adf2b4450fffe9bd92f3616788c5de2fd",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 320,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "cow": {
+              "rows": 54,
+              "damage_events": 4,
+              "moving": 50
+            },
+            "wolf": {
+              "rows": 40,
+              "damage_events": 0,
+              "moving": 39
+            },
+            "zombie": {
+              "rows": 46,
+              "damage_events": 4,
+              "moving": 42
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "f8b25948e80ee39ac9788a2da90d161059e58751dc051b5de3bd9ca059dad294",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 377,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 62,
+              "damage_events": 6,
+              "moving": 13
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 28
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 21
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 23
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "c0b582d2dea6edd89e49588a9cf127a75a7f2c58dd24040a6c8c824abf17b836",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 351,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 26
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 28
+            },
+            "wolf": {
+              "rows": 55,
+              "damage_events": 0,
+              "moving": 32
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 14
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 57
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "c40d5f9db4bfaf70332842253d90e575fff63b89e7f6441f03bb614e91327363",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 364,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 58,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "cow": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 10
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "d69e108d2a6b13491db93169b487eefc9c5174e61442b18f50df0700ce76c5d3",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 373,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 58,
+              "damage_events": 1,
+              "moving": 31
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 59
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 46
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "7cad074cbf3b80289d586ee4bc6d630e4c0355536e2a3994a94ba0f68c7018bf",
+          "lost": []
+        },
+        {
+          "seed": 38102,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 21
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 50
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 23
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 47
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 62
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "2176a138a9c4e83857b15af090ffa3bed5f1d9157007254701db56b312cfda3a",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38103,
+      "rows": 4460,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "cbdae293b3cf3006a2518b11479ddf350fafc5b72b6853819c8d4504103b8a52",
+      "sessions": [
+        {
+          "seed": 38103,
+          "rows": 278,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 30,
+              "damage_events": 1,
+              "moving": 11
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "wolf": {
+              "rows": 17,
+              "damage_events": 1,
+              "moving": 10
+            },
+            "zombie": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 38
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 13
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "1d3469985d0373f88c78f40509645fdbc0a6e066283438377ddc22c3edf6e6c0",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 308,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 34,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "wolf": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "17edd99883bd098a96d571875194e92bc1c2b1c8338a5d652266b1bb8b1639e9",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 355,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 0,
+              "moving": 50
+            },
+            "cow": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 45
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "7f397000513a68fc17fa8473c95ac560cfad452c53f28abf419f2abfe0fbb8a0",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 335,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 28,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 62,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 2,
+              "moving": 48
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 55
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "70a1f79ddcbee80c4370e525d1eb07ea87e2256d63267df97c1395cadd2af687",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 6,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 19
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 53
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "06f4990d0439607ee25162e3aa244e2b6ed4ff6caeb750df2fd9bbeba9ce72ab",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 336,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 45,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 47
+            },
+            "zombie": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 53
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "808a3ae298c8c07f22674c10a8d5529f77d70473e251ce4ef5f7611d44ffe1c5",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 363,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "fa12a99da6efaae2d8c3f4f6b40ddde62fdf3d1da1cf7bc5cc8e9976817ced18",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 332,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 32
+            },
+            "cow": {
+              "rows": 56,
+              "damage_events": 3,
+              "moving": 53
+            },
+            "wolf": {
+              "rows": 50,
+              "damage_events": 0,
+              "moving": 49
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 1,
+              "moving": 56
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "7feefd0dc197bb23afc88999e123e8a898ae88f9131f29b06b56e78ee36a8fdc",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 30
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 23
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 37
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 52
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "43a74368b9a752f4b61e8cafe023e84e02eca228afd8a46c150b979f086c77e8",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 330,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 30
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 38
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 26
+            },
+            "zombie": {
+              "rows": 34,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 13
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 57
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "31001575922ad5abd28dd1485ec19bad426bd4a19bda9e043e29abbdb3439474",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 361,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 0,
+              "moving": 19
+            },
+            "cow": {
+              "rows": 58,
+              "damage_events": 0,
+              "moving": 22
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "2b00b2c41310a7917d276af9fbb5aae798e2d399cdd063a014dda4739c55d62e",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 330,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 46,
+              "damage_events": 1,
+              "moving": 29
+            },
+            "cow": {
+              "rows": 44,
+              "damage_events": 4,
+              "moving": 41
+            },
+            "wolf": {
+              "rows": 51,
+              "damage_events": 1,
+              "moving": 31
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "e3b6dcbcf71ba258eeee72073d2faef9539c3da94eb66cdf552a7fab6aa0b308",
+          "lost": []
+        },
+        {
+          "seed": 38103,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 32
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 36
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 33
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 34
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 62
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "a69bb52621ef62208fb9f9d1301a0e5ed2cbaa7996782764347adfaf1fdbaf54",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38104,
+      "rows": 4566,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "3e9941c32a6aba16d17cfaac0cee230a07b5a674b6963d483eaf222edf51c44b",
+      "sessions": [
+        {
+          "seed": 38104,
+          "rows": 332,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 38,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "wolf": {
+              "rows": 50,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "slime": {
+              "rows": 55,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "c7da1c61f83d980d7dbdbf64d1780572832482b1260de88c30989429eefeb35b",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 283,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 33,
+              "damage_events": 0,
+              "moving": 32
+            },
+            "wolf": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "zombie": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "1788be4ad92c500717f32c17e2f0bc073def9230ab15b544a50cffe7ce93d9e2",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 369,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 0,
+              "moving": 50
+            },
+            "cow": {
+              "rows": 57,
+              "damage_events": 0,
+              "moving": 46
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "aa1258c9a4a3397c3db1b6e1ab6dca837647e24e628c003ebac9c616ab9d8c0e",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 352,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 1,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 49,
+              "damage_events": 1,
+              "moving": 43
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 59
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "a3b719de666bf69c5079b252f2898aa56398b492d58c6e49d82f7dd3d651d496",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 375,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 6,
+              "moving": 10
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 30
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 54
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 58
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "8c61d4f9147a9677f36ee1a00cf563e35ffdc002c49f585f4aa16c12756e567f",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 353,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 52,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 48
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "a627a667b41ff3eca08ac924235b184be633ddea17e007872c0d50b28fcd8330",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 360,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 45,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 13
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "a3d130f78ff7fc9a80b1ec5037e7682df8365d2569b17cba86e565f633fd0423",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 349,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 1,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 59
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "e50f59d34b0bced1530a88b8af18b5d01254dab7ad0512b304a74e72bb451abb",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 16
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 37
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 61
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "0d9439ef341d80545ad53e379a123f2b9293668a8cc0bceb47582f634911e24a",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 347,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 32
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 30
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 14
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "e0992d283267320a89235e2e1fc0259f3716b6e8d948a6e76810cab0bb11ce42",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 345,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 41,
+              "damage_events": 0,
+              "moving": 21
+            },
+            "cow": {
+              "rows": 52,
+              "damage_events": 0,
+              "moving": 26
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 23
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 46
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 54
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "94f9dc762a1adcd8b72b7767c5340005a4a2e07eeb768c9852c73c2f9700872e",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 348,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 54,
+              "damage_events": 1,
+              "moving": 45
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 49
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "0ea072a27cf4923f484a7a529c73e19e204f4962ffc0c5f06aaf48b26ba225da",
+          "lost": []
+        },
+        {
+          "seed": 38104,
+          "rows": 375,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 6,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 22
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 59
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "14cd2e8e77ca7c2d03d07475e43da534915a7e8416bd57f84d47a1dd5d2cc020",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38105,
+      "rows": 4526,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "273e839472829f7847bcda462ac1867deffbbad0c109b7e2c750821b164b5d8a",
+      "sessions": [
+        {
+          "seed": 38105,
+          "rows": 291,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 38,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "wolf": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "slime": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "f0c0863d00870d9e6f0249f88b02dfa0477823fe21ba060189c04d32c455991f",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 313,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 47
+            },
+            "cow": {
+              "rows": 34,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "wolf": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "c4851e8e061477e8280e729fdf6348d395f375560b0a0428d73c7e72f7ab31c6",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 359,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 51
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "72a07c9f08dc0398099cf4aeb4513eb69cd302e32d8b40439569a687982e013a",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 336,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 49,
+              "damage_events": 1,
+              "moving": 44
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 59
+            },
+            "wolf": {
+              "rows": 35,
+              "damage_events": 0,
+              "moving": 34
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 60
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "a6889d27f620e086ae55a3fb07ef1e88e7961c67dd49bf093647664629eb1f84",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 375,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 6,
+              "moving": 13
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 51
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 21
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 45
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "fc934e50d193d521226ae9c6ae07f81eecfeb25fe4c72143ca2468127690772f",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 318,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 52,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "cow": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 51
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "moving": 39
+            },
+            "zombie": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 35
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "7953bcfc97d16c269c71ba1d335ac2d389f98ccbc592d1c1c0178bc1be8af0ae",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 349,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 0,
+              "moving": 47
+            },
+            "cow": {
+              "rows": 36,
+              "damage_events": 0,
+              "moving": 25
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 12
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "34ef925cc772b00014eed6e87699f4a4919e0f5564e3754bad1b28287778cc19",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 343,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 39
+            },
+            "cow": {
+              "rows": 60,
+              "damage_events": 4,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 48,
+              "damage_events": 1,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 60,
+              "damage_events": 4,
+              "moving": 57
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "cc4a349679e4f8bbddaeb087659bba7f3223a3127e3469008539ddc9a98909eb",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 377,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 62,
+              "damage_events": 6,
+              "moving": 32
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 45
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 10
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 53
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "ba75066a85aa86fa37b6660ce165bf27bf63f9280a4eaf78d462c11091e60c4a",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 354,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 59,
+              "damage_events": 0,
+              "moving": 23
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "wolf": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 9
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "e2650d04024a14b43cc6a2e280784a6b45fc1e4b9478210e182120ae99a56af0",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 374,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 59,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 44
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 37
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 48
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "96255c07c57aa4ab75ac4c576dbc13220aa3d96cb9f7513134e62ff9951e620c",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 361,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 53,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 16
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 40
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "78b810ab9218274e5ebde86229fae2bc6ce1f9511bb42553852c598cce273173",
+          "lost": []
+        },
+        {
+          "seed": 38105,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 6,
+              "moving": 26
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 17
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 21
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 46
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "77555a974d0fe92c0c3e9dc39b7546649703010753d88db5beb4e467bc2f5c08",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38106,
+      "rows": 4559,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "5d235ee55ada9eab39f3286a9eec5aca80361ababfc64dac33cdb9d6f20e89c0",
+      "sessions": [
+        {
+          "seed": 38106,
+          "rows": 329,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 39,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "wolf": {
+              "rows": 54,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "slime": {
+              "rows": 47,
+              "damage_events": 0,
+              "moving": 0
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "af32806a103a082fe5aff0bf9c24fbd4f2147f2903d30a84251bc9e8c3dda9fe",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 314,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 41,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "cow": {
+              "rows": 50,
+              "damage_events": 0,
+              "moving": 49
+            },
+            "wolf": {
+              "rows": 41,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "zombie": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 55
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "1e9f5940f121ba4d06195429572802b2b4a7a1f927eb568bc802b5ce3b11b589",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 375,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 0,
+              "moving": 49
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 12
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "534f960ea31ec47b0773eaf33fe21bbb218669f4dc04d0dce8de679446bb0c71",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 341,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 45,
+              "damage_events": 1,
+              "moving": 38
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 59
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 58
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "a0b990f037f907464b512ab4d88e6ce6e31acce8624f54901e7ae44c8356434f",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 375,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 60,
+              "damage_events": 6,
+              "moving": 12
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 17
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 62
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "19078a3acb8014587ea5cacac4e45b1f106c7784da219622f215a70fbd7a95ab",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 310,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 49,
+              "damage_events": 0,
+              "moving": 44
+            },
+            "cow": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 39
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "zombie": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "e192f3103386178d1589edc531011a54381b4106836531c45816a51f9964e743",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 353,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 38
+            },
+            "cow": {
+              "rows": 38,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 56
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 12
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 46
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "056b267ebdf4bb53a2fbc3de9e9861118580acb6fc1a718d78155b8a759487d1",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 356,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 58,
+              "damage_events": 1,
+              "moving": 51
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 46,
+              "damage_events": 2,
+              "moving": 33
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 60
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 59
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "d48106449c6fbe593d244eaa51a13539d87ea2e3eab27ae59435bd58207df286",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 23
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 58
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 59
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "875a430ef925df47096cc6683898adfcc75c5b07d169d0ccea5a57826dd3fb9c",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 338,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 0,
+              "moving": 32
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 31
+            },
+            "wolf": {
+              "rows": 60,
+              "damage_events": 0,
+              "moving": 33
+            },
+            "zombie": {
+              "rows": 38,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "ef263fb5d1e3264dc10148e3329cdf5ecbcd2764e1ed6094db5061085eb91d1f",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 363,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 20
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 16
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 52
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 39
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 12
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 45
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "ad25d2192496d3770a1f1c668f68f2b9baa25b9a38a542f0750be94ebc73726f",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 349,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 41,
+              "damage_events": 0,
+              "moving": 30
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 54
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 1,
+              "moving": 30
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 54
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "c91fcdd29eecd9f3febed24b03ed13a8cbf7e5a653693fa65d8e7e9cca44f94e",
+          "lost": []
+        },
+        {
+          "seed": 38106,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 20
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 33
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 27
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 41
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 62
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "4f2850d305c490007388a0711f20ace7ac096285a65ffbada7247fedbd46dca2",
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38107,
+      "rows": 4558,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "0e0dbfbc193c077027d059b8ca44074742a4ff91c5197d0eba2f97b922fdc324",
+      "sessions": [
+        {
+          "seed": 38107,
+          "rows": 304,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 46,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "cow": {
+              "rows": 44,
+              "damage_events": 1,
+              "moving": 28
+            },
+            "wolf": {
+              "rows": 44,
+              "damage_events": 1,
+              "moving": 21
+            },
+            "zombie": {
+              "rows": 44,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 1,
+              "moving": 14
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            }
+          },
+          "scene": "wild",
+          "sha256": "c895fccf1d6b9e767b7a8e4e50df7a6867d364d38ea55911549f9b808472820d",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 290,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 42
+            },
+            "cow": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 41
+            },
+            "wolf": {
+              "rows": 42,
+              "damage_events": 0,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 37,
+              "damage_events": 0,
+              "moving": 36
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "meadow-explore",
+          "sha256": "3f5ff5a522874f74d119e9904802a40e9b8dfc189628a2e867363e3b8e5d8865",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 363,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 48,
+              "damage_events": 0,
+              "moving": 38
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-food",
+          "sha256": "c3eaff3c59280ef145a6bb8562ff0a94ec8efbaadeda02e41b2fd55e78c32fab",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 343,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 43,
+              "damage_events": 1,
+              "moving": 36
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 60
+            },
+            "wolf": {
+              "rows": 48,
+              "damage_events": 2,
+              "moving": 39
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 59
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 3,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 60
+            }
+          },
+          "scene": "meadow-hazard",
+          "sha256": "162bdcaa630087880593b87a38605451f8fc00529dc7e4e1592f2e8e437e8074",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 376,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 61,
+              "damage_events": 6,
+              "moving": 11
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 57
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 22
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 56
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 61
+            }
+          },
+          "scene": "meadow-pulse",
+          "sha256": "ac043fafddec3bcab6c09ba39a01b78d96906bb4894febd95d5bb47665b48d7d",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 350,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 51,
+              "damage_events": 0,
+              "moving": 50
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 47
+            },
+            "wolf": {
+              "rows": 47,
+              "damage_events": 0,
+              "moving": 43
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            }
+          },
+          "scene": "terrace-explore",
+          "sha256": "76681365e3cb43dad95782271d36b19f0da65255de4f7d2f7dde52fae307c43a",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 366,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 55,
+              "damage_events": 0,
+              "moving": 27
+            },
+            "cow": {
+              "rows": 59,
+              "damage_events": 0,
+              "moving": 46
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 47
+            }
+          },
+          "scene": "terrace-food",
+          "sha256": "817cfcdee9a4faf88a55bac3735a9351bc6ad9012015b2f3f103d429e3f41624",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 349,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 54,
+              "damage_events": 1,
+              "moving": 47
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 43,
+              "damage_events": 0,
+              "moving": 40
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 59
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "terrace-hazard",
+          "sha256": "8f6a2610fb8f79e58889a4cc5f9b9274b4b2d487d9ebc814fb7d4f8fc5b91a4f",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 11
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 55
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 41
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 54
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 60
+            }
+          },
+          "scene": "terrace-pulse",
+          "sha256": "b0ab949f7ce50691a8b6b2d632e699d36c2d11ac6ee12f3dc42f7e4532c5494f",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 339,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 58,
+              "damage_events": 0,
+              "moving": 24
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 23
+            },
+            "wolf": {
+              "rows": 56,
+              "damage_events": 0,
+              "moving": 21
+            },
+            "zombie": {
+              "rows": 36,
+              "damage_events": 0,
+              "moving": 25
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 14
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-explore",
+          "sha256": "ea23dd419a17c8346fb425f24a6f5b8ee3185b3ff8e7e065c51b858d3c61e323",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 362,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 47,
+              "damage_events": 0,
+              "moving": 17
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 55
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 53
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 62
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 49
+            }
+          },
+          "scene": "brook-food",
+          "sha256": "91298d9e395ba34ed0fdc98b32f1b329c022a97d219276c7b3fb4a47628da3b7",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 360,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 57,
+              "damage_events": 1,
+              "moving": 24
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 4,
+              "moving": 58
+            },
+            "wolf": {
+              "rows": 58,
+              "damage_events": 0,
+              "moving": 11
+            },
+            "zombie": {
+              "rows": 56,
+              "damage_events": 4,
+              "moving": 55
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 2,
+              "moving": 13
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 0,
+              "moving": 61
+            }
+          },
+          "scene": "brook-hazard",
+          "sha256": "42e64ee8ac7fc41f638c1666bdf4f142fa8566e440bb6bd9369a1aefdaf57b3e",
+          "lost": []
+        },
+        {
+          "seed": 38107,
+          "rows": 378,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 20
+            },
+            "cow": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 39
+            },
+            "wolf": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 26
+            },
+            "zombie": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 51
+            },
+            "slime": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 15
+            },
+            "bat": {
+              "rows": 63,
+              "damage_events": 7,
+              "moving": 59
+            }
+          },
+          "scene": "brook-pulse",
+          "sha256": "297d7c0a9c96053ee7d2ef0d78cae9bb67c4f5452d111320f5b86c7d70b13000",
+          "lost": []
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "mode": "TEST",
+    "species": [],
+    "chance": 0,
+    "workers": 0
+  }
+}

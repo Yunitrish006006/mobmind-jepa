@@ -1,0 +1,14 @@
+{
+  "candidate_sha256": "d710477785814dd283460b639f62e641608a0dc4d8c4fcc0815c90a81e886e52",
+  "fixtures": {
+    "candidate.parity": "de93696d9cf8d6ae6a8a7013d6ac6a3d31f44e4de8a64db605819f9c74557eb5",
+    "rollout.parity": "524182dd5fe48159e43d06fdfb6bf60d50a5215841ae59aabe3edaf0eaa48f08"
+  },
+  "tolerance": 0.0001,
+  "results": [
+    "id=5188287528697228213, rows=9117, max_abs=5.24520874e-06, CRC rejection OK",
+    "steps=1 rows=9117 max_abs=5.24520874e-06",
+    "steps=3 rows=8671 max_abs=4.76837158e-06",
+    "steps=5 rows=8234 max_abs=4.76837158e-06"
+  ]
+}

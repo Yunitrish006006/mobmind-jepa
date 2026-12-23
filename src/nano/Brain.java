@@ -82,6 +82,7 @@ final class Brain {
     private boolean foodSeen,focused;
     private int focusRays,pruned;
     private CowMemory history;
+    private final FoodSearch foodSearch;
     void memoryMode(Places.Mode mode){
         history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
     }
@@ -105,6 +106,7 @@ final class Brain {
     Brain(Mob bot,Mind mind) {
         this.mind=mind;
         this.bot=bot;species=Species.of(bot);
+        foodSearch=FoodSearch.ENABLED && (species==Species.COW || species==Species.SLIME)?new FoodSearch():null;
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
@@ -115,6 +117,7 @@ final class Brain {
         skills.stop();
         paths.reset();
         if(history!=null)history.reset();
+        if(foodSearch!=null)foodSearch.reset();
         memory.clear();sight.clear();health=bot.getHealth();speed=0;vertical=0;
         launch=false;nextTurn=0;panicUntil=0;food=null;
         activeTicks=0;goal=goals.best=Goal.IDLE;
@@ -185,7 +188,7 @@ final class Brain {
         }
         return null;
     }
-    private float goalYaw(ServerLevel level){
+    private float goalYaw(ServerLevel level,Nano nano,float[] observation){
         int now=bot.tickCount;
         LivingEntity target=sight.target;
         seen=target==null?"none":net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).getPath();
@@ -219,6 +222,8 @@ final class Brain {
         goals.choose(needs,emergency,safe,!tame && prey>=0,group,back.horizontalDistanceSqr(),
             food!=null,near,mind.social(),mind.curiosity(),navigating()?route.owner:Goal.IDLE);
         skills.compete(goals,level,needs);
+        if(WolfChoice.ENABLED && species==Species.WOLF && !emergency)
+            skills.chooseWolf(goals,nano,this,observation);
         goal=goals.best;
         if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
@@ -399,7 +404,10 @@ final class Brain {
     }
     void decide(Nano owner,ServerLevel level,float[] obs,float[] action,int rays,int depth) {
         decisions++;
-        float yaw=bot.getYRot(),desired=goalYaw(level);
+        float yaw=bot.getYRot(),desired=goalYaw(level,owner,obs);
+        // Do not compete with place recall, danger responses or native skills.
+        if(foodSearch!=null)foodSearch.observe(goal==Goal.SEARCH && sight.seekFood && history==null
+            && !urgent() && !skills.active() && bot.onGround() && !bot.isInWater(),yaw);
         if(follow(owner,level))return;
         cancelRoute();
         if(skills.active()){
@@ -440,8 +448,9 @@ final class Brain {
         float offset=wrap(desired-yaw);
         for(int i=0;i<input.count;i++){
             float[] candidate=input.actions[i];
-            boolean wait=i==3 || contact;
-            float turn=contact?0:wrap(offset+(i==1?-60:i==2?60:0));
+            float glance=foodSearch==null?0:foodSearch.glance(i);
+            boolean wait=i==3 || contact || glance!=0;
+            float turn=contact?0:glance!=0?glance:wrap(offset+(i==1?-60:i==2?60:0));
             float heading=yaw+turn;
             boolean jump=!wait && (i==4 || (species==Species.SLIME && bot.onGround()));
             Arrays.fill(candidate,0);
@@ -456,7 +465,8 @@ final class Brain {
             double stride=wait?0:species.speed*species.interval;
             double px=bot.getX()-Math.sin(rad)*stride,pz=bot.getZ()+Math.cos(rad)*stride;
             double cost=Math.max(memory.cost(px,pz,bot.tickCount),mind.echo(dimension,px,pz,clock));
-            double base=-(i==1 || i==2?(exploring?.025:.5):wait?.4:i==4?.08:0)-cost*1.5;
+            // A small exploration bonus for looking, still subject to JEPA and pain.
+            double base=(glance!=0?.08:-(i==1 || i==2?(exploring?.025:.5):wait?.4:i==4?.08:0))-cost*1.5;
             // Learned species-independent aversions only use currently sampled rays.
             if(!wait && Math.abs(turn)<=75){
                 int ray=8*(12+Math.clamp(Math.round(turn/30),-2,2));

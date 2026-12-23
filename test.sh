@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 export TMPDIR="$PWD/build"
 .venv/bin/python tests/test_training.py
-tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
+tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/RolloutParity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
 tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
 tools/jdk/bin/javac -d build/test src/nano/Places.java tests/PlacesTest.java
 tools/jdk/bin/java -ea -cp build/test nano.PlacesTest
@@ -15,6 +15,12 @@ tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util
 .venv/bin/python -m unittest discover -s tests -p test_capture_species.py
 .venv/bin/python -m unittest discover -s tests -p test_species_dataset.py
 .venv/bin/python -B -m unittest discover -s tests -p test_training_species.py
+.venv/bin/python -B -m unittest discover -s tests -p test_habitats.py
+.venv/bin/python -B -m unittest discover -s tests -p test_multistep.py
+.venv/bin/python -B -m unittest discover -s tests -p test_skill_trial.py
+tools/jdk/bin/javac -d build/test src/nano/FoodSearch.java tests/FoodSearchTest.java
+tools/jdk/bin/java -ea -cp build/test nano.FoodSearchTest
+tools/jdk/bin/java -ea -Djepa.foodSearch=on -cp build/test nano.FoodSearchTest
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
 .venv/bin/python -B -m unittest discover -s tests -p test_movement_report.py

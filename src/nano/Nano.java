@@ -370,7 +370,8 @@ public final class Nano implements DedicatedServerModInitializer {
             "profile=%s budget=%d near=%d mid=%d far=%d pending_ai=%d normal=%d priority=%d deferred=%d peak_normal=%d max_wait=%d ai_tick_p95=%.4fms",
             profile(),settings.budget(),lastTiers[0],lastTiers[1],lastTiers[2],scheduler.waiting,
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
-            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats()+floor.stats();
+            scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats()+floor.stats()
+            +" food_search="+(FoodSearch.ENABLED?"on":"off")+" wolf_skills="+(WolfChoice.ENABLED?"on":"off");
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);

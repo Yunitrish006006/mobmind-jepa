@@ -7,6 +7,7 @@ import zlib
 
 from test_behavior import observation
 import compare_species as compare
+import food_report
 from behavior_benchmark import matrix, SPECIES, scored_pairs
 
 
@@ -59,7 +60,7 @@ class ComparisonTest(unittest.TestCase):
             self.candidate.write_bytes(bad)
             with self.assertRaises(ValueError):
                 compare.inputs(self.jar, self.original, self.candidate)
-        for seeds in ([], [0], [1104], [27103], [27104], [self.seed, self.seed]):
+        for seeds in ([], [0], [1104], [27103], [27104], [38101], [38108], [self.seed, self.seed]):
             with self.assertRaises(ValueError):
                 compare.validate_seeds(seeds)
         for suite in compare.SUITES:
@@ -85,6 +86,22 @@ class ComparisonTest(unittest.TestCase):
                 compare.check_control(control, arm, self.meta)
         with self.assertRaises(ValueError):
             compare.check_control(self.control('original'), 'candidate', self.meta)
+
+    def test_food_control(self):
+        meta=dict(self.meta, food_search='on')
+        control=self.control('original')
+        with self.assertRaises(ValueError):
+            compare.check_control(control,'original',meta)
+        for key in ('before','after'):
+            control[key].update(food_search='on', wolf_skills='off')
+        control['after']['wolf_skills']='on'
+        with self.assertRaises(ValueError):
+            compare.check_control(control,'original',meta)
+        control['after']['wolf_skills']='off'
+        self.assertEqual(compare.check_control(control,'original',meta),3)
+        control['after']['food_search']='off'
+        with self.assertRaises(ValueError):
+            compare.check_control(control,'original',meta)
 
     def test_pair_controls(self):
         rows = {arm: data(self.seed, True) for arm in compare.ARMS}
@@ -122,6 +139,16 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(rest['candidate']['failures'], {'changed_goal': 1})
         self.assertEqual(result['runs'][0]['predictions'], dict(rules=0, original=3, candidate=3))
         self.assertEqual(result['cases']['occluded']['wolf']['count'], 1)
+        for row in result['pairs']:
+            row['start_sha256']='a'*64
+        off=dict(result,food_search_mode='off')
+        on=json.loads(json.dumps(dict(result,food_search_mode='on')))
+        report=food_report.report(off,on)
+        self.assertEqual(report['groups']['other']['original']['attempts'],30)
+        self.assertEqual(report['groups']['cow']['original']['losses'],0)
+        on['pairs'][0]['start_sha256']='b'*64
+        with self.assertRaises(ValueError):
+            food_report.report(off,on)
         (self.lab / 'baseline-candidate.json').write_text('{}')
         with self.assertRaisesRegex(ValueError, 'raw observations'):
             compare.report(self.root, [self.seed], self.meta)

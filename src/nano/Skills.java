@@ -16,7 +16,9 @@ final class Skills {
     private final Mob mob;
     private final Managed nativeAI;
     private final Species species;
-    private WrappedGoal current,candidate;
+    private WrappedGoal current,candidate,legalBreed;
+    private WolfChoice wolfChoice;
+    private boolean choseMate,ambiguousBreed,modelPickedMate;
     private Goal task=Goal.IDLE;
     private int nextVillageCheck,nextRoost;
     private boolean village;
@@ -71,6 +73,10 @@ final class Skills {
             else if(g instanceof RemoveBlockGoal){kind=Goal.TRAMPLE_EGG;score=53;}
             else continue;
             if(w==current ? w.canContinueToUse() : w.canUse()){
+                if(WolfChoice.ENABLED && species==Species.WOLF && kind==Goal.BREED){
+                    if(legalBreed!=null)ambiguousBreed=true;
+                    legalBreed=w;
+                }
                 goals.offer(kind,score);
                 if(goals.best==kind)candidate=w;
             }
@@ -78,6 +84,9 @@ final class Skills {
     }
     void compete(Goals goals,ServerLevel level,Needs needs){
         candidate=null;
+        legalBreed=null;
+        ambiguousBreed=false;
+        modelPickedMate=false;
         if(mob instanceof Villager v){
             if(v.isTrading())goals.offer(Goal.TRADE,180);
             else if(v.isSleeping())goals.offer(Goal.SLEEP,175);
@@ -106,6 +115,24 @@ final class Skills {
             }
         }
     }
+    void chooseWolf(Goals goals,Nano nano,Brain brain,float[] obs){
+        if(goals.best!=Goal.FOLLOW_OWNER || goals.runner!=Goal.BREED
+            || legalBreed==null || ambiguousBreed || candidate==null || !(mob instanceof Wolf wolf)
+            || !(candidate.getGoal() instanceof FollowOwnerGoal))return;
+        if(active()){
+            // Continue only our own original choice while still legal.
+            if(!choseMate || task!=Goal.BREED || current!=legalBreed)return;
+        }else{
+            if(wolfChoice==null)wolfChoice=new WolfChoice();
+            if(!wolfChoice.preferMate(nano,brain,wolf,legalBreed,obs))return;
+        }
+        modelPickedMate=true;
+        candidate=legalBreed;
+        goals.runner=goals.best;
+        goals.second=goals.score;
+        goals.best=Goal.BREED;
+        goals.score++;
+    }
     void select(Goal chosen){
         Goal next=switch(chosen){
             case TEMPT,FOLLOW_PARENT,BREED,SIT,FOLLOW_OWNER,BEG,DEFEND,AVOID,COMBAT,
@@ -115,6 +142,7 @@ final class Skills {
         if(next==task)return;
         stop();
         task=next;
+        choseMate=task==Goal.BREED && candidate==legalBreed && wolfChoice!=null && modelPickedMate;
         if(!active())return;
         starts++;
         mob.getNavigation().stop();
@@ -136,6 +164,7 @@ final class Skills {
             mob.setZza(0);mob.setXxa(0);mob.setJumping(false);
         }
         task=Goal.IDLE;
+        choseMate=false;
     }
     void tick(){
         nativeTicks++;
@@ -147,7 +176,11 @@ final class Skills {
             return;
         }
         if(current!=null){
-            if(fullTick() || current.requiresUpdateEveryTick())current.tick();
+            if(fullTick() || current.requiresUpdateEveryTick()){
+                // A partner may already have bred since the last auction.
+                if(!WolfChoice.ENABLED || task!=Goal.BREED || !(mob instanceof Wolf wolf)
+                    || (wolf.isInLove() && current.canContinueToUse()))current.tick();
+            }
         }else if(combat(task)){
             var actions=nativeAI.jepaActions();
             if(fullTick())actions.tick();
@@ -171,6 +204,7 @@ final class Skills {
         else if(mob instanceof Slime s)detail+=" size="+s.getSize();
         else if(mob instanceof Zombie z)detail+=" can_break="+z.canBreakDoors();
         else detail+=" baby="+mob.isBaby();
+        if(wolfChoice!=null)detail+=wolfChoice.info();
         return detail+" target="+(mob.getTarget()==null?"none":mob.getTarget().getId());
     }
 }
