@@ -1,1 +1,1 @@
-{"required":true,"package":"nano.mixin","compatibilityLevel":"JAVA_21","mixins":["MobMixin","NewEntityMixin","SectionAccess","SectionMixin","SectionLookup","PathTypeMixin","FlatFloorMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"package":"nano.mixin","compatibilityLevel":"JAVA_21","mixins":["MobMixin","NewEntityMixin","SectionAccess","SectionMixin","SectionLookup","PathTypeMixin","FlatFloorMixin","MovementData","NearbyMixin","CollisionQueryMixin","PathContextMixin","WalkPathMixin"],"injectors":{"defaultRequire":1}}

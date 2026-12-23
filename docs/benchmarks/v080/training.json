@@ -1,0 +1,1716 @@
+{
+  "version": 8608320917772280469,
+  "previous": 1797769274401,
+  "active_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "candidate_sha256": "a6e9efe11a88c95cc02d76467fa4db0f99c968bc94b6a8198d2c39ba26ecd3a1",
+  "parity_sha256": "29999c1cb2ec5b906e0e63f6e84742398701a444f37981bf6b600455722ae76b",
+  "manifest_sha256": "df6a2baccbd37a403a2c7a13661805c3c1391126d1a8741fa522db118727e7c6",
+  "torch": "2.9.1+cpu",
+  "seed": 2071,
+  "epoch": 38,
+  "max_epochs": 50,
+  "worlds": {
+    "train": 27101,
+    "valid": 27102,
+    "test": 27103
+  },
+  "reserved": 27104,
+  "minimum": 5,
+  "rows": {
+    "train": 1115,
+    "valid": 1099,
+    "test": 1107
+  },
+  "overlap": {
+    "train_valid": {
+      "n": 1099,
+      "observation": 126,
+      "transition": 92
+    },
+    "train_test": {
+      "n": 1107,
+      "observation": 117,
+      "transition": 50
+    },
+    "valid_test": {
+      "n": 1107,
+      "observation": 132,
+      "transition": 66
+    }
+  },
+  "valid": {
+    "latent": {
+      "model": {
+        "mse": 0.006053677294403315,
+        "distance_mae_blocks": 1.1286656856536865,
+        "hit_accuracy": 0.989626944065094,
+        "self_mae": 0.05808139219880104
+      },
+      "hold": {
+        "mse": 0.010842571966350079,
+        "distance_mae_blocks": 1.178122878074646,
+        "hit_accuracy": 0.9860479235649109,
+        "self_mae": 0.06303946673870087
+      },
+      "no_action": {
+        "mse": 0.007611688692122698,
+        "distance_mae_blocks": 1.3583430051803589,
+        "hit_accuracy": 0.989323616027832,
+        "self_mae": 0.07251237332820892
+      },
+      "latent_mse": 0.5605297088623047,
+      "latent_hold": 0.9097718596458435,
+      "latent_std": 1.0166614055633545,
+      "effective_rank": 19.963397979736328,
+      "active": {
+        "mse": 0.006417384371161461,
+        "distance_mae_blocks": 1.1888420581817627,
+        "hit_accuracy": 0.9891416430473328,
+        "self_mae": 0.06457187235355377
+      },
+      "passed": true
+    },
+    "cells": [
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 80,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08748151361942291,
+          "front_mae_blocks": 2.268296957015991
+        },
+        "candidate": {
+          "brier": 0.07499010115861893,
+          "front_mae_blocks": 1.8360846042633057
+        },
+        "constant": {
+          "brier": 0.07999169826507568,
+          "front_mae_blocks": 3.1519150733947754
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 70,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09998918324708939,
+          "front_mae_blocks": 3.4651389122009277
+        },
+        "candidate": {
+          "brier": 0.08672914654016495,
+          "front_mae_blocks": 2.3750979900360107
+        },
+        "constant": {
+          "brier": 0.09060828387737274,
+          "front_mae_blocks": 3.2730326652526855
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 61,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.11473914980888367,
+          "front_mae_blocks": 3.7758193016052246
+        },
+        "candidate": {
+          "brier": 0.1038733422756195,
+          "front_mae_blocks": 2.1516213417053223
+        },
+        "constant": {
+          "brier": 0.10313934832811356,
+          "front_mae_blocks": 3.5604324340820312
+        },
+        "passed": false
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138757944107056,
+          "front_mae_blocks": 2.3542022705078125
+        },
+        "candidate": {
+          "brier": 0.06936609745025635,
+          "front_mae_blocks": 1.717165231704712
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 3.1294105052948
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 80,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08749494701623917,
+          "front_mae_blocks": 2.9143285751342773
+        },
+        "candidate": {
+          "brier": 0.07657565176486969,
+          "front_mae_blocks": 1.611546277999878
+        },
+        "constant": {
+          "brier": 0.07999169826507568,
+          "front_mae_blocks": 3.219163656234741
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 74,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09458919614553452,
+          "front_mae_blocks": 3.1972439289093018
+        },
+        "candidate": {
+          "brier": 0.08808737248182297,
+          "front_mae_blocks": 1.6702075004577637
+        },
+        "constant": {
+          "brier": 0.08601733297109604,
+          "front_mae_blocks": 3.4069461822509766
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446355372667313,
+          "front_mae_blocks": 0.7288089394569397
+        },
+        "candidate": {
+          "brier": 0.06317833065986633,
+          "front_mae_blocks": 0.6728947758674622
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.0580482482910156
+        },
+        "passed": true
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07777246832847595,
+          "front_mae_blocks": 0.9678745269775391
+        },
+        "candidate": {
+          "brier": 0.06932586431503296,
+          "front_mae_blocks": 1.6854703426361084
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.9586095809936523
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138535916805267,
+          "front_mae_blocks": 1.5931026935577393
+        },
+        "candidate": {
+          "brier": 0.07698933780193329,
+          "front_mae_blocks": 2.7566609382629395
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.8811349868774414
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446020096540451,
+          "front_mae_blocks": 1.131484031677246
+        },
+        "candidate": {
+          "brier": 0.06988188624382019,
+          "front_mae_blocks": 0.9544385671615601
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.459716558456421
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776454836130142,
+          "front_mae_blocks": 1.7693109512329102
+        },
+        "candidate": {
+          "brier": 0.07139851897954941,
+          "front_mae_blocks": 1.8429069519042969
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.458364963531494
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137854188680649,
+          "front_mae_blocks": 2.1320126056671143
+        },
+        "candidate": {
+          "brier": 0.07852888852357864,
+          "front_mae_blocks": 2.540611743927002
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.487623929977417
+        },
+        "passed": false
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 87,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08043572306632996,
+          "front_mae_blocks": 1.7299890518188477
+        },
+        "candidate": {
+          "brier": 0.06546280533075333,
+          "front_mae_blocks": 1.4550883769989014
+        },
+        "constant": {
+          "brier": 0.07401224225759506,
+          "front_mae_blocks": 3.0211808681488037
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 81,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08640230447053909,
+          "front_mae_blocks": 2.8414459228515625
+        },
+        "candidate": {
+          "brier": 0.0770709216594696,
+          "front_mae_blocks": 2.1968724727630615
+        },
+        "constant": {
+          "brier": 0.07907421886920929,
+          "front_mae_blocks": 3.013247489929199
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 75,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09331490844488144,
+          "front_mae_blocks": 3.2233500480651855
+        },
+        "candidate": {
+          "brier": 0.0856107547879219,
+          "front_mae_blocks": 2.3584182262420654
+        },
+        "constant": {
+          "brier": 0.08494611084461212,
+          "front_mae_blocks": 3.14555025100708
+        },
+        "passed": false
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445218414068222,
+          "front_mae_blocks": 1.9123831987380981
+        },
+        "candidate": {
+          "brier": 0.06403935700654984,
+          "front_mae_blocks": 1.7012176513671875
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.7960119247436523
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776708155870438,
+          "front_mae_blocks": 2.594572067260742
+        },
+        "candidate": {
+          "brier": 0.06837433576583862,
+          "front_mae_blocks": 2.126710891723633
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.832376003265381
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138289302587509,
+          "front_mae_blocks": 3.273193359375
+        },
+        "candidate": {
+          "brier": 0.07211954891681671,
+          "front_mae_blocks": 2.4102962017059326
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.854356050491333
+        },
+        "passed": true
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.074457086622715,
+          "front_mae_blocks": 0.8203556537628174
+        },
+        "candidate": {
+          "brier": 0.061523549258708954,
+          "front_mae_blocks": 0.6408321857452393
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.8170881271362305
+        },
+        "passed": true
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776916027069092,
+          "front_mae_blocks": 1.561189889907837
+        },
+        "candidate": {
+          "brier": 0.0705312117934227,
+          "front_mae_blocks": 1.7366169691085815
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.7073726654052734
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138083666563034,
+          "front_mae_blocks": 2.2512359619140625
+        },
+        "candidate": {
+          "brier": 0.07705355435609818,
+          "front_mae_blocks": 2.482546091079712
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.623044013977051
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0744604542851448,
+          "front_mae_blocks": 1.2652004957199097
+        },
+        "candidate": {
+          "brier": 0.0636061578989029,
+          "front_mae_blocks": 1.2724268436431885
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.5107359886169434
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776879519224167,
+          "front_mae_blocks": 2.071115016937256
+        },
+        "candidate": {
+          "brier": 0.06777685135602951,
+          "front_mae_blocks": 2.2411177158355713
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.5034685134887695
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137964457273483,
+          "front_mae_blocks": 2.504167079925537
+        },
+        "candidate": {
+          "brier": 0.0757167637348175,
+          "front_mae_blocks": 2.902791738510132
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.525188446044922
+        },
+        "passed": false
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0744570717215538,
+          "front_mae_blocks": 1.0797302722930908
+        },
+        "candidate": {
+          "brier": 0.05609259754419327,
+          "front_mae_blocks": 0.8599991798400879
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.0936951637268066
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776878774166107,
+          "front_mae_blocks": 1.5174171924591064
+        },
+        "candidate": {
+          "brier": 0.06656639277935028,
+          "front_mae_blocks": 1.3989226818084717
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.950690507888794
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137179166078568,
+          "front_mae_blocks": 1.965355634689331
+        },
+        "candidate": {
+          "brier": 0.07400158792734146,
+          "front_mae_blocks": 2.250568389892578
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.794382095336914
+        },
+        "passed": false
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0744553655385971,
+          "front_mae_blocks": 1.1597967147827148
+        },
+        "candidate": {
+          "brier": 0.05470645800232887,
+          "front_mae_blocks": 0.9916466474533081
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.578019380569458
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776736468076706,
+          "front_mae_blocks": 1.9937365055084229
+        },
+        "candidate": {
+          "brier": 0.06259369105100632,
+          "front_mae_blocks": 1.1003310680389404
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.588399887084961
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137138932943344,
+          "front_mae_blocks": 2.515878677368164
+        },
+        "candidate": {
+          "brier": 0.07196249812841415,
+          "front_mae_blocks": 1.3558076620101929
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.5997462272644043
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445751130580902,
+          "front_mae_blocks": 1.4756600856781006
+        },
+        "candidate": {
+          "brier": 0.06602432578802109,
+          "front_mae_blocks": 1.056211233139038
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.085538864135742
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07775964587926865,
+          "front_mae_blocks": 2.427794933319092
+        },
+        "candidate": {
+          "brier": 0.0721697211265564,
+          "front_mae_blocks": 1.999185562133789
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 3.0317273139953613
+        },
+        "passed": false
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08136802911758423,
+          "front_mae_blocks": 3.119540214538574
+        },
+        "candidate": {
+          "brier": 0.07948016375303268,
+          "front_mae_blocks": 2.781336545944214
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 3.0612823963165283
+        },
+        "passed": false
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446441054344177,
+          "front_mae_blocks": 2.1429121494293213
+        },
+        "candidate": {
+          "brier": 0.05850697681307793,
+          "front_mae_blocks": 1.5161629915237427
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.7205729484558105
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776662707328796,
+          "front_mae_blocks": 2.8445544242858887
+        },
+        "candidate": {
+          "brier": 0.06749488413333893,
+          "front_mae_blocks": 2.398862361907959
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.787189245223999
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137914538383484,
+          "front_mae_blocks": 3.3767666816711426
+        },
+        "candidate": {
+          "brier": 0.07394885271787643,
+          "front_mae_blocks": 3.001105785369873
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.8551177978515625
+        },
+        "passed": false
+      }
+    ],
+    "species_passed": {
+      "villager": false,
+      "cow": false,
+      "wolf": false,
+      "zombie": false,
+      "slime": false,
+      "bat": false
+    },
+    "passed": false
+  },
+  "test": {
+    "latent": {
+      "model": {
+        "mse": 0.006352653726935387,
+        "distance_mae_blocks": 1.179212212562561,
+        "hit_accuracy": 0.9895814657211304,
+        "self_mae": 0.06155947595834732
+      },
+      "hold": {
+        "mse": 0.01118534617125988,
+        "distance_mae_blocks": 1.1725984811782837,
+        "hit_accuracy": 0.9856067299842834,
+        "self_mae": 0.06807530671358109
+      },
+      "no_action": {
+        "mse": 0.007929092273116112,
+        "distance_mae_blocks": 1.4007363319396973,
+        "hit_accuracy": 0.9888587594032288,
+        "self_mae": 0.07499014586210251
+      },
+      "latent_mse": 0.5871092677116394,
+      "latent_hold": 0.9425322413444519,
+      "latent_std": 1.024026870727539,
+      "effective_rank": 19.74498748779297,
+      "active": {
+        "mse": 0.006655126344412565,
+        "distance_mae_blocks": 1.2251429557800293,
+        "hit_accuracy": 0.9889190196990967,
+        "self_mae": 0.06799724698066711
+      },
+      "passed": true
+    },
+    "cells": [
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 85,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08234242349863052,
+          "front_mae_blocks": 2.06149959564209
+        },
+        "candidate": {
+          "brier": 0.07498248666524887,
+          "front_mae_blocks": 1.817281723022461
+        },
+        "constant": {
+          "brier": 0.07562015950679779,
+          "front_mae_blocks": 3.092924118041992
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 77,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09090028703212738,
+          "front_mae_blocks": 3.1535964012145996
+        },
+        "candidate": {
+          "brier": 0.08188886195421219,
+          "front_mae_blocks": 1.927731990814209
+        },
+        "constant": {
+          "brier": 0.08288714289665222,
+          "front_mae_blocks": 3.073026180267334
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 69,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.10143789649009705,
+          "front_mae_blocks": 3.5726380348205566
+        },
+        "candidate": {
+          "brier": 0.08771570771932602,
+          "front_mae_blocks": 1.8566031455993652
+        },
+        "constant": {
+          "brier": 0.09183920174837112,
+          "front_mae_blocks": 3.248539447784424
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445481419563293,
+          "front_mae_blocks": 2.213848829269409
+        },
+        "candidate": {
+          "brier": 0.06470330059528351,
+          "front_mae_blocks": 1.923415184020996
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.150516986846924
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0777750015258789,
+          "front_mae_blocks": 2.731675863265991
+        },
+        "candidate": {
+          "brier": 0.06638365238904953,
+          "front_mae_blocks": 2.0281739234924316
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 3.2268457412719727
+        },
+        "passed": true
+      },
+      {
+        "species": "villager",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138667792081833,
+          "front_mae_blocks": 3.0611865520477295
+        },
+        "candidate": {
+          "brier": 0.07819510996341705,
+          "front_mae_blocks": 2.0766518115997314
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 3.207973003387451
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445960491895676,
+          "front_mae_blocks": 1.0394158363342285
+        },
+        "candidate": {
+          "brier": 0.06181728094816208,
+          "front_mae_blocks": 0.9191227555274963
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.0009679794311523
+        },
+        "passed": true
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07777167856693268,
+          "front_mae_blocks": 1.435124397277832
+        },
+        "candidate": {
+          "brier": 0.06935016810894012,
+          "front_mae_blocks": 1.9948620796203613
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.8691909313201904
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138167858123779,
+          "front_mae_blocks": 1.9074543714523315
+        },
+        "candidate": {
+          "brier": 0.0786946564912796,
+          "front_mae_blocks": 2.4060962200164795
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.756362199783325
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446308434009552,
+          "front_mae_blocks": 1.4507713317871094
+        },
+        "candidate": {
+          "brier": 0.0600062720477581,
+          "front_mae_blocks": 1.1647907495498657
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.1617014408111572
+        },
+        "passed": true
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0777735635638237,
+          "front_mae_blocks": 1.894899606704712
+        },
+        "candidate": {
+          "brier": 0.07046722620725632,
+          "front_mae_blocks": 2.1184613704681396
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 3.206998586654663
+        },
+        "passed": false
+      },
+      {
+        "species": "cow",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138889074325562,
+          "front_mae_blocks": 2.1031582355499268
+        },
+        "candidate": {
+          "brier": 0.0745517686009407,
+          "front_mae_blocks": 2.910137176513672
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 3.174943685531616
+        },
+        "passed": false
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 82,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08533955365419388,
+          "front_mae_blocks": 1.5444822311401367
+        },
+        "candidate": {
+          "brier": 0.07181975990533829,
+          "front_mae_blocks": 1.2470886707305908
+        },
+        "constant": {
+          "brier": 0.07817910611629486,
+          "front_mae_blocks": 2.995668888092041
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 76,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09209531545639038,
+          "front_mae_blocks": 2.7237303256988525
+        },
+        "candidate": {
+          "brier": 0.079250767827034,
+          "front_mae_blocks": 1.9951125383377075
+        },
+        "constant": {
+          "brier": 0.08390308171510696,
+          "front_mae_blocks": 2.957057476043701
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 70,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.09998644888401031,
+          "front_mae_blocks": 3.3959293365478516
+        },
+        "candidate": {
+          "brier": 0.09449393302202225,
+          "front_mae_blocks": 2.1447696685791016
+        },
+        "constant": {
+          "brier": 0.09060828387737274,
+          "front_mae_blocks": 3.062356472015381
+        },
+        "passed": false
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445362955331802,
+          "front_mae_blocks": 2.1307170391082764
+        },
+        "candidate": {
+          "brier": 0.06398807466030121,
+          "front_mae_blocks": 1.9582396745681763
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.7631072998046875
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776890695095062,
+          "front_mae_blocks": 2.993227481842041
+        },
+        "candidate": {
+          "brier": 0.07121758162975311,
+          "front_mae_blocks": 2.2436962127685547
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.7980754375457764
+        },
+        "passed": true
+      },
+      {
+        "species": "wolf",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08138223737478256,
+          "front_mae_blocks": 3.4303932189941406
+        },
+        "candidate": {
+          "brier": 0.07278961688280106,
+          "front_mae_blocks": 2.5626959800720215
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.8414194583892822
+        },
+        "passed": true
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446037232875824,
+          "front_mae_blocks": 0.906098484992981
+        },
+        "candidate": {
+          "brier": 0.06099216639995575,
+          "front_mae_blocks": 0.9299224615097046
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.1979522705078125
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07777132838964462,
+          "front_mae_blocks": 1.8140037059783936
+        },
+        "candidate": {
+          "brier": 0.07032623887062073,
+          "front_mae_blocks": 2.120858907699585
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 3.067686080932617
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0813831090927124,
+          "front_mae_blocks": 2.2633187770843506
+        },
+        "candidate": {
+          "brier": 0.07408971339464188,
+          "front_mae_blocks": 2.8030052185058594
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.9608874320983887
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445697486400604,
+          "front_mae_blocks": 1.011239767074585
+        },
+        "candidate": {
+          "brier": 0.06619365513324738,
+          "front_mae_blocks": 0.9160357117652893
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.6154651641845703
+        },
+        "passed": true
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0777624174952507,
+          "front_mae_blocks": 1.5860012769699097
+        },
+        "candidate": {
+          "brier": 0.06965593993663788,
+          "front_mae_blocks": 1.8374043703079224
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.6384449005126953
+        },
+        "passed": false
+      },
+      {
+        "species": "zombie",
+        "motion": "ground",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137604594230652,
+          "front_mae_blocks": 2.1671559810638428
+        },
+        "candidate": {
+          "brier": 0.0800216868519783,
+          "front_mae_blocks": 2.710179328918457
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.5837650299072266
+        },
+        "passed": false
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.0744573175907135,
+          "front_mae_blocks": 1.0470143556594849
+        },
+        "candidate": {
+          "brier": 0.056507501751184464,
+          "front_mae_blocks": 0.7177726030349731
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 3.203416585922241
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776898890733719,
+          "front_mae_blocks": 1.7033683061599731
+        },
+        "candidate": {
+          "brier": 0.06848226487636566,
+          "front_mae_blocks": 1.315938115119934
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 3.0394468307495117
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137275278568268,
+          "front_mae_blocks": 2.3081085681915283
+        },
+        "candidate": {
+          "brier": 0.07416392117738724,
+          "front_mae_blocks": 1.961198091506958
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.8602235317230225
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07445614039897919,
+          "front_mae_blocks": 1.1187503337860107
+        },
+        "candidate": {
+          "brier": 0.056337568908929825,
+          "front_mae_blocks": 0.7691420316696167
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.4080004692077637
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776785641908646,
+          "front_mae_blocks": 1.7245148420333862
+        },
+        "candidate": {
+          "brier": 0.06446752697229385,
+          "front_mae_blocks": 1.1293622255325317
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.391162633895874
+        },
+        "passed": true
+      },
+      {
+        "species": "slime",
+        "motion": "jump",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137157559394836,
+          "front_mae_blocks": 2.3657679557800293
+        },
+        "candidate": {
+          "brier": 0.07328080385923386,
+          "front_mae_blocks": 1.4928717613220215
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.372758150100708
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446058839559555,
+          "front_mae_blocks": 1.6529806852340698
+        },
+        "candidate": {
+          "brier": 0.06216513365507126,
+          "front_mae_blocks": 1.2283563613891602
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.948699474334717
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776737958192825,
+          "front_mae_blocks": 2.6141793727874756
+        },
+        "candidate": {
+          "brier": 0.06618903577327728,
+          "front_mae_blocks": 2.1787683963775635
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.890460968017578
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "flat",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137385547161102,
+          "front_mae_blocks": 3.3769993782043457
+        },
+        "candidate": {
+          "brier": 0.07353376597166061,
+          "front_mae_blocks": 2.827117443084717
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.9151766300201416
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 1,
+        "n": 94,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07446032017469406,
+          "front_mae_blocks": 1.7875134944915771
+        },
+        "candidate": {
+          "brier": 0.06465323269367218,
+          "front_mae_blocks": 1.6496424674987793
+        },
+        "constant": {
+          "brier": 0.06892333924770355,
+          "front_mae_blocks": 2.950169801712036
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 3,
+        "n": 90,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.07776430249214172,
+          "front_mae_blocks": 2.7056827545166016
+        },
+        "candidate": {
+          "brier": 0.0702892392873764,
+          "front_mae_blocks": 2.572906970977783
+        },
+        "constant": {
+          "brier": 0.07173435389995575,
+          "front_mae_blocks": 2.952418327331543
+        },
+        "passed": true
+      },
+      {
+        "species": "bat",
+        "motion": "flight",
+        "terrain": "obstacles",
+        "steps": 5,
+        "n": 86,
+        "damage_events": 7,
+        "sufficient": true,
+        "active": {
+          "brier": 0.08137953281402588,
+          "front_mae_blocks": 3.4088563919067383
+        },
+        "candidate": {
+          "brier": 0.07644997537136078,
+          "front_mae_blocks": 3.0674071311950684
+        },
+        "constant": {
+          "brier": 0.07480685412883759,
+          "front_mae_blocks": 2.959214210510254
+        },
+        "passed": false
+      }
+    ],
+    "species_passed": {
+      "villager": false,
+      "cow": false,
+      "wolf": false,
+      "zombie": false,
+      "slime": true,
+      "bat": false
+    },
+    "passed": false
+  },
+  "approved": false,
+  "purpose": "offline comparison only",
+  "offline_passed": false
+}

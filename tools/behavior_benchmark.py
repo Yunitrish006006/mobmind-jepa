@@ -1,5 +1,6 @@
 """Isolated, paired six-species motivation trials. No training or changes to the live server."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -123,7 +124,7 @@ def checked(b, commands):
     raise RuntimeError('Server exited during fixture setup')
 
 
-def run_world(b, lab, seed, challenge):
+def warmup(b):
     b.wait('Done (')
     b.batch('tick freeze','gamerule minecraft:spawn_mobs false','gamerule minecraft:random_tick_speed 0',
             'forceload add -112 -80 111 79','time set midnight','jepa mode full','jepa rebirth chance 0',
@@ -133,39 +134,58 @@ def run_world(b, lab, seed, challenge):
     b.sprint(850)
     b.batch('kill @e[type=!player]')
     b.sprint(25)
+
+
+def arena(b, seed, challenge):
     cases = matrix(seed, challenge)
     checked(b,[cmd for c in cases for cmd in blocks(c)])
     b.sprint(20)
+    return cases
+
+
+def reset(b):
+    # Discard test actors first. Killing large slimes can leave offspring.
+    b.batch('jepa clear','kill @e[type=!player]')
+    b.sprint(25)
+    b.batch('kill @e[type=item]','time set midnight')
+    b.stats(0)
+
+
+def trial(b, lab, cases, arm, destination):
+    for c in cases:
+        cmds = [summon(c),f'execute as {c["id"]} run jepa needs {c["hunger"]} {c["fatigue"]}']
+        if c['other']:
+            cmds.append(summon(c,True))
+        checked(b,cmds)
+    before = b.stats(len(cases)+sum(bool(c['other']) for c in cases))
+    query(b, 'behaviorprobe '+arm, f'Behavior started {len(cases)} {arm}')
+    t0=b.game_time()
+    b.sprint(TICKS-1)
+    require(b.game_time()-t0==TICKS, 'inconsistent clock')
+    query(b,'behaviorprobe end',f'Behavior saved {len(cases)}')
+    (lab/'behavior.json').replace(destination)
+    stats = query(b,'jepa stats','[JEPA] stats ')
+    fields = dict(re.findall(r'(\w+)=(\S+)',stats))
+    require(fields['model']==before['model'] and fields['rows']==before['rows']=='0', 'model or recording changed')
+    predictions = int(fields['predictions'])-int(before['predictions'])
+    require(predictions>0 if arm=='model' else predictions==0, 'model control failed')
+    return predictions, before, fields
+
+
+def run_world(b, lab, seed, challenge):
+    warmup(b)
+    cases = arena(b, seed, challenge)
     order = ARMS if seed % 2 else ARMS[::-1]
     counters = {}
     for arm in order:
-        # Discard test actors first. Killing large slimes can leave offspring.
-        b.batch('jepa clear','kill @e[type=!player]')
-        b.sprint(25)
-        b.batch('kill @e[type=item]','time set midnight')
-        b.stats(0)
-        for c in cases:
-            cmds = [summon(c),f'execute as {c["id"]} run jepa needs {c["hunger"]} {c["fatigue"]}']
-            if c['other']:
-                cmds.append(summon(c,True))
-            checked(b,cmds)
-        before = b.stats(len(cases)+sum(bool(c['other']) for c in cases))
-        query(b, 'behaviorprobe '+arm, f'Behavior started {len(cases)} {arm}')
-        t0=b.game_time()
-        b.sprint(TICKS-1)
-        require(b.game_time()-t0==TICKS, 'inconsistent clock')
-        query(b,'behaviorprobe end',f'Behavior saved {len(cases)}')
-        (lab/'behavior.json').replace(lab/f'{arm}.json')
-        stats = query(b,'jepa stats','[JEPA] stats ')
-        fields = dict(re.findall(r'(\w+)=(\S+)',stats))
-        require(fields['model']==before['model'] and fields['rows']==before['rows']=='0', 'model or recording changed')
-        counters[arm] = int(fields['predictions'])-int(before['predictions'])
-        require((counters[arm]>0)==(arm=='model'), 'model control failed')
+        reset(b)
+        counters[arm], _, _ = trial(b,lab,cases,arm,lab/f'{arm}.json')
         print(seed,arm,'predictions',counters[arm],flush=True)
     return counters
 
 
-def launch(root, jar, seed, port, challenge=False):
+@contextmanager
+def world(root, jar, seed, port):
     lab=root/str(seed)
     lab.mkdir()
     prepare(lab,jar)
@@ -186,7 +206,7 @@ def launch(root, jar, seed, port, challenge=False):
         timer=Timer(480,proc.kill)
         timer.start()
         try:
-            counters=run_world(b,lab,seed,challenge)
+            yield b, lab
         finally:
             try:
                 if proc.poll() is None:
@@ -199,6 +219,11 @@ def launch(root, jar, seed, port, challenge=False):
                 timer.cancel()
             log.write(out)
     require(proc.returncode==0, 'server failed to shut down')
+
+
+def launch(root, jar, seed, port, challenge=False):
+    with world(root, jar, seed, port) as (b, lab):
+        counters=run_world(b,lab,seed,challenge)
     hashes = {name:hashlib.sha256((lab/path).read_bytes()).hexdigest()
               for name,path in [('model','jepa/active.bin'),('jar','mods/nano.jar')]}
     (lab/'run.json').write_text(json.dumps(dict(seed=seed,challenge=challenge,sha256=hashes,predictions=counters)))
@@ -285,6 +310,27 @@ def score(c, raw, arm):
                 eat_ticks=s['eating'], rest_ticks=s['resting'])
 
 
+def scored_pairs(data, seed, challenge, arms=ARMS):
+    require(set(data)==set(arms), 'incomplete arm matrix')
+    cases=matrix(seed,challenge)
+    for rows in data.values():
+        require(set(rows)=={str(c['lane']) for c in cases}, 'incomplete lane matrix')
+    for c in cases:
+        lane=c['lane']
+        pair=dict(seed=seed,**c)
+        initial=None
+        for arm in arms:
+            raw=data[arm][str(lane)]
+            try:
+                pair[arm]=score(c,raw,'rules' if arm=='rules' else 'model')
+                start=raw['samples'][0]
+                require(initial is None or start==initial, 'mismatched starts')
+                initial=start
+            except ValueError as ex:
+                raise ValueError(f'{seed}/{arm}/{c["task"]}/{c["species"]}: {ex}') from ex
+        yield pair
+
+
 def report(root, seeds, challenge=False):
     require(len(seeds)==len(set(seeds)) and seeds, 'expected distinct worlds')
     tasks=list(CHALLENGE.values()) if challenge else list(GROUPS)
@@ -303,23 +349,7 @@ def report(root, seeds, challenge=False):
         require(result.setdefault('sha256',run['sha256'])==run['sha256'],'different models or builds')
         result['runs'].append(dict(seed=seed,order=list(run['predictions']),predictions=run['predictions']))
         data={arm:json.loads((folder/f'{arm}.json').read_text()) for arm in ARMS}
-        cases=matrix(seed,challenge)
-        for rows in data.values():
-            require(set(rows)=={str(c['lane']) for c in cases}, 'incomplete lane matrix')
-        for c in cases:
-            lane=c['lane']
-            pair=dict(seed=seed,**c)
-            initial=None
-            for arm in ARMS:
-                raw=data[arm][str(lane)]
-                try:
-                    pair[arm]=score(c,raw,arm)
-                    start=raw['samples'][0]
-                    require(initial is None or start==initial, 'mismatched starts')
-                    initial=start
-                except ValueError as ex:
-                    raise ValueError(f'{seed}/{arm}/{c["task"]}/{c["species"]}: {ex}') from ex
-            result['pairs'].append(pair)
+        result['pairs'].extend(scored_pairs(data,seed,challenge))
     result['summary']={}
     for task in tasks:
         cases=[p for p in result['pairs'] if p['task']==task]

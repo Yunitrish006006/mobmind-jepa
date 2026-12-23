@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from tools.scale_compare import compare
-from tools.scale_test import check_spatial
+from tools.scale_test import check_spatial, scheduler_cost
 
 
 class ScaleComparisonTest(unittest.TestCase):
@@ -23,6 +23,13 @@ class ScaleComparisonTest(unittest.TestCase):
                            ('spatial_fallback', '1'), ('spatial_queries', '0'), ('spatial_checked', '2')]:
             with self.assertRaises(RuntimeError):
                 check_spatial(dict(stats, **{key: value}), 'verify')
+
+    def test_scheduler_cost(self):
+        start=('10', 123, 90)
+        self.assertEqual(scheduler_cost(start, ('10', 8_000_123, 4_000_090), 4),
+                         dict(cpu_ms_per_tick=2, runnable_wait_ms_per_tick=1))
+        for stop in (None, ('11', 999, 999), ('10', 10, 90), ('10', 150, 0)):
+            self.assertIsNone(scheduler_cost(start, stop, 4))
 
     def test_deltas(self):
         for sample in self.new['runs'][0]['samples']:
@@ -70,3 +77,21 @@ class ScaleComparisonTest(unittest.TestCase):
         self.new['runs'][1]['samples'][0]['stats']['failures'] = '1'
         with self.assertRaises(ValueError):
             compare(self.old, self.new)
+
+    def test_model_gate_requires_rollback_and_exact_runtime_versions(self):
+        original = self.old['model_sha256']
+        self.new['model_sha256'] = 'different'
+        trial = self.new['reload_trial'] = dict(original_sha256=original, restored_sha256=original,
+            original='1797769274401/planner', candidate='2/planner', rolled_back=True, post_rollback_predictions=15)
+        for stage in self.new['runs']:
+            for sample in stage['samples']:
+                sample['stats']['model'] = trial['candidate']
+        self.new['realtime']['final_stats']['model'] = trial['candidate']
+        self.assertTrue(compare(self.old, self.new, model_gate=True)['cost_pass'])
+        for key, value in [('restored_sha256', 'other'), ('rolled_back',False),
+                           ('post_rollback_predictions',0),('candidate',trial['original'])]:
+            with self.assertRaises(ValueError):
+                compare(self.old, dict(self.new,reload_trial=dict(trial,**{key:value})), model_gate=True)
+        self.new['runs'][1]['samples'][0]['stats']['model'] = trial['original']
+        with self.assertRaises(ValueError):
+            compare(self.old, self.new, model_gate=True)

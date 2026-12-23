@@ -15,6 +15,7 @@ final class Terrain {
     private final byte[] kinds=new byte[SIZE];
     private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
     private long hits,misses,pathHits,pathMisses;
+    private long columnHits,columnMisses,columnFallbacks,columnChecks;
     long paths,steers,completed,aborts;
     boolean search="on".equals(System.getProperty("jepa.search"));
     boolean enabled="on".equals(System.getProperty("jepa.navigation"));
@@ -27,7 +28,9 @@ final class Terrain {
     String stats(){
         return " navigation="+(enabled?"on":"off")+" nav_paths="+paths+" nav_steers="+steers
             +" nav_completed="+completed+" nav_aborts="+aborts+" terrain_hits="+hits+" terrain_misses="+misses
-            +" search="+(search?"on":"off")+" path_hits="+pathHits+" path_misses="+pathMisses;
+            +" search="+(search?"on":"off")+" path_hits="+pathHits+" path_misses="+pathMisses
+            +" path_column_hits="+columnHits+" path_column_misses="+columnMisses
+            +" path_column_fallbacks="+columnFallbacks+" path_column_checks="+columnChecks;
     }
 
     private byte classify(BlockState state){
@@ -61,7 +64,10 @@ final class Terrain {
             if(entered){
                 pathHits+=memo.hits;
                 pathMisses+=memo.misses;
-                memo.hits=memo.misses=0;
+                columnHits+=memo.columnHits;
+                columnMisses+=memo.columnMisses;
+                columnFallbacks+=memo.fallbacks;
+                columnChecks+=memo.checks;
                 memo.exit();
             }
         }

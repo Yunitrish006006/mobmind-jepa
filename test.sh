@@ -14,11 +14,14 @@ tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util
     --add-opens java.base/java.lang=ALL-UNNAMED -cp 'build/test:build/cp/*' nano.PlacesSize
 .venv/bin/python -m unittest discover -s tests -p test_capture_species.py
 .venv/bin/python -m unittest discover -s tests -p test_species_dataset.py
+.venv/bin/python -B -m unittest discover -s tests -p test_training_species.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
+.venv/bin/python -B -m unittest discover -s tests -p test_movement_report.py
 .venv/bin/python -m unittest discover -s tests -p test_spatial_benchmark.py
 .venv/bin/python -m unittest discover -s tests -p test_completion.py
 .venv/bin/python -m unittest discover -s tests -p test_behavior.py
+.venv/bin/python -B -m unittest discover -s tests -p test_compare_species.py
 .venv/bin/python -m unittest discover -s tests -p test_behavior_profile.py
 tools/jdk/bin/java -ea -cp build/test nano.MindTest
 tools/jdk/bin/javac -d build/test src/nano/Needs.java src/nano/Goals.java src/nano/PathRetry.java tests/NeedsTest.java tests/PathRetryTest.java
@@ -37,9 +40,10 @@ for weights in server/jepa/active.bin server/jepa/previous.bin; do
         tools/jdk/bin/java -ea -cp build/test nano.ChoiceTest "$weights"
     fi
 done
-tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java tests/SearchTest.java
+tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java tests/SearchTest.java tests/PathMemoTest.java
 tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTest
 tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SearchTest
+tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.PathMemoTest
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
 tools/jdk/bin/java -ea -cp build/test nano.PlannerTest server/jepa/active.bin server/jepa/previous.bin
 tools/jdk/bin/java -ea -cp build/test nano.InferenceTest server/jepa/active.bin

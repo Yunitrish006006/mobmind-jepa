@@ -1,0 +1,266 @@
+{
+  "seed": 6301,
+  "species": "wolf",
+  "summary": {
+    "rule": {
+      "completed": 2,
+      "attempts": 6,
+      "damage_to_flee_ticks": [
+        1,
+        1
+      ]
+    },
+    "candidate": {
+      "completed": 4,
+      "attempts": 6,
+      "damage_to_flee_ticks": [
+        1,
+        1
+      ]
+    }
+  },
+  "trials": [
+    {
+      "scene": "open",
+      "side": 1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000100000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": true,
+      "reason": "reached_owner",
+      "ticks": 50,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "open",
+      "side": 1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000100000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": true,
+      "reason": "puppy",
+      "ticks": 60,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "owner_blocked",
+      "side": 1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000200000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "ended_far_from_owner",
+      "ticks": 40,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "owner_blocked",
+      "side": 1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000200000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": true,
+      "reason": "puppy",
+      "ticks": 60,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "mate_blocked",
+      "side": 1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000300000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": true,
+      "reason": "reached_owner",
+      "ticks": 50,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "mate_blocked",
+      "side": 1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000300000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": false,
+      "reason": "ended_without_puppy",
+      "ticks": 120,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "damage",
+      "side": 1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000400000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "flee",
+      "ticks": 3,
+      "damage_to_flee_ticks": 1
+    },
+    {
+      "scene": "damage",
+      "side": 1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000400000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": false,
+      "reason": "flee",
+      "ticks": 3,
+      "damage_to_flee_ticks": 1
+    },
+    {
+      "scene": "open",
+      "side": -1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000500000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": true,
+      "reason": "puppy",
+      "ticks": 60,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "open",
+      "side": -1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000500000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "ended_far_from_owner",
+      "ticks": 5,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "owner_blocked",
+      "side": -1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000600000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": true,
+      "reason": "puppy",
+      "ticks": 60,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "owner_blocked",
+      "side": -1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000600000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "ended_far_from_owner",
+      "ticks": 5,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "mate_blocked",
+      "side": -1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000700000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": false,
+      "reason": "ended_without_puppy",
+      "ticks": 120,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "mate_blocked",
+      "side": -1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000700000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "ended_far_from_owner",
+      "ticks": 5,
+      "damage_to_flee_ticks": null
+    },
+    {
+      "scene": "damage",
+      "side": -1,
+      "policy": "candidate",
+      "lineage": "0000189d-0000-0008-0000-000800000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "BREED",
+      "success": false,
+      "reason": "flee",
+      "ticks": 3,
+      "damage_to_flee_ticks": 1
+    },
+    {
+      "scene": "damage",
+      "side": -1,
+      "policy": "rule",
+      "lineage": "0000189d-0000-0008-0000-000800000003",
+      "legal": [
+        "FOLLOW_OWNER",
+        "BREED"
+      ],
+      "selected": "FOLLOW_OWNER",
+      "success": false,
+      "reason": "flee",
+      "ticks": 3,
+      "damage_to_flee_ticks": 1
+    }
+  ],
+  "jar_sha256": "854391bedd170fd9188f4a6387705d02416ad0b9ba364c340fafdc5d52eeae5c",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8"
+}

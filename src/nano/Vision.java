@@ -17,8 +17,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.*;
 
 final class Vision {
-    // Keep the 0.7.2 model-ray path by default until tail latency is stable.
+    // The experimental distance ordering remains separate from the default
+    // encounter-order traversal. "off" restores its full-length prefilter.
     private static final boolean DEPTH_BANDS=Boolean.getBoolean("jepa.depthBands");
+    private static final boolean OCCLUSION=!"off".equals(System.getProperty("jepa.occlusion"));
     static final int OBS = 128, ACT = 16;
     // Index of the closest sampled direction for each slot of the original model.
     private static final int[] FIVE={5,6,7,8,9,5,6,7,8,9,5,6,7,8,9};
@@ -51,8 +53,28 @@ final class Vision {
             x0=x1=origin.x;y0=y1=origin.y;z0=z1=origin.z;
         }
         void extend(Vec3 end){
-            x0=Math.min(x0,end.x);y0=Math.min(y0,end.y);z0=Math.min(z0,end.z);
-            x1=Math.max(x1,end.x);y1=Math.max(y1,end.y);z1=Math.max(z1,end.z);
+            extend(end.x,end.y,end.z);
+        }
+        private void extend(double x,double y,double z){
+            x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);
+            x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z);
+        }
+        // Use the actual block hit distance, even for a custom outline whose
+        // reported hit is off-axis. The model directions are only approximately
+        // unit length. PAD covers rounding here as well as native edge grazes.
+        void ray(Vec3 eye,Vec3 end,double limitSqr){
+            reset(eye);
+            double lengthSqr=eye.distanceToSqr(end);
+            if(!(limitSqr<lengthSqr)){
+                extend(end);
+                return;
+            }
+            double t=Math.sqrt(limitSqr/lengthSqr);
+            extend(eye.x+(end.x-eye.x)*t,eye.y+(end.y-eye.y)*t,eye.z+(end.z-eye.z)*t);
+        }
+        void segment(Vec3 eye,Vec3 point){
+            reset(eye);
+            extend(point);
         }
         // The five horizontal rays alone would exclude low bodies and any
         // potential occluder between the cow and the extra aim point.
@@ -324,8 +346,8 @@ final class Vision {
             double d=blocked?eye.distanceToSqr(hit.getLocation()):144;
             int kind=0;
             if(scan==null){
-                bounds.reset(eye);
-                bounds.extend(end);
+                if(OCCLUSION && blocked && !near.isEmpty())bounds.ray(eye,end,d);
+                else bounds.segment(eye,end);
                 for(int n=0;n<near.size() && d>0;n++){
                     if(visibility[n]<0)continue;
                     var target=near.get(n);
@@ -338,6 +360,10 @@ final class Vision {
                         d=distance;
                         kind=target instanceof ItemEntity?6:5;
                         visible=target instanceof LivingEntity living?living:null;
+                        // Only tighten this ray after a visible hit. Other
+                        // rays can still see past either side of the body.
+                        // Always give AABB.clip the original endpoints.
+                        if(OCCLUSION)bounds.segment(eye,point);
                     }
                 }
             }else{

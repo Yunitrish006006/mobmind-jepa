@@ -44,7 +44,7 @@ def measure(data):
     return timings, rates
 
 
-def compare(old, new, *, memory_gate=False):
+def compare(old, new, *, memory_gate=False, model_gate=False):
     if memory_gate:
         # v0.6.1 predates the memory command. Only allow this intentional
         # difference for the documented OFF vs ADAPTIVE acceptance test.
@@ -53,7 +53,24 @@ def compare(old, new, *, memory_gate=False):
                 or old['counts'] != [100, 300, 600, 1000] or old['realtime_seconds'] != 20):
             raise ValueError('invalid memory gate controls')
 
+    if model_gate:
+        trial = new.get('reload_trial', {})
+        if (memory_gate or old.get('reload_trial') or old['jar_sha256'] != new['jar_sha256']
+                or old['model_sha256'] == new['model_sha256'] or not trial.get('rolled_back')
+                or trial.get('restored_sha256') != old['model_sha256']
+                or trial.get('original_sha256') != old['model_sha256']
+                or trial.get('original') == trial.get('candidate') or trial.get('post_rollback_predictions', 0) <= 0
+                or old['counts'] != [100, 300, 600, 1000] or old['realtime_seconds'] != 20
+                or old['profile'] != 'auto' or old['workers'] != 1):
+            raise ValueError('invalid candidate controls or missing rollback')
+        for run, arm in [(old,'original'), (new,'candidate')]:
+            stats = [s['stats'] for stage in run['runs'] for s in stage['samples']]
+            stats.append(run['realtime']['final_stats'])
+            if any(s.get('model') != trial[arm] for s in stats):
+                raise ValueError('model changed during measurement')
     for key in SETTINGS:
+        if model_gate and key == 'model_sha256':
+            continue
         if memory_gate and key == 'memory':
             continue
         if old[key] != new[key]:
@@ -68,7 +85,7 @@ def compare(old, new, *, memory_gate=False):
         'observed_tps': [round(d['realtime']['observed_tps'], 2) for d in (old, new)],
     }
 
-    if memory_gate:
+    if memory_gate or model_gate:
         # Compare unrounded values. A fast average cannot excuse a tail regression.
         result['over_10_percent'] = [key for key in before if Fraction(str(after[key])) * 10 > Fraction(str(before[key])) * 11]
         result['over_2_pp'] = [f'{key}/{name}' for key in base
@@ -83,10 +100,11 @@ if __name__ == '__main__':
     parser.add_argument('baseline', type=Path)
     parser.add_argument('candidate', type=Path)
     parser.add_argument('--memory-gate', action='store_true', help='compare v0.6.1 with ADAPTIVE under the v0.7 load criteria')
+    parser.add_argument('--model-gate', action='store_true', help='compare a candidate with rollback to matched original')
     args = parser.parse_args()
     try:
         print(json.dumps(compare(json.loads(args.baseline.read_text()),
                                  json.loads(args.candidate.read_text()),
-                                 memory_gate=args.memory_gate), indent=2))
+                                 memory_gate=args.memory_gate, model_gate=args.model_gate), indent=2))
     except (KeyError, ValueError, OSError) as error:
         parser.error(str(error))

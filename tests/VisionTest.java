@@ -7,6 +7,83 @@ import net.minecraft.world.phys.Vec3;
 
 // No server or world needed. Compare both prefilters to the native clipper.
 public final class VisionTest {
+    // Drive the two broad phases in native order. Even rejected candidates
+    // go through vanilla clipping here so a missed nearer hit fails the test.
+    static final class Occlusion {
+        final Vision.Bounds full=new Vision.Bounds(), shortened=new Vision.Bounds();
+        int rays,oldClips,newClips;
+        int check(Vec3 eye,Vec3 end,double blockSqr,AABB[] boxes,boolean[] visible,boolean[] hidden){
+            rays++;
+            full.segment(eye,end);
+            if(Double.isFinite(blockSqr))shortened.ray(eye,end,blockSqr);
+            else shortened.segment(eye,end);
+            double best=Double.isFinite(blockSqr)?blockSqr:144;
+            int winner=-1;
+            for(int i=0;i<boxes.length && best>0;i++){
+                if(hidden[i])continue;
+                AABB box=boxes[i];
+                boolean before=full.overlaps(box),after=shortened.overlaps(box);
+                boolean inside=box.contains(eye);
+                if(!inside && before)oldClips++;
+                if(!inside && after)newClips++;
+                Vec3 point=inside?eye:box.clip(eye,end).orElse(null);
+                if(point==null || eye.distanceToSqr(point)>=best)continue;
+                assert before && after : "missed "+box+" from "+eye+" to "+end+" at "+best;
+                if(!visible[i]){
+                    hidden[i]=true;
+                    continue;
+                }
+                winner=i;
+                best=eye.distanceToSqr(point);
+                shortened.segment(eye,point);
+            }
+            return winner;
+        }
+    }
+
+    static void occlusionTest(){
+        var random=new Random(715);
+        var test=new Occlusion();
+        for(int trial=0;trial<1000;trial++){
+            double x=trial%2==0?0:29_999_960;
+            Vec3 eye=new Vec3(x,67,-x);
+            float yaw=random.nextFloat()*360-180,pitch=random.nextFloat()*180-90;
+            AABB[] boxes=new AABB[64];
+            boolean[] visible=new boolean[boxes.length],hidden=new boolean[boxes.length];
+            for(int i=0;i<boxes.length;i++){
+                Vec3 center=eye.add(Vec3.directionFromRotation(pitch+random.nextFloat()*90-45,
+                    yaw+random.nextFloat()*150-75).scale(random.nextDouble()*11+.8));
+                boxes[i]=new AABB(center,center).inflate(i%17==0?1.5:.45);
+                visible[i]=random.nextInt(5)!=0;
+            }
+            for(int r=0;r<15;r++){
+                Vec3 end=eye.add(Vec3.directionFromRotation(pitch+(r/5-1)*30,yaw+(r%5-2)*30).scale(12));
+                double blockSqr=r%2==0?Double.POSITIVE_INFINITY:random.nextDouble()*144;
+                test.check(eye,end,blockSqr,boxes,visible,hidden);
+            }
+        }
+        assert test.newClips<test.oldClips;
+        System.out.println("Vision dense rays="+test.rays+" previous_clips="+test.oldClips+" clips="+test.newClips);
+
+        // Two foreground bodies cover opposite edges of a wide target.
+        // The middle ray still sees it. Adding a wall hides only that ray.
+        Vec3 eye=Vec3.ZERO,center=new Vec3(0,0,12);
+        AABB[] boxes={new AABB(-1,-1,1,-.1,1,2),new AABB(.1,-1,1,1,1,2),
+            new AABB(-2,-1,4,2,1,5),new AABB(-2,-1,4,2,1,5)};
+        boolean[] visible={true,true,true,true},hidden=new boolean[4];
+        test=new Occlusion();
+        assert test.check(eye,new Vec3(-3,0,11),144,boxes,visible,hidden)==0;
+        assert test.check(eye,new Vec3(3,0,11),144,boxes,visible,hidden)==1;
+        assert test.check(eye,center,144,boxes,visible,hidden)==2;
+        assert test.check(eye,center,9,boxes,visible,hidden)==-1;
+        assert test.newClips==4 && test.oldClips==10;
+        assert test.check(eye,center,16,boxes,visible,hidden)==-1;
+        boxes[2]=new AABB(5e-8,-1,4,1,1,5);
+        assert test.check(eye,center,Math.nextUp(16.0),boxes,visible,hidden)==2;
+        visible[0]=false;
+        assert test.check(eye,new Vec3(-3,0,11),144,boxes,visible,hidden)==3;
+    }
+
     // Reference deliberately has no prefilter, distance bands or flag cache.
     static int compare(Vision.Scan scan,Vision.Bounds bounds,AABB[] boxes,boolean[] visible,
                        Vec3 eye,Vec3 end,double limit){
@@ -89,6 +166,7 @@ public final class VisionTest {
     }
 
     public static void main(String[] args){
+        occlusionTest();
         depthTest();
         var random=new Random(31608);
         int checked=0,skipped=0,hits=0;

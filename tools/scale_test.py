@@ -13,6 +13,7 @@ import random
 import re
 import shutil
 import statistics
+import struct
 import subprocess
 import tempfile
 import time
@@ -128,6 +129,27 @@ def summons():
                f'Rotation:[{i*67%360}f,0f],Tags:["bench"]}}')
 
 
+def scheduler_sample(pid):
+    """Optional Linux CPU and runnable-queue time for this JVM's main game thread."""
+    for task in (Path('/proc')/str(pid)/'task').glob('*'):
+        try:
+            if (task/'comm').read_text().strip() == 'Server thread':
+                cpu, wait, _ = map(int, (task/'schedstat').read_text().split())
+                return task.name, cpu, wait
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def scheduler_cost(before, after, ticks):
+    if before is None or after is None or before[0] != after[0] or ticks <= 0:
+        return None
+    cpu, wait = after[1]-before[1], after[2]-before[2]
+    if cpu <= 0 or wait < 0:
+        return None
+    return dict(cpu_ms_per_tick=cpu/ticks/1e6, runnable_wait_ms_per_tick=wait/ticks/1e6)
+
+
 class Bench:
     def __init__(self, proc, logfile):
         self.proc = proc
@@ -177,11 +199,13 @@ class Bench:
         self.batch('tick rate 20','tick unfreeze')
         time.sleep(2)
         before=self.stats(count)
+        sched_before=scheduler_sample(self.proc.pid)
         t0=self.game_time()
         start=time.monotonic()
         time.sleep(seconds)
         t1=self.game_time()
         duration=time.monotonic()-start
+        sched_after=scheduler_sample(self.proc.pid)
         after=self.stats(count)
         self.send('tick query','say realtime_done')
         query=[]
@@ -193,6 +217,7 @@ class Bench:
             raise RuntimeError('No live game or inference updates')
         live=dict(actors=count,elapsed_ticks=t1-t0,wall_seconds=duration,
                   observed_tps=(t1-t0)/duration,initial_stats=before,final_stats=after,query=query)
+        live['server_thread_scheduler']=scheduler_cost(sched_before,sched_after,t1-t0)
         if 'workers' in before:live['worker_delta']=worker_delta(before,after)
         print('Live',t1-t0,'ticks',round(duration,3),'seconds',round(live['observed_tps'],3),'TPS',query)
         return live
@@ -235,13 +260,21 @@ class Bench:
             self.expected['workers'] = str(report['workers'])
         if report.get('spatial'):
             self.expected['spatial'] = report['spatial']
+        # Reload after arena cleanup so incidental spawn mobs cannot skew the zero-actor check.
+        if 'reload_trial' in report:
+            trial = report['reload_trial']
+            self.batch('jepa reload')
+            if self.stats(0)['model'] != trial['candidate']:
+                raise RuntimeError('candidate did not load')
         initial = self.stats(0)
         if 'floor' in initial:
             report['floor'] = initial['floor']
         # Legacy releases have no worker fields. Verify all available settings
         # stay fixed throughout the run, even when the CLI uses server defaults.
         self.expected = {k: initial[k] for k in ('profile','budget','workers','limit') if k in initial}
-        report['effective'] = {k: v if k=='profile' else int(v) for k,v in self.expected.items()}
+        if 'reload_trial' in report:
+            self.expected['model'] = report['reload_trial']['candidate']
+        report['effective'] = {k: v if k=='profile' else int(v) for k,v in self.expected.items() if k!='model'}
         print('Settings', report['effective'],flush=True)
         commands = iter(summons())
         previous = 0
@@ -314,6 +347,8 @@ class Bench:
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--jar',type=Path,default=ROOT/'build/nano.jar')
+    parser.add_argument('--offline-candidate',type=Path,
+                        help='reload a NAN2 candidate only inside this disposable world, then verify rollback')
     parser.add_argument('--spatial',choices=('off','verify','on'))
     parser.add_argument('--memory',choices=('off','places','adaptive'))
     parser.add_argument('--label',default='current')
@@ -342,6 +377,20 @@ def main():
                     mode='FULL',profile=args.profile,workers=args.workers,players=0,seed=SEED,
                     warmup=WARMUP,ticks_per_sample=BLOCK,
                     scene='50% cow, 50% villager, cumulative populations, ordinary summon, glass walls',runs=[])
+        if args.offline_candidate:
+            original = lab/'jepa/active.bin'
+            candidate = lab/'jepa/approved.bin'
+            shutil.copyfile(args.offline_candidate, candidate)
+            def planner(path):
+                magic, version = struct.unpack('>4sq', path.read_bytes()[:12])
+                if magic != b'NAN2':
+                    raise ValueError('expected a NAN2 model')
+                return f'{version}/planner'
+            trial = dict(original=planner(original), candidate=planner(candidate),
+                         original_sha256=report['model_sha256'], rolled_back=False)
+            if trial['original'] == trial['candidate']:
+                raise ValueError('candidate version must be distinct')
+            report.update(reload_trial=trial, model_sha256=hashlib.sha256(candidate.read_bytes()).hexdigest())
         if args.spatial:report['spatial']=args.spatial
         if args.realtime:report['realtime_seconds']=args.realtime
         print('Starting',version,output,flush=True)
@@ -355,6 +404,21 @@ def main():
             bench=Bench(proc,log)
             try:
                 bench.run(report,output)
+                if 'reload_trial' in report:
+                    if hashlib.sha256(original.read_bytes()).hexdigest() != report['model_sha256']:
+                        raise RuntimeError('candidate file mismatch')
+                    bench.batch('tick freeze', 'jepa rollback')
+                    bench.expected['model'] = trial['original']
+                    before = bench.stats(report['counts'][-1])
+                    bench.sprint(40)
+                    after = bench.stats(report['counts'][-1])
+                    trial['restored_sha256'] = hashlib.sha256(original.read_bytes()).hexdigest()
+                    trial['post_rollback_predictions'] = int(after['predictions'])-int(before['predictions'])
+                    if (trial['restored_sha256'] != trial['original_sha256']
+                            or trial['post_rollback_predictions'] <= 0):
+                        raise RuntimeError('rollback or resumed inference failed')
+                    trial['rolled_back'] = True
+                    output.write_text(json.dumps(report,indent=2)+'\n')
             finally:
                 if proc.poll() is None:
                     bench.send('stop')

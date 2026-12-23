@@ -10,6 +10,8 @@ import net.minecraft.world.level.pathfinder.PathTypeCache;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PathTypeCache.class)
 abstract class PathTypeMixin implements PathMemo.Access {
@@ -18,6 +20,14 @@ abstract class PathTypeMixin implements PathMemo.Access {
     public PathMemo jepaMemo(){
         if(jepaTypes==null)jepaTypes=new PathMemo();
         return jepaTypes;
+    }
+    public PathMemo jepaActiveMemo(){
+        return jepaTypes!=null && jepaTypes.active()?jepaTypes:null;
+    }
+
+    @Inject(method="invalidate",at=@At("HEAD"))
+    private void jepaInvalidate(BlockPos pos,CallbackInfo ci){
+        if(jepaActiveMemo()!=null)jepaTypes.invalidate();
     }
 
     @WrapOperation(method="compute",at=@At(value="INVOKE",target=

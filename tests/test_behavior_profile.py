@@ -43,6 +43,14 @@ class BehaviorProfileTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             summarize([(0, stacks[0])], 2)
 
+    def test_shared_primitives_keep_call_site(self):
+        for method, group in [('net.minecraft.world.entity.LivingEntity.pushEntities', 'pushing'),
+                              ('net.minecraft.world.level.EntityGetter.getEntityCollisions', 'entity_collisions'),
+                              ('nano.SpatialCache.query', 'perception')]:
+            self.assertEqual(category(['nano.SpatialCache.begin', method]), group)
+        report = detail([(0, ['nano.FlatFloor.clear', 'nano.FlatFloor.support'])])
+        self.assertEqual(report['methods'][0]['method'], 'nano.FlatFloor.support')
+
     def test_only_server_thread_during_sprint(self):
         event = '''jdk.ExecutionSample {
   startTime = 12:00:04.123456789 (2026-01-01)

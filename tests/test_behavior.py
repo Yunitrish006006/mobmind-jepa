@@ -8,6 +8,10 @@ from behavior_benchmark import matrix, score, TICKS, SPECIES
 
 def fixture(task):
     c=next(c for c in matrix(7801,task in ('search','occluded')) if c['task']==task)
+    return observation(c)
+
+
+def observation(c):
     start=dict(x=c['x']+.5,y=190,z=c['z']+.5,ground=True,hp=10,managed=True,unsafe=False,
                nativeSkill=False,hunger=c['hunger']*120,fatigue=c['fatigue']*120,goal='IDLE',
                scans=0,seen='none',foodSeen=False,motion='idle',targetHealth=10,targetShift=0,

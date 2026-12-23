@@ -1,6 +1,10 @@
 package nano;
 
 import java.util.List;
+import nano.mixin.MovementData;
+import net.minecraft.core.Direction;
+import net.minecraft.util.debug.DebugSubscriptions;
+import net.minecraft.world.level.BlockGetter;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -53,7 +57,7 @@ public final class FlatFloor {
     String stats(){
         return " floor="+mode+" floor_auto="+policy.mode()+" floor_reason="+(mismatch!=0?"mismatch":policy.reason())
             +" floor_sample_hits="+sampledHits+" floor_attempts="+attempts+" floor_hits="+hits
-            +" floor_checked="+checked+" floor_mismatch="+mismatch;
+            +" floor_checked="+checked+" floor_mismatch="+mismatch+support.stats("support")+contact.stats("contact");
     }
 
     public static FlatFloor forStep(Entity e,Level level){
@@ -126,6 +130,105 @@ public final class FlatFloor {
                     }
                 }
             }
+        }
+        return true;
+    }
+    // Independent verification streams keep the old floor sample rate unchanged.
+    static final class Counter {
+        boolean enabled;
+        long hits,checked,sampled;
+        int slot;
+        Counter(String name){enabled=!"off".equals(System.getProperty("jepa."+name));}
+        boolean check(String mode){
+            hits++;
+            boolean verify=mode.equals("verify");
+            if(mode.equals("sample")){
+                long index=sampled++;
+                if(index<WARMUP)verify=true;
+                else{
+                    int offset=(int)((index-WARMUP)%INTERVAL);
+                    if(offset==0)slot=ThreadLocalRandom.current().nextInt(INTERVAL);
+                    verify=offset==slot;
+                }
+            }
+            if(verify)checked++;
+            return verify;
+        }
+        String stats(String name){
+            return " "+name+"="+(enabled?"on":"off")+" "+name+"_hits="+hits+" "+name+"_checked="+checked;
+        }
+    }
+    final Counter support=new Counter("support"),contact=new Counter("contact");
+    public boolean supportEnabled(){return support.enabled;}
+    public boolean checkSupport(){return support.check(mode);}
+    public void reject(Entity e,String why){
+        mismatch++;
+        mode="off";
+        System.err.println("[JEPA] Ground mismatch, disabled until restart. "+why
+            +" type="+e.getType()+" dimension="+e.level().dimension()+" pos="+e.blockPosition());
+    }
+
+    // Reuse the same-move flat step's center column. Revalidate at contact:
+    // setPos can run callbacks that change blocks. Never use the displaced
+    // second support search, nor a tie at a block edge.
+    public BlockPos support(Entity e,AABB feet){
+        double x=e.getX(),z=e.getZ();
+        if(!support.enabled || feet.maxY!=e.getY() || e.getY()!=e.getBlockY()
+            || feet.minY!=feet.maxY-1e-6 || x<=feet.minX || x>=feet.maxX || z<=feet.minZ || z>=feet.maxZ
+            || Math.abs(x-Math.rint(x))<EPS || Math.abs(z-Math.rint(z))<EPS
+            || !clear(e.level(),feet))return null;
+        return e.blockPosition().below();
+    }
+
+    // Only bypass the inside-block visitor. Ground stepOn, fall damage,
+    // collector flush, rain and fire updates still run in their normal order.
+    public boolean skipAir(Entity e,List<?> movements){
+        if(!contact.enabled || movements.size()!=1 || !e.isAlive() || !e.onGround()
+            || e.isPassenger() || e.isInWater() || e.isInLava()
+            || !(movements.getFirst() instanceof MovementData move)
+            || !(e.level() instanceof ServerLevel level)
+            || level.getServer().debugSubscribers().hasAnySubscriberFor(DebugSubscriptions.ENTITY_BLOCK_INTERSECTIONS))
+            return false;
+        Vec3 to=move.jepaTo(),from=move.jepaFrom();
+        if(!to.equals(e.position()) || from.y!=to.y || to.y!=e.getBlockY()
+            || !stride(from.x-to.x) || !stride(from.z-to.z))return false;
+        AABB box=e.getBoundingBox();
+        if(box.minY!=to.y || box.getYsize()>2 || box.getXsize()>1 || box.getZsize()>1
+            || !e.getDimensions(e.getPose()).makeBoundingBox(to).equals(box))return false;
+        if(!air(level,box.expandTowards(from.x-to.x,0,from.z-to.z)))return false;
+        if(!contact.check(mode))return true;
+        if(!checkAir(level,move,box.deflate((double)1e-5f)))reject(e,"non-air on native contact path");
+        return false;
+    }
+
+    boolean air(Level level,AABB area){
+        int x0=Mth.floor(area.minX-EPS),x1=Mth.floor(area.maxX+EPS);
+        int z0=Mth.floor(area.minZ-EPS),z1=Mth.floor(area.maxZ+EPS);
+        int y0=Mth.floor(area.minY),y1=Mth.floor(area.maxY+EPS);
+        if(!level.isInsideBuildHeight(y0) || !level.isInsideBuildHeight(y1))return false;
+        for(int cx=x0>>4;cx<=x1>>4;cx++)for(int cz=z0>>4;cz<=z1>>4;cz++){
+            if(!(level.getChunkForCollisions(cx,cz) instanceof LevelChunk chunk))return false;
+            int maxX=Math.min(x1,(cx<<4)+15),maxZ=Math.min(z1,(cz<<4)+15);
+            for(int x=Math.max(x0,cx<<4);x<=maxX;x++)for(int z=Math.max(z0,cz<<4);z<=maxZ;z++)
+                for(int y=y0;y<=y1;y++){
+                    var block=chunk.getBlockState(pos.set(x,y,z)).getBlock();
+                    if(block!=Blocks.AIR && block!=Blocks.CAVE_AIR)return false;
+                }
+        }
+        return true;
+    }
+
+    private static boolean checkAir(Level level,MovementData move,AABB end){
+        Vec3 start=move.jepaFrom(),to=move.jepaTo(),delta=to.subtract(start);
+        BlockGetter.BlockStepVisitor visit=(pos,step)->level.getBlockState(pos).isAir();
+        if(move.jepaAxes().isEmpty() || delta.lengthSqr()==0)
+            return BlockGetter.forEachBlockIntersectedBetween(start,to,end,visit);
+        for(var axis:Direction.axisStepOrder(move.jepaAxes().get())){
+            double distance=delta.get(axis);
+            if(distance==0)continue;
+            Vec3 next=start.relative(axis.getPositive(),distance);
+            if(!BlockGetter.forEachBlockIntersectedBetween(start,next,end.move(next.subtract(to)),visit))return false;
+            start=next;
         }
         return true;
     }

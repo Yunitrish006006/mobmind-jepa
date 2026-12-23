@@ -29,6 +29,10 @@ public final class Nano implements DedicatedServerModInitializer {
     private long deaths,queued,reborn;
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
     SpatialCache spatial;
+    public static SpatialCache spatialQueries(net.minecraft.world.level.EntityGetter level){
+        if(!(level instanceof ServerLevel server) || !server.getServer().isSameThread())return null;
+        return instance==null?null:instance.spatial;
+    }
     Terrain terrain;
     private FlatFloor floor;
     static FlatFloor floor(){return instance==null?null:instance.floor;}
@@ -231,6 +235,17 @@ public final class Nano implements DedicatedServerModInitializer {
                         }));
                     }
                     node.then(step);
+                    for(String toggle:List.of("support","contact")){
+                        var control=literal(toggle).executes(c->command(c.getSource(),"performance"));
+                        for(String option:List.of("on","off")){
+                            control.then(literal(option).executes(c->{
+                                if(toggle.equals("support"))floor.support.enabled=option.equals("on");
+                                else floor.contact.enabled=option.equals("on");
+                                return command(c.getSource(),"performance");
+                            }));
+                        }
+                        node.then(control);
+                    }
                     node.then(literal("workers")
                         .then(literal("auto").executes(c->performance(c.getSource(),settings.pool(null,settings.limit()))))
                         .then(argument("count",IntegerArgument.integer(0,Inference.MAX_WORKERS)).executes(c->

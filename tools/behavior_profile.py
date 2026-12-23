@@ -31,15 +31,15 @@ RULES = {
                     'net.minecraft.world.entity.ai.navigation.PathNavigation.createPath'),
     'navigation': ('net.minecraft.world.entity.ai.navigation.', 'nano.Destination.',
                    'nano.Brain.move', 'nano.LocalSteer.', 'nano.Terrain.'),
-    'perception': ('nano.Vision.', 'nano.SpatialCache.'),
+    'perception': ('nano.Vision.', 'nano.SpatialCache.query'),
     'village_search': ('nano.Villages.', 'nano.Skills.hasVillage'),
     'goals_skills': ('nano.Skills.', 'nano.Goals.', 'net.minecraft.world.entity.ai.goal.'),
     'inference_planning': ('nano.Inference.', 'nano.Model.', 'nano.Planner.'),
     'flat_floor': ('nano.FlatFloor.',),
-    'jepa_other': ('nano.',),
     'pushing': ('net.minecraft.world.entity.LivingEntity.pushEntities',
                 'net.minecraft.world.entity.Entity.push'),
     'entity_collisions': ('net.minecraft.world.level.EntityGetter.getEntityCollisions',),
+    'jepa_other': ('nano.',),
     'block_collisions': ('net.minecraft.world.entity.Entity.collideBoundingBox',),
     'travel_other': ('net.minecraft.world.entity.Entity.move', 'net.minecraft.world.entity.Entity.collide',
                      'net.minecraft.world.entity.LivingEntity.travel'),
@@ -59,6 +59,7 @@ def category(frames):
 # Subdivide only within each owning category. Multiple matching frames in a
 # single sample still count once, e.g. a recursive applyEffectsFromBlocks.
 DETAIL = {
+    'flat_floor': ('nano.FlatFloor.support', 'nano.FlatFloor.skipAir', 'nano.FlatFloor.step'),
     'travel_other': ('net.minecraft.world.entity.Entity.checkSupportingBlock',),
     'entity_tick_other': ('net.minecraft.world.entity.Entity.applyEffectsFromBlocks',),
     'pathfinding': ('net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getNeighbors',),
@@ -178,6 +179,9 @@ def profile(lab, jar):
     if len(bench.windows) != scale.REPEATS:
         raise RuntimeError('Missing measurement windows')
     counters = {key: int(after[key]) - int(before[key]) for key in COUNTERS}
+    for key in ('support_hits', 'support_checked', 'contact_hits', 'contact_checked'):
+        if key in before:
+            counters[key] = int(after[key]) - int(before[key])
     recording = lab / 'behavior.jfr'
     result = read_jfr(recording, bench.windows)
     result['detail'] = read_jfr(recording)
@@ -189,7 +193,7 @@ def profile(lab, jar):
                   elapsed_ticks=sum(s['elapsed_ticks'] for s in run['samples']),
                   minimum_decisions=run['minimum_decisions'], counters=counters,
                   worker_delta=run['worker_delta'],
-                  modes={k: after[k] for k in ('floor', 'spatial', 'navigation', 'search')},
+                  modes={k: after[k] for k in ('floor', 'spatial', 'navigation', 'search', 'support', 'contact') if k in after},
                   rule_priority=list(RULES),
                   limitations='Flat stone arena, no players. Server thread execution samples at '
                   'requested 2 ms period within sprint command windows. First stack match wins '
