@@ -60,24 +60,48 @@ class Load(Bench):
         before = self.read_stats()
         if int(before['actors']) != count:
             raise RuntimeError(f'{scene} wrong population {before}')
-        self.sprint(10)
-        early = self.inspect()  # catch transient bites and recall before arrival
-        self.sprint(110)  # replace the entire vanilla tick query history after inspection
+        origin = self.game_time()
+        if scene == 'moved':
+            # Include the initial burst of ray work in the 100-tick window.
+            ticks = 100
+            self.sprint(ticks - 1)
+        else:
+            ticks = 120
+            self.sprint(9)
+            if self.game_time() - origin != 10:
+                raise RuntimeError('incorrect early sample time')
+            early = self.inspect()
+            self.sprint(109)
+        if self.game_time() - origin != ticks:
+            raise RuntimeError('incorrect window length')
         query = ''.join(self.lines('tick query'))
         match = re.search(r'P95: ([\d.]+)ms P99: ([\d.]+)ms\. Sample: (\d+)', query)
-        if not match or int(match[3]) > 110:
+        if not match or int(match[3]) != 100:
             raise RuntimeError(f'Unexpected tick sample {query}')
         after = self.read_stats()
         end = self.inspect()
-        if not early or not end or int(after['predictions']) <= int(before['predictions']):
+        if (scene != 'moved' and not early) or not end or int(after['predictions']) <= int(before['predictions']):
             raise RuntimeError(f'{scene} inactive')
-        result = dict(scene=scene, actors=count, survivors=len(end), ticks=120,
+        result = dict(scene=scene, actors=count, survivors=len(end), ticks=ticks,
                       p95_ms=float(match[1]), p99_ms=float(match[2]), sample=int(match[3]))
         for key in ('submitted', 'stale', 'rejected', 'applied', 'predictions'):
             result[key] = int(after[key]) - int(before[key])
         result['stale_per_submitted'] = (result['stale'] / result['submitted']
                                          if result['submitted'] else None)
-        if scene == 'nearby':
+        def fed(group):
+            return sum(int(a['eat_ticks']) > self.meals[a['lineage']]
+                       and float(a['hunger']) < 100 for a in group)
+
+        if scene == 'moved':
+            result['misses'] = sum(int(a['misses']) for a in end)
+            result['rescan_rays'] = sum(int(a['rescan_rays']) for a in end)
+            result['rescan_hits'] = sum(int(a['rescan_hits']) for a in end)
+            result['second_meals'] = fed(end)
+            result['eating_at_100'] = sum(a['goal'] == 'eat' for a in end)
+            valid = (len(end) == count and all(a['memory_mode'] == memory for a in end)
+                     and (result['rescan_rays'] > 0) == (memory == 'adaptive')
+                     and result['rescan_hits'] * 5 <= result['rescan_rays'] <= result['misses'] * 5)
+        elif scene == 'nearby':
             player = ''.join(self.lines('execute positioned 0 190 0 if entity '
                                         '@a[name=test-mock-player,distance=..5] run say nearby_ok'))
             result['near'] = sum(a['tier'] == 'near' for a in end)
@@ -88,18 +112,20 @@ class Load(Bench):
             valid = result['bites'] > 0 and result['hurt_at_10'] > 0
         else:
             result['recalling_at_10'] = sum(a['recall'] == 'food' for a in early)
-            def fed(group):
-                return sum(int(a['eat_ticks']) > self.meals[a['lineage']]
-                           and float(a['hunger']) < 100 for a in group)
             result['second_meals'] = fed(end)
             result['eating_at_120'] = sum(a['goal'] == 'eat' for a in end)
+            valid = ((result['recalling_at_10'] > 0) == (memory == 'adaptive'))
+        if scene in ('recall', 'moved'):
             # Keep the timing window above unchanged. Goal selection and the
             # first actual decrease in hunger can be a decision interval apart.
-            self.sprint(180)
+            self.sprint(300 - ticks - 1)
+            if self.game_time() - origin != 300:
+                raise RuntimeError('incorrect return-trip time')
             followup = self.inspect()
             result['second_meals_at_300'] = fed(followup)
-            valid = (len(end) == len(followup) == count and all(a['memory_mode'] == memory for a in end)
-                     and (result['recalling_at_10'] > 0) == (memory == 'adaptive'))
+            valid = (valid and len(end) == len(followup) == count
+                     and all(a['memory_mode'] == memory for a in end)
+                     and {a['lineage'] for a in followup} == self.meals.keys())
         if not valid:
             raise RuntimeError(f'Unverified scenario {result}')
         print(result, flush=True)
@@ -109,6 +135,17 @@ class Load(Bench):
         self.batch('kill @e[tag=load]')
         self.sprint(25)
         self.batch('kill @e[type=item]', 'kill @e[type=experience_orb]')
+
+    def train(self, offset):
+        self.batch('fill -17 189 -3 17 189 -1 grass_block',
+                   'fill -17 189 9 17 189 11 grass_block',
+                   *(spawn('cow', i%16*2-15, i//16*12-2, i+offset) for i in range(32)),
+                   'execute as @e[tag=load] run jepa needs 100 0')
+        self.sprint(45)
+        self.meals = {a['lineage']: int(a['eat_ticks']) for a in self.inspect()
+                      if int(a['eat_ticks']) > 0 and float(a['hunger']) < 100}
+        if len(self.meals) != 32:
+            raise RuntimeError(f'only {len(self.meals)} fed')
 
     def measure(self, memory):
         self.wait('Done (')
@@ -137,21 +174,23 @@ class Load(Bench):
         yield self.window('combat', 24, memory)
         self.reset()
 
-        self.batch('fill -17 189 -3 17 189 -1 grass_block',
-                   'fill -17 189 9 17 189 11 grass_block',
-                   *(spawn('cow', i%16*2-15, i//16*12-2, i) for i in range(32)),
-                   'execute as @e[tag=load] run jepa needs 100 0')
-        self.sprint(45)
-        self.meals = {a['lineage']: int(a['eat_ticks']) for a in self.inspect()
-                      if int(a['eat_ticks']) > 0 and float(a['hunger']) < 100}
-        if len(self.meals) != 32:
-            raise RuntimeError(f'only {len(self.meals)} fed')
+        self.train(0)
         self.batch('execute as @e[tag=load] run jepa needs 0 100')
         self.sprint(50)
         self.batch(*(f'tp @e[tag=mob{i}] {i%16*2-14.5} 190 {i//16*12-9.5} 180 0'
                      for i in range(32)),
                    'execute as @e[tag=load] run jepa needs 100 0')
         yield self.window('recall', 32, memory)
+        self.reset()
+
+        # Exercise the extra ray work in a burst. Do not reuse the cows from
+        # recall, since they have unequal histories by the end of that trial.
+        self.train(32)
+        self.batch('fill -17 189 -3 17 189 11 stone',
+                   'fill -17 189 3 17 189 5 grass_block',
+                   'fill -17 189 15 17 189 17 grass_block',
+                   'execute as @e[tag=load] run jepa needs 100 0')
+        yield self.window('moved', 32, memory)
 
 
 def main():

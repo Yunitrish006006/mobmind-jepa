@@ -25,11 +25,13 @@ final class Vision {
     private static final int[] NINE={0,2,2,2,4,5,7,7,7,9,10,12,12,12,14};
     static final class Sight {
         LivingEntity target;
-        int priority,focusRays,pruned;
+        int priority,focusRays,groundRays,pruned;
         double distance,foodDistance;
-        BlockPos food;
+        BlockPos food,followFood;
         boolean seekFood,focused;
-        void clear(){focused=false;target=null;food=null;priority=focusRays=pruned=0;distance=foodDistance=Double.POSITIVE_INFINITY;}
+        Places.Site checkSite,emptySite;
+        int sweepPitch;
+        void clear(){emptySite=null;focused=false;target=null;food=null;priority=focusRays=groundRays=pruned=0;distance=foodDistance=Double.POSITIVE_INFINITY;}
         void see(Species self, LivingEntity e,double d) {
             int p=self.fears(e.getType()) && !(e instanceof Wolf wolf && wolf.isTame())?4:self.hunts(e.getType())?3:self.follows(e.getType())?2:1;
             if(p>priority || (p==priority && d<distance)){target=e;priority=p;distance=d;}
@@ -146,9 +148,12 @@ final class Vision {
     // A supplementary rule-only check inside the original field of view.
     // Select by center, then require a clear path to a sampled point.
     static boolean inFocus(Vec3 eye,Vec3 aim,float yaw,float pitch){
+        return inView(eye,aim,yaw,pitch,16);
+    }
+    static boolean inView(Vec3 eye,Vec3 aim,float yaw,float pitch,double rangeSquared){
         double dx=aim.x-eye.x,dy=aim.y-eye.y,dz=aim.z-eye.z;
         double horizontal=dx*dx+dz*dz;
-        if(horizontal==0 || horizontal+dy*dy>16)return false;
+        if(horizontal==0 || horizontal+dy*dy>rangeSquared)return false;
         double angle=Math.toRadians(yaw);
         double forward=dz*Math.cos(angle)-dx*Math.sin(angle);
         if(forward<=0 || 4*forward*forward<horizontal)return false;
@@ -188,17 +193,53 @@ final class Vision {
         double offset=(sample==1?-.4:.4)*Math.min(box.getXsize(),box.getZsize())/Math.sqrt(dx*dx+dz*dz);
         return center.add(offset*dz,0,-offset*dx);
     }
-    private static boolean occluded(Vec3 eye,Vec3 point,Wolf wolf,List<Entity> near,byte[] visibility,Bounds bounds){
+    private static boolean occluded(Vec3 eye,Vec3 point,Entity ignored,List<Entity> near,byte[] visibility,Bounds bounds){
         bounds.reset(eye);bounds.extend(point);
         for(int i=0;i<near.size();i++){
             var e=near.get(i);
-            if(e==wolf || visibility[i]<0)continue;
+            if(e==ignored || visibility[i]<0)continue;
             var box=e.getBoundingBox();
             if(bounds.overlaps(box) && (box.contains(eye) || box.clip(eye,point).isPresent()) && detectable(e,visibility,i))return true;
         }
         return false;
     }
 
+    // A remembered site only permits negative evidence from close range.
+    // While walking to a seen block we can re-observe it at normal range.
+    // Neither case permits a lookup through a wall, a body or a fluid.
+    private static void checkPatch(ServerLevel level,LivingEntity actor,Vec3 eye,Vec3 top,
+                                   List<Entity> near,byte[] visibility,Sight sight,Bounds bounds){
+        if(occluded(eye,top,null,near,visibility,bounds))return;
+        var hit=level.clip(new ClipContext(eye,top,ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,actor));
+        var pos=hit.getBlockPos();
+        if(hit.getType()!=HitResult.Type.BLOCK || !pos.equals(BlockPos.containing(top)))return;
+        var state=level.getBlockState(pos);
+        if(!state.getFluidState().isEmpty())return;
+        if(sight.followFood!=null){
+            if(Species.COW.food(state)){
+                sight.food=pos;
+                sight.foodDistance=eye.distanceToSqr(hit.getLocation());
+            }
+        }else if(!Species.COW.food(state))sight.emptySite=sight.checkSite;
+    }
+
+    // One rule-only fan between the horizontal and downward model rays.
+    // No remembered coordinates are passed to the ray caster.
+    private static final int[] GROUND_ANGLES={0,-30,30,-60,60};
+    private static void sweepGround(ServerLevel level,LivingEntity actor,Vec3 eye,Vec3[] ends,
+                                    List<Entity> near,byte[] visibility,Sight sight,Bounds bounds){
+        for(Vec3 end:ends){
+            sight.groundRays++;
+            var hit=level.clip(new ClipContext(eye,end,ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,actor));
+            if(hit.getType()!=HitResult.Type.BLOCK)continue;
+            var state=level.getBlockState(hit.getBlockPos());
+            if(!state.getFluidState().isEmpty() || !Species.COW.food(state))continue;
+            double d=eye.distanceToSqr(hit.getLocation());
+            if(d>=sight.foodDistance || occluded(eye,hit.getLocation(),null,near,visibility,bounds))continue;
+            sight.food=hit.getBlockPos();
+            sight.foodDistance=d;
+        }
+    }
     static int[] slots(int rays){
         return switch(rays){
             case 15 -> null;
@@ -237,6 +278,26 @@ final class Vision {
         }
         boolean focus=self==Species.COW && sight!=null;
         if(focus)bounds.includeCloseRange(eye);
+        Vec3 patch=null;
+        if(focus && sight.seekFood && (sight.followFood!=null || sight.checkSite!=null)){
+            var site=sight.checkSite;
+            boolean following=sight.followFood!=null;
+            Vec3 top=following?Vec3.atCenterOf(sight.followFood).add(0,.499,0)
+                :new Vec3(site.x()+.5,site.y()+.999,site.z()+.5);
+            if(inView(eye,top,yaw,pitch,following?144:16)){
+                patch=top;
+                bounds.extend(top);
+            }
+        }
+        Vec3[] ground=null;
+        if(focus && sight.sweepPitch>0 && sight.seekFood){
+            ground=new Vec3[GROUND_ANGLES.length];
+            for(int i=0;i<ground.length;i++){
+                var dir=Vec3.directionFromRotation(pitch+sight.sweepPitch,yaw+GROUND_ANGLES[i]);
+                ground[i]=eye.add(dir.scale(12));
+                bounds.extend(ground[i]);
+            }
+        }
         var area=actor.getBoundingBox().inflate(12);
         var near=spatial==null?level.getEntities(actor,area,bounds):spatial.query(level,actor,area,bounds);
         Scan scan=DEPTH_BANDS?new Scan(eye,near.size(),i->near.get(i).getBoundingBox(),i->visible(near.get(i))):null;
@@ -295,6 +356,10 @@ final class Vision {
         }
         if(sight!=null && scan!=null)sight.pruned=scan.pruned;
         if(focus && sight.priority<4)focusWolf(level,actor,eye,yaw,pitch,near,visibility,sight,bounds);
+        if(patch!=null && sight.food==null && sight.priority<4)
+            checkPatch(level,actor,eye,patch,near,visibility,sight,bounds);
+        if(ground!=null && sight.food==null && sight.priority<4)
+            sweepGround(level,actor,eye,ground,near,visibility,sight,bounds);
         if(map!=null)for(int r=0;r<15;r++)if(map[r]!=r)System.arraycopy(out,map[r]*8,out,r*8,8);
         var v=actor.getDeltaMovement();
         out[120]=(float)v.x;out[121]=(float)v.y;out[122]=(float)v.z;

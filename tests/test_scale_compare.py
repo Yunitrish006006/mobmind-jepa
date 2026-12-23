@@ -42,6 +42,26 @@ class ScaleComparisonTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(self.old, self.new)
 
+    def test_memory_gate(self):
+        self.old.update(version='0.6.1', memory=None)
+        self.new.update(memory='adaptive')
+        self.assertTrue(compare(self.old, self.new, memory_gate=True)['cost_pass'])
+        self.old['runs'][0]['worker_delta'].update(submitted=1000, stale=73, rejected=0)
+        self.new['runs'][0]['worker_delta'].update(submitted=1000, stale=93, rejected=0)
+        self.assertTrue(compare(self.old, self.new, memory_gate=True)['cost_pass'])
+        with self.assertRaises(ValueError):
+            compare(self.old, self.new)
+        for sample in self.new['runs'][1]['samples']:
+            sample['mspt'] *= 1.10001
+        self.new['runs'][0]['worker_delta'].update(submitted=100, rejected=25, stale=30)
+        result = compare(self.old, self.new, memory_gate=True)
+        self.assertEqual(result['over_10_percent'], ['300'])
+        self.assertEqual(result['over_2_pp'], ['100/stale', '100/rejected'])
+        self.assertFalse(result['cost_pass'])
+        for key, value in [('memory', 'off'), ('profile', 'eco'), ('version', '0.7.8')]:
+            with self.assertRaises(ValueError):
+                compare(dict(self.old, **{key: value}), self.new, memory_gate=True)
+
     def test_missing_tail_or_failed_worker(self):
         self.new['realtime']['query'] = []
         with self.assertRaises(ValueError):

@@ -136,12 +136,19 @@ final class Brain {
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
-            +(history==null?" places=0 recall=none misses=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
+            +(history==null?" places=0 recall=none misses=0 rescan_rays=0 rescan_hits=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
     }
     void setNeeds(Needs value){
         if(value.equals(needs))return;
         needs=value;
         Lineages.saveBody(bot,needs);
+    }
+    void prepareSight(boolean deciding){
+        sight.seekFood=deciding && seekingFood();
+        boolean search=sight.seekFood && history!=null && !urgent();
+        sight.checkSite=search?history.checkSite():null;
+        sight.sweepPitch=search?history.sweepPitch():0;
+        sight.followFood=search && history.mode==Places.Mode.ADAPTIVE && goal==Goal.FORAGE?food:null;
     }
     boolean seekingFood(){return species.grazes() && goals.wantsFood(needs);}
 
@@ -156,6 +163,8 @@ final class Brain {
             foodUntil=now+40;
             return sight.food;
         }
+        // Adaptive cows already re-checked the visible surface and occluders.
+        if(sight.followFood!=null)return null;
         if(food!=null && now<=foodUntil && food.distSqr(here)<144 && species.food(level.getBlockState(food))){
             var hit=level.clip(new ClipContext(bot.getEyePosition(),Vec3.atCenterOf(food),
                 ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,bot));
@@ -201,10 +210,14 @@ final class Brain {
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
         if(history!=null){
+            history.scanned(sight);
             if(goal!=Goal.SEARCH)history.interrupt();
             history.observe(level,food,eating && needs.hunger()<hungerBefore,safe && !urgent());
-            if(goal==Goal.SEARCH && !emergency && !skills.active()){
-                var site=history.recall(level);
+            // Hunger may have crossed the search threshold during advance().
+            // A skipped food scan is never evidence that a remembered patch is empty.
+            if(goal==Goal.SEARCH && sight.seekFood && !emergency && !skills.active()){
+                var site=history.recall(level,sight.emptySite);
+                if(history.sweepPitch()>0)return bot.getYRot();
                 if(site!=null)return (float)Math.toDegrees(Math.atan2(bot.getX()-site.x()-.5,site.z()+.5-bot.getZ()));
             }
         }

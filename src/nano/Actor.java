@@ -111,7 +111,7 @@ final class Actor {
         if(!player && !schedule(owner,level,record))return;
         if(untilDecision==0 || (record && phase==5)) {
             long begin=System.nanoTime();
-            if(!player)brain.sight.seekFood=untilDecision==0 && brain.seekingFood();
+            if(!player)brain.prepareSight(untilDecision==0);
             boolean ready=player?Vision.read(level,entity,next)
                 :Vision.read(level,entity,next,brain.species,brain.sight,rays,record?null:owner.spatial);
             if(!ready){reset(owner);return;}

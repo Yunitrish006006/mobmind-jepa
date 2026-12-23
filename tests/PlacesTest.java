@@ -34,6 +34,18 @@ public class PlacesTest {
         var switched=learned.recordVisit(HURT,dim,8,64,8,120+Places.DAY,PLACES);
         assert switched.food(dim,1,64,1,121+Places.DAY,ADAPTIVE)!=null;
         assert switched.food(dim,1,64,1,121+Places.DAY,PLACES)==null;
+        // A confirmed miss suppresses only that location, including its weakened copy.
+        var choices=learned.contradict(strong,110,ADAPTIVE).recordVisit(FOOD,dim,6,63,0,111,ADAPTIVE);
+        assert choices.food(dim,.5,64,.5,112,ADAPTIVE).x()==0;
+        var retries=new java.util.HashMap<Places.Site,Long>();
+        retries.put(strong.weaker(),190L);
+        var second=choices.food(dim,.5,64,.5,112,ADAPTIVE,retries);
+        assert second.x()==6;
+        retries.put(second,200L);
+        assert choices.food(dim,.5,64,.5,189,ADAPTIVE,retries)==null;
+        assert choices.food(dim,.5,64,.5,190,ADAPTIVE,retries).x()==0;
+        var foreign=new Places.Site(FOOD,"other",0,63,0,100,1);
+        assert choices.food(dim,.5,64,.5,112,ADAPTIVE,java.util.Map.of(foreign,190L)).x()==0;
         var crowded=learned;
         for(int i=1;i<=Places.LIMIT;i++)
             crowded=crowded.recordVisit(HURT,dim,10*i,64,0,200+i,ADAPTIVE);

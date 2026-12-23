@@ -1,5 +1,6 @@
 package nano;
 
+import java.util.HashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
@@ -12,10 +13,13 @@ final class CowMemory {
     private boolean hasDanger;
     private String detourDimension;
     private Places.Site checking;
+    // Created only for reinforced food sites that survive a failed visit.
+    private HashMap<Places.Site,Long> retries;
     private boolean dining;
     private Places.Site crossing;
     private int confirmAt,safeVisits;
-    private int meals,hits,misses;
+    private int meals,hits,misses,rescanRays,rescanHits;
+    private int sweepPitch;
     private BlockPos detourTarget;
     private long detourUntil;
     private long retryAfter;
@@ -29,6 +33,7 @@ final class CowMemory {
     }
     private void setPlaces(Places next){
         places=next;
+        if(retries!=null)retries.keySet().retainAll(next.sites());
         hasDanger=false;
         for(var site:next.sites())if(site.kind()==Places.Kind.HURT){hasDanger=true;break;}
         if(!hasDanger)detourTarget=null;
@@ -43,6 +48,7 @@ final class CowMemory {
     }
     void hurt(String dim,long now){
         hits++;
+        sweepPitch=0;
         crossing=null;
         detourTarget=null;
         visit(Places.Kind.HURT,cow.blockPosition(),dim,now);
@@ -88,19 +94,38 @@ final class CowMemory {
         dining=ate;
         if(food!=null)checking=null;
     }
-    Places.Site recall(ServerLevel level){
+    int sweepPitch(){return sweepPitch;}
+    Places.Site checkSite(){
+        return mode==Places.Mode.ADAPTIVE && checking!=null && checking.distanceSq(cow.getX(),cow.getZ())<=16
+            ?checking:null;
+    }
+    void scanned(Vision.Sight sight){
+        sweepPitch=0;
+        rescanRays+=sight.groundRays;
+        if(sight.groundRays>0 && sight.food!=null)rescanHits++;
+    }
+    Places.Site recall(ServerLevel level,Places.Site emptySite){
         long now=level.getServer().overworld().getGameTime();
         if(places.sites().isEmpty() || now<retryAfter)return null;
         String dim=level.dimension().identifier().toString();
-        var site=places.food(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode);
+        var site=places.food(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode,retries);
         if(site!=null){
             // SEARCH found no food even underfoot. Never query a distant block.
             BlockPos here=cow.blockPosition();
-            if(cow.onGround() && site.x()==here.getX() && site.z()==here.getZ()
-                && (site.y()==here.getY() || site.y()==here.getY()-1)){
+            boolean underfoot=site.x()==here.getX() && site.z()==here.getZ()
+                && (site.y()==here.getY() || site.y()==here.getY()-1);
+            if(cow.onGround() && (underfoot || site==emptySite)){
                 misses++;
+                // Spend one search decision looking farther along the ground.
+                // A blocked route or an expired record never arms this check.
+                if(mode==Places.Mode.ADAPTIVE)sweepPitch=underfoot?12:8;
                 save(places.contradict(site,now,mode));
-                retryAfter=now+80;
+                // Preserve the cooldown for the failed patch, not other known meals.
+                if(mode!=Places.Mode.ADAPTIVE)retryAfter=now+80;
+                else if(site.weight(now,mode)>1){
+                    if(retries==null)retries=new HashMap<>();
+                    retries.put(site.weaker(),now+80);
+                }
                 checking=null;
                 return null;
             }
@@ -116,10 +141,10 @@ final class CowMemory {
         }
         return checking=site;
     }
-    void interrupt(){checking=null;detourTarget=null;}
+    void interrupt(){sweepPitch=0;checking=null;detourTarget=null;}
     boolean hasDanger(){return hasDanger;}
     boolean followingDetour(){return detourTarget!=null;}
-    void reset(){checking=crossing=null;detourTarget=null;dining=false;retryAfter=0;}
+    void reset(){interrupt();retries=null;crossing=null;dining=false;retryAfter=0;}
     float detour(String dim,long now,float heading,BlockPos food){
         // Turning away from danger can take the visible patch outside the ray fan.
         // Retain only a short search waypoint. Never set Brain.food or authorize EAT.
@@ -147,6 +172,7 @@ final class CowMemory {
         long now=((ServerLevel)cow.level()).getServer().overworld().getGameTime();
         long count=places.sites().stream().filter(s->s.weight(now,mode)>0).count();
         return " places="+count+" recall="+(detourTarget!=null?"detour":checking==null?"none":"food")+" misses="+misses
+            +" rescan_rays="+rescanRays+" rescan_hits="+rescanHits
             +" safe_visits="+safeVisits+" learned_meals="+meals+" learned_hurts="+hits;
     }
 }

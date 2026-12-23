@@ -18,6 +18,10 @@ SCENARIOS = ('food', 'moved', 'hazard', 'wolf')
 MODES = ('off', 'places', 'adaptive')
 INTERVAL = 5
 LIMIT = 300
+CLEARED_PROTOCOL = 'separate-cow-v1'
+WAIT_TICKS = 2420
+CENTER_TICKS = 25
+EXIT_TICKS = 60
 
 
 def step(ticks):
@@ -61,7 +65,7 @@ def setup(seed, mode, scenario):
     batch('kill @e[type=item]', 'fill -5 189 -5 5 189 8 stone', f'jepa memory {mode}',
           'summon cow 0.5 190 0.5 {Tags:["subject"],PersistenceRequired:1b,'
           f'OnGround:1b,Rotation:[0f,0f],UUID:[I;{parts}]}}',
-          needs(0 if scenario in ('hazard', 'wolf') else 100))
+          needs(0 if scenario in ('hazard', 'cleared', 'wolf') else 100))
     state = actor('subject')
     if (not state or state['lineage'] != str(identity) or state['memory_mode'].lower() != mode
             or int(state['places']) or int(state['decisions'])):
@@ -79,6 +83,92 @@ def fed(before, after):
             and float(after['hunger']) < float(before['hunger']))
 
 
+def game_time(lines):
+    return next(int(m[1]) for line in lines if (m := re.search(r'The game time is (\d+)', line)))
+
+
+def at_distance(distance):
+    return any('in_range' in line for line in batch(
+        f'execute if entity @e[tag=subject,x=0.5,y=190,z=0.5,distance={distance}] run say in_range'))
+
+
+def injure_and_wait():
+    # Damage is registered synchronously on the frozen tick at the origin.
+    # The wall spans the glass arena, keeping the cow away even if it wanders.
+    wall = '-17 190 -3 17 193 -3'
+    origin = game_time(batch(f'fill {wall} glass', f'damage {COW} 1 minecraft:generic',
+                             'time query gametime'))
+    try:
+        reposition(-4.5, 0, body=needs(0))
+        step(WAIT_TICKS - 25 - 1)
+        # Cancel inherited movement before removing the wall.
+        reposition(-4.5, 0, body=needs(0, 100))
+        step(25 - 1)
+        state = actor('subject')
+        if not state:
+            return None
+        return dict(ticks=game_time(batch('time query gametime')) - origin,
+                    outside=at_distance('3.5..'), damage=int(state['damage']),
+                    places=int(state['places']), safe_visits=int(state['safe_visits']),
+                    learned_hurts=int(state['learned_hurts']), eat_ticks=int(state['eat_ticks']))
+    finally:
+        batch(f'fill {wall} air')
+
+
+def valid_wait(wait, mode):
+    remembered = int(mode != 'off')
+    return (wait['ticks'] == WAIT_TICKS and wait['outside'] is True and wait['damage'] == 1
+            and wait['places'] == wait['learned_hurts'] == remembered
+            and wait['safe_visits'] == wait['eat_ticks'] == 0)
+
+
+def probe_outcome(probe, mode):
+    if probe.get('death'):
+        return 'ineligible'
+    if (not valid_wait(probe['wait'], mode) or probe['during_wait'] != 0
+            or probe['before'] != probe['wait']['places'] or probe['at_center'] is not True
+            or probe['outside'] is not True or probe['center_ticks'] != CENTER_TICKS
+            or probe['exit_ticks'] != EXIT_TICKS or probe['damage'] != 1
+            or probe['eat_ticks'] != 0 or probe['start_hunger'] != 0
+            or probe['start_fatigue'] != 100
+            or probe['center_decisions'] <= 0 or probe['exit_decisions'] <= 0):
+        return 'ineligible'
+    if probe['safe_visits'] != int(mode == 'adaptive') or probe['after'] != int(mode == 'places'):
+        return 'fail'
+    return 'pass'
+
+
+def cleared_probe(seed, mode):
+    # A separate paired cow on bare stone has exactly one possible memory,
+    # regardless of meals, crossings or repeat injuries in the foraging trial.
+    initial = setup(seed, mode, 'cleared')
+    probe = dict(uuid=initial['lineage'], wait=injure_and_wait())
+    if not probe['wait']:
+        return dict(probe, death=True)
+    reposition(0.5, 0, body=needs(0, 100))
+    start = actor('subject')
+    origin = game_time(batch('time query gametime'))
+    step(CENTER_TICKS - 1)
+    entered = actor('subject')
+    center = game_time(batch('time query gametime'))
+    if not start or not entered:
+        return dict(probe, death=True)
+    probe.update(start_hunger=float(start['hunger']), start_fatigue=float(start['fatigue']),
+                 center_ticks=center - origin, at_center=at_distance('..1'),
+                 center_decisions=int(entered['decisions']) - int(start['decisions']),
+                 before=int(entered['places']), during_wait=int(entered['safe_visits']))
+    reposition(-4.5, 0, body=needs(0, 100))
+    step(EXIT_TICKS - 1)
+    exited = actor('subject')
+    if not exited:
+        return dict(probe, death=True)
+    return dict(probe, exit_ticks=game_time(batch('time query gametime')) - center,
+                outside=at_distance('1.51..'), after=int(exited['places']),
+                exit_decisions=int(exited['decisions']) - int(entered['decisions']),
+                safe_visits=int(exited['safe_visits']) - int(entered['safe_visits']),
+                damage=int(exited['damage']), eat_ticks=int(exited['eat_ticks']))
+
+
 def trial(seed, mode, scenario):
     initial = setup(seed, mode, scenario)
     row = dict(seed=seed, mode=mode, scenario=scenario, uuid=initial['lineage'],
@@ -91,12 +181,11 @@ def trial(seed, mode, scenario):
                 'execute if entity @e[tag=hunter] run say wolf_ready')):
             raise RuntimeError('missing stationary wolf')
     elif scenario == 'hazard':
-        batch(f'damage {COW} 1 minecraft:generic')
-        step(2420)  # expire 600-tick pain and the original 2400-tick Mind echo
-        if not (state := actor('subject')):
+        row['hazard_wait'] = injure_and_wait()
+        if not row['hazard_wait']:
             return dict(row, outcome='setup_death')
-        if int(state['damage']) != 1:
-            raise RuntimeError(f'expected one initial injury {state}')
+        if not valid_wait(row['hazard_wait'], mode):
+            raise RuntimeError(f'uncontrolled hazard setup {row}')
         batch('fill -3 189 1 3 189 4 grass_block')
         reposition(-1.1, 0)
     else:
@@ -114,6 +203,9 @@ def trial(seed, mode, scenario):
         reposition(-7.5, 180)
 
     result = measure(scenario, row)
+    if scenario == 'hazard':
+        probe = cleared_probe(seed, mode)
+        result['cleared_probe'] = dict(probe, outcome=probe_outcome(probe, mode))
     # Only an actual second meal gives a cow a new location to remember.
     # Approach from the side on the next visit, after cache and cooldown expire.
     if scenario == 'moved' and result['outcome'] == 'meal':
@@ -149,8 +241,6 @@ def measure(scenario, row):
     # The first managed tick initializes Actor. A frozen 26.4 sprint
     # advances one extra tick. Check game time instead of assuming it.
     interval = 2 if scenario == 'wolf' else INTERVAL
-    def game_time(lines):
-        return next(int(m[1]) for line in lines if (m := re.search(r'The game time is (\d+)', line)))
     origin = game_time(batch('time query gametime'))
     row['sample_interval'] = interval
     for t in range(interval, LIMIT + 1, interval):
@@ -186,6 +276,9 @@ def measure(scenario, row):
         if state['decisions'] == start['decisions']:
             continue
         action = {k: state[k] for k in ('goal', 'motion', 'recall', 'seen', 'food_seen')}
+        for key in ('rescan_rays', 'rescan_hits'):
+            if key in state:
+                action[key] = int(state[key])
         if action != last:
             row['actions'].append(dict(tick=t, **action))
             last = action
@@ -198,30 +291,6 @@ def measure(scenario, row):
         if fed(start, state):
             outcome = 'meal'
             break
-    if scenario == 'hazard' and outcome != 'death':
-        # Remove the scripted danger, give all modes an identical safe crossing.
-        before_probe = int(state['safe_visits'])
-        batch(needs(0, 100))
-        step(2450)
-        # Let the cow settle before teleporting. An inherited walk or jump
-        # can otherwise move it out of range before its first grounded check.
-        batch(needs(0, 100))
-        step(25)
-        reposition(0.5, 0, body=needs(0, 100))
-        step(25)
-        entered = actor('subject')
-        if not any('at_center' in s for s in batch(
-                'execute if entity @e[tag=subject,x=0.5,y=190,z=0.5,distance=..1] run say at_center')):
-            raise RuntimeError('probe did not settle inside the old danger zone')
-        reposition(-4.5, 0, body=needs(0, 100))
-        step(60)
-        exited = actor('subject')
-        if not any('outside' in s for s in batch(
-                'execute if entity @e[tag=subject,x=0.5,y=190,z=0.5,distance=1.51..] run say outside')):
-            raise RuntimeError('probe did not leave the old danger zone')
-        row['cleared_probe'] = dict(before=int(entered['places']), after=int(exited['places']),
-                                    safe_visits=int(exited['safe_visits']) - int(entered['safe_visits']),
-                                    during_wait=int(entered['safe_visits']) - before_probe)
     return dict(row, outcome=outcome)
 
 
@@ -240,7 +309,7 @@ def main():
     modes = MODES[:1] if args.baseline else MODES
     name = 'baseline' if args.baseline else 'comparison'
     path = c.lab / f'memory-{name}.json'
-    report = dict(seeds=args.seeds, modes=modes, profile='AUTO', budget=48,
+    report = dict(seeds=args.seeds, modes=modes, profile='AUTO', budget=48, cleared_protocol=CLEARED_PROTOCOL,
                   interval=INTERVAL, limit=LIMIT, hunger=100, wolf_hunger=0, fatigue=0,
                   model_sha256=hashlib.sha256((c.lab / 'jepa/active.bin').read_bytes()).hexdigest(),
                   jar_sha256=hashlib.sha256((c.lab / 'mods/nano.jar').read_bytes()).hexdigest(),

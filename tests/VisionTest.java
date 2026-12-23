@@ -167,6 +167,9 @@ public final class VisionTest {
         assert !Vision.inFocus(eye,center,0,-25);
         assert !Vision.inFocus(eye,center.add(0,0,2),0,0);
         assert !Vision.inFocus(eye,eye,0,0);
+        assert Vision.inView(eye,eye.add(0,-1,9),0,0,144);
+        assert !Vision.inView(eye,eye.add(0,-1,9),180,0,144);
+        assert !Vision.inView(eye,eye.add(0,-1,12),0,0,144);
         assert Vision.inFocus(eye,eye.add(0,0,4),0,0);
         assert !Vision.inFocus(eye,eye.add(0,0,4.01),0,0);
         System.out.println("Vision broad phase checked="+checked+" native_hits="+hits+" skipped="+skipped);

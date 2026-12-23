@@ -2,6 +2,7 @@ package nano;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 // Immutable snapshots for entity attachments. No world access, UUIDs or entity references.
@@ -21,6 +22,7 @@ record Places(List<Site> sites) {
             Objects.requireNonNull(dimension);
             if(strength<1 || strength>4)throw new IllegalArgumentException("Invalid place strength");
         }
+        Site weaker(){return new Site(kind,dimension,x,y,z,tick,strength-1);}
         double weight(long now,Mode mode){
             if(mode==Mode.OFF || now<tick)return 0;
             return Math.max(0,(mode==Mode.PLACES?1:strength)-(now-tick)/(double)DAY);
@@ -60,15 +62,19 @@ record Places(List<Site> sites) {
         var updated=new ArrayList<>(sites);
         updated.remove(site);
         if(site.weight(now,mode)>1)
-            updated.add(new Site(site.kind,site.dimension,site.x,site.y,site.z,site.tick,site.strength-1));
+            updated.add(site.weaker());
         return updated.isEmpty()?EMPTY:new Places(updated);
     }
 
     Site food(String dim,double x,int y,double z,long now,Mode mode){
+        return food(dim,x,y,z,now,mode,null);
+    }
+    Site food(String dim,double x,int y,double z,long now,Mode mode,Map<Site,Long> retries){
         Site result=null;
         double best=0;
         for(Site s:sites){
             if(s.kind!=Kind.FOOD || !s.nearLevel(dim,y))continue;
+            if(retries!=null && now<retries.getOrDefault(s,0L))continue;
             double distance=s.distanceSq(x,z);
             if(distance>24*24)continue;
             double score=s.weight(now,mode)/(16+distance);

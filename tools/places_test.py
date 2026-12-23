@@ -98,6 +98,94 @@ def restart(lineage, other_lineage):
     print('PASS old settings, meal, empty visit, emergency, isolation, recording guard, restart and rebirth')
 
 
+def check_rescan():
+    # Probe one decision after a real meal goes missing. Keep the new patch
+    # out of reach and beyond the ordinary 30-degree downward rays.
+    batch('jepa rebirth chance 0', 'jepa performance full', 'jepa performance workers 0',
+          'gamerule minecraft:spawn_mobs false')
+    for case in ('open', 'wall', 'body', 'wolf', 'places', 'threshold', 'hidden', 'visible'):
+        batch('kill @e[type=!player]', 'fill -9 189 -9 9 189 9 stone',
+              'fill -9 190 -9 9 193 9 air',
+              'jepa memory ' + ('places' if case == 'places' else 'adaptive'))
+        step(25)
+        # Items from the previous cow can occlude the remembered surface.
+        batch('kill @e[type=item]', 'fill -1 189 -1 1 189 1 grass_block', spawn('forager'), set_body('forager', 100, 0))
+        # 42 actual ticks align with the fifth decision before an urgent rescan.
+        step(41)
+        meal = actor('forager')
+        assert int(meal['eat_ticks']) > 0 and meal['places'] == '1', meal
+        if case == 'threshold':
+            # Keep the same patch underfoot as hunger rises through 45%.
+            batch('fill -1 190 -1 1 192 1 glass hollow', 'setblock 0 190 0 air',
+                  set_body('forager', 0, 100))
+            step(50)
+            rested = actor('forager')
+            batch(set_body('forager', 44, 0))
+            step(100)
+            fed = actor('forager')
+            assert int(fed['eat_ticks']) > int(rested['eat_ticks']), fed
+            assert fed['misses'] == fed['rescan_rays'] == '0', fed
+            print('PASS skipped food scan at hunger threshold')
+            continue
+        batch('fill -1 189 -1 1 189 1 stone', set_body('forager', 100, 0))
+        if case in ('hidden', 'visible'):
+            batch('tp @e[tag=forager] 0.5 190 -3.0 0 0',
+                  'data merge entity @e[tag=forager,limit=1] {Motion:[0d,0d,0d],OnGround:1b}')
+            if case == 'hidden':
+                batch('fill -4 190 -2 4 193 -2 stone')
+            step(9)
+            approach = actor('forager')
+            assert approach['recall'] == 'food' and approach['misses'] == '0', approach
+            batch('tp @e[tag=forager] 0.5 190 -2.7 0 0',
+                  'data merge entity @e[tag=forager,limit=1] {Motion:[0d,0d,0d],OnGround:1b}')
+            step(9)
+            checked = actor('forager')
+            assert checked['misses'] == ('0' if case == 'hidden' else '1'), checked
+            assert checked['places'] == ('1' if case == 'hidden' else '0'), checked
+            assert any('outside_ok' in line for line in batch(
+                'execute if entity @e[tag=forager,x=0.5,y=190,z=0.5,distance=1.51..] run say outside_ok'))
+            print('PASS approach check', case)
+            continue
+        for _ in range(8):
+            step(1)
+            miss = actor('forager')
+            if miss['misses'] == '1':
+                break
+        assert miss['misses'] == '1' and miss['rescan_rays'] == '0', miss
+        batch('tp @e[tag=forager] 0.5 190 0.5 0 0',
+              'data merge entity @e[tag=forager,limit=1] {Motion:[0d,0d,0d],OnGround:1b}',
+              'fill -1 189 5 1 189 7 grass_block')
+        if case == 'wall':
+            batch('fill -4 190 3 4 193 3 stone')
+        if case in ('wolf', 'body'):
+            kind = 'wolf' if case == 'wolf' else 'sheep'
+            batch(f'summon {kind} 0.5 190 3.5 {{NoAI:1b,Tags:["screen"]}}')
+            assert any('screen_ready' in line for line in batch(
+                'execute if entity @e[tag=screen] run say screen_ready'))
+        for _ in range(8):
+            step(1)
+            state = actor('forager')
+            if state['decisions'] != miss['decisions']:
+                break
+        assert int(state['decisions']) == int(miss['decisions']) + 1, state
+        if case == 'wolf':
+            assert state['seen'] == 'wolf', state
+        rays = 0 if case in ('wolf', 'places') else 5
+        assert int(state['rescan_rays']) == rays, state
+        assert int(state['rescan_hits']) == int(case == 'open'), state
+        assert state['food_seen'] == ('true' if case == 'open' else 'false'), state
+        assert state['goal'] == {'wolf': 'flee', 'open': 'forage'}.get(case, 'search'), state
+        assert state['eat_ticks'] == miss['eat_ticks'], state
+        if case == 'open':
+            batch('fill -4 190 3 4 193 3 stone')
+            step(9)
+            blocked = actor('forager')
+            assert blocked['food_seen'] == 'false' and blocked['goal'] == 'search', blocked
+        step(25)
+        assert int(actor('forager')['rescan_rays']) == rays
+        print('PASS empty patch rescan', case)
+
+
 if __name__ == '__main__':
     begin()
     try:
@@ -108,5 +196,6 @@ if __name__ == '__main__':
     begin()
     try:
         restart(*lineage)
+        check_rescan()
     finally:
         c.stop()
