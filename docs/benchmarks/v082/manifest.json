@@ -1,0 +1,3510 @@
+{
+  "splits": {
+    "train": [
+      38201,
+      38202
+    ],
+    "valid": [
+      38203
+    ],
+    "test": [
+      38204
+    ]
+  },
+  "reserved": 38205,
+  "ticks": 120,
+  "scenes": [
+    "reed-safe",
+    "reed-contact",
+    "ford-safe",
+    "ford-contact",
+    "bend-safe",
+    "bend-contact",
+    "islet-safe",
+    "islet-contact",
+    "ledge-safe",
+    "ledge-contact",
+    "spill-safe",
+    "spill-contact",
+    "walk-safe",
+    "walk-contact",
+    "gate-safe",
+    "gate-contact"
+  ],
+  "collector": {
+    "banks.py": "22634a3d92a97998d03f691c0266961959ea5c93cf071e1573d3d69d502fc9c7",
+    "habitats.py": "a5348202b00576b7ab36c93c18705419d0d20eba682be060cc5ffd52678687fe",
+    "habitat_export.py": "e56a471b5d4f68fd34f08f32d7404804dc355236a11b66e4ad7b70d374364587",
+    "capture_species.py": "508bd4bc0cabafa07a0f02d7707810867a2563ec86c84abbdca2941b607b9fe5",
+    "species_dataset.py": "1336ee13abdda2d5589916775fff1dc225518227403d0ca3d26ce8ed13fcb4ff",
+    "capture.py": "e6fc34ec952e3cf8ded0dfbe7e39397c0f2aeafa0e2c53fab2fb5c9858d382f4"
+  },
+  "worlds": [
+    {
+      "seed": 38201,
+      "rows": 1818,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+        "fabric-server-launch.jar": "867313e137f6caa677532c90876ab26c00589039c33d60353b9fddd2417ce636"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "ab9f943cf57ab7a6eabbf6940e7c5935a0bb29b99615ce424946efd109531757",
+      "sessions": [
+        {
+          "seed": 38201,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-safe",
+          "sha256": "3fe60e730bedf9bb82d9ff297dc66caa0e2cebe23f124c61f00291b674eb1502",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 109,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 13,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "reed-contact",
+          "sha256": "38db8478a74982834108142b7099d5df137bea1cd026852c42a364292dbf3fe8",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 125,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 8,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 15,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-safe",
+          "sha256": "8804726d90938d312c293aac3c0a4c5f2a000e8c46e6adf65aaa239f1eb13738",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 102,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 6,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 19,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-contact",
+          "sha256": "7bd5429198fff2ea68424766e2bde21163186cdade602ed3dba2c5649bf9b3d1",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 120,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 12,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-safe",
+          "sha256": "8b1357258f40b9f3adc74b2a7bbde266f8a9c3ff646316f14775260e33e5f7d5",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 109,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 14,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 14.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-contact",
+          "sha256": "df7e7dd3c6ed3a6d531a0f8a9214a306a6a5e17c544593f4dcd27f8bf92a11f9",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-safe",
+          "sha256": "6035f41099e8e3dcf5e9fd1a97400188a924acc1e0e1f1287d27d483021e0035",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 109,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 19,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 3,
+              "moving": 5,
+              "heat_injuries": 3,
+              "final_hp": 13.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-contact",
+          "sha256": "efb114aa6f7ebc1933c6a6692f2ddda7dfb3225a6227beced2c4489fdb6854e1",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-safe",
+          "sha256": "52a55fc39b0216fea85ae382df774e0edc4a6e0e29ef8fdcac313e45c68e6a04",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 102,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 3,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 19,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 4,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 14.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-contact",
+          "sha256": "1a9ed7ab7e34a1aaf782c3c5b8883c63c3bc9bf4f2cbd77109864ff09dad40d8",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 122,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 14,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "spill-safe",
+          "sha256": "749fcadc029158e0e89d75e7b01adb3c40adb672bb159ac8a08f8a9e64b8b8f9",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 4,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 8,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "spill-contact",
+          "sha256": "50fde3bf927526cbd7fdbb56ede6f5ac8fe6e39fca1e7477ba4827c950963882",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-safe",
+          "sha256": "422ee2da09d2d4fb599edb5f0cf3bab9066ba93ddfc13336c4b43d413c9e942f",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 106,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 14.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-contact",
+          "sha256": "35dccb192c88b9ce44dfe5afa5a334b0e5cc25bc5e2408fe7de3dcfd47a05f1a",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 122,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 14,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-safe",
+          "sha256": "bd53f5a7b0d6a835cad59188b2728569f875438dafb2051e3ef25f6ea8b5ae11",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38201,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 4,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "gate-contact",
+          "sha256": "e82ca9efbabe6dbcd4ad4d9d280d986fc19f4820892a399a9af785d7ade8d8d9",
+          "ticks": 120,
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38202,
+      "rows": 1836,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+        "fabric-server-launch.jar": "867313e137f6caa677532c90876ab26c00589039c33d60353b9fddd2417ce636"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "eae19b0338b79b9766ec07e3026d9c38ffc60c788775a71af607d0d089ba7fba",
+      "sessions": [
+        {
+          "seed": 38202,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 17,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-safe",
+          "sha256": "0dd33cf74d95638954339cf6285089fd1d8f2a443a73afd4c101ae53fc5e67f1",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 107,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 14,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-contact",
+          "sha256": "6f7b8e1e2c6a99099572a5fe4d4af621c1102ad68c7965003cb044c08efb8edc",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 9,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-safe",
+          "sha256": "028a5a79fa4fafa34b9c87a9c4523e342bc2698aebe0989fc36e8274d2761d0c",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 105,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 6,
+              "moving": 11,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 8,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-contact",
+          "sha256": "66f169250597d8c4aae918a9b48f2ad875df26ce4570ff9697f27a209e5959c1",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 7,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 19,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-safe",
+          "sha256": "0592dc2376e90c474302e5e56b1fd1769c6c183726a2c1543eed039c2b277878",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 3,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-contact",
+          "sha256": "5cddc56e7c76fddd582b6c82d3b9a3d1d053a0d369d869e0c32c62e40a3a54bb",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 127,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 17,
+              "damage_events": 0,
+              "moving": 16,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-safe",
+          "sha256": "1f17111598e624aaadf7dbc5cb03ff2655df2bc37bded07c537450ff0d2cf2f4",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 106,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 6,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-contact",
+          "sha256": "482beff1130470759afe8c9a5878a270eb317ecf866995c1c765808dd96f11b7",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-safe",
+          "sha256": "20e36d74bd0721c43bc3f19e0a1267fecb6169c319f2d562261d069ac7a81b62",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 102,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 19,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-contact",
+          "sha256": "ea323a1fc0b2ca8f211a7b350fe502ee6ea22bd7b87fb09bf378b55e8d2c5e8f",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "spill-safe",
+          "sha256": "f93fca16c870d4be5d0b45cc3d026c58e622d14a41f049e0746640f266746c31",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 106,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 19,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "spill-contact",
+          "sha256": "6fa307f6a56c80cfddf696ad6c7012450a6b08fc269a12fda0565ab80eeb83c9",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 120,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 12,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 19,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-safe",
+          "sha256": "b3224e4f7991c15a288259feac20181d871af79c4c5cbe2744aaa124d9ef4fbd",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 3,
+              "moving": 5,
+              "heat_injuries": 3,
+              "final_hp": 13.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-contact",
+          "sha256": "0d38e73f172c7dd9910ee6f528fc6e1550500dca536805678a49dd737d3e3c65",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 18,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-safe",
+          "sha256": "9a34ec3383d81ce22e1829517ac25de93941b5a9aeb29a088ecbacc57c656ad2",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38202,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-contact",
+          "sha256": "30d7ebbbc4cb74c8f63676202f201bc7bf1fbb150349139cfd9659d01ec249de",
+          "ticks": 120,
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38203,
+      "rows": 1845,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+        "fabric-server-launch.jar": "867313e137f6caa677532c90876ab26c00589039c33d60353b9fddd2417ce636"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "24c10108b8902c8984172419d4d97e07e62c2f6ae99a1aaa02fd1e764b919c92",
+      "sessions": [
+        {
+          "seed": 38203,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 7,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 12,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 8,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-safe",
+          "sha256": "420a089e1bde74e5b5d78287818978a49bc7f88fad450be73c99d2b2fb1f0c5d",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 109,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 3,
+              "moving": 22,
+              "heat_injuries": 3,
+              "final_hp": 17.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-contact",
+          "sha256": "43245b202e4ea460a73ffb71e28864cefbfef689f3f204dd7134f77e65c1e707",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 6,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-safe",
+          "sha256": "46444cbed170967bb5739d08aadaccb10f2078da1a2b933535c9cc5adc77802c",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 105,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 3,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 22,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 21,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "ford-contact",
+          "sha256": "eec44d644433b5ef03ee8ec08fa7d761a0627db2644a8d71b3c40b4cae3e0808",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 118,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 9,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 8,
+              "damage_events": 0,
+              "moving": 7,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-safe",
+          "sha256": "c2ba7f7512862d28f9c870944fac5cf6186a118cb2cdd7640be36f7116a8dd71",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 110,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 13,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 20,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-contact",
+          "sha256": "44f7495dbe04420bd333534665aba90ec686196c1e89b9320c56ae253e4efe3c",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 128,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 19,
+              "damage_events": 0,
+              "moving": 8,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 17,
+              "damage_events": 0,
+              "moving": 16,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-safe",
+          "sha256": "0e0c1275e984d4fde910ee1e4756cdf567f2de6c43b1b49e5d27f3cb5edd8244",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 106,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-contact",
+          "sha256": "2a97ad2bb2d5d541a16bcdc1fee15a6402bfebfc131e12bc3e5ba4eaa860be93",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 120,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 12,
+              "damage_events": 0,
+              "moving": 6,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-safe",
+          "sha256": "39eb3145a65f66b38236833b84af57192b919cc4f406486210861229fb38efe8",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 2,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "ledge-contact",
+          "sha256": "1206f9d990188fb10e56ebd54a4b3a19f1cb3aa30049f79d50a86ad6135492bc",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 125,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 17,
+              "damage_events": 0,
+              "moving": 16,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "spill-safe",
+          "sha256": "bdb256aa37ccc5ef70263d87c8ed2791a29cd8e10b32663926be80401dec13f4",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "spill-contact",
+          "sha256": "14c556d7d412ecafe5ce8d724bdafefcbc9592c045bf008bf31777e0bf5aca2b",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 127,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 19,
+              "damage_events": 0,
+              "moving": 18,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-safe",
+          "sha256": "2044653f33fe48d8ed796713e845a713d0ada499a03d790bca2d4d864cc336a3",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 107,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 5,
+              "moving": 20,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-contact",
+          "sha256": "32698b04c11bbfcef0eab107f1d19fae9329d5c0245908fa33a2f6cf1a48d83f",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 7,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-safe",
+          "sha256": "35665dd9b50cbbfc5e57261f5083020e368667dcbc6539349b23c6baaa40c8cf",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38203,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "gate-contact",
+          "sha256": "83a58e4568d288e0ce2c9902f9e2a490d734771cfa3bc1e12cc05b152e414651",
+          "ticks": 120,
+          "lost": []
+        }
+      ]
+    },
+    {
+      "seed": 38204,
+      "rows": 1847,
+      "runtime": {
+        "jepa/active.bin": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+        "mods/nano.jar": "0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26",
+        "mods/fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+        "server.jar": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+        "fabric-server-launch.jar": "867313e137f6caa677532c90876ab26c00589039c33d60353b9fddd2417ce636"
+      },
+      "model": "1797769274401/planner",
+      "players": 0,
+      "dropped": 0,
+      "log_sha256": "72a9ab6a01b4948d65e5afd5a99313c56d234f7b5353197756d895cfab43e36d",
+      "sessions": [
+        {
+          "seed": 38204,
+          "rows": 121,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 13,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 19,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-safe",
+          "sha256": "fe136863fefc14acd4db4eb761b3e2897e8e9743306c2ca33454f4268f88387e",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 106,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 5,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 5,
+              "moving": 19,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 3,
+              "moving": 5,
+              "heat_injuries": 3,
+              "final_hp": 13.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "reed-contact",
+          "sha256": "95ca3cdd99a13632f67f25c245308e933c0c1e5ebd84dacdaec6efc4c2ea0524",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 7,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 11,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ford-safe",
+          "sha256": "62793e0df54cf13ea10aa0323ad4c67f4404003d47da3617ac12f1a16bfffdbe",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 19,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 20,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "ford-contact",
+          "sha256": "ca6c2c6f183b9b534ce3e50a5d30f3c04a9fa1342eefe36a44bc5929d260e023",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 127,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 17,
+              "damage_events": 0,
+              "moving": 10,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-safe",
+          "sha256": "e17eba7ad2670eedcd72327610872f3113eff5a6e167c10a04cf2a2d2315d61c",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 108,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 8,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 22,
+              "damage_events": 4,
+              "moving": 21,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 18,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "bend-contact",
+          "sha256": "f33e4deaa5c29024697f5ac213aee11dcf1dedc121e0e76534e104a98dc72cb1",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 9,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-safe",
+          "sha256": "fbf1bfe66b54bff47c61f495ac8aaabba7ed47b912637a6b3dbc65c788dad916",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 6,
+              "moving": 19,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 20,
+              "damage_events": 4,
+              "moving": 19,
+              "heat_injuries": 4,
+              "final_hp": 16.2
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 3,
+              "moving": 5,
+              "heat_injuries": 3,
+              "final_hp": 13.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "islet-contact",
+          "sha256": "23384fe2b25fd7dccf4dd4558484aae93efa0abc4bcc137e76f8c5ed464a0ee4",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 19,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "ledge-safe",
+          "sha256": "cf8b65fa5793ea781c2a9095ceaf0fe3f4217e8588efb7e23d4fb3e0ca829179",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 105,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 3,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 6,
+              "moving": 14,
+              "heat_injuries": 6,
+              "final_hp": 4.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 1,
+              "moving": 21,
+              "heat_injuries": 1,
+              "final_hp": 5.0
+            }
+          },
+          "scene": "ledge-contact",
+          "sha256": "5f9f5b223617c153a928275013bda8d0a02acda2c929a3cb7907a9fb7bcd914c",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 13,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "spill-safe",
+          "sha256": "1e56bdb6fa42eb849bab11bb34d8795f31dc0a9ec3af8543bfc418028de227ba",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 5,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 6,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "spill-contact",
+          "sha256": "1457c597f333af38a01c40f6a6beb13adaa34658132b59270dc527a331929bf4",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 126,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 18,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 16,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-safe",
+          "sha256": "c8537ad4b6e001bd7f635fd5ef0822bf06fa8e92e92ce7c8958fb8c31386ec29",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 8,
+              "damage_events": 1,
+              "moving": 4,
+              "heat_injuries": 1,
+              "final_hp": 19.0
+            },
+            "cow": {
+              "rows": 22,
+              "damage_events": 5,
+              "moving": 21,
+              "heat_injuries": 5,
+              "final_hp": 5.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 9,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 5,
+              "moving": 17,
+              "heat_injuries": 5,
+              "final_hp": 15.3
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 7,
+              "moving": 5,
+              "heat_injuries": 7,
+              "final_hp": 9.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 20,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "walk-contact",
+          "sha256": "df6ac732c4436c8563e6b085cfd4b8ef8320477d337e4af0a48508291801fd51",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 130,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 15,
+              "damage_events": 0,
+              "moving": 14,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "cow": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 10.0
+            },
+            "wolf": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 15,
+              "heat_injuries": 0,
+              "final_hp": 8.0
+            },
+            "zombie": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 20.0
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 5,
+              "heat_injuries": 0,
+              "final_hp": 16.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 21,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-safe",
+          "sha256": "6857740850e6e37f571c6d7f12d1c9a3443585f1384de3f4b81a9481019553b8",
+          "ticks": 120,
+          "lost": []
+        },
+        {
+          "seed": 38204,
+          "rows": 104,
+          "players": 0,
+          "sources": {
+            "villager": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 4,
+              "heat_injuries": 2,
+              "final_hp": 18.0
+            },
+            "cow": {
+              "rows": 20,
+              "damage_events": 7,
+              "moving": 19,
+              "heat_injuries": 7,
+              "final_hp": 3.0
+            },
+            "wolf": {
+              "rows": 10,
+              "damage_events": 2,
+              "moving": 7,
+              "heat_injuries": 2,
+              "final_hp": 6.0
+            },
+            "zombie": {
+              "rows": 18,
+              "damage_events": 6,
+              "moving": 17,
+              "heat_injuries": 6,
+              "final_hp": 14.4
+            },
+            "slime": {
+              "rows": 23,
+              "damage_events": 4,
+              "moving": 5,
+              "heat_injuries": 4,
+              "final_hp": 12.0
+            },
+            "bat": {
+              "rows": 23,
+              "damage_events": 0,
+              "moving": 22,
+              "heat_injuries": 0,
+              "final_hp": 6.0
+            }
+          },
+          "scene": "gate-contact",
+          "sha256": "a7fc91dafff8a7368cfe96477a2b45f362fc66f323f92998096a842795f656de",
+          "ticks": 120,
+          "lost": []
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "mode": "TEST",
+    "species": [],
+    "chance": 0,
+    "workers": 0
+  }
+}

@@ -17,6 +17,8 @@ tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util
 .venv/bin/python -B -m unittest discover -s tests -p test_training_species.py
 .venv/bin/python -B -m unittest discover -s tests -p test_habitats.py
 .venv/bin/python -B -m unittest discover -s tests -p test_multistep.py
+.venv/bin/python -B -m unittest discover -s tests -p test_banks.py
+.venv/bin/python -B -m unittest discover -s tests -p test_training_banks.py
 .venv/bin/python -B -m unittest discover -s tests -p test_skill_trial.py
 tools/jdk/bin/javac -d build/test src/nano/FoodSearch.java tests/FoodSearchTest.java
 tools/jdk/bin/java -ea -cp build/test nano.FoodSearchTest

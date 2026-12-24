@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "7d3811c12b1ed34fd653ec162311c36323ecbf84f21cd1f56e4d9d4ec4adac6a",
+  "fixtures": {
+    "candidate.parity": "5cbf2c4e094d279607aaff86869def98d3e7d972c59b14d22e5bfb58d18c0828",
+    "rollout.parity": "6b5c3aa06c8597e2faf9af1037a1babc608113be9598d553ef214d2d1f7da37b"
+  },
+  "java": "Temurin 25.0.5.1+2-LTS",
+  "tolerance": 0.0001,
+  "results": [
+    "id=209956614906086085, rows=1847, max_abs=3.33786011e-06, CRC rejection OK",
+    "steps=1 rows=1847 max_abs=3.33786011e-06",
+    "steps=3 rows=1623 max_abs=4.76837158e-06",
+    "steps=5 rows=1400 max_abs=4.29153442e-06"
+  ]
+}
