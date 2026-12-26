@@ -29,6 +29,10 @@ tools/jdk/bin/java -ea -Djepa.foodSearch=on -cp build/test nano.FoodSearchTest
 tools/jdk/bin/javac -d build/test src/nano/HuntSearch.java tests/HuntSearchTest.java
 tools/jdk/bin/java -ea -cp build/test nano.HuntSearchTest
 tools/jdk/bin/java -ea -Djepa.huntSearch=on -cp build/test nano.HuntSearchTest
+tools/jdk/bin/javac -d build/test src/nano/Social.java tests/SocialTest.java
+tools/jdk/bin/java -ea -cp build/test nano.SocialTest
+.venv/bin/python -B -m unittest discover -s tests -p 'test_herd*.py'
+.venv/bin/python -B -m unittest discover -s tests -p test_social_cost.py
 .venv/bin/python -B -m unittest discover -s tests -p test_hunt_report.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
@@ -62,7 +66,7 @@ tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.PathMemoT
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
 previous=server/jepa/previous.bin
 if ! test -f "$previous"; then
-    # The 0.8.4 project ships only the active weights. Exercise model swaps
+    # The research project ships only the active weights. Exercise model swaps
     # with a deterministic test fixture outside the server directory.
     previous=build/test/alternate.bin
     .venv/bin/python -B - "$previous" <<'PY'

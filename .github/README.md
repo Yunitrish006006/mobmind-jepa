@@ -1,12 +1,14 @@
 # MobMind JEPA
 
-Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.8.4 遊戲端開發版
+Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.9.0 遊戲端開發版
 
 村民遇到殭屍會逃跑，牛會在吃草和休息之間選擇，狼可以追獵或跟隨主人。MobMind JEPA 讓生物依據需求、視線、個性和受傷經驗選擇目標，再用一份 15,618 參數的世界模型比較可行動作。碰撞、傷害、死亡與專屬任務沿用 Minecraft 原生機制。
 
 **[下載穩定版 v0.6.1](https://github.com/Yunitrish006006/mobmind-jepa/raw/main/dist/mobmind-jepa-v0.6.1-mc26.4.zip)**
 
 **[安裝與打包手冊](../README.md)** · [測試結果](../RESULTS.md) · [架構與效能圖表](../docs/inference.pdf)
+
+v0.9.0 可讓牛記住經常見面的同伴。伺服器啟動時在 `-jar` 前加上 `-Djepa.social=familiar`，牛在群聚時會優先靠近看得見的熟牛。改用 `-Djepa.social=alarm`，還可依熟牛親眼看見野狼時的逃生方向短暫避險。預設 `off`。[牛群試驗](../docs/herd.md)中，警報組 16 場都在第一刻逃跑。持續追擊下三組每場都有牛受傷和死亡。雙狼限時追擊時，警報組在 16 場中分別少受傷、少走散各一場。兩種社交模式都超過成本門檻。詳見[限時暴露](../docs/herd-window.md)、[重啟與轉生](../docs/social-life.md)及[負載測試](../docs/social-cost.md)。
 
 v0.8.4 修正狼完成求偶後可能重複生出幼狼的問題。[跨場景試驗](../docs/wolf-transfer.md)中，狼的首次任務完成數由 40/48 升至 48/48，只用碰撞射線也得到相同成績。試驗預先讓雙親進入求偶狀態。現行模型在[遮擋後的追獵搜尋](../docs/hunt-search.md)中由 23/24 降至 22/24。兩項實驗開關預設關閉。
 
@@ -37,7 +39,7 @@ v0.7.5 可用 `/jepa performance spatial` 檢查及切換實驗性共用空間�
 已有 Minecraft Java 26.4 獨立伺服器時，請使用 JDK 25、Fabric Loader 0.20.1 與 Fabric API 0.169.4+26.4。玩家端可以使用原版客戶端。
 
 1. 正常關服並備份世界、設定與模型。
-2. 從 v0.3 至 v0.8.3 升級時只替換 `mods/nano.jar`，保留整個 `jepa/`。全新安裝請解壓安裝包，將 `mods/` 與 `jepa/` 放入伺服器根目錄。
+2. 從 v0.3 至 v0.8.4 升級時只替換 `mods/nano.jar`，保留整個 `jepa/`。全新安裝請解壓安裝包，將 `mods/` 與 `jepa/` 放入伺服器根目錄。
 3. 重新啟動後，以管理員身分執行 `/jepa stats`，確認模型版本與推論統計。
 
 **預設會接管六種生物**，包括村民、牛、狼、殭屍、史萊姆和蝙蝠。符合條件的死亡有 30% 機率進入同物種轉生佇列。轉生保留個性與學到的危險偏好，前世的受傷地點記憶會淡化。

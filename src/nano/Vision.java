@@ -27,13 +27,19 @@ final class Vision {
     private static final int[] NINE={0,2,2,2,4,5,7,7,7,9,10,12,12,12,14};
     static final class Sight {
         LivingEntity target;
+        Herd.Contacts contacts;
         int priority,focusRays,groundRays,pruned;
         double distance,foodDistance;
         BlockPos food,followFood;
         boolean seekFood,preferNearFood,followPlant,focused;
         Places.Site checkSite,emptySite;
         int sweepPitch;
-        void clear(){emptySite=null;focused=false;target=null;food=null;priority=focusRays=groundRays=pruned=0;distance=foodDistance=Double.POSITIVE_INFINITY;}
+        void clear(){
+            if(contacts!=null)contacts.clear();
+            emptySite=null;focused=false;target=null;food=null;
+            priority=focusRays=groundRays=pruned=0;
+            distance=foodDistance=Double.POSITIVE_INFINITY;
+        }
         // Grazing reach is measured from the feet to the block center. Two
         // rays hitting different points on a flat surface may have equal length.
         double foodScore(Vec3 feet,BlockPos pos,double rayDistance){
@@ -41,6 +47,7 @@ final class Vision {
         }
         void see(Species self, LivingEntity e,double d) {
             int p=self.fears(e.getType()) && !(e instanceof Wolf wolf && wolf.isTame())?4:self.hunts(e.getType())?3:self.follows(e.getType())?2:1;
+            if(p==2 && contacts!=null)contacts.see(e,d);
             if(p>priority || (p==priority && d<distance)){target=e;priority=p;distance=d;}
         }
     }

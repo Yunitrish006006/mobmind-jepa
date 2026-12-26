@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SERVER = ROOT/'server'
 OUTPUT = ROOT/'build/v061'
 SEED = 6301
+SOCIAL_SCENE = '100% cow, cumulative populations, ordinary summon, glass walls'
 COUNTS = (100, 300, 600)
 WARMUP = 200
 BLOCK = 160
@@ -117,13 +118,13 @@ difficulty=peaceful
 ''')
 
 
-def summons():
+def summons(cows_only=False):
     layout = [(x, z) for z in range(-46, 47, 4) for x in range(-48, 49, 4)]
     random.Random(SEED).shuffle(layout)
     # Interleave up to 600 additional positions without disturbing the first 600.
     layout += [(x+2,z+2) for x,z in layout]
     for i, (x,z) in enumerate(layout, start=1):
-        species = 'villager' if i%2 else 'cow'
+        species = 'villager' if i%2 and not cows_only else 'cow'
         yield (f'summon {species} {x+.5} 190 {z+.5} '
                f'{{UUID:[I;{SEED},{i},0,{i*611957}],PersistenceRequired:1b,'
                f'Rotation:[{i*67%360}f,0f],Tags:["bench"]}}')
@@ -266,6 +267,8 @@ class Bench:
             self.batch('jepa reload')
             if self.stats(0)['model'] != trial['candidate']:
                 raise RuntimeError('candidate did not load')
+        if 'social' in report:
+            self.expected['social'] = report['social']
         initial = self.stats(0)
         if 'floor' in initial:
             report['floor'] = initial['floor']
@@ -275,8 +278,11 @@ class Bench:
         if 'reload_trial' in report:
             self.expected['model'] = report['reload_trial']['candidate']
         report['effective'] = {k: v if k=='profile' else int(v) for k,v in self.expected.items() if k!='model'}
+        if 'social' in report:
+            self.expected['social'] = report['social']
+            self.expected['model'] = initial['model']
         print('Settings', report['effective'],flush=True)
-        commands = iter(summons())
+        commands = iter(summons(cows_only='social' in report))
         previous = 0
         for count in report['counts']:
             for _ in range((count-previous)//20):
@@ -351,6 +357,8 @@ def main():
                         help='reload a NAN2 candidate only inside this disposable world, then verify rollback')
     parser.add_argument('--spatial',choices=('off','verify','on'))
     parser.add_argument('--memory',choices=('off','places','adaptive'))
+    parser.add_argument('--social',choices=('off','familiar','alarm'),
+                        help='Use the v0.9 all-cow scene, including for the off control')
     parser.add_argument('--label',default='current')
     parser.add_argument('--profile', choices=('full','auto','eco'),
                         help='Optional performance setting for v0.6 and newer')
@@ -360,6 +368,8 @@ def main():
     parser.add_argument('--realtime',type=int,metavar='SECONDS',
                         help='Also measure normally paced TPS for the final population (5..300 seconds)')
     args=parser.parse_args()
+    if args.social and args.offline_candidate:
+        parser.error('Run social comparisons on the active model')
     if args.realtime is not None and not 5<=args.realtime<=300:
         parser.error('Use 5..300 seconds for the real-time check')
     if not re.fullmatch(r'[a-zA-Z0-9_-]+',args.label):
@@ -377,6 +387,8 @@ def main():
                     mode='FULL',profile=args.profile,workers=args.workers,players=0,seed=SEED,
                     warmup=WARMUP,ticks_per_sample=BLOCK,
                     scene='50% cow, 50% villager, cumulative populations, ordinary summon, glass walls',runs=[])
+        if args.social:
+            report.update(social=args.social, scene=SOCIAL_SCENE)
         if args.offline_candidate:
             original = lab/'jepa/active.bin'
             candidate = lab/'jepa/approved.bin'
@@ -395,6 +407,8 @@ def main():
         if args.realtime:report['realtime_seconds']=args.realtime
         print('Starting',version,output,flush=True)
         args=[str(ROOT/'tools/jdk/bin/java'),'-Xms1G','-Xmx3G','-XX:ActiveProcessorCount=2']
+        if report.get('social'):
+            args.extend(['-Djepa.social='+report['social'], '-Djava.io.tmpdir='+str(lab)])
         if report.get('spatial'):args.append('-Djepa.spatialCache='+report['spatial'])
         if (lab/'mods/workspace_proxy.jar').is_file():args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
         args.extend(['-jar','fabric-server-launch.jar','nogui'])

@@ -2,6 +2,8 @@ package nano;
 
 import com.google.gson.Gson;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
 import net.fabricmc.fabric.api.attachment.v1.*;
 import net.minecraft.resources.Identifier;
@@ -23,6 +25,19 @@ final class Lineages {
         Codec.STRING.xmap(s->JSON.fromJson(s,Places.class),JSON::toJson));
     static Places places(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(PLACES,Places.EMPTY);}
     static void savePlaces(Mob mob,Places places){((AttachmentTarget)mob).setAttached(PLACES,places);}
+    private static final Codec<Social.Tie> TIE=RecordCodecBuilder.create(i->i.group(
+        Codec.LONG.fieldOf("most").forGetter((Social.Tie t)->t.id().getMostSignificantBits()),
+        Codec.LONG.fieldOf("least").forGetter((Social.Tie t)->t.id().getLeastSignificantBits()),
+        Codec.LONG.validate(tick->tick>=0?DataResult.success(tick):DataResult.error(()->"Invalid social tick"))
+            .fieldOf("tick").forGetter(Social.Tie::tick),
+        Codec.intRange(1,Social.MAX).fieldOf("score").forGetter(Social.Tie::score)
+    ).apply(i,(most,least,tick,score)->new Social.Tie(new UUID(most,least),tick,score)));
+    private static final AttachmentType<Social> SOCIAL=AttachmentRegistry.createPersistent(
+        Identifier.fromNamespaceAndPath("mc_jepa_nano","social_v1"),
+        TIE.listOf(0,Social.LIMIT).validate(ties->Social.distinct(ties)
+            ?DataResult.success(ties):DataResult.error(()->"Duplicate companion")).xmap(Social::new,Social::ties));
+    static Social social(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(SOCIAL,Social.EMPTY);}
+    static void saveSocial(Mob mob,Social social){((AttachmentTarget)mob).setAttached(SOCIAL,social);}
     private static final AttachmentType<Mind> INDIVIDUAL=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","mind_v1"),CODEC);
     private static final AttachmentType<List<Mind>> WAITING=AttachmentRegistry.createPersistent(

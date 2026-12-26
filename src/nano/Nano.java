@@ -27,6 +27,11 @@ public final class Nano implements DedicatedServerModInitializer {
     private static Nano instance;
     private Settings settings;
     private long deaths,queued,reborn;
+    long socialObservations,socialBonds,socialAlarms;
+    Social.Warning warning(LivingEntity visible){
+        var actor=actors.get(visible);
+        return actor==null || actor.brain.social==null?null:actor.brain.social.warning();
+    }
     private final Map<LivingEntity,Actor> players=new IdentityHashMap<>();
     SpatialCache spatial;
     public static SpatialCache spatialQueries(net.minecraft.world.level.EntityGetter level){
@@ -372,7 +377,9 @@ public final class Nano implements DedicatedServerModInitializer {
             scheduler.totalNormal,scheduler.totalPriority,scheduler.totalBlocked,scheduler.peakNormal,
             scheduler.maxWait,aiTick.p95())+" "+inference.stats()+spatial.stats()+terrain.stats()+floor.stats()
             +" food_search="+(FoodSearch.ENABLED?"on":"off")+" wolf_skills="+(WolfChoice.ENABLED?"on":"off")
-            +" hunt_search="+(HuntSearch.ENABLED?"on":"off");
+            +" hunt_search="+(HuntSearch.ENABLED?"on":"off")
+            +" social="+Herd.MODE.name().toLowerCase(Locale.ROOT)+" social_observations="+socialObservations
+            +" social_bonds="+socialBonds+" social_alarms="+socialAlarms;
     }
     private int command(CommandSourceStack s,String cmd) {
         return command(s,cmd,Species.VILLAGER);

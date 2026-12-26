@@ -70,6 +70,8 @@ final class Brain {
     final Species species;
     final Skills skills;
     final Memory memory;
+    final Herd social;
+    private int groupId=-1,directSightings;
     final Vision.Sight sight=new Vision.Sight();
     private final Vec3 home;
     private int cooldown, nextTurn;
@@ -91,6 +93,9 @@ final class Brain {
     private double bestRisk;
     private int decisions,changed,hits,doors,jumps,damage;
     private boolean launch;
+    boolean interruptAlarm(ServerLevel level){
+        return social!=null && social.interrupt(bot.tickCount<panicUntil,Herd.clock(level));
+    }
     boolean urgent(){
         return bot.tickCount<panicUntil || bot.isOnFire() || bot.isInLava() || bot.getAirSupply()<0
             || bot.getTarget()!=null || goal==Goal.FLEE || goal==Goal.PURSUE || goal==Goal.COMBAT
@@ -109,6 +114,8 @@ final class Brain {
         this.bot=bot;species=Species.of(bot);
         foodSearch=FoodSearch.ENABLED && (species==Species.COW || species==Species.SLIME)?new FoodSearch():null;
         huntSearch=HuntSearch.ENABLED && (species==Species.ZOMBIE || species==Species.WOLF)?new HuntSearch():null;
+        social=species==Species.COW && Herd.MODE!=Herd.Mode.OFF?new Herd(bot):null;
+        if(social!=null)sight.contacts=new Herd.Contacts();
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
@@ -118,6 +125,8 @@ final class Brain {
         cancelRoute();route=null;retryRoute=0;
         skills.stop();
         paths.reset();
+        groupId=-1;
+        if(social!=null)social.reset();
         if(history!=null)history.reset();
         if(foodSearch!=null)foodSearch.reset();
         if(huntSearch!=null)huntSearch.reset();
@@ -153,7 +162,8 @@ final class Brain {
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
-            +(history==null?" places=0 recall=none misses=0 rescan_rays=0 rescan_hits=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info());
+            +(history==null?" places=0 recall=none misses=0 rescan_rays=0 rescan_hits=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info())
+            +(species==Species.COW?Herd.info(social,Herd.clock((ServerLevel)bot.level()))+" group_id="+groupId+" direct="+directSightings:"");
     }
     void setNeeds(Needs value){
         if(value.equals(needs))return;
@@ -220,14 +230,23 @@ final class Brain {
         activeTicks=0;
         LivingEntity owner=tame?((Wolf)bot).getOwner():null;
         Vec3 back=(owner!=null?owner.position():tame?bot.position():home).subtract(bot.position());
-        boolean group=sight.priority==2 && sight.distance>16-7.5*mind.social();
+        double spacing=16-7.5*mind.social();
+        if(species==Species.COW && sight.priority==4)directSightings++;
+        if(social!=null){
+            boolean blocked=emergency || bot.isInWater() || nano.collecting() || skills.active();
+            social.observe(nano,bot,sight,Herd.clock(level),spacing,Social.access(blocked,safe));
+            target=sight.target;
+        }
+        boolean group=sight.priority==2 && sight.distance>spacing;
         Goal previous=goal;
         goals.choose(needs,emergency,safe,!tame && prey>=0,group,back.horizontalDistanceSqr(),
             food!=null,near,mind.social(),mind.curiosity(),navigating()?route.owner:Goal.IDLE);
         skills.compete(goals,level,needs);
         if(WolfChoice.ENABLED && species==Species.WOLF && !emergency)
             skills.chooseWolf(goals,nano,this,observation);
+        if(social!=null && social.react(nano,goals.best))goals.offer(Goal.FLEE,100);
         goal=goals.best;
+        groupId=goal==Goal.GROUP?target.getId():-1;
         if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
@@ -248,6 +267,7 @@ final class Brain {
         switch(goal){
             case FLEE -> {
                 if(danger>=0)return (float)memory.bearing(danger,bot.getX(),bot.getZ())+180;
+                if(social!=null && social.received())return social.escape();
                 int pain=memory.recent(Memory.PAIN,now);
                 if(pain>=0)return (float)memory.bearing(pain,bot.getX(),bot.getZ())+180;
                 return bot.getYRot();

@@ -91,6 +91,7 @@ final class Actor {
         }
         if(!player){
             brain.restoreHeading();brain.sensePain();brain.skills.targets();
+            if(brain.interruptAlarm(level))untilDecision=0;
             // Never label native route movement as a JEPA action. A fresh
             // emergency also ends a recording window before the next decision.
             if(brain.checkRoute() || brain.navigating() && brain.urgent())phase=untilDecision=0;
