@@ -3,6 +3,7 @@ import json
 import math
 import re
 import struct
+import time
 from needs_test import actor, batch, begin, c, lab, step
 
 HERD = 20
@@ -26,11 +27,36 @@ def herd():
     return result
 
 
-def check_near():
-    for row in herd().values():
+def check_near(rows):
+    for row in rows.values():
         assert row['tier'] == 'near', row
         for field in ('interval', 'rays', 'depth'):
             assert row[field + '_now'] == row[field], row
+
+
+def recording_herd():
+    # The roaming fairness herd can be >10 blocks from home by now. Actor
+    # excludes native navigation from JEP2, so start fresh at each cow's home.
+    # SEARCH stays eligible for ECO far scheduling, unlike EAT or REST.
+    batch('tag @e[tag=tier_herd] add jepa_nano', 'jepa clear',
+          'gamerule minecraft:spawn_mobs false')
+    cells = [(12*(i%5)-24, 12*(i//5)-18) for i in range(HERD)]
+    batch(*(f'fill {x-6} 209 {z-6} {x+6} 214 {z+6} stone hollow' for x,z in cells))
+    batch(*(f'summon cow {x+.5} 210 {z+.5} '
+            '{Tags:["tier_herd"],PersistenceRequired:1b,OnGround:1b}' for x,z in cells),
+          'execute as @e[tag=tier_herd] run jepa needs 95 0')
+    step(35)
+    rows = herd()
+    assert any(row['tier'] == 'far' for row in rows.values()), rows
+    check_search(rows)
+    return rows
+
+
+def check_search(rows):
+    for row in rows.values():
+        assert (row['goal'] == 'search' and row['route'] == 'none' and row['motion'] != 'navigate'
+                and row['skill_starts'] == row['damage'] == '0' and row['driver'] == 'jepa'
+                and row['food_seen'] == 'false' and row['seen'] == 'none'), row
 
 
 def test():
@@ -38,10 +64,14 @@ def test():
     batch('time set noon', 'fill -14 189 -14 14 195 14 glass hollow',
           'fill -13 189 -13 13 189 13 stone',
           'execute positioned 0.5 190 0.5 run jepa spawn cow', 'tag @e[tag=jepa_nano] add probe')
-    for _ in range(40):
+    # Chunk loading and entity activation complete asynchronously. A fast
+    # empty sprint can finish before the force-loaded arena starts ticking.
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
         step(80)
         if int(actor('probe')['decisions']) > 0:
             break
+        time.sleep(.25)
     else:
         raise AssertionError('arena never ticked')
     assert actor('probe')['tier'] == 'near'
@@ -89,15 +119,21 @@ def test():
     batch('jepa performance full')
     performance('FULL', 1)
     step(65)
-    check_near()
+    check_near(herd())
     print('PASS full performance profile keeps original species settings')
 
     batch('jepa performance eco')
     step(80)
     assert any(row['tier'] == 'far' for row in herd().values())
+    fresh = recording_herd()
+    assert not set(fresh).intersection(before)
     batch('jepa collect start')
     step(50)
-    check_near()
+    recorded = herd()
+    assert set(recorded) == set(fresh)
+    check_near(recorded)
+    check_search(recorded)
+    assert all(int(r['decisions']) > int(fresh[k]['decisions']) for k,r in recorded.items())
     summary = batch('jepa collect stop')
     assert any('collect stop' in line and ' dropped=0 ' in line for line in summary), summary
     files = list((lab/'jepa/data').glob('*.jep'))
@@ -108,8 +144,9 @@ def test():
     cow_rows = 0
     for source, seed, *sample in row.iter_unpack(data[4:]):
         assert seed == 3201 and all(map(math.isfinite, sample))
-        if source == 2:
-            cow_rows += 1
+        assert source == 2, source
+        cow_rows += 1
+    assert any(f'collect stop actors={HERD} rows={cow_rows} dropped=0 ' in line for line in summary), summary
     # Expect 9-10 pairs per cow. Allow one window for warmup / sprint boundaries.
     assert HERD * 8 <= cow_rows <= HERD * 11, cow_rows
     print('PASS collection pins full fidelity and records five-tick JEP2 pairs', cow_rows)

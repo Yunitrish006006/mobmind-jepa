@@ -33,6 +33,8 @@ tools/jdk/bin/javac -d build/test src/nano/Social.java tests/SocialTest.java
 tools/jdk/bin/java -ea -cp build/test nano.SocialTest
 .venv/bin/python -B -m unittest discover -s tests -p 'test_herd*.py'
 .venv/bin/python -B -m unittest discover -s tests -p test_social_cost.py
+.venv/bin/python -B -m unittest discover -s tests -p 'test_core_*.py'
+.venv/bin/python -B -m unittest discover -s tests/steady -p 'test_*.py'
 .venv/bin/python -B -m unittest discover -s tests -p test_hunt_report.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
