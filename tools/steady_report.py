@@ -15,6 +15,9 @@ else:
 
 BASE = '2496fc7e019e153a992efa03b4e3588e9e3432f6f8b61da906859f6d21c5eebb'
 MODEL = '39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8'
+CANDIDATES = ('0.9.1', '0.9.2', '0.9.3')
+STALE_REASONS = ('schedule', 'reset', 'expired', 'collision', 'ground', 'yaw', 'distance',
+                 'route', 'urgent', 'responsive', 'collecting', 'close')
 NS = 1_000_000_000
 MINUTE = 60 * NS
 DURATION = 600 * NS
@@ -146,9 +149,17 @@ def audit(run):
                 int(stats.get('spatial_mismatch', 0)) == 0, 'invalid long-run configuration')
     if expected == 'auto':
         require(int(last['spatial_indexed']) > int(first['spatial_indexed']), 'inactive spatial index')
-    if run['version'] == '0.9.2':
+    if run['version'] in ('0.9.2', '0.9.3'):
         require(int(last['floor_section_scans']) > int(first['floor_section_scans']),
                 'inactive section reads')
+    if run['version'] == '0.9.3':
+        causes = ['stale_'+key for key in STALE_REASONS]
+        for stats in (first, last):
+            require(sum(int(stats[k]) for k in causes) == int(stats['stale']),
+                    'unaccounted stale results')
+        require(all(int(last[k]) >= int(first[k]) >= 0 for k in causes), 'invalid stale breakdown')
+        require(all(int(last[k]) > int(first[k]) >= 0 for k in ('inline_path','inline_obstacle')),
+                'inactive inline planning')
     for key in ('submitted','completed','applied','stale','rejected','predictions','batches'):
         require(int(last[key])-int(first[key]) >= sum(m[key] for m in window['minutes']),
                 'inconsistent totals for '+key)
@@ -159,7 +170,7 @@ def audit(run):
 
 def pair(base, candidate):
     require(base['jar_sha256'] == BASE and base['version'] == '0.9.0', 'wrong baseline')
-    require(candidate['jar_sha256'] != BASE and candidate['version'] in ('0.9.1', '0.9.2'), 'wrong candidate')
+    require(candidate['jar_sha256'] != BASE and candidate['version'] in CANDIDATES, 'wrong candidate')
     for run in (base, candidate):
         require(all(run['steady'][key].get('cow_collision','off') == 'off'
                     for key in ('initial_stats','final_stats')), 'cow-only experiment is not a default run')
