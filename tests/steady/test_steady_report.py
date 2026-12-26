@@ -170,6 +170,22 @@ class TestAudit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cow-only'):
             report.gate(reports)
 
+    def test_navigation_candidate_accounts_for_all_expired_or_cancelled_results(self):
+        r = run(1)
+        r['version'] = '0.9.3'
+        for i, key in enumerate(('initial_stats', 'final_stats')):
+            stats = r['steady'][key]
+            stats.update(dict.fromkeys(('stale_'+s for s in report.STALE_REASONS), '0'))
+            stats.update(stale_yaw=stats['stale'], inline_obstacle=str(i), inline_path=str(i),
+                         floor_section_scans=str(i))
+        report.audit(r)
+        stats['stale_collision'] = '1'
+        with self.assertRaisesRegex(ValueError, 'unaccounted stale'):
+            report.audit(r)
+        stats.update(stale_collision='0', inline_path='0')
+        with self.assertRaisesRegex(ValueError, 'inactive inline'):
+            report.audit(r)
+
     def test_individual_actor_starvation(self):
         for key, value in [('max_wait', 22), ('max_gap', 62), ('decisions', 0)]:
             data = trace()

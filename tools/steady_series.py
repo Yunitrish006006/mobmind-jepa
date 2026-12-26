@@ -35,7 +35,7 @@ def inputs(baseline, candidate):
     require(jars[0] == report.BASE and jars[1] != report.BASE, 'wrong baseline or identical JARs')
     with zipfile.ZipFile(candidate) as jar:
         version = json.loads(jar.read('fabric.mod.json'))['version']
-    require(version in ('0.9.1', '0.9.2'), 'unsupported candidate')
+    require(version in report.CANDIDATES, 'unsupported candidate')
     model = digest(SERVER/'jepa/active.bin')
     require(model == report.MODEL, 'wrong planner')
     sources = {s.name: digest(s) for s in (ROOT/'tests/steady').glob('*.java')}
