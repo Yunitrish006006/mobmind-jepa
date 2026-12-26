@@ -202,7 +202,7 @@ public final class Nano implements DedicatedServerModInitializer {
                     node.then(literal(kind.id()).executes(c->command(c.getSource(),name,kind)));
                 if(name.equals("performance")){
                     var cache=literal("spatial").executes(c->command(c.getSource(),"performance"));
-                    for(String mode:List.of("off","on","verify")){
+                    for(String mode:List.of("off","on","verify","auto")){
                         cache.then(literal(mode).executes(c->{
                             if(!spatial.select(mode)){
                                 c.getSource().sendFailure(Component.literal("[JEPA] spatial cache disabled after mismatch until restart"));

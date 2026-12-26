@@ -55,45 +55,57 @@ final class Vision {
     // conservative, including horizontal rays with a zero-height extent.
     static final class Bounds implements Predicate<Entity> {
         private static final double PAD=1e-6;
+        private final boolean direct;
+        Bounds(){this(true);}
+        Bounds(boolean direct){this.direct=direct;}
+
+        // Store padded limits once per segment, not six additions for every
+        // nearby box. Adding a fixed pad preserves the min/max ordering.
         private double x0,y0,z0,x1,y1,z1;
         void reset(Vec3 origin){
-            x0=x1=origin.x;y0=y1=origin.y;z0=z1=origin.z;
+            x0=origin.x-PAD;y0=origin.y-PAD;z0=origin.z-PAD;
+            x1=origin.x+PAD;y1=origin.y+PAD;z1=origin.z+PAD;
         }
         void extend(Vec3 end){
-            extend(end.x,end.y,end.z);
-        }
-        private void extend(double x,double y,double z){
-            x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);
-            x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z);
+            x0=Math.min(x0,end.x-PAD);y0=Math.min(y0,end.y-PAD);z0=Math.min(z0,end.z-PAD);
+            x1=Math.max(x1,end.x+PAD);y1=Math.max(y1,end.y+PAD);z1=Math.max(z1,end.z+PAD);
         }
         // Use the actual block hit distance, even for a custom outline whose
         // reported hit is off-axis. The model directions are only approximately
         // unit length. PAD covers rounding here as well as native edge grazes.
         void ray(Vec3 eye,Vec3 end,double limitSqr){
-            reset(eye);
             double lengthSqr=eye.distanceToSqr(end);
             if(!(limitSqr<lengthSqr)){
-                extend(end);
+                segment(eye,end);
                 return;
             }
             double t=Math.sqrt(limitSqr/lengthSqr);
-            extend(eye.x+(end.x-eye.x)*t,eye.y+(end.y-eye.y)*t,eye.z+(end.z-eye.z)*t);
+            segment(eye,eye.x+(end.x-eye.x)*t,eye.y+(end.y-eye.y)*t,eye.z+(end.z-eye.z)*t);
         }
         void segment(Vec3 eye,Vec3 point){
-            reset(eye);
-            extend(point);
+            segment(eye,point.x,point.y,point.z);
+        }
+        private void segment(Vec3 eye,double x,double y,double z){
+            x0=Math.min(eye.x,x)-PAD;y0=Math.min(eye.y,y)-PAD;z0=Math.min(eye.z,z)-PAD;
+            x1=Math.max(eye.x,x)+PAD;y1=Math.max(eye.y,y)+PAD;z1=Math.max(eye.z,z)+PAD;
         }
         // The five horizontal rays alone would exclude low bodies and any
         // potential occluder between the cow and the extra aim point.
         void includeCloseRange(Vec3 eye){
-            x0=Math.min(x0,eye.x-4);y0=Math.min(y0,eye.y-4);z0=Math.min(z0,eye.z-4);
-            x1=Math.max(x1,eye.x+4);y1=Math.max(y1,eye.y+4);z1=Math.max(z1,eye.z+4);
+            x0=Math.min(x0,eye.x-4-PAD);y0=Math.min(y0,eye.y-4-PAD);z0=Math.min(z0,eye.z-4-PAD);
+            x1=Math.max(x1,eye.x+4+PAD);y1=Math.max(y1,eye.y+4+PAD);z1=Math.max(z1,eye.z+4+PAD);
         }
         @Override public boolean test(Entity e){
             return (e instanceof LivingEntity || e instanceof ItemEntity) && overlaps(e.getBoundingBox());
         }
         boolean overlaps(AABB target){
-            return target.intersects(x0-PAD,y0-PAD,z0-PAD,x1+PAD,y1+PAD,z1+PAD);
+            // Other mods can customize the native intersection method.
+            if(!direct)return target.intersects(x0,y0,z0,x1,y1,z1);
+            // Intentional boolean &: evaluate the four horizontal comparisons
+            // together to avoid unpredictable branches in dense herds. Retain
+            // AABB's strict inequalities and skip height after a rejection.
+            return (target.minX<x1 & target.maxX>x0 & target.minZ<z1 & target.maxZ>z0)
+                && target.minY<y1 && target.maxY>y0;
         }
     }
     // Owned by one observation. Neither entity flags nor positions survive
@@ -136,8 +148,7 @@ final class Vision {
             return visibility[i]>0;
         }
         int nearest(Vec3 end,double limitSqr,Bounds bounds){
-            bounds.reset(eye);
-            bounds.extend(end);
+            bounds.segment(eye,end);
             distanceSqr=limitSqr;
             int winner=-1,visited=0;
             int bands=links==null?1:LOWER_SQR.length;
@@ -160,8 +171,7 @@ final class Vision {
                     if((d<distanceSqr || (d==distanceSqr && i<winner)) && detectable(i)){
                         distanceSqr=d;
                         winner=i;
-                        bounds.reset(eye);
-                        bounds.extend(point);
+                        bounds.segment(eye,point);
                     }
                 }
             }
@@ -233,7 +243,7 @@ final class Vision {
         return center.add(offset*dz,0,-offset*dx);
     }
     private static boolean occluded(Vec3 eye,Vec3 point,Entity ignored,List<Entity> near,byte[] visibility,Bounds bounds){
-        bounds.reset(eye);bounds.extend(point);
+        bounds.segment(eye,point);
         for(int i=0;i<near.size();i++){
             var e=near.get(i);
             if(e==ignored || visibility[i]<0)continue;
@@ -307,7 +317,7 @@ final class Vision {
         // Keep the original section query: a large body's anchor may be
         // outside the sampled envelope even when its hitbox crosses a ray.
         Vec3[] ends=new Vec3[15];
-        Bounds bounds=new Bounds();
+        Bounds bounds=new Bounds(spatial!=null && spatial.baseOnly);
         bounds.reset(eye);
         for(int r=0;r<15;r++){
             if(map!=null && map[r]!=r)continue;

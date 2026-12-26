@@ -8,13 +8,19 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import nano.mixin.SectionAccess;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.AbortableIterationConsumer;
 import net.minecraft.util.Continuation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.EntityGetter;
+import net.minecraft.world.level.entity.EntityAccess;
+import net.minecraft.world.level.entity.EntitySection;
+import net.minecraft.world.level.entity.EntitySectionStorage;
 import net.minecraft.world.level.entity.LevelEntityGetter;
 import net.minecraft.world.phys.AABB;
 
@@ -82,24 +88,41 @@ public final class SpatialCache {
 
     private static final boolean MEASURE=Boolean.getBoolean("jepa.spatialMetrics");
     private final Entries entries=new Entries();
+    final boolean baseOnly;
     private String mode="off";
     private boolean disabled;
-    private long vision,push,collision,checked,mismatches,fallbacks,cpuNs,allocated;
+    private long vision,push,collision,indexed,checked,mismatches,fallbacks,cpuNs,allocated;
+
+    SpatialCache(){this(false);}
+    private SpatialCache(boolean baseOnly){this.baseOnly=baseOnly;}
 
     static SpatialCache configured(){
-        var cache=new SpatialCache();
-        String value=System.getProperty("jepa.spatialCache","off");
-        if(value.equals("on") || value.equals("verify"))cache.select(value);
+        var cache=new SpatialCache(inspectBase());
+        String value=System.getProperty("jepa.spatialCache","auto");
+        if(value.equals("auto") || value.equals("on") || value.equals("verify"))cache.select(value);
         return cache;
+    }
+    // A mod can replace the section traversal without changing section data.
+    // Keep the explicit on / verify options for compatibility testing.
+    private static boolean inspectBase(){
+        try{
+            var mods=FabricLoader.getInstance().getAllMods();
+            return !mods.isEmpty() && mods.stream().allMatch(mod->
+                FlatFloor.trustedRoot(mod.getContainingMod().orElse(mod).getMetadata().getId()));
+        }catch(RuntimeException | LinkageError error){
+            System.err.println("[JEPA] Cannot inspect spatial compatibility: "+error);
+            return false;
+        }
     }
     boolean select(String next){
         // A parity failure locks out the accelerated path for this server.
         if(disabled)return false;
+        if(next.equals("auto") && !baseOnly)next="off";
         if(mode.equals(next))return true;
         clear();
         mode=next;
         entries.hits=entries.misses=entries.bypasses=entries.grows=0;
-        vision=push=collision=checked=mismatches=fallbacks=cpuNs=allocated=0;
+        vision=push=collision=indexed=checked=mismatches=fallbacks=cpuNs=allocated=0;
         return true;
     }
     void clear(){entries.clear();}
@@ -115,6 +138,7 @@ public final class SpatialCache {
     public static SpatialCache begin(EntityGetter level,Entity entity,Predicate<?> filter,Kind kind){
         var cache=Nano.spatialQueries(level);
         if(cache==null || (!MEASURE && cache.mode.equals("off")) || cache.disabled
+            || (kind==Kind.VISION && cache.mode.equals("auto"))
             || cache.actor!=null || !(entity instanceof Mob mob) || mob.level()!=level
             || (kind!=Kind.VISION && mob.getType()!=EntityTypes.COW && mob.getType()!=EntityTypes.VILLAGER)
             || !Nano.managed(mob))return null;
@@ -162,7 +186,10 @@ public final class SpatialCache {
                 Consumer<Entity> observe=e->{actual.add(e);sink.accept(e);};
                 original.call(getter,area,observe);
                 verify(expected,actual);
-            }else scan(access,area,sink);
+            }else if(!scan(access,area,sink)){
+                fallbacks++;
+                original.call(getter,area,sink);
+            }
         }finally{
             scanning=false;
             if(MEASURE){
@@ -176,9 +203,9 @@ public final class SpatialCache {
         return total<0 || start<0 || end<start?-1:total+end-start;
     }
 
-    private void scan(SectionAccess access,AABB area,Consumer<Entity> sink){
-        // Vanilla owns section traversal, ordering, large-body margins and chunk visibility.
-        access.jepaSections().forEachAccessibleNonEmptySection(area,section->{
+    private boolean scan(SectionAccess access,AABB area,Consumer<Entity> sink){
+        var storage=access.jepaSections();
+        AbortableIterationConsumer<EntitySection<Entity>> visit=section->{
             var members=entries.candidates((Members)section,section.size());
             if(members==null){
                 return section.getEntities(area,e->{
@@ -188,7 +215,45 @@ public final class SpatialCache {
             }
             members.visit(area,sink);
             return Continuation.CONTINUE;
-        });
+        };
+        if(kind!=Kind.VISION && visitSmall(storage,area,visit)){
+            indexed++;
+            return true;
+        }
+        if(mode.equals("auto"))return false;
+        storage.forEachAccessibleNonEmptySection(area,visit);
+        return true;
+    }
+
+    // 26.4 EntitySectionStorage walks the sorted set of all sections in each
+    // X column. For nearby boxes look up at most eight keys in the same order.
+    // No section reference, visibility flag or bounding box is cached here.
+    static <T extends EntityAccess> boolean visitSmall(EntitySectionStorage<T> storage,AABB area,
+            AbortableIterationConsumer<EntitySection<T>> visit){
+        int pad=EntitySectionStorage.CHONKY_ENTITY_SEARCH_GRACE;
+        int x0=SectionPos.posToSectionCoord(area.minX-pad), x1=SectionPos.posToSectionCoord(area.maxX+pad);
+        int z0=SectionPos.posToSectionCoord(area.minZ-pad), z1=SectionPos.posToSectionCoord(area.maxZ+pad);
+        int y0=SectionPos.posToSectionCoord(area.minY-EntitySectionStorage.MAX_NON_CHONKY_ENTITY_SIZE);
+        int y1=SectionPos.posToSectionCoord(area.maxY);
+        if(x1-x0>1 || y1-y0>1 || z1-z0>1)return false;
+        // Restrict to regular world coordinates. This also rejects non-finite
+        // and overflowing inputs before any visit, and keeps packed keys unique.
+        if(!(area.minX>=-30_000_000 && area.maxX<=30_000_000
+            && area.minZ>=-30_000_000 && area.maxZ<=30_000_000
+            && area.minY>=-8_000_000 && area.maxY<=8_000_000))return false;
+        // Packed Z and Y sort as unsigned fields. For {-1,0}, zero comes first.
+        for(int x=x0;x<=x1;x++){
+            for(int zi=z0;zi<=z1;zi++){
+                int z=z0<0 && z1>=0 ? -1-zi : zi;
+                for(int yi=y0;yi<=y1;yi++){
+                    int y=y0<0 && y1>=0 ? -1-yi : yi;
+                    var section=storage.getSection(SectionPos.asLong(x,y,z));
+                    if(section!=null && !section.isEmpty() && section.getStatus().isAccessible()
+                        && visit.accept(section).shouldAbort())return true;
+                }
+            }
+        }
+        return true;
     }
 
     void verify(List<Entity> expected,List<Entity> actual){
@@ -215,6 +280,6 @@ public final class SpatialCache {
         if(mode.equals("off"))return base;
         return base+" section_hits="+entries.hits+" section_misses="+entries.misses+
             " section_bypass="+entries.bypasses+" section_grows="+entries.grows+
-            " spatial_checked="+checked+" spatial_mismatch="+mismatches+" spatial_fallback="+fallbacks;
+            " spatial_indexed="+indexed+" spatial_checked="+checked+" spatial_mismatch="+mismatches+" spatial_fallback="+fallbacks;
     }
 }

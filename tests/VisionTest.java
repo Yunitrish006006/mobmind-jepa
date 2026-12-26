@@ -7,6 +7,40 @@ import net.minecraft.world.phys.Vec3;
 
 // No server or world needed. Compare both prefilters to the native clipper.
 public final class VisionTest {
+    // The previous broad phase added the tolerance after all min/max calls.
+    // Probe each face at and one representable value either side of that limit.
+    static void checkFaces(Vision.Bounds bounds,AABB raw){
+        AABB expected=raw.inflate(1e-6);
+        Vec3 center=raw.getCenter();
+        for(int axis=0;axis<3;axis++){
+            double lo=axis==0?expected.minX:axis==1?expected.minY:expected.minZ;
+            double hi=axis==0?expected.maxX:axis==1?expected.maxY:expected.maxZ;
+            for(double edge:new double[]{lo,hi}){
+                for(double p:new double[]{Math.nextDown(edge),edge,Math.nextUp(edge)}){
+                    Vec3 point=new Vec3(axis==0?p:center.x,axis==1?p:center.y,axis==2?p:center.z);
+                    AABB target=new AABB(point,point);
+                    assert bounds.overlaps(target)==target.intersects(expected) : target+" vs "+expected;
+                }
+            }
+        }
+    }
+
+    static void paddingTest(boolean direct){
+        var bounds=new Vision.Bounds(direct);
+        for(double x:new double[]{0,1e-6,-1e-6,3.9999999,29_999_960,-29_999_960}){
+            Vec3 eye=new Vec3(x,64,-x),end=eye.add(-9,0,6);
+            bounds.segment(eye,end);
+            checkFaces(bounds,new AABB(eye,end));
+            bounds.ray(eye,end,eye.distanceToSqr(end)/4);
+            checkFaces(bounds,new AABB(eye,eye.add(-4.5,0,3)));
+            bounds.reset(eye);
+            bounds.extend(end);
+            bounds.includeCloseRange(eye);
+            bounds.extend(eye.add(7,-8,0));
+            checkFaces(bounds,new AABB(eye.add(-9,-8,-4),eye.add(7,4,6)));
+        }
+    }
+
     // Drive the two broad phases in native order. Even rejected candidates
     // go through vanilla clipping here so a missed nearer hit fails the test.
     static final class Occlusion {
@@ -166,6 +200,8 @@ public final class VisionTest {
     }
 
     public static void main(String[] args){
+        paddingTest(true);
+        paddingTest(false);
         occlusionTest();
         depthTest();
         var random=new Random(31608);
