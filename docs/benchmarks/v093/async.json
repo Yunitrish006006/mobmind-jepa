@@ -1,0 +1,13 @@
+{
+  "jar_sha256": "d497c18b9c5c5de0a36931fcbd923ae06ff85af1264bd02e0f23325bd5fe866e",
+  "checks": [
+    "v0.6 settings retain ECO and budget, enable one worker and limit 96",
+    "live synchronous mode runs the herd without submitting work",
+    "bounded queue rejects overload while decisions continue",
+    "background batches complete and apply after raising limit",
+    "damage preempts remote thinking",
+    "recording produces samples synchronously without new background work",
+    "no commits during release, same individuals resume after reacquisition",
+    "restart retains custom worker count and limit and resumes inference"
+  ]
+}
