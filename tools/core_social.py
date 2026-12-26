@@ -107,7 +107,7 @@ def lifecycle(root, jar_sha):
     for lab in (world, reunion):
         core.runtime(lab, jar_sha, scale.SEED)
     report = life.metadata(world)
-    check(report['version'] == '0.9.1', 'wrong life runtime')
+    check(report['version'] in ('0.9.1', '0.9.2'), 'wrong life runtime')
     before = life_pairs((world/'before.log').read_text())
     after_log = (world/'after.log').read_text()
     after = life_pairs(after_log)

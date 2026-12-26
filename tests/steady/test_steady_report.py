@@ -151,6 +151,25 @@ class TestAudit(unittest.TestCase):
         with self.assertRaises(ValueError):
             report.summarize(data)
 
+    def test_new_candidate_keeps_same_gate(self):
+        reports = [run(i) for i in range(6)]
+        for candidate in reports[1::2]:
+            candidate['version'] = '0.9.2'
+            candidate['steady']['initial_stats']['floor_section_scans'] = '15'
+            candidate['steady']['final_stats']['floor_section_scans'] = '150'
+        self.assertTrue(report.gate(reports)['performance_pass'])
+        reports[1]['steady']['final_stats']['floor_section_scans'] = '15'
+        with self.assertRaisesRegex(ValueError, 'inactive section reads'):
+            report.gate(reports)
+        reports[1]['steady']['final_stats']['floor_section_scans'] = '150'
+        reports[1]['version'] = '0.9.1'
+        with self.assertRaisesRegex(ValueError, 'candidate changed'):
+            report.gate(reports)
+        reports[1]['version'] = '0.9.2'
+        reports[1]['steady']['initial_stats']['cow_collision'] = 'on'
+        with self.assertRaisesRegex(ValueError, 'cow-only'):
+            report.gate(reports)
+
     def test_individual_actor_starvation(self):
         for key, value in [('max_wait', 22), ('max_gap', 62), ('decisions', 0)]:
             data = trace()
