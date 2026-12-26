@@ -1,0 +1,834 @@
+{
+  "version": "0.9.1",
+  "jar_sha256": "6ccb79af48d8971bf56b2ad5d3a370612ea9a0966ff97fd8364780eabfd8246e",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "fabric_api_sha256": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+  "config": {
+    "mode": "FULL",
+    "species": [
+      "COW",
+      "VILLAGER",
+      "WOLF",
+      "ZOMBIE",
+      "SLIME",
+      "BAT"
+    ],
+    "chance": 0,
+    "profile": "AUTO",
+    "workers": 1,
+    "limit": 96,
+    "budget": 48,
+    "memory": "OFF"
+  },
+  "jvm_flags": [
+    "-Xms1G",
+    "-Xmx3G",
+    "-XX:ActiveProcessorCount=2",
+    "-Djepa.social=off",
+    "-Djepa.spatialCache=verify"
+  ],
+  "seed": 6301,
+  "settings": {
+    "profile": "AUTO",
+    "budget": "48",
+    "workers": "1",
+    "limit": "96",
+    "social": "off",
+    "failures": "0"
+  },
+  "scene": "One species at a time, normal difficulty, midnight, closed stone room",
+  "bat": "Vanilla Bat.pushEntities is empty. Movement collisions are separate.",
+  "actors_per_species": 36,
+  "warmup_ticks": 200,
+  "ticks_per_mode": 160,
+  "modes": [
+    "verify",
+    "auto"
+  ],
+  "species": {
+    "cow": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 12204,
+          "spatial_vision": 612,
+          "spatial_push": 5796,
+          "spatial_collision": 5796,
+          "spatial_indexed": 11592,
+          "spatial_checked": 12204,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 20391,
+          "section_misses": 708,
+          "section_bypass": 0,
+          "predictions": 149,
+          "submitted": 149,
+          "completed": 149,
+          "applied": 146,
+          "stale": 0,
+          "rejected": 0,
+          "batches": 51
+        },
+        "predictions_per_tick": 0.9254658385093167,
+        "actors": 36,
+        "minimum_actor_decisions": 17,
+        "total_decisions": 612
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 11592,
+          "spatial_vision": 0,
+          "spatial_push": 5796,
+          "spatial_collision": 5796,
+          "spatial_indexed": 11592,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 16621,
+          "section_misses": 680,
+          "section_bypass": 0,
+          "predictions": 452,
+          "submitted": 452,
+          "completed": 452,
+          "applied": 450,
+          "stale": 0,
+          "rejected": 0,
+          "batches": 158
+        },
+        "predictions_per_tick": 2.8074534161490683,
+        "actors": 36,
+        "minimum_actor_decisions": 16,
+        "total_decisions": 578
+      }
+    },
+    "villager": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 12793,
+          "spatial_vision": 1201,
+          "spatial_push": 5796,
+          "spatial_collision": 5796,
+          "spatial_indexed": 11592,
+          "spatial_checked": 12793,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 20654,
+          "section_misses": 994,
+          "section_bypass": 0,
+          "predictions": 644,
+          "submitted": 617,
+          "completed": 617,
+          "applied": 573,
+          "stale": 40,
+          "rejected": 0,
+          "batches": 160
+        },
+        "predictions_per_tick": 4.0,
+        "actors": 36,
+        "minimum_actor_decisions": 32,
+        "total_decisions": 1201
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 11592,
+          "spatial_vision": 0,
+          "spatial_push": 5796,
+          "spatial_collision": 5796,
+          "spatial_indexed": 11592,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 15363,
+          "section_misses": 932,
+          "section_bypass": 0,
+          "predictions": 647,
+          "submitted": 624,
+          "completed": 624,
+          "applied": 580,
+          "stale": 44,
+          "rejected": 0,
+          "batches": 161
+        },
+        "predictions_per_tick": 4.0186335403726705,
+        "actors": 36,
+        "minimum_actor_decisions": 32,
+        "total_decisions": 1203
+      }
+    },
+    "wolf": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 1185,
+          "spatial_vision": 1185,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 1185,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 3778,
+          "section_misses": 802,
+          "section_bypass": 0,
+          "predictions": 730,
+          "submitted": 710,
+          "completed": 710,
+          "applied": 691,
+          "stale": 15,
+          "rejected": 0,
+          "batches": 161
+        },
+        "predictions_per_tick": 4.53416149068323,
+        "actors": 36,
+        "minimum_actor_decisions": 32,
+        "total_decisions": 1185
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 0,
+          "spatial_vision": 0,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 0,
+          "section_misses": 0,
+          "section_bypass": 0,
+          "predictions": 735,
+          "submitted": 724,
+          "completed": 724,
+          "applied": 702,
+          "stale": 17,
+          "rejected": 0,
+          "batches": 166
+        },
+        "predictions_per_tick": 4.565217391304348,
+        "actors": 36,
+        "minimum_actor_decisions": 32,
+        "total_decisions": 1183
+      }
+    },
+    "zombie": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 612,
+          "spatial_vision": 612,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 612,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 2030,
+          "section_misses": 416,
+          "section_bypass": 0,
+          "predictions": 280,
+          "submitted": 280,
+          "completed": 280,
+          "applied": 272,
+          "stale": 6,
+          "rejected": 0,
+          "batches": 100
+        },
+        "predictions_per_tick": 1.7391304347826086,
+        "actors": 36,
+        "minimum_actor_decisions": 17,
+        "total_decisions": 612
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 0,
+          "spatial_vision": 0,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 0,
+          "section_misses": 0,
+          "section_bypass": 0,
+          "predictions": 426,
+          "submitted": 424,
+          "completed": 424,
+          "applied": 406,
+          "stale": 18,
+          "rejected": 0,
+          "batches": 152
+        },
+        "predictions_per_tick": 2.6459627329192545,
+        "actors": 36,
+        "minimum_actor_decisions": 16,
+        "total_decisions": 579
+      }
+    },
+    "slime": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 324,
+          "spatial_vision": 324,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 324,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 1252,
+          "section_misses": 36,
+          "section_bypass": 0,
+          "predictions": 324,
+          "submitted": 0,
+          "completed": 0,
+          "applied": 0,
+          "stale": 0,
+          "rejected": 0,
+          "batches": 0
+        },
+        "predictions_per_tick": 2.012422360248447,
+        "actors": 36,
+        "minimum_actor_decisions": 9,
+        "total_decisions": 324
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 0,
+          "spatial_vision": 0,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 0,
+          "section_misses": 0,
+          "section_bypass": 0,
+          "predictions": 288,
+          "submitted": 0,
+          "completed": 0,
+          "applied": 0,
+          "stale": 0,
+          "rejected": 0,
+          "batches": 0
+        },
+        "predictions_per_tick": 1.7888198757763976,
+        "actors": 36,
+        "minimum_actor_decisions": 8,
+        "total_decisions": 288
+      }
+    },
+    "bat": {
+      "verify": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 1188,
+          "spatial_vision": 1188,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 1188,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 8660,
+          "section_misses": 311,
+          "section_bypass": 0,
+          "predictions": 1188,
+          "submitted": 1173,
+          "completed": 1173,
+          "applied": 1074,
+          "stale": 66,
+          "rejected": 0,
+          "batches": 165
+        },
+        "predictions_per_tick": 7.37888198757764,
+        "actors": 36,
+        "minimum_actor_decisions": 33,
+        "total_decisions": 1188
+      },
+      "auto": {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 0,
+          "spatial_vision": 0,
+          "spatial_push": 0,
+          "spatial_collision": 0,
+          "spatial_indexed": 0,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 0,
+          "section_misses": 0,
+          "section_bypass": 0,
+          "predictions": 1152,
+          "submitted": 1139,
+          "completed": 1139,
+          "applied": 1126,
+          "stale": 13,
+          "rejected": 0,
+          "batches": 160
+        },
+        "predictions_per_tick": 7.15527950310559,
+        "actors": 36,
+        "minimum_actor_decisions": 32,
+        "total_decisions": 1152
+      }
+    }
+  },
+  "mixed": {
+    "actors": 600,
+    "centers": {
+      "cow": [
+        -48,
+        -24
+      ],
+      "villager": [
+        0,
+        -24
+      ],
+      "wolf": [
+        48,
+        -24
+      ],
+      "zombie": [
+        -48,
+        24
+      ],
+      "slime": [
+        0,
+        24
+      ],
+      "bat": [
+        48,
+        24
+      ]
+    },
+    "deaths": 0,
+    "samples": [
+      {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 64400,
+          "spatial_vision": 0,
+          "spatial_push": 32200,
+          "spatial_collision": 32200,
+          "spatial_indexed": 64400,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 101553,
+          "section_misses": 3116,
+          "section_bypass": 0,
+          "predictions": 2509,
+          "submitted": 1941,
+          "completed": 1941,
+          "applied": 1793,
+          "stale": 149,
+          "rejected": 0,
+          "batches": 308
+        },
+        "predictions_per_tick": 15.583850931677018,
+        "mspt": 41.32,
+        "species": {
+          "cow": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 450
+          },
+          "villager": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 1022
+          },
+          "wolf": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 904
+          },
+          "zombie": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 451
+          },
+          "slime": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 402
+          },
+          "bat": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 814
+          }
+        }
+      },
+      {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 64400,
+          "spatial_vision": 0,
+          "spatial_push": 32200,
+          "spatial_collision": 32200,
+          "spatial_indexed": 64400,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 104167,
+          "section_misses": 3148,
+          "section_bypass": 0,
+          "predictions": 2802,
+          "submitted": 2238,
+          "completed": 2238,
+          "applied": 2093,
+          "stale": 129,
+          "rejected": 0,
+          "batches": 349
+        },
+        "predictions_per_tick": 17.403726708074533,
+        "mspt": 37.09,
+        "species": {
+          "cow": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 445
+          },
+          "villager": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 1035
+          },
+          "wolf": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 903
+          },
+          "zombie": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 440
+          },
+          "slime": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 400
+          },
+          "bat": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 813
+          }
+        }
+      },
+      {
+        "elapsed_ticks": 161,
+        "delta": {
+          "spatial_queries": 64400,
+          "spatial_vision": 0,
+          "spatial_push": 32200,
+          "spatial_collision": 32200,
+          "spatial_indexed": 64400,
+          "spatial_checked": 0,
+          "spatial_mismatch": 0,
+          "spatial_fallback": 0,
+          "section_hits": 99496,
+          "section_misses": 3130,
+          "section_bypass": 0,
+          "predictions": 2751,
+          "submitted": 2203,
+          "completed": 2203,
+          "applied": 2068,
+          "stale": 119,
+          "rejected": 0,
+          "batches": 350
+        },
+        "predictions_per_tick": 17.08695652173913,
+        "mspt": 46.45,
+        "species": {
+          "cow": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 417
+          },
+          "villager": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 1016
+          },
+          "wolf": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 894
+          },
+          "zombie": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 432
+          },
+          "slime": {
+            "actors": 100,
+            "minimum_actor_decisions": 4,
+            "total_decisions": 400
+          },
+          "bat": {
+            "actors": 100,
+            "minimum_actor_decisions": 8,
+            "total_decisions": 814
+          }
+        }
+      }
+    ],
+    "median_mspt": 41.32,
+    "realtime": {
+      "actors": 600,
+      "elapsed_ticks": 401,
+      "wall_seconds": 20.049768028082326,
+      "observed_tps": 20.000231396111264,
+      "initial_stats": {
+        "actors": "600",
+        "rows": "0",
+        "dropped": "0",
+        "model": "1797769274401/planner",
+        "predictions": "24528",
+        "infer_p95": "0.1582ms",
+        "total_p95": "0.4773ms",
+        "profile": "AUTO",
+        "budget": "48",
+        "near": "0",
+        "mid": "0",
+        "far": "600",
+        "pending_ai": "0",
+        "normal": "34390",
+        "priority": "0",
+        "deferred": "4176",
+        "peak_normal": "48",
+        "max_wait": "12",
+        "ai_tick_p95": "21.1279ms",
+        "workers": "1",
+        "limit": "96",
+        "inflight": "25",
+        "submitted": "20914",
+        "completed": "20904",
+        "applied": "19626",
+        "stale": "1277",
+        "rejected": "6",
+        "failures": "0",
+        "batches": "3757",
+        "worker_cpu_ms": "2371.759",
+        "worker_alloc_mb": "0.003",
+        "heap_mb": "258.0",
+        "heap_max_mb": "3072.0",
+        "spatial": "auto",
+        "spatial_queries": "290000",
+        "spatial_vision": "0",
+        "spatial_push": "145000",
+        "spatial_collision": "145000",
+        "section_hits": "455854",
+        "section_misses": "14025",
+        "section_bypass": "0",
+        "section_grows": "20",
+        "spatial_indexed": "290000",
+        "spatial_checked": "0",
+        "spatial_mismatch": "0",
+        "spatial_fallback": "0",
+        "navigation": "off",
+        "nav_paths": "4369",
+        "nav_steers": "0",
+        "nav_completed": "0",
+        "nav_aborts": "0",
+        "terrain_hits": "0",
+        "terrain_misses": "0",
+        "search": "off",
+        "path_hits": "0",
+        "path_misses": "0",
+        "path_column_hits": "0",
+        "path_column_misses": "0",
+        "path_column_fallbacks": "0",
+        "path_column_checks": "0",
+        "floor": "on",
+        "floor_auto": "on",
+        "floor_reason": "base",
+        "floor_sample_hits": "0",
+        "floor_attempts": "182384",
+        "floor_hits": "173924",
+        "floor_checked": "0",
+        "floor_mismatch": "0",
+        "support": "on",
+        "support_hits": "126898",
+        "support_checked": "0",
+        "contact": "on",
+        "contact_hits": "174196",
+        "contact_checked": "0",
+        "food_search": "off",
+        "wolf_skills": "off",
+        "hunt_search": "off",
+        "social": "off",
+        "social_observations": "0",
+        "social_bonds": "0",
+        "social_alarms": "0"
+      },
+      "final_stats": {
+        "actors": "600",
+        "rows": "0",
+        "dropped": "0",
+        "model": "1797769274401/planner",
+        "predictions": "31496",
+        "infer_p95": "0.0958ms",
+        "total_p95": "0.2151ms",
+        "profile": "AUTO",
+        "budget": "48",
+        "near": "0",
+        "mid": "0",
+        "far": "600",
+        "pending_ai": "0",
+        "normal": "44409",
+        "priority": "0",
+        "deferred": "4218",
+        "peak_normal": "48",
+        "max_wait": "12",
+        "ai_tick_p95": "23.2063ms",
+        "workers": "1",
+        "limit": "96",
+        "inflight": "30",
+        "submitted": "26480",
+        "completed": "26464",
+        "applied": "24809",
+        "stale": "1654",
+        "rejected": "6",
+        "failures": "0",
+        "batches": "4629",
+        "worker_cpu_ms": "2810.225",
+        "worker_alloc_mb": "0.003",
+        "heap_mb": "508.0",
+        "heap_max_mb": "3072.0",
+        "spatial": "auto",
+        "spatial_queries": "451200",
+        "spatial_vision": "0",
+        "spatial_push": "225600",
+        "spatial_collision": "225600",
+        "section_hits": "718544",
+        "section_misses": "21785",
+        "section_bypass": "0",
+        "section_grows": "20",
+        "spatial_indexed": "451200",
+        "spatial_checked": "0",
+        "spatial_mismatch": "0",
+        "spatial_fallback": "0",
+        "navigation": "off",
+        "nav_paths": "6395",
+        "nav_steers": "0",
+        "nav_completed": "0",
+        "nav_aborts": "0",
+        "terrain_hits": "0",
+        "terrain_misses": "0",
+        "search": "off",
+        "path_hits": "0",
+        "path_misses": "0",
+        "path_column_hits": "0",
+        "path_column_misses": "0",
+        "path_column_fallbacks": "0",
+        "path_column_checks": "0",
+        "floor": "on",
+        "floor_auto": "on",
+        "floor_reason": "base",
+        "floor_sample_hits": "0",
+        "floor_attempts": "262984",
+        "floor_hits": "250443",
+        "floor_checked": "0",
+        "floor_mismatch": "0",
+        "support": "on",
+        "support_hits": "182672",
+        "support_checked": "0",
+        "contact": "on",
+        "contact_hits": "250715",
+        "contact_checked": "0",
+        "food_search": "off",
+        "wolf_skills": "off",
+        "hunt_search": "off",
+        "social": "off",
+        "social_observations": "0",
+        "social_bonds": "0",
+        "social_alarms": "0"
+      },
+      "query": [
+        "The game is running normally",
+        "Target tick rate: 20.0 per second.",
+        "Percentiles: P50: 30.5ms P95: 49.7ms P99: 97.1ms. Sample: 100"
+      ],
+      "server_thread_scheduler": {
+        "cpu_ms_per_tick": 38.77176433665835,
+        "runnable_wait_ms_per_tick": 1.433435962593516
+      },
+      "worker_delta": {
+        "submitted": 5566,
+        "completed": 5560,
+        "applied": 5183,
+        "stale": 377,
+        "rejected": 0,
+        "batches": 872,
+        "worker_cpu_ms": 438.466
+      },
+      "delta": {
+        "spatial_queries": 161200,
+        "spatial_vision": 0,
+        "spatial_push": 80600,
+        "spatial_collision": 80600,
+        "spatial_indexed": 161200,
+        "spatial_checked": 0,
+        "spatial_mismatch": 0,
+        "spatial_fallback": 0,
+        "section_hits": 262690,
+        "section_misses": 7760,
+        "section_bypass": 0,
+        "predictions": 6968,
+        "submitted": 5566,
+        "completed": 5560,
+        "applied": 5183,
+        "stale": 377,
+        "rejected": 0,
+        "batches": 872
+      },
+      "predictions_per_tick": 17.376558603491272,
+      "species_including_settle": {
+        "cow": {
+          "actors": 100,
+          "minimum_actor_decisions": 11,
+          "total_decisions": 1221
+        },
+        "villager": {
+          "actors": 100,
+          "minimum_actor_decisions": 25,
+          "total_decisions": 2825
+        },
+        "wolf": {
+          "actors": 100,
+          "minimum_actor_decisions": 22,
+          "total_decisions": 2492
+        },
+        "zombie": {
+          "actors": 100,
+          "minimum_actor_decisions": 11,
+          "total_decisions": 1194
+        },
+        "slime": {
+          "actors": 100,
+          "minimum_actor_decisions": 11,
+          "total_decisions": 1108
+        },
+        "bat": {
+          "actors": 100,
+          "minimum_actor_decisions": 22,
+          "total_decisions": 2248
+        }
+      }
+    }
+  },
+  "model": "1797769274401/planner"
+}

@@ -12,6 +12,42 @@ import net.minecraft.world.phys.shapes.Shapes;
 
 // Exercise both sides of chunk seams and in-tick edits in the disposable arena.
 final class FloorProbe {
+    private static int checkVerticalSeam(ServerLevel world,Mob mob,FlatFloor test){
+        // The ground is in section 11, the upper body in section 12. Both
+        // the movement and contact scans must use full-height chunk reads.
+        var initial=mob.position();
+        var ground=new BlockPos(8,190,8);
+        var head=ground.above(2);
+        var previousFloor=world.getBlockState(ground);
+        var previousHead=world.getBlockState(head);
+        int checked=0;
+        try{
+            world.setBlockAndUpdate(ground,Blocks.STONE.defaultBlockState());
+            world.setBlockAndUpdate(head,Blocks.AIR.defaultBlockState());
+            mob.setPos(8.5,191,8.5);
+            var box=new AABB(8.2,191,8.2,8.8,192.95,8.8);
+            for(double dx:new double[]{-.125,0,.125}){
+                var motion=new Vec3(dx,-.0784,0);
+                var swept=box.expandTowards(dx,0,0);
+                var expected=Entity.collideBoundingBox(mob,motion,box,world,List.of());
+                if(!expected.equals(test.step(mob,motion,box,world,List.of())) || !test.air(world,swept))
+                    throw new IllegalStateException("vertical seam collision "+motion);
+                world.setBlockAndUpdate(head,Blocks.STONE.defaultBlockState());
+                if(test.step(mob,motion,box,world,List.of())!=null || test.air(world,swept))
+                    throw new IllegalStateException("missed upper section edit");
+                world.setBlockAndUpdate(head,Blocks.AIR.defaultBlockState());
+                if(!expected.equals(test.step(mob,motion,box,world,List.of())) || !test.air(world,swept))
+                    throw new IllegalStateException("stale upper section edit");
+                checked++;
+            }
+        }finally{
+            mob.setPos(initial);
+            world.setBlockAndUpdate(head,previousHead);
+            world.setBlockAndUpdate(ground,previousFloor);
+        }
+        return checked;
+    }
+
     private static void checkSupport(ServerLevel world,Mob mob,FlatFloor test){
         var initial=mob.position();
         try{
@@ -38,7 +74,9 @@ final class FloorProbe {
     }
 
     static int check(ServerLevel world,Mob mob) {
-        FlatFloor test=new FlatFloor();
+        // The probe itself is an extra mod. Exercise the base-server section
+        // path against the actual world without changing global auto mode.
+        FlatFloor test=new FlatFloor(new FloorCompatibility("on","geometry_probe"));
         int checked=0;
         double[] shifts={-.5,-.212,-1e-7,0,1e-7,.186,.5};
         for(int x:new int[]{-32,-16,-1,0,15,16,32}){
@@ -85,6 +123,7 @@ final class FloorProbe {
             || test.step(mob,new Vec3(.1,.1,.1),box,world,List.of())!=null
             || test.step(mob,new Vec3(.1,-1,.1),box,world,List.of())!=null)
             throw new IllegalStateException("invalid step");
+        System.out.println("JEPA floor_cross_section="+checkVerticalSeam(world,mob,test));
         return checked;
     }
 }

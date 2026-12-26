@@ -39,7 +39,7 @@ tools/jdk/bin/java -ea -cp build/test nano.SocialTest
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
 .venv/bin/python -B -m unittest discover -s tests -p test_movement_report.py
-.venv/bin/python -m unittest discover -s tests -p test_spatial_benchmark.py
+.venv/bin/python -m unittest discover -s tests -p 'test_spatial_*.py'
 .venv/bin/python -m unittest discover -s tests -p test_completion.py
 .venv/bin/python -m unittest discover -s tests -p test_behavior.py
 .venv/bin/python -B -m unittest discover -s tests -p test_compare_species.py
