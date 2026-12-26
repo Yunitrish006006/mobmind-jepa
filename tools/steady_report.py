@@ -146,6 +146,9 @@ def audit(run):
                 int(stats.get('spatial_mismatch', 0)) == 0, 'invalid long-run configuration')
     if expected == 'auto':
         require(int(last['spatial_indexed']) > int(first['spatial_indexed']), 'inactive spatial index')
+    if run['version'] == '0.9.2':
+        require(int(last['floor_section_scans']) > int(first['floor_section_scans']),
+                'inactive section reads')
     for key in ('submitted','completed','applied','stale','rejected','predictions','batches'):
         require(int(last[key])-int(first[key]) >= sum(m[key] for m in window['minutes']),
                 'inconsistent totals for '+key)
@@ -156,7 +159,10 @@ def audit(run):
 
 def pair(base, candidate):
     require(base['jar_sha256'] == BASE and base['version'] == '0.9.0', 'wrong baseline')
-    require(candidate['jar_sha256'] != BASE and candidate['version'] == '0.9.1', 'wrong candidate')
+    require(candidate['jar_sha256'] != BASE and candidate['version'] in ('0.9.1', '0.9.2'), 'wrong candidate')
+    for run in (base, candidate):
+        require(all(run['steady'][key].get('cow_collision','off') == 'off'
+                    for key in ('initial_stats','final_stats')), 'cow-only experiment is not a default run')
     old, new = audit(base), audit(candidate)
     errors = list(new['failures'])
     comparison = scale_compare.compare(base, candidate)
@@ -176,7 +182,7 @@ def pair(base, candidate):
 
 def gate(reports):
     require(len(reports) == 6, 'expected three baseline/candidate pairs')
-    require(len({r['jar_sha256'] for r in reports[1::2]}) == 1, 'candidate changed')
+    require(len({(r['jar_sha256'], r['version']) for r in reports[1::2]}) == 1, 'candidate changed')
     require(len({r['label'] for r in reports}) == 6 and
             len({r['steady']['end_ns'][0] for r in reports}) == 6, 'reused trial')
     require(all(a['steady']['end_ns'][-1] < b['steady']['end_ns'][0]
