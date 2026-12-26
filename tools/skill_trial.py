@@ -199,7 +199,7 @@ def active_pair(b, seed):
     return dict(breeding_parents=len(parents), wolves=len(family), puppies=len(ages), age=ages[0])
 
 
-def measure(b, seed, runtime=False, face_owner=False):
+def arena(b):
     b.wait('Done (')
     b.batch('gamerule minecraft:spawn_mobs false', 'forceload add -32 -32 31 31')
     for _ in range(50):
@@ -221,6 +221,10 @@ def measure(b, seed, runtime=False, face_owner=False):
             'jepa rebirth chance 0', 'jepa performance full',
             'jepa performance workers 0', 'fill -18 189 -18 18 195 18 glass hollow',
             'fill -17 189 -17 17 189 17 stone')
+
+
+def measure(b, seed, runtime=False, face_owner=False):
+    arena(b)
     if runtime:
         stats=b.stats(0)
         if stats.get('wolf_skills')!='on' or stats['model']!=f'{VERSION}/planner':

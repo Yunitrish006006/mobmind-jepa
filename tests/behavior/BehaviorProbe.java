@@ -43,11 +43,12 @@ public final class BehaviorProbe implements DedicatedServerModInitializer {
         } catch(ReflectiveOperationException ex){throw new ExceptionInInitializerError(ex);}
     }
     private static Nano owner(){return (Nano)instance.get();}
+    private record Rotation(float yaw,float pitch,Float fixtureYaw,Float fixturePitch) {}
     private record Sample(int tick,boolean ground,double x,double y,double z,float hp,int hunger,int fatigue,
                           int scans,Goals.Goal goal,String motion,String seen,boolean foodSeen,
                           int eating,int resting,int hits,int bites,int changed,boolean nativeSkill,
                           boolean unsafe,boolean managed,Destination.State route,
-                          double targetShift,float targetHealth,boolean targetFrozen) {}
+                          double targetShift,float targetHealth,boolean targetFrozen,Rotation rotation) {}
     private static final class Trial {
         final transient Mob mob,target;
         final transient Vec3 anchor;
@@ -94,7 +95,9 @@ public final class BehaviorProbe implements DedicatedServerModInitializer {
                 (int)changed.get(brain),brain.skills.active(),mob.isOnFire() || mob.isInWater()
                 || mob.isInLava() || mob.getAirSupply()<0 || mob.getTarget()!=null,
                 Nano.managed(mob),route==null?null:route.state,target==null?0:target.distanceToSqr(anchor),
-                target==null?0:target.getHealth(),target==null || target.isNoAi() && Nano.managed(target)));
+                target==null?0:target.getHealth(),target==null || target.isNoAi() && Nano.managed(target),
+                t==0?new Rotation(mob.getYRot(),mob.getXRot(),target==null?null:target.getYRot(),
+                    target==null?null:target.getXRot()):null));
         }
     }
     private static int begin(MinecraftServer server,boolean rules){

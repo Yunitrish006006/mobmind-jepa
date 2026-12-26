@@ -17,7 +17,34 @@ research_reports = [
 ]
 
 
+# Shared by the 0.8.2 and 0.8.4 research projects.
+NPC_SHA256 = {
+    '1797759790000': '87e29c96be495539bcc4ecaa5f6c148d56800870337166cb9db554d5f6afc0be',
+    '1797759819147': 'c28b933d088e6802d3db3d9661831691b2fc1c162c764c3fd520eaee832a261b',
+    '1797759856089': '7f340a7d3f50594ee7de28ff70c8d0e7c7d8f24f9ef67e028d8e90fe625aa60b',
+    '1797759947174': 'e40d9a4d10c707412c31f1ca00477b7356cce85003e954557583772579d3a782',
+    '1797759899935': 'a1264aa6e5c0d47e9912105b06cb6fff7bf68b8f6ab1462f48a8fca8390e7a08',
+    '1797760006343': '3f472594967d51f0f575f293a7e9215124c46e31688f3814f98a181db464a5fc',
+}
+
+
+
+def npc_recordings():
+    names = set()
+    for stem, expected in NPC_SHA256.items():
+        name = f'server/jepa/data/{stem}.jep'
+        data = (root / name).read_bytes()
+        if (hashlib.sha256(data).hexdigest() != expected or data[:4] != b'JEP1'
+                or len(data) <= 4 or (len(data)-4) % 1097 or any(data[4::1097])):
+            raise ValueError(f'{name} does not match the original NPC-only JEP1 data')
+        names.add(name)
+    return names
+
+
 def package_research():
+    metadata = json.loads((root / 'src/fabric.mod.json').read_bytes())
+    if metadata.get('version') != '0.8.1':
+        raise ValueError('use the original 0.8.2 research checkout with 0.8.1 sources')
     runtime = json.loads((root / 'docs/benchmarks/v081/runtime.json').read_text())
     published_runtime = {
         'server/mods/nano.jar': runtime['jar_sha256'],
@@ -41,23 +68,10 @@ def package_research():
         if hashlib.sha256((root / 'tools' / source).read_bytes()).hexdigest() != expected:
             raise ValueError(f'{source} differs from the audited collector')
 
-    # Only the original six JEP1 files belong in this package.
-    old_data = {
-        '1797759790000': '87e29c96be495539bcc4ecaa5f6c148d56800870337166cb9db554d5f6afc0be',
-        '1797759819147': 'c28b933d088e6802d3db3d9661831691b2fc1c162c764c3fd520eaee832a261b',
-        '1797759856089': '7f340a7d3f50594ee7de28ff70c8d0e7c7d8f24f9ef67e028d8e90fe625aa60b',
-        '1797759947174': 'e40d9a4d10c707412c31f1ca00477b7356cce85003e954557583772579d3a782',
-        '1797759899935': 'a1264aa6e5c0d47e9912105b06cb6fff7bf68b8f6ab1462f48a8fca8390e7a08',
-        '1797760006343': '3f472594967d51f0f575f293a7e9215124c46e31688f3814f98a181db464a5fc',
-    }
     members = set(project_files + research_tools + research_reports +
                   ['.github/README.md', '.github/inference.png', '.github/tps.png',
                    'training/banks.py', 'tests/test_banks.py', 'tests/test_training_banks.py'])
-    for stem, expected in old_data.items():
-        name = f'server/jepa/data/{stem}.jep'
-        if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f'{name} does not match the original NPC-only data')
-        members.add(name)
+    members.update(npc_recordings())
 
     source_dirs = {
         'src': {'.java', '.json'},
@@ -105,12 +119,186 @@ def package_research():
     print(path, len(members), path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest())
 
 
-parser = argparse.ArgumentParser()
-parser.add_argument('--research-v082', action='store_true',
+def package_v084():
+    import os
+    import sys
+    sys.dont_write_bytecode = True
+    from hunt_report import report as hunt_report
+    from scale_compare import compare
+    from wolf_transfer import protocol_sha, summarize
+
+    staging = root / 'build/delivery084'
+    jar = staging / 'nano.jar'
+    active = root / 'server/jepa/active.bin'
+    reports = root / 'docs/benchmarks'
+
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def read(version, name):
+        return json.loads((reports / version / f'{name}.json').read_bytes())
+
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+
+    # Bind the frozen runtime to the exact audited checkout, including added files.
+    sources = sorted((path for path in (root / 'src').rglob('*') if path.is_file()), key=str)
+    hashes = ''.join(f'{digest(p)}  {p.relative_to(root).as_posix()}\n' for p in sources)
+    require(hashes == (staging / 'src.sha256').read_text(), '0.8.4 source manifest mismatch')
+    with zipfile.ZipFile(jar) as runtime:
+        metadata = json.loads(runtime.read('fabric.mod.json'))
+        require(metadata['id'] == 'mc_jepa_nano' and metadata['version'] == '0.8.4'
+                and runtime.testzip() is None and 'nano/HuntSearch.class' in runtime.namelist()
+                and 'nano/Skills.class' in runtime.namelist(), 'invalid 0.8.4 runtime')
+        for name in ('fabric.mod.json', 'nano.mixins.json'):
+            require(runtime.read(name) == (root / 'src' / name).read_bytes(), name)
+
+    model_sha = digest(active)
+    jar_sha = digest(jar)
+    recorded = ''.join(f'{digest(path)}  {path.relative_to(root).as_posix()}\n'
+                       for path in (staging / 'src.sha256', jar))
+    require(recorded == (staging / 'sha256.txt').read_text(), 'frozen 0.8.4 JAR or sources changed')
+    baseline = read('v081', 'runtime')
+    manifest = read('v083', 'manifest')
+    settings = json.loads((root / 'server/jepa/settings.json').read_bytes())
+    require(settings['chance'] == 30 and settings['mode'] == 'FULL'
+            and settings['profile'] == 'AUTO' and settings['budget'] == 48
+            and settings['limit'] == 96 and settings.get('memory', 'OFF') == 'OFF'
+            and settings.get('workers') is None, 'changed installation defaults')
+    require(manifest['worlds'], 'empty collection manifest')
+    training = read('v083', 'training')
+    parity = read('v083', 'parity')
+    candidate_sha = training['candidate_sha256']
+    require(model_sha == baseline['model_sha256'] == training['active_sha256']
+            and training['approved'] is False and candidate_sha != model_sha
+            and training['v082_sha256'] == read('v082', 'training')['candidate_sha256']
+            and parity['candidate_sha256'] == candidate_sha and parity['fixtures'] == training['fixtures'],
+            'inconsistent training or parity reports')
+    for version in ('v081', 'v082', 'v083'):
+        require(training['manifests'][version] == digest(reports / version / 'manifest.json'),
+                f'{version} manifest mismatch')
+    for world in manifest['worlds']:
+        require(world['runtime']['mods/nano.jar'] == baseline['jar_sha256']
+                and world['runtime']['jepa/active.bin'] == model_sha, 'changed collection runtime')
+    for name, expected in manifest['collector'].items():
+        require(Path(name).name == name and digest(root / 'tools' / name) == expected, name)
+    require(digest(root / 'training/exposure_metrics.py') == training['metrics_sha256'],
+            'post-selection metrics source differs from the audited tool')
+    require('training/exposure.py' in training['implementation_sha256'], 'missing selection code hash')
+    for name, expected in training['implementation_sha256'].items():
+        require(name.startswith(('tools/', 'training/')) and '..' not in Path(name).parts
+                and digest(root / name) == expected, name)
+
+    off, on, hunt = (read('v083', name) for name in ('hunt-off', 'hunt-on', 'hunt'))
+    require(hunt['sha256'] == dict(jar=jar_sha, original=model_sha, candidate=candidate_sha)
+            and hunt == hunt_report(off, on), 'hunt comparison mismatch')
+    wolf = read('v084', 'wolf')
+    require(wolf['jar_sha256'] == jar_sha and wolf['model_sha256'] == model_sha, 'wolf runtime mismatch')
+    pairs = read('v084', 'wolf-pairs')
+    regression = read('v084', 'wolf-regression')
+    before, after = regression['before'], regression['after']
+    require(pairs['jar_sha256'] == after['jar_sha256'] == jar_sha
+            and pairs['protocol_sha256'] == after['protocol_sha256'] == wolf['protocol_sha256'] == protocol_sha()
+            and wolf['summary'] == summarize(wolf['groups']), 'wolf comparison mismatch')
+    failed = next(row for row in before['samples'] if row.get('puppies') == '2')
+    require(before['jar_sha256'] != jar_sha and after['puppies'] == 1
+            and all(before[key] == after[key] for key in ('seed', 'case', 'scene', 'policy'))
+            and failed['observation'] == after['observation']
+            and int(failed['end_tick']) == int(after['start_tick']) + after['ticks'], 'wolf regression mismatch')
+    current = read('v084', 'benchmark-current084')
+    candidate = read('v084', 'benchmark-candidate084')
+    require(current['jar_sha256'] == candidate['jar_sha256'] == jar_sha
+            and current['version'] == candidate['version'] == '0.8.4'
+            and current['model_sha256'] == model_sha and candidate['model_sha256'] == candidate_sha
+            and read('v084', 'cost') == compare(current, candidate, model_gate=True), 'cost mismatch')
+
+    # Select members from source paths. Server output, checkpoints and recordings
+    # never enter the project through a recursive walk of server/ or build/.
+    common = {'mods/nano.jar': jar, 'jepa/active.bin': active,
+              'jepa/settings.json': root / 'server/jepa/settings.json'}
+    docs = {'README.md', 'RESULTS.md'}
+    docs.update(name for name in project_files + research_tools if name.startswith('docs/'))
+    docs.update(('docs/exposure.md', 'docs/hunt-search.md', 'docs/wolf-transfer.md'))
+    for version, names in {
+        'v083': ('manifest', 'training', 'parity', 'hunt-off', 'hunt-on', 'hunt'),
+        'v084': ('wolf', 'wolf-pairs', 'wolf-regression', 'benchmark-current084', 'benchmark-candidate084', 'cost'),
+    }.items():
+        docs.update(f'docs/benchmarks/{version}/{name}.json' for name in names)
+    for folder in (reports, *(p for p in reports.glob('v0*') if p.name not in ('v083', 'v084'))):
+        docs.update(path.relative_to(root).as_posix() for path in folder.glob('*.json'))
+    install = {**common, **{name: root / name for name in docs}}
+    project = {f'nano/server/{name}': source for name, source in common.items()}
+    files = docs | {'setup.sh', 'build.sh', 'test.sh', 'start.sh'}
+    files.update(('.github/README.md', '.github/inference.png', '.github/tps.png'))
+    files.update(npc_recordings())
+    # Keep the training counter and the active Java parity fixture with the project.
+    for name, expected in {
+        'last.json': 'aa4e81a5d37f680140575adfe7289db467704cc43e7880dd9f3a84ab7129fe5a',
+        '1797769274401.bin': model_sha,
+        '1797769274401.parity': '08a58b25dc1143632f49ae27007d5c631f5f56242f5637f0d3254e04a2e5febe',
+    }.items():
+        report = root / 'server/jepa/reports' / name
+        require(digest(report) == expected, f'invalid training baseline: {name}')
+        files.add(report.relative_to(root).as_posix())
+    files.update(name for name in project_files if name.startswith('tools/'))
+    files.update(('tools/banks.py', 'tools/exposure.py', 'tools/hunt_report.py', 'tools/wolf_transfer.py'))
+    for folder, extensions in [('src', {'.java', '.json'}), ('training', {'.py'}),
+                               ('tools/cloud', {'.java', '.json', '.sh'}), ('tests', {'.java', '.py'})]:
+        files.update(path.relative_to(root).as_posix() for path in (root / folder).rglob('*')
+                     if path.is_file() and path.suffix in extensions)
+    project.update({f'nano/{name}': root / name for name in files})
+    project['nano/build/delivery084/nano.jar'] = jar
+    project['nano/build/delivery084/src.sha256'] = staging / 'src.sha256'
+    project['nano/build/delivery084/sha256.txt'] = staging / 'sha256.txt'
+
+    dest.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=staging) as directory:
+        outputs = []
+        for label, members in [('26.4', install), ('Project', project)]:
+            path = dest / f'MC-JEPA-Nano-v0.8.4-{label}.zip'
+            tmp = Path(directory) / path.name
+            with zipfile.ZipFile(tmp, 'w') as archive:
+                for name, source in sorted(members.items()):
+                    require(source.is_file() and source.resolve() == source, f'invalid input: {name}')
+                    info = zipfile.ZipInfo(name)
+                    info.create_system = 3
+                    mode = 0o755 if source.suffix == '.sh' else 0o644
+                    info.external_attr = (0o100000 | mode) << 16
+                    archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+            with zipfile.ZipFile(tmp) as archive:
+                require(archive.testzip() is None and set(archive.namelist()) == set(members), path.name)
+                for name, source in members.items():
+                    require(archive.read(name) == source.read_bytes(), name)
+            if path.exists():
+                require(digest(path) == digest(tmp), f'refusing to replace {path}')
+            outputs.append((tmp, path, len(members)))
+        for tmp, path, count in outputs:
+            if not path.exists():
+                os.link(tmp, path)
+            print(path, count, path.stat().st_size, digest(path))
+
+
+parser = argparse.ArgumentParser(description='The legacy default requires 0.8.1 sources and runtime.')
+versions = parser.add_mutually_exclusive_group()
+versions.add_argument('--research-v084', action='store_true',
+                      help='build the 0.8.4 project and 26.4 mod with the audited delivery084 JAR')
+versions.add_argument('--research-v082', action='store_true',
                     help='build the 0.8.2 offline research project with the 0.8.1 runtime')
-if parser.parse_args().research_v082:
+args = parser.parse_args()
+if args.research_v084:
+    package_v084()
+    raise SystemExit
+if args.research_v082:
     package_research()
     raise SystemExit
+
+# Check the source tree and installed JAR before opening either legacy ZIP for writing.
+with zipfile.ZipFile(root / 'server/mods/nano.jar') as runtime:
+    installed = json.loads(runtime.read('fabric.mod.json'))
+source = json.loads((root / 'src/fabric.mod.json').read_bytes())
+if installed.get('version') != '0.8.1' or source != installed:
+    parser.error('legacy archives require matching 0.8.1 sources and JAR. For 0.8.4 use --research-v084')
 
 dest.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(dest/'MC-JEPA-Nano-v0.8.1-26.4.zip','w',zipfile.ZIP_DEFLATED) as out:

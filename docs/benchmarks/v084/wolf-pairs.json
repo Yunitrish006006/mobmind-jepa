@@ -1,0 +1,1147 @@
+{
+  "protocol_sha256": "17aa8ece36fffacfd03f260627257c0c9dd5b5dc8d83d0cadc8d002731c5de69",
+  "jar_sha256": "025189ae91f7b6f7a72b744f9ba9629168f2c02c14865d313ab9c097b084b6be",
+  "pairs": {
+    "breed_vs_rule": {
+      "reference": "rule",
+      "candidate": "breed",
+      "n": 48,
+      "same_parity": 0,
+      "same_parity_wins": 0,
+      "same_parity_losses": 0,
+      "wins": 16,
+      "losses": 6,
+      "ties": 26,
+      "choice_changes": 48,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 16
+        },
+        "owner_blocked": {
+          "wins": 16,
+          "losses": 0,
+          "changes": 16
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 6,
+          "changes": 16
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 3,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 7,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 11,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 15,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 19,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 23,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "sight_vs_rule": {
+      "reference": "rule",
+      "candidate": "sight",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 16,
+      "same_parity_losses": 0,
+      "wins": 16,
+      "losses": 0,
+      "ties": 32,
+      "choice_changes": 16,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        },
+        "owner_blocked": {
+          "wins": 16,
+          "losses": 0,
+          "changes": 16
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "v081_vs_rule": {
+      "reference": "rule",
+      "candidate": "v081",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 8,
+      "same_parity_losses": 0,
+      "wins": 8,
+      "losses": 0,
+      "ties": 40,
+      "choice_changes": 16,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 8,
+          "losses": 0,
+          "changes": 8
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "probe_vs_rule": {
+      "reference": "rule",
+      "candidate": "probe",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 16,
+      "same_parity_losses": 0,
+      "wins": 16,
+      "losses": 0,
+      "ties": 32,
+      "choice_changes": 24,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 16,
+          "losses": 0,
+          "changes": 16
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 6,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 14,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 22,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 30,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "sight_vs_breed": {
+      "reference": "breed",
+      "candidate": "sight",
+      "n": 48,
+      "same_parity": 0,
+      "same_parity_wins": 0,
+      "same_parity_losses": 0,
+      "wins": 6,
+      "losses": 0,
+      "ties": 42,
+      "choice_changes": 32,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 16
+        },
+        "owner_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        },
+        "mate_blocked": {
+          "wins": 6,
+          "losses": 0,
+          "changes": 16
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 3,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 7,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 11,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 15,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 19,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 23,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "v081_vs_breed": {
+      "reference": "breed",
+      "candidate": "v081",
+      "n": 48,
+      "same_parity": 0,
+      "same_parity_wins": 0,
+      "same_parity_losses": 0,
+      "wins": 6,
+      "losses": 8,
+      "ties": 34,
+      "choice_changes": 32,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 0,
+          "losses": 8,
+          "changes": 8
+        },
+        "mate_blocked": {
+          "wins": 6,
+          "losses": 0,
+          "changes": 16
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 3,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 7,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 11,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 15,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 19,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 23,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": -1
+        }
+      ]
+    },
+    "probe_vs_breed": {
+      "reference": "breed",
+      "candidate": "probe",
+      "n": 48,
+      "same_parity": 0,
+      "same_parity_wins": 0,
+      "same_parity_losses": 0,
+      "wins": 6,
+      "losses": 0,
+      "ties": 42,
+      "choice_changes": 24,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        },
+        "mate_blocked": {
+          "wins": 6,
+          "losses": 0,
+          "changes": 16
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 3,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 7,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 11,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 15,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 19,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 23,
+          "scene": "mate_blocked",
+          "parity_match": false,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    },
+    "v081_vs_sight": {
+      "reference": "sight",
+      "candidate": "v081",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 0,
+      "same_parity_losses": 8,
+      "wins": 0,
+      "losses": 8,
+      "ties": 40,
+      "choice_changes": 16,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 0,
+          "losses": 8,
+          "changes": 8
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": -1
+        }
+      ]
+    },
+    "probe_vs_sight": {
+      "reference": "sight",
+      "candidate": "probe",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 0,
+      "same_parity_losses": 0,
+      "wins": 0,
+      "losses": 0,
+      "ties": 48,
+      "choice_changes": 8,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 8
+        },
+        "owner_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": []
+    },
+    "probe_vs_v081": {
+      "reference": "v081",
+      "candidate": "probe",
+      "n": 48,
+      "same_parity": 48,
+      "same_parity_wins": 8,
+      "same_parity_losses": 0,
+      "wins": 8,
+      "losses": 0,
+      "ties": 40,
+      "choice_changes": 8,
+      "by_scene": {
+        "open": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        },
+        "owner_blocked": {
+          "wins": 8,
+          "losses": 0,
+          "changes": 8
+        },
+        "mate_blocked": {
+          "wins": 0,
+          "losses": 0,
+          "changes": 0
+        }
+      },
+      "changed_outcomes": [
+        {
+          "seed": 6401,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6401,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 2,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 10,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 18,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        },
+        {
+          "seed": 6402,
+          "case": 26,
+          "scene": "owner_blocked",
+          "parity_match": true,
+          "decision": true,
+          "gain": 1
+        }
+      ]
+    }
+  }
+}

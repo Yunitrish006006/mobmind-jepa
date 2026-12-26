@@ -83,6 +83,7 @@ final class Brain {
     private int focusRays,pruned;
     private CowMemory history;
     private final FoodSearch foodSearch;
+    private final HuntSearch huntSearch;
     void memoryMode(Places.Mode mode){
         history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
     }
@@ -107,6 +108,7 @@ final class Brain {
         this.mind=mind;
         this.bot=bot;species=Species.of(bot);
         foodSearch=FoodSearch.ENABLED && (species==Species.COW || species==Species.SLIME)?new FoodSearch():null;
+        huntSearch=HuntSearch.ENABLED && (species==Species.ZOMBIE || species==Species.WOLF)?new HuntSearch():null;
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
@@ -118,6 +120,7 @@ final class Brain {
         paths.reset();
         if(history!=null)history.reset();
         if(foodSearch!=null)foodSearch.reset();
+        if(huntSearch!=null)huntSearch.reset();
         memory.clear();sight.clear();health=bot.getHealth();speed=0;vertical=0;
         launch=false;nextTurn=0;panicUntil=0;food=null;
         activeTicks=0;goal=goals.best=Goal.IDLE;
@@ -408,6 +411,13 @@ final class Brain {
         // Do not compete with place recall, danger responses or native skills.
         if(foodSearch!=null)foodSearch.observe(goal==Goal.SEARCH && sight.seekFood && history==null
             && !urgent() && !skills.active() && bot.onGround() && !bot.isInWater(),yaw);
+        float inspect=0;
+        if(huntSearch!=null){
+            boolean searching=goal==Goal.SEARCH && goals.wantsFood(needs) && sight.priority<3
+                && !urgent() && !responsive() && bot.onGround();
+            if(huntSearch.move(searching,obs,yaw,bot.getX(),bot.getZ()))desired=huntSearch.heading();
+            inspect=huntSearch.glance();
+        }
         if(follow(owner,level))return;
         cancelRoute();
         if(skills.active()){
@@ -448,7 +458,7 @@ final class Brain {
         float offset=wrap(desired-yaw);
         for(int i=0;i<input.count;i++){
             float[] candidate=input.actions[i];
-            float glance=foodSearch==null?0:foodSearch.glance(i);
+            float glance=foodSearch!=null?foodSearch.glance(i):i==3?inspect:0;
             boolean wait=i==3 || contact || glance!=0;
             float turn=contact?0:glance!=0?glance:wrap(offset+(i==1?-60:i==2?60:0));
             float heading=yaw+turn;

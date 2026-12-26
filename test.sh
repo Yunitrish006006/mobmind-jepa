@@ -19,10 +19,17 @@ tools/jdk/bin/java -ea -javaagent:build/size.jar --add-opens java.base/java.util
 .venv/bin/python -B -m unittest discover -s tests -p test_multistep.py
 .venv/bin/python -B -m unittest discover -s tests -p test_banks.py
 .venv/bin/python -B -m unittest discover -s tests -p test_training_banks.py
+.venv/bin/python -B -m unittest discover -s tests -p test_exposure.py
+.venv/bin/python -B -m unittest discover -s tests -p test_training_exposure.py
+.venv/bin/python -B -m unittest discover -s tests -p test_wolf_transfer.py
 .venv/bin/python -B -m unittest discover -s tests -p test_skill_trial.py
 tools/jdk/bin/javac -d build/test src/nano/FoodSearch.java tests/FoodSearchTest.java
 tools/jdk/bin/java -ea -cp build/test nano.FoodSearchTest
 tools/jdk/bin/java -ea -Djepa.foodSearch=on -cp build/test nano.FoodSearchTest
+tools/jdk/bin/javac -d build/test src/nano/HuntSearch.java tests/HuntSearchTest.java
+tools/jdk/bin/java -ea -cp build/test nano.HuntSearchTest
+tools/jdk/bin/java -ea -Djepa.huntSearch=on -cp build/test nano.HuntSearchTest
+.venv/bin/python -B -m unittest discover -s tests -p test_hunt_report.py
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
 .venv/bin/python -B -m unittest discover -s tests -p test_movement_report.py
@@ -53,5 +60,20 @@ tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTes
 tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SearchTest
 tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.PathMemoTest
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
-tools/jdk/bin/java -ea -cp build/test nano.PlannerTest server/jepa/active.bin server/jepa/previous.bin
+previous=server/jepa/previous.bin
+if ! test -f "$previous"; then
+    # The 0.8.4 project ships only the active weights. Exercise model swaps
+    # with a deterministic test fixture outside the server directory.
+    previous=build/test/alternate.bin
+    .venv/bin/python -B - "$previous" <<'PY'
+from pathlib import Path
+import sys
+import torch
+from training.model import JEPA
+
+torch.manual_seed(61026)
+Path(sys.argv[1]).write_bytes(JEPA().binary(61026))
+PY
+fi
+tools/jdk/bin/java -ea -cp build/test nano.PlannerTest server/jepa/active.bin "$previous"
 tools/jdk/bin/java -ea -cp build/test nano.InferenceTest server/jepa/active.bin

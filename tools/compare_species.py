@@ -33,6 +33,12 @@ def validate_seeds(seeds):
     require(seeds and len(set(seeds)) == len(seeds) and all(0 < s < 2**63-32 for s in seeds),
             'expected distinct positive world seeds')
     require(not RECORDED.intersection(seeds), 'world already used for recording or reserved')
+    require(not (set(range(38201,38206)) | set(range(38301,38306)) | set(range(38321,38326))).intersection(seeds),
+            'reserved survival worlds')
+
+
+def suites(meta):
+    return (*SUITES, 'probes') if 'hunt_search' in meta else SUITES
 
 
 def order(index, suite):
@@ -72,6 +78,9 @@ def check_control(control, arm, meta):
             require(stats.get('wolf_skills')=='off','wolf trials must be isolated')
             require(meta['food_search'] in ('on', 'off') and stats.get('food_search') == meta['food_search'],
                     'food search setting changed')
+        if 'hunt_search' in meta:
+            require(meta.get('food_search')=='off' and meta['hunt_search'] in ('off','on')
+                    and stats.get('hunt_search')==meta['hunt_search'], 'hunt search setting changed')
         require(stats['model'] == str(meta['versions'][model]) + '/planner', 'wrong active planner')
         require(all(stats[k] == v for k, v in EXPECTED.items()), 'invalid runtime settings')
         require(stats['floor'] == control['before']['floor'] in ('off', 'on', 'sample', 'verify'),
@@ -84,7 +93,7 @@ def check_control(control, arm, meta):
 
 def collect(root, jar, seed, port, index, meta):
     controls = {}
-    with bench.world(root, jar, seed, port, meta.get('food_search')) as (b, lab):
+    with bench.world(root, jar, seed, port, meta.get('food_search'), meta.get('hunt_search')) as (b, lab):
         active = lab / 'jepa/active.bin'
         require(digest(lab / 'mods/nano.jar') == meta['sha256']['jar'] and
                 digest(active) == meta['sha256']['original'], 'changed runtime input')
@@ -92,14 +101,16 @@ def collect(root, jar, seed, port, index, meta):
         b.expected.update(EXPECTED)
         bench.query(b, 'jepa mode', '[JEPA] mode=FULL chance=0% pending=0')
         bench.query(b, 'jepa memory', '[JEPA] memory_mode=off')
-        for suite in SUITES:
+        for suite in suites(meta):
             challenge = suite == 'challenge'
-            if challenge:
+            cases = bench.hunt_probes(seed) if suite=='probes' else bench.matrix(seed,challenge)
+            if suite != 'baseline':
                 # Rebuild the reused lanes including the floor under the old food.
                 bench.reset(b)
                 bench.checked(b, [f'fill {c["x"]-6} 189 {c["z"]-9} {c["x"]+6} 199 {c["z"]+9} air'
-                                  for c in bench.matrix(seed, True)])
-            cases = bench.arena(b, seed, challenge)
+                                  for c in cases])
+            bench.checked(b,[cmd for c in cases for cmd in bench.blocks(c)])
+            b.sprint(20)
             controls[suite] = {}
             for arm in order(index, suite):
                 bench.reset(b)
@@ -113,6 +124,8 @@ def collect(root, jar, seed, port, index, meta):
                 keys = (*EXPECTED, 'model', 'floor', 'predictions')
                 if 'food_search' in meta:
                     keys += ('food_search','wolf_skills')
+                if 'hunt_search' in meta:
+                    keys += ('hunt_search',)
                 control = dict(weights=digest(active), observations=digest(path),
                                before={k: before[k] for k in keys}, after={k: after[k] for k in keys})
                 check_control(control, arm, meta)
@@ -156,15 +169,18 @@ def report(root, seeds, meta):
                   mode='FULL', memory='off', rebirth=0, runs=[], pairs=[])
     if 'food_search' in meta:
         result['food_search_mode']=result.pop('food_search')
+    if 'hunt_search' in meta:
+        result['hunt_search_mode']=result.pop('hunt_search')
+        result['probes']=[]
     for index, seed in enumerate(seeds):
         lab = root / str(seed)
         run = json.loads((lab / 'run.json').read_text())
         require(run['seed'] == seed and f'level-seed={seed}' in (lab / 'server.properties').read_text().splitlines(),
                 'wrong world seed')
         require(inputs(lab / 'mods/nano.jar', root / 'original.bin', root / 'candidate.bin') ==
-                {k: v for k, v in meta.items() if k!='food_search'}
+                {k: v for k, v in meta.items() if k not in ('food_search','hunt_search')}
                 and all(run[k] == v for k, v in meta.items()), 'changed model or build')
-        require(list(run['controls']) == list(SUITES), 'wrong suites')
+        require(list(run['controls']) == list(suites(meta)), 'wrong suites')
         for suite, controls in run['controls'].items():
             require(tuple(controls) == order(index, suite), 'unexpected arm order')
             data, predictions = {}, {}
@@ -176,15 +192,31 @@ def report(root, seeds, meta):
                 require(digest(path) == control['observations'], 'changed raw observations')
                 data[arm] = json.loads(path.read_text())
             result['runs'].append(dict(seed=seed, suite=suite, order=list(controls), predictions=predictions))
-            for row in bench.scored_pairs(data, seed, suite == 'challenge', ARMS):
+            cases=bench.hunt_probes(seed) if suite=='probes' else bench.matrix(seed,suite=='challenge')
+            for row in bench.scored_pairs(data, seed, suite == 'challenge', ARMS, cases):
                 if 'food_search' in meta:
                     first=data['original'][str(row['lane'])]['samples'][0]
                     row['start_sha256']=sha256(json.dumps(first,sort_keys=True,allow_nan=False).encode()).hexdigest()
+                    if 'hunt_search' in meta:
+                        bench.check_rotation(row,first)
+                        row['observed_rotation']=first['rotation']
+                if row['task']=='occluded' and 'hunt_search' in meta:
+                    row['suite']=suite
+                    for arm in ARMS:
+                        samples=data[arm][str(row['lane'])]['samples']
+                        outcome=row[arm]
+                        outcome['work']=food_work(outcome,samples)
+                        outcome['hit_tick']=next((s['tick'] for s in samples[:outcome['end_tick']+1]
+                                                  if s['hits']),None)
+                        if row.get('layout')=='sealed':
+                            require(all(s['seen']=='none' and s['goal']!='PURSUE' and not s['hits']
+                                        and not s['bites'] for s in samples), 'sealed wall false alarm')
+                            require(outcome['outcome']=='timeout','invalid sealed control')
                 if row['task'] == 'search':
                     for arm in ARMS:
                         samples = data[arm][str(row['lane'])]['samples']
                         row[arm]['work'] = food_work(row[arm], samples)
-                result['pairs'].append(row)
+                result['probes' if suite=='probes' else 'pairs'].append(row)
     pairs = result['pairs']
     search = [p for p in pairs if p['task'] == 'search']
     result['food_search'] = {}
@@ -210,6 +242,7 @@ def main():
     parser.add_argument('--port', type=int, default=25584)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--food-search',choices=('on','off'),help='require the v0.8.1 food search setting')
+    parser.add_argument('--hunt-search',choices=('on','off'),help='include viewpoint and sealed wall probes')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--candidate', type=Path)
     source.add_argument('--report', type=Path, help='replay a raw comparison directory')
@@ -218,14 +251,18 @@ def main():
     if args.report:
         root = args.report.resolve()
         meta = inputs(root / str(args.seeds[0]) / 'mods/nano.jar', root / 'original.bin', root / 'candidate.bin')
-        mode=json.loads((root/str(args.seeds[0])/'run.json').read_text()).get('food_search')
-        require(args.food_search is None or args.food_search==mode, 'wrong replay mode')
-        if mode is not None:
-            meta['food_search']=mode
+        run=json.loads((root/str(args.seeds[0])/'run.json').read_text())
+        for key in ('food_search','hunt_search'):
+            require(getattr(args,key) is None or getattr(args,key)==run.get(key), 'wrong replay mode')
+            if key in run:
+                meta[key]=run[key]
     else:
         meta = inputs(args.jar, ACTIVE, args.candidate)
         if args.food_search:
             meta['food_search']=args.food_search
+        if args.hunt_search:
+            require(args.food_search!='on','isolate the hunt trials')
+            meta.update(hunt_search=args.hunt_search,food_search='off')
         root = Path(tempfile.mkdtemp(prefix='comparison-', dir=ROOT / 'build'))
         print(root, flush=True)
         shutil.copyfile(ACTIVE, root / 'original.bin')

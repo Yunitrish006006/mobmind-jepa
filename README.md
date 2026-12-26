@@ -1,14 +1,47 @@
-# MobMind JEPA · v0.8.1 開發版使用手冊
+# MobMind JEPA · v0.8.4 開發版使用手冊
 
 適用於 Minecraft Java 26.4 的 Fabric 伺服器。專案原名 MC-JEPA Nano，模組 ID 沿用 `mc_jepa_nano`，指令前綴仍為 `/jepa`。
 
 **預設 FULL，死亡轉生機率 30%。** 伺服器端接管村民、牛、狼、殭屍、史萊姆、蝙蝠。六種生物共用一份小型預測模型，各自保有個性、危險偏好和有限記憶。沒有額外的玩家端安裝要求。
 
+## v0.8.4 追獵搜尋與狼的技能選擇
+
+遊戲端使用共享模型 1797769274401。飢餓的殭屍與野狼可在障礙物前側移、回看。伺服器啟動時加上 `-Djepa.huntSearch=on`，用 `/jepa stats` 確認 `hunt_search=on`。狼的首次技能選擇另有碰撞射線試驗，要同時指定 `-Djepa.wolfSkills=on` 和 `-Djepa.wolfProbe=on`。三項開關預設關閉。移除參數後重啟即可復原。詳見[追獵搜尋](docs/hunt-search.md)和[狼的跨場景試驗](docs/wolf-transfer.md)。
+
+[可繞行的追獵場景](docs/hunt-search.md)共 24 場。現行模型開啟搜尋後，在原石柱場多完成一場，改變朝向後少完成兩場，合計由 23 場降至 22 場。建議維持預設關閉。
+
+[狼的跨場景試驗](docs/wolf-transfer.md)中，原模型完成 40/48，加入碰撞射線後完成 48/48。只用射線的對照也完成 48/48。每次選擇多檢查兩條射線。遊戲端已修正求偶結束後重複生出幼狼的問題，開關關閉時也會檢查。試驗開始前雙親已在求偶狀態，從覓食到自主求偶的流程仍列在 v1.0 計畫。
+
+[千隻負載測試](RESULTS.md)在同一主機依序量得現行 14.34 TPS、候選 14.88 TPS，兩者都未達 20 TPS。候選的百隻每刻耗時與千隻 P95 增幅超過 10% 門檻。隔離服回復現行權重後又完成 975 次推論。
+
+### 0.8.4 建置與重現
+
+在專案根目錄打包後，`build/release/` 會有兩份封裝。
+
+- `MC-JEPA-Nano-v0.8.4-26.4.zip` 提供伺服器用的模組、現行權重、設定、文件及評估報告。
+- `MC-JEPA-Nano-v0.8.4-Project.zip` 另附原始碼、測試、研究工具與六份純 NPC 的 JEP1 錄製，共 133,115 筆。解壓後在 `nano/` 執行指令。專案包的 `server/jepa/reports/` 提供既有訓練筆數、現行權重的相同副本和 Java 數值比對檔。兩包都只提供現行權重。原始 JEP2、候選權重和先前權重需另外保留。
+
+打包使用專案包內的 `build/delivery084/nano.jar`。在專案根目錄執行以下指令，可核對 JAR、原始碼清單和每個原始檔，再重建兩份封裝。
+
+```bash
+sha256sum -c build/delivery084/sha256.txt
+sha256sum -c build/delivery084/src.sha256
+python3 -B tools/package_release.py --research-v084
+```
+
+打包程式會核對基準資料、實驗報告、JAR 與模型雜湊，固定 ZIP 成員順序、時間和權限。使用相同輸入及 Python、zlib 版本可重建相同位元組。若輸出位置有不同內容的同名檔案，程式會停止。
+
+`./setup.sh` 和 `./build.sh` 會重新編譯，寫入 `build/nano.jar` 並更新 `server/mods/nano.jar`。JAR 成員時間會影響雜湊。要重現實測，請使用專案包中封存的 JAR，保留 `build/delivery084/`。在執行 `./start.sh` 前，可用 `cp build/delivery084/nano.jar server/mods/nano.jar` 還原封存版。重現 0.8.1 或 0.8.2 請使用各版原始專案和對應權重。無參數的打包指令只適用於 0.8.1 原始碼及對應 JAR。
+
+## v0.8.3 延遲接觸研究
+
+[溪岸實驗](docs/exposure.md)先讓生物在安全地面活動，再改變腳下的方塊。配對場保留石地，以比較下一步及多步推演的接觸風險。採集沿用 v0.8.1 的遊戲端與現行權重。測試的 144 個配置、物種與步數組合中，87 組通過、29 組樣本不足、28 組未過。候選在接觸場減少漏報，誤報也由 0 增至 457 個視窗，遊戲端繼續使用現行權重。
+
 ## v0.8.2 溪岸接觸研究
 
 本輪更新離線採集與訓練流程。遊戲端沿用 Minecraft Java 26.4 的 v0.8.1 JAR 和共享模型 1797769274401。新採集包含受控溪岸接觸與同布局無傷害對照。新世界逐配置通過 39/144 組，候選維持未核准。自然地表的證據來自上一輪。分組與重現步驟見[溪岸資料](docs/banks.md)、[離線訓練](docs/bank-training.md)及[結果](RESULTS.md)。
 
-用 `python3 -B tools/package_release.py --research-v082` 建立 `build/release/MC-JEPA-Nano-v0.8.2-Research-Project.zip`。打包需要原始 v0.8.1 `server/mods/nano.jar`，SHA-256 為 `0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26`。Git 未收錄這個 JAR。執行 `./setup.sh` 或 `./build.sh` 前先另存原檔，兩者都會重建 JAR，JAR 內的檔案時間戳可能改變 SHA-256。也可從已有研究包的 `nano/server/mods/nano.jar` 還原。打包時會核對 JAR 及 `server/jepa/` 下 Git 收錄的 `active.bin`、`approved.bin`、`previous.bin` 原始權重雜湊。
+請在 0.8.2 原始研究專案根目錄執行 `python3 -B tools/package_release.py --research-v082` 建立 `build/release/MC-JEPA-Nano-v0.8.2-Research-Project.zip`。打包需要原始 v0.8.1 `server/mods/nano.jar`，SHA-256 為 `0118b1f2f83cd95c4c39f57dffb5c162fbf2c726e6bf405c2b346e6894af4d26`。Git 未收錄這個 JAR。執行 `./setup.sh` 或 `./build.sh` 前先另存原檔，兩者都會重建 JAR，JAR 內的檔案時間戳可能改變 SHA-256。也可從已有研究包的 `nano/server/mods/nano.jar` 還原。打包時會核對 JAR 及 `server/jepa/` 下 Git 收錄的 `active.bin`、`approved.bin`、`previous.bin` 原始權重雜湊。
 
 研究包內含重現程式、統計報告、既有六份純 NPC 資料與 v0.8.1 遊戲端元件。重算這次實測可使用包內的現行權重，另需本機的 0.8.1 與 0.8.2 原始 JEP2，以及凍結的 0.8.1 候選權重。
 
@@ -16,7 +49,7 @@
 
 **預設仍使用原共享模型 1797769274401。** 本輪用七個隔離世界錄製 31,892 筆六物種經驗，另訓練能連續推演 1、3、5 步的候選模型。候選權重沒有放進安裝包。資料分組、限制和重現方式見[錄製與訓練](docs/habitats.md)，逐項成績見[實測紀錄](RESULTS.md)。
 
-下列兩項伺服器實驗預設關閉。若要單獨測試，在 Java 的 `-jar` 之前加入相應參數，重啟後用 `/jepa stats` 核對。移除參數並重啟即可恢復預設。
+0.8.1 的兩項伺服器實驗預設關閉。若要單獨測試，在 Java 的 `-jar` 之前加入相應參數，重啟後用 `/jepa stats` 核對。移除參數並重啟即可恢復預設。
 
 | 參數 | 狀態欄位 | 適用條件 |
 |---|---|---|
@@ -374,11 +407,11 @@ stop
 
 ## 下載後使用
 
-- 從 v0.3 至 v0.6.1 升級時先正常關服、備份世界與原模組，替換 mods/nano.jar 即可。保留既有的 jepa/settings.json、模型與世界存檔。這版未變更模型格式與轉生佇列。
+- 從 v0.3 至 v0.8.3 升級，請先正常關服並備份世界、原模組和整個 `jepa/` 目錄。只換 `mods/nano.jar`，保留設定、權重與存檔後重新啟動。
 
 - 已有 Fabric 26.4 獨立測試服時，解開精簡包，將 mods/nano.jar、jepa/active.bin 和 jepa/settings.json 放入伺服器根目錄對應位置。需 JDK 25、Fabric Loader 0.20.1、Fabric API 0.169.4+26.4。先備份已有同名檔案，重新啟動即可。客戶端使用原版 Java 26.4。遊戲內管理員可在平坦空曠處執行 `/jepa spawn`。
 - 完整專案適用 Linux x86_64。備妥 JDK 25、bash、curl、unzip、Python 3.12 及 uv，將 JAVA_HOME 指向 JDK。進入專案根目錄，執行 `./setup.sh --training`。只跑遊戲可用 `./setup.sh`。安裝程式會從 Mojang 和 Fabric 官方來源下載伺服器與相依庫。新環境請先閱讀 [Minecraft EULA](https://www.minecraft.net/eula)，同意後在 server/eula.txt 設定 `eula=true`。執行 `./start.sh`。
-- 完整包附歷次訓練結果和六個 NPC 資料檔，不含 Minecraft、JDK、玩家資料、存檔、雲端代理 JAR 或使用者的 EULA 設定。
+- 0.8.4 完整包附歷次訓練報告與實驗程式，不含 Minecraft、JDK、玩家資料、存檔、雲端代理 JAR 或使用者的 EULA 設定。
 
 ## 指令
 
@@ -411,13 +444,13 @@ stop
 - 正常關服後，start.sh 若發現新資料會執行訓練檢查。累積 50,000 筆新訓練樣本才建立更新候選。超過十萬筆時取最新五萬和隨機舊樣本五萬。可手動執行 `.venv/bin/python training/train.py`。模型更新不會自動覆蓋 active.bin。
 - 第一次從零實驗可建立獨立目錄，不更動現有權重。下列指令使用隨附的六段經驗。
 ```bash
-mkdir -p build/fresh
-ln -s "$PWD/server/jepa/data" build/fresh/data
-.venv/bin/python training/train.py --dir build/fresh --scratch --force
+run=$(mktemp -d build/fresh-XXXXXXXX)
+ln -s "$PWD/server/jepa/data" "$run/data"
+.venv/bin/python training/train.py --dir "$run" --scratch --force
 ```
 - 預設保留種子 1104 作驗證、1103 作測試，其餘作訓練。整段遊玩記錄只能屬於一組。若自行重建資料，`python3 tools/capture.py 1101:1600 1104:1750 1103:1750 1105:5500 1106:5500` 和 `python3 tools/terrain.py` 會在 build/lab 的本機隔離世界收集，寫入 server/jepa/data。建議在全新副本執行。加速模式下每次樣本數可能不同。
 - 每版必須在驗證與測試資料上都通過表徵變異、有效秩、未來表徵誤差、線性讀出 MSE 與前版比較。另檢查 Java FP32 最大絕對誤差不超過 0.0001。通過後以 `/jepa reload` 啟用。若新模型不合用，執行 `/jepa rollback`。報告位於 server/jepa/reports。v0.2 新增預測頭驗收，要求受傷 Brier 分數和中心距離平均絕對誤差優於使用訓練集平均值。若訓練資料少於五次新受傷事件，無法訓練此風險評分器。原始模型更新計數仍以 last.json 的訓練筆數為基準。
-- `python3 tools/species_test.py` 在專用 build/species 世界啟動本機 25567 埠，測試六種生物、原生傷害、牆壁遮擋、開門限制和模型切換。使用隨附的 active.bin 和 previous.bin，結果保留在 build/species/2201.log。這些測試記錄與正式訓練資料分開。
+- `python3 tools/species_test.py` 在專用 build/species 世界啟動本機 25567 埠，測試六種生物、原生傷害、牆壁遮擋、開門限制和模型切換。使用 active.bin，另需準備歷史 previous.bin，結果保留在 build/species/2201.log。這些測試記錄與正式訓練資料分開。
 
 - `python3 tools/rebirth_test.py` 會在獨立的新世界驗證模式、轉生、存檔和重載。另可執行 `python3 tools/chance_test.py` 測試 100 次死亡。兩者皆使用 127.0.0.1:25568，依序執行。這些測試使用隨附的 FULL、30% 設定副本。
 
@@ -431,14 +464,14 @@ ln -s "$PWD/server/jepa/data" build/fresh/data
 
 ## 開發順序
 
-**遊戲端開發版為 v0.8.1，離線研究進度為 v0.8.2。六物種已有配對行為基準，個體地點記憶仍限於牛。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
+**遊戲端開發版為 v0.8.4，離線風險研究進度為 v0.8.3。六物種已有配對行為基準，個體地點記憶仍限於牛。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
 
 | 版本 | 目標 | 狀態 |
 |---|---|---|
 | v0.4–v0.5 | 生存需求、目標競爭與原版技能整合 | 已完成 |
 | v0.6–v0.6.1 | 運算分級、決策配額與背景推論 | 已完成 |
 | v0.7 | 建立六物種行為基準，驗證個體長期記憶與經驗學習 | 已完成牛的驗收與六物種資料覆蓋，記憶仍為選用功能 |
-| v0.8 | 分物種驗證共享模型，再試驗技能選擇 | 已完成兩輪驗證，技能選擇限於選用實驗 |
+| v0.8 | 分物種驗證共享模型，再試驗技能選擇 | 完成溪岸接觸、延遲接觸與追獵驗證，狼技能試驗維持選用 |
 | v0.9 | 從個體辨識與關係記憶發展群體合作 | 規劃中 |
 | v1.0 | 串接繁殖、遺傳、資源消耗與族群循環 | 規劃中 |
 
@@ -459,7 +492,8 @@ ln -s "$PWD/server/jepa/data" build/fresh/data
 | 0.8.0 | 首輪六物種訓練、分組驗證與狼的技能試驗。 |
 | 0.8.1 | 七世界錄製、多步訓練、三世界行為配對、成本與回復檢查。覓食轉向與狼的技能選擇預設關閉。 |
 | 0.8.2 | 採集多種溪岸布局與同布局無傷害配對，以新世界評估受控接觸風險。 |
-| 0.8.3–0.8.4 | 擴充狼的相對方位、距離與移動目標試驗。確認選擇改善且不延誤逃生後再評估預設值。 |
+| 0.8.3 | 延遲地面接觸，測試通過 87/144 組。候選未通過全組門檻。 |
+| 0.8.4 | 修正狼求偶後重複出生。追獵回看與狼的射線選擇預設關閉。 |
 
 ### v0.7　同一隻生物能否從經驗改善決策
 
@@ -482,11 +516,11 @@ ln -s "$PWD/server/jepa/data" build/fresh/data
 
 ### v0.8　哪些物種和技能能從模型受益
 
-隨附六段資料共 133,115 筆，全部來自腳本村民。這次另用六物種 JEP2 記錄。模型輸入維持相同，評估時保留物種、世界與地形。詳見[逐組結果與重現方式](docs/species-training.md)。
+專案包隨附六段資料共 133,115 筆，全部來自腳本村民。這次另用六物種 JEP2 記錄。模型輸入維持相同，評估時保留物種、世界與地形。詳見[逐組結果與重現方式](docs/species-training.md)。
 
 1. **先驗證移動預測。** 按世界種子隔離訓練、調參和最終測試，整段記錄只進一組。另留未用於挑選模型的新世界。按物種、地形及推演步數列出樣本量、受傷事件數、受傷風險 Brier 分數和前方距離平均絕對誤差。分開檢查飛行、跳躍與地面移動。
 2. **再決定是否更新共享權重。** 在相同場景比較純規則、目前村民模型與多物種候選模型，並重跑 v0.7 行為測試。缺乏受傷事件的項目標為證據不足。若有物種退步，不以全體平均改善通過更新。保留原有數值一致性檢查、手動啟用及回復流程。
-3. **最後試驗技能選擇。** 原版任務期間目前略過錄製。先另記任務開始時合法的選項、實際選擇、完成或中斷原因與結果，避免把整段任務標成等待。先測單一物種的一組非緊急任務，以現行規則為對照，確認完成率改善且不延誤逃生，再擴大範圍。任務仍由原版執行。
+3. **檢查首次技能選擇能否跨場景改善。** 狼已做過兩種布局、兩個距離和腳本移動的配對試驗。後續加入能自主移動的主人與配偶，將模型與單純射線規則逐案比較，追蹤逃生、重複出生和密集狼群的成本。原版仍負責執行任務。
 
 ### v0.9 至 v1.0　從個體到生態
 

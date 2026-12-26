@@ -178,7 +178,7 @@ final class Skills {
         if(current!=null){
             if(fullTick() || current.requiresUpdateEveryTick()){
                 // A partner may already have bred since the last auction.
-                if(!WolfChoice.ENABLED || task!=Goal.BREED || !(mob instanceof Wolf wolf)
+                if(task!=Goal.BREED || !(mob instanceof Wolf wolf)
                     || (wolf.isInLove() && current.canContinueToUse()))current.tick();
             }
         }else if(combat(task)){

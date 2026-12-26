@@ -10,6 +10,9 @@ import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 // One first-choice episode per fresh wolf. No samples enter the training stream.
 public final class SkillTrial {
@@ -31,6 +34,39 @@ public final class SkillTrial {
     private long version;
     private float followTurn, breedTurn;
     private Score follow, breed;
+    private String initial="";
+    private LivingEntity ownerTarget,mateTarget;
+    private boolean preferBreed;
+
+    // Test-only ablation. Mirror the two collision probes without using a
+    // prediction, scene tag, route or outcome. Native priority breaks ties.
+    private boolean blocked(LivingEntity target){
+        Vec3 eye=wolf.getEyePosition();
+        Vec3 delta=new Vec3(target.getX()-eye.x,0,target.getZ()-eye.z);
+        if(delta.lengthSqr()>144)delta=delta.normalize().scale(12);
+        return wolf.level().clip(new ClipContext(eye,eye.add(delta),
+            ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,wolf)).getType()==HitResult.Type.BLOCK;
+    }
+
+    private static String position(LivingEntity e){
+        return e.getX()+","+e.getY()+","+e.getZ();
+    }
+
+    private void capture(Actor actor,LivingEntity owner,LivingEntity mate){
+        ownerTarget=owner;
+        mateTarget=mate;
+        var n=Lineages.body(wolf);
+        initial=" subject="+wolf.getUUID()+" owner_id="+owner.getUUID()+" mate_id="+mate.getUUID()
+            +" origin="+position(wolf)+" yaw="+wolf.getYRot()+" pitch="+wolf.getXRot()
+            +" owner_start="+position(owner)+" mate_start="+position(mate)
+            +" start_health="+wolf.getHealth()+" start_hunger="+n.hunger()+" start_fatigue="+n.fatigue()
+            +" start_mind="+actor.brain.mind.hashCode();
+        if(wolf.entityTags().contains("sight")){
+            boolean ownerHit=blocked(owner),mateHit=blocked(mate);
+            initial+=" follow_blocked="+ownerHit+" breed_blocked="+mateHit;
+            preferBreed=ownerHit && !mateHit;
+        }
+    }
 
     public SkillTrial(Wolf wolf){
         this.wolf=wolf;
@@ -88,6 +124,8 @@ public final class SkillTrial {
             grounded=wolf.onGround();
             followTurn=turn(wolf.getOwner());
             breedTurn=turn(((SkillTrialPartner)partner.getGoal()).partner());
+            if(wolf.entityTags().contains("transfer"))
+                capture(actor,wolf.getOwner(),((SkillTrialPartner)partner.getGoal()).partner());
             if(wolf.entityTags().contains("model")){
                 Model model=nano.model();
                 if(model==null || !model.scored)throw new IllegalStateException("Missing scored model");
@@ -95,7 +133,7 @@ public final class SkillTrial {
                 follow=predict(model,actor,followTurn);
                 breed=predict(model,actor,breedTurn);
                 if(breed.utility<=follow.utility)return original;
-            }else if(!wolf.entityTags().contains("breed"))return original;
+            }else if(!preferBreed && !wolf.entityTags().contains("breed"))return original;
         }
         // In runtime mode this fixture only observes the production auction.
         if(wolf.entityTags().contains("runtime"))return original;
@@ -147,6 +185,7 @@ public final class SkillTrial {
             +" path_done="+pathDone+" parity="+((start+wolf.getId())&1)
             +" follow_turn="+followTurn+" breed_turn="+breedTurn
             +" model_calls="+calls+" trial_version="+version
+            +initial+(ownerTarget==null?"":" owner_now="+position(ownerTarget)+" mate_now="+position(mateTarget))
             +(follow==null?"":follow.info("follow")+breed.info("breed"));
     }
 }

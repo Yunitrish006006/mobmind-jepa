@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "abb7a7fdce855096302959380ab15893f3afa2758a1c9178267a196fbc659ae8",
+  "fixtures": {
+    "candidate.parity": "9aba1d1437abf1b99fb85fa3367de2b7d949fc7ede4d21e8c8044540a7841271",
+    "rollout.parity": "8bd46ecbb8b1bb72a99e098966af01640a0a4286dddda74db5fb803ff5435181"
+  },
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+  "tolerance": 0.0001,
+  "results": [
+    "id=9145270262759227852, rows=17135, max_abs=3.81469727e-06, CRC rejection OK",
+    "steps=1 rows=17135 max_abs=3.81469727e-06",
+    "steps=3 rows=14119 max_abs=4.76837158e-06",
+    "steps=5 rows=11187 max_abs=6.19888306e-06"
+  ]
+}

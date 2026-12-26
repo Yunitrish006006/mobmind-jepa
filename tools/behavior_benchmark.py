@@ -50,6 +50,19 @@ def matrix(seed, challenge):
     return rows
 
 
+def hunt_probes(seed):
+    # Reuse empty lanes with the normal subject and fixture distance. The
+    # server probe separately checks that each managed prey stays frozen.
+    rows=[]
+    for layout, yaw in (('left',-30),('right',30),('offset',0),('sealed',0)):
+        for kind, target in PREY.items():
+            c=case(seed,len(rows))
+            c.update(task='occluded', species=kind, hunger=95, fatigue=0, layout=layout, yaw=yaw,
+                     other=target, otherId=str(uuid5(NAMESPACE_URL,f'mobmind/083/{seed}/{c["lane"]}/fixture')))
+            rows.append(c)
+    return rows
+
+
 def case(seed, lane):
     task, kind = CASES[lane]
     x, z = (lane % 7 - 3)*32, (lane // 7)*32-48
@@ -73,7 +86,7 @@ def summon(c, fixture=False):
     extra = dict(bat=',BatFlags:0b,NoGravity:1b', slime=',Size:1', zombie=',IsBaby:0b').get(kind,'')
     return (f'summon {kind} {c["x"]+.5} 190 {c["z"]+.5+3*fixture} '
             f'{{UUID:[I;{",".join(map(str,parts))}],Tags:{json.dumps(tags)},PersistenceRequired:1b,'
-            f'OnGround:1b,Rotation:[{180 if fixture else 0}f,0f]{extra}}}')
+            f'OnGround:1b,Rotation:[{180 if fixture else c.get("yaw",0)}f,0f]{extra}}}')
 
 
 def blocks(c):
@@ -94,7 +107,13 @@ def blocks(c):
             lo, hi = sorted((z+2*direction,z+5*direction))
             yield f'fill {x-2} 189 {lo} {x+2} 189 {hi} {FOOD[kind]}'
     elif task=='occluded':
-        yield f'fill {x} 190 {z+1} {x} 193 {z+1} stone'
+        layout=c.get('layout')
+        if layout=='sealed':
+            yield f'fill {x-5} 190 {z+1} {x+5} 198 {z+1} stone'
+        else:
+            yield f'fill {x} 190 {z+1} {x} 193 {z+1} stone'
+            if layout=='offset':
+                yield f'fill {x-1} 190 {z+1} {x-1} 193 {z+2} stone'
     elif task=='pillar':
         yield f'fill {x} 190 {z+2} {x} 193 {z+2} stone'
     elif task=='hidden':
@@ -185,7 +204,7 @@ def run_world(b, lab, seed, challenge):
 
 
 @contextmanager
-def world(root, jar, seed, port, food_search=None):
+def world(root, jar, seed, port, food_search=None, hunt_search=None):
     lab=root/str(seed)
     lab.mkdir()
     prepare(lab,jar)
@@ -198,6 +217,8 @@ def world(root, jar, seed, port, food_search=None):
     command=[ROOT/'tools/jdk/bin/java','-Xms1G','-Xmx3G','-XX:ActiveProcessorCount=2']
     if food_search in ('on','off'):
         command.append('-Djepa.foodSearch='+food_search)
+    if hunt_search in ('on','off'):
+        command.append('-Djepa.huntSearch='+hunt_search)
     if (lab/'mods/workspace_proxy.jar').is_file():
         command.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
     command.extend(['-jar','fabric-server-launch.jar','nogui'])
@@ -231,6 +252,15 @@ def launch(root, jar, seed, port, challenge=False):
     (lab/'run.json').write_text(json.dumps(dict(seed=seed,challenge=challenge,sha256=hashes,predictions=counters)))
 
 
+def check_rotation(case, start):
+    rotation=start.get('rotation') or {}
+    require(rotation.get('yaw')==case.get('yaw',0) and rotation.get('pitch')==0,
+            'wrong subject rotation')
+    if case['other']:
+        require(rotation.get('fixtureYaw') in (180,-180) and rotation.get('fixturePitch')==0,
+                'wrong fixture rotation')
+
+
 def score(c, raw, arm):
     """Check experimental controls until outcome. Keep genuine AI misses in the denominator."""
     task=c['task']
@@ -239,6 +269,9 @@ def score(c, raw, arm):
     require(raw['lineage']==c['id'], 'changed identity')
     samples=raw['samples']
     start=samples[0]
+    # Older recordings lack rotation. Viewpoint probes always need direct evidence.
+    if 'layout' in c or 'rotation' in start:
+        check_rotation(c,start)
     require([s['tick'] for s in samples]==list(range(TICKS+1)), 'incomplete observation')
     require((start['x'],start['y'],start['z'])==(c['x']+.5,190,c['z']+.5), 'wrong spawn')
     require((start['hunger'],start['fatigue'])==(120*c['hunger'],120*c['fatigue']), 'wrong needs')
@@ -312,9 +345,10 @@ def score(c, raw, arm):
                 eat_ticks=s['eating'], rest_ticks=s['resting'])
 
 
-def scored_pairs(data, seed, challenge, arms=ARMS):
+def scored_pairs(data, seed, challenge, arms=ARMS, cases=None):
     require(set(data)==set(arms), 'incomplete arm matrix')
-    cases=matrix(seed,challenge)
+    if cases is None:
+        cases=matrix(seed,challenge)
     for rows in data.values():
         require(set(rows)=={str(c['lane']) for c in cases}, 'incomplete lane matrix')
     for c in cases:

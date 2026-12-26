@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-from behavior_benchmark import matrix, score, TICKS, SPECIES
+from behavior_benchmark import hunt_probes, matrix, score, TICKS, SPECIES
 
 
 def fixture(task):
@@ -21,6 +21,20 @@ def observation(c):
 
 
 class BehaviorTest(unittest.TestCase):
+    def test_measured_probe_orientation(self):
+        for case in hunt_probes(38112):
+            c,raw,s=observation(case)
+            s[2].update(goal='SEARCH')
+            with self.assertRaisesRegex(ValueError,'subject rotation'):
+                score(c,raw,'rules')
+            orientation=dict(yaw=c['yaw'],pitch=0,fixtureYaw=-180,fixturePitch=0)
+            s[0]['rotation']=orientation
+            score(c,raw,'rules')
+            for k in orientation:
+                s[0]['rotation']=dict(orientation,**{k:5})
+                with self.assertRaisesRegex(ValueError,'rotation'):
+                    score(c,raw,'rules')
+
     def test_matrix(self):
         cases=matrix(7801,False)
         self.assertEqual(len(cases),28)
