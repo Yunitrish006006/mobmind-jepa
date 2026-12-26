@@ -106,3 +106,14 @@ tools/jdk/bin/jar --create --file "$target/nano.jar" --date=2026-12-26T00:00:00Z
   -C "$target/classes" . -C src fabric.mod.json -C src nano.mixins.json
 sha256sum "$target/nano.jar"
 ```
+
+## 長測中斷後續跑
+
+Linux 可用以下命令依序執行三對測試。第一次使用空目錄，日後以相同參數續跑。僅在已配置並同意 EULA 的本機隔離環境執行。測試期間請避免其他負載。
+
+```bash
+python3 -B tools/steady_series.py --baseline "$BASE" --candidate "$CANDIDATE" \
+  --output build/paired-series >build/paired-report.json
+```
+
+工具以 `series.json` 固定兩版 JAR、模型、設定、測試腳本和探針來源，並對輸出目錄加鎖。每次嘗試會建立一個新目錄，保留先前中斷的輸出。完整的每輪量測經驗證後都會沿用，即使未達門檻也不重測。若量測已完成卻未確認伺服器正常結束，工具保留該輪並停止，需先查明原因。全數完成後再執行相同命令會從原始資料重算。結束碼 0 代表通過效能驗收，1 代表有效量測未達標，2 代表執行失敗或資料無效。完整報告寫至標準輸出，請將它放在測試目錄外。
