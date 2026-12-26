@@ -53,7 +53,7 @@ final class Actor {
             brain.receive(owner,action);
             return true;
         }
-        brain.cancelPlan();
+        brain.cancelPlan(Inference.Stale.SCHEDULE);
         boolean bypass=recording || danger || owner.profile()==Scheduler.Profile.FULL;
         if(!owner.scheduler.admit(ticket,bypass)){
             brain.move(owner,ticket.waits>5);

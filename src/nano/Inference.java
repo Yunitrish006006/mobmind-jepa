@@ -11,14 +11,21 @@ import java.util.function.LongConsumer;
 // A volatile completion publishes the output before a slot can be read or reused.
 final class Inference implements AutoCloseable {
     static final int DEFAULT_LIMIT=96, MAX_LIMIT=512, MAX_WORKERS=8, MAX_AGE=2, BATCH=8;
+    enum Stale { SCHEDULE, RESET, EXPIRED, COLLISION, GROUND, YAW, DISTANCE, ROUTE, URGENT, RESPONSIVE, COLLECTING, CLOSE }
     static final class Ticket {
         private Slot slot;
         boolean pending(){return slot!=null;}
-        void cancel(){slot=null;}
+        void cancel(Stale reason){
+            if(slot==null)return;
+            // The ticket can be reused before this slot's worker finishes.
+            slot.reason=reason;
+            slot=null;
+        }
     }
     private static final class Slot {
         final Job job=new Job();
         Ticket ticket;
+        Stale reason;
         long tick;
         boolean ready,used;
     }
@@ -74,6 +81,7 @@ final class Inference implements AutoCloseable {
     private final LongConsumer timing;
     private final Meter meter=new Meter();
     private final Slot[] slots=new Slot[MAX_LIMIT];
+    private final long[] staleByReason=new long[Stale.values().length];
     private ThreadPoolExecutor pool;
     private Batch building;
     private long tick;
@@ -101,7 +109,7 @@ final class Inference implements AutoCloseable {
         if(pool==null || active>=limit){rejected++;return false;}
         if(ticket.pending())throw new IllegalStateException("duplicate inference");
         Slot s=slots[active++];
-        ticket.slot=s;s.ticket=ticket;s.tick=tick;s.ready=s.used=false;
+        ticket.slot=s;s.ticket=ticket;s.tick=tick;s.ready=s.used=false;s.reason=null;
         Job j=s.job;
         j.model=model;j.done=j.failed=false;
         j.in.copyFrom(source);
@@ -125,7 +133,7 @@ final class Inference implements AutoCloseable {
         for(int i=active-1;i>=0;i--){
             Slot s=slots[i];
             Job j=s.job;
-            if(tick-s.tick>MAX_AGE && s.ticket.slot==s)s.ticket.cancel();
+            if(tick-s.tick>MAX_AGE && s.ticket.slot==s)s.ticket.cancel(Stale.EXPIRED);
             if(!j.done)continue;
             if(!s.ready){
                 s.ready=true;
@@ -139,7 +147,7 @@ final class Inference implements AutoCloseable {
     Job take(Ticket ticket){
         Slot s=ticket.slot;
         if(s==null || !s.ready)return null;
-        ticket.cancel();
+        ticket.slot=null;
         s.used=true;
         applied++;
         return s.job;
@@ -151,10 +159,14 @@ final class Inference implements AutoCloseable {
             if(s.ready && s.ticket.slot!=s)release(i);
         }
     }
+    private void recordStale(Stale reason){
+        staleByReason[reason.ordinal()]++;
+        stale++;
+    }
     private void release(int i){
         Slot s=slots[i];
-        if(s.ticket.slot==s)s.ticket.cancel();
-        if(!s.used && !s.job.failed)stale++;
+        if(s.ticket.slot==s)s.ticket.slot=null;
+        if(!s.used && !s.job.failed)recordStale(s.reason);
         s.ticket=null;
         s.job.model=null;
         slots[i]=slots[--active];
@@ -166,18 +178,23 @@ final class Inference implements AutoCloseable {
         // Never recycle storage retired with a worker that may still be running.
         for(int i=0;i<active;i++){
             Slot s=slots[i];
-            if(s.ticket.slot==s)s.ticket.cancel();
-            if(!s.used)stale++;
+            if(s.ticket.slot==s)s.ticket.cancel(Stale.CLOSE);
+            if(!s.used)recordStale(s.reason);
         }
         java.util.Arrays.fill(slots,null);
         pool=null;building=null;workers=limit=active=0;
     }
     String stats(){
         Runtime rt=Runtime.getRuntime();
-        return String.format(Locale.ROOT,
+        String stats=String.format(Locale.ROOT,
             "workers=%d limit=%d inflight=%d submitted=%d completed=%d applied=%d stale=%d rejected=%d failures=%d batches=%d worker_cpu_ms=%.3f worker_alloc_mb=%.3f heap_mb=%.1f heap_max_mb=%.1f",
             workers,limit,active,submitted,completed,applied,stale,rejected,failures,batches,
             Meter.cpuNow()<0?-1.:meter.cpu.sum()/1e6,Meter.allocation==null?-1.:meter.bytes.sum()/1048576.,
             (rt.totalMemory()-rt.freeMemory())/1048576.,rt.maxMemory()/1048576.);
+        StringBuilder result=new StringBuilder(stats);
+        for(Stale reason:Stale.values())
+            result.append(" stale_").append(reason.name().toLowerCase(Locale.ROOT)).append('=')
+                .append(staleByReason[reason.ordinal()]);
+        return result.toString();
     }
 }

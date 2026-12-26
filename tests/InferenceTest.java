@@ -2,10 +2,13 @@ package nano;
 
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Random;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import nano.Inference.Stale;
 
 public final class InferenceTest {
     // Keep fake ticks deterministic even when the machine is busy. Only this
@@ -59,6 +62,22 @@ public final class InferenceTest {
         assert Arrays.equals(job.in.obs,expected.obs) && Arrays.deepEquals(job.in.actions,expected.actions);
         assert !ticket.pending() && p.take(ticket)==null;
     }
+    private static void reasons(Inference p,String... expected){
+        String stats=p.stats();
+        var counts=new HashMap<String,Long>();
+        long sum=0;
+        for(String field:stats.split(" "))if(field.startsWith("stale_")){
+            int equals=field.indexOf('=');
+            long value=Long.parseLong(field.substring(equals+1));
+            assert counts.put(field.substring(6,equals),value)==null : stats;
+            sum+=value;
+        }
+        assert sum==p.stale && sum==expected.length && counts.size()==Stale.values().length : stats;
+        for(Stale reason:Stale.values()){
+            String name=reason.name().toLowerCase(Locale.ROOT);
+            assert counts.get(name)==Arrays.stream(expected).filter(name::equals).count() : stats;
+        }
+    }
     private static void batches(Model model,int workers) throws Exception {
         Thread server=Thread.currentThread();
         int[] timings={0};
@@ -90,6 +109,7 @@ public final class InferenceTest {
                 assert p.inflight()==0 && p.submitted==(round+1L)*cap;
                 assert p.applied==p.submitted && p.completed==p.applied && timings[0]==p.completed;
                 assert p.stale==0 && p.rejected==round+1 && p.failures==0 : p.stats();
+                reasons(p);
             }
         }
     }
@@ -101,11 +121,13 @@ public final class InferenceTest {
             try(Gate gate=new Gate(e)){
                 p.begin();
                 assert p.submit(t,model,sample(1));
-                t.cancel();
+                t.cancel(Stale.SCHEDULE);
+                t.cancel(Stale.RESET); // already detached, keep the first cause
                 assert p.submit(t,model,sample(2));
                 p.end();
                 p.begin();
                 assert p.take(t)==null && t.pending() && p.completed==0;
+                reasons(p); // cancellation is not counted until release
                 p.end();
             }
             awaitTasks(e,2); // gate and batch
@@ -113,6 +135,7 @@ public final class InferenceTest {
             verify(p,t,model,2); // the ticket now belongs to the newer job
             p.end();
             assert p.completed==2 && p.applied==1 && p.stale==1 && p.inflight()==0;
+            reasons(p,"schedule");
 
             try(Gate gate=new Gate(e)){
                 p.begin();
@@ -125,6 +148,7 @@ public final class InferenceTest {
                 }
                 p.begin();
                 assert !t.pending() && p.inflight()==1; // old slot still owned by worker
+                reasons(p,"schedule");
                 assert p.submit(t,model,sample(4));
                 assert !p.submit(new Inference.Ticket(),model,sample(5));
                 p.end();
@@ -134,6 +158,7 @@ public final class InferenceTest {
             verify(p,t,model,4);
             p.end();
             assert p.completed==4 && p.applied==2 && p.stale==2 && p.inflight()==0;
+            reasons(p,"schedule","expired");
 
             // Even completed results must expire if an actor stops ticking.
             p.begin();
@@ -148,12 +173,24 @@ public final class InferenceTest {
             p.begin();
             assert !t.pending() && p.take(t)==null && p.stale==3 && p.inflight()==0;
             p.end();
+            reasons(p,"schedule","expired","expired");
+
+            p.begin();
+            assert p.submit(t,model,sample(7));
+            p.end();
+            awaitTasks(e,7);
+            p.begin();
+            t.cancel(Stale.COLLISION); // ready but not taken
+            p.end();
+            assert p.completed==6 && p.applied==2 && p.inflight()==0;
+            reasons(p,"schedule","expired","expired","collision");
         }
     }
     private static void reconfigure(Model model) throws Exception {
         Inference.Ticket t=new Inference.Ticket(),u=new Inference.Ticket();
         ThreadPoolExecutor last;
-        try(Inference p=new Inference(ns->{})){
+        Inference p=new Inference(ns->{});
+        try(p){
             p.configure(0,2);
             assert !p.submit(t,model,sample(1)) && !t.pending();
             p.configure(1,2);
@@ -164,9 +201,10 @@ public final class InferenceTest {
                 p.end();
                 p.begin();
                 assert p.submit(u,model,sample(3));
-                p.configure(2,2); // one queued, one not yet flushed
+                p.configure(2,3); // one queued, one not yet flushed
                 assert old.isShutdown() && !t.pending() && !u.pending();
                 assert p.stale==2 && p.inflight()==0;
+                reasons(p,"close","close");
                 assert p.submit(t,model,sample(4));
                 p.end();
             }
@@ -179,9 +217,17 @@ public final class InferenceTest {
             assert p.submitted==3 && p.completed==1 && p.applied==1 && p.failures==0;
             p.begin();
             assert p.submit(t,model,sample(5));
+            assert p.submit(u,model,sample(6));
             p.end();
+            awaitTasks(last,2);
+            p.begin();
+            verify(p,t,model,5); // close before end() must not count a taken slot
+            u.cancel(Stale.RESET); // retain the original reason across shutdown
+            assert p.submit(u,model,sample(7)); // same ticket, different slot
         }
-        assert !t.pending() && last.awaitTermination(10,TimeUnit.SECONDS);
+        assert !t.pending() && !u.pending() && last.awaitTermination(10,TimeUnit.SECONDS);
+        assert p.completed==3 && p.applied==2 && p.failures==0;
+        reasons(p,"close","close","reset","close");
     }
     public static void main(String[] args) throws Exception {
         if(!InferenceTest.class.desiredAssertionStatus())throw new AssertionError("enable -ea");

@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import nano.Goals.Goal;
+import nano.Inference.Stale;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ambient.Bat;
@@ -24,7 +25,7 @@ final class Brain {
     Destination assign(Vec3 point){
         if(!species.mayWalk() || !Double.isFinite(point.lengthSqr()))throw new IllegalArgumentException();
         cancelRoute();
-        cancelPlan();
+        cancelPlan(Stale.ROUTE);
         return route=new Destination(Goal.TRAVEL,point,bot.tickCount);
     }
     void cancelRoute(){
@@ -401,15 +402,24 @@ final class Brain {
     private float expectedYaw;
     private boolean grounded;
     private long accepted;
-    void cancelPlan(){pending.cancel();}
+    void cancelPlan(){cancelPlan(Stale.RESET);}
+    void cancelPlan(Stale reason){pending.cancel(reason);}
     boolean planning(){return pending.pending();}
+    private Stale invalidPlan(Nano owner){
+        if(navigating())return Stale.ROUTE;
+        if(urgent())return Stale.URGENT;
+        if(responsive())return Stale.RESPONSIVE;
+        if(owner.collecting())return Stale.COLLECTING;
+        if(bot.horizontalCollision)return Stale.COLLISION;
+        if(bot.onGround()!=grounded)return Stale.GROUND;
+        if(bot.distanceToSqr(requestX,requestY,requestZ)>1)return Stale.DISTANCE;
+        if(Math.abs(wrap(bot.getYRot()-expectedYaw))>5)return Stale.YAW;
+        return null;
+    }
     void receive(Nano owner,float[] action){
         if(!pending.pending())return;
-        if(navigating() || urgent() || responsive() || owner.collecting() || bot.horizontalCollision
-            || bot.onGround()!=grounded || bot.distanceToSqr(requestX,requestY,requestZ)>1
-            || Math.abs(wrap(bot.getYRot()-expectedYaw))>5){
-            cancelPlan();return;
-        }
+        Stale reason=invalidPlan(owner);
+        if(reason!=null){cancelPlan(reason);return;}
         Inference.Job job=owner.inference.take(pending);
         if(job==null)return;
         accepted++;
