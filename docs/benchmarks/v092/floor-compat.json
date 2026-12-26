@@ -1,0 +1,185 @@
+[
+  {
+    "auto": {
+      "floor": "on",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 8704,
+      "floor_hits": 8089,
+      "floor_checked": 0,
+      "floor_mismatch": 0,
+      "floor_section_scans": 24496,
+      "floor_chunk_scans": 0
+    },
+    "verify": {
+      "floor": "verify",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 12608,
+      "floor_hits": 11710,
+      "floor_checked": 3621,
+      "floor_mismatch": 0,
+      "floor_section_scans": 35655,
+      "floor_chunk_scans": 0
+    },
+    "restored": {
+      "floor": "on",
+      "floor_auto": "on",
+      "floor_reason": "base",
+      "floor_sample_hits": 0,
+      "floor_attempts": 13312,
+      "floor_hits": 12381,
+      "floor_checked": 3621,
+      "floor_mismatch": 0,
+      "floor_section_scans": 37740,
+      "floor_chunk_scans": 0
+    },
+    "case": "base",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "nano.jar": "24a587229d7d5bfc173d01c4d968787cb9a9876d4c8912b43630006a6167ca59"
+    }
+  },
+  {
+    "auto": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 7907,
+      "floor_attempts": 8704,
+      "floor_hits": 7907,
+      "floor_checked": 1007,
+      "floor_mismatch": 0,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 24038
+    },
+    "verify": {
+      "floor": "verify",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 7907,
+      "floor_attempts": 12608,
+      "floor_hits": 11530,
+      "floor_checked": 4630,
+      "floor_mismatch": 0,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 35058
+    },
+    "restored": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 8581,
+      "floor_attempts": 13312,
+      "floor_hits": 12204,
+      "floor_checked": 4631,
+      "floor_mismatch": 0,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 37069
+    },
+    "case": "benign",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "941bac1efe2ef87adc4fe0cdf034057ce5d14b5b091cfd27b8f358f370bec1b4",
+      "nano.jar": "24a587229d7d5bfc173d01c4d968787cb9a9876d4c8912b43630006a6167ca59"
+    }
+  },
+  {
+    "auto": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mixin:fixture.mixin.FloorConflictMixin:Entity",
+      "floor_sample_hits": 0,
+      "floor_attempts": 0,
+      "floor_hits": 0,
+      "floor_checked": 0,
+      "floor_mismatch": 0,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 0
+    },
+    "verify": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 0,
+      "floor_attempts": 2,
+      "floor_hits": 2,
+      "floor_checked": 2,
+      "floor_mismatch": 1,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 4
+    },
+    "restored": {
+      "floor": "off",
+      "floor_auto": "off",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 0,
+      "floor_attempts": 2,
+      "floor_hits": 2,
+      "floor_checked": 2,
+      "floor_mismatch": 1,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 4
+    },
+    "case": "conflict",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "778ee30f1042914f9841e9b06b3836c6e7e99cbeb71b8aeeb552cdf8f71d38be",
+      "nano.jar": "24a587229d7d5bfc173d01c4d968787cb9a9876d4c8912b43630006a6167ca59"
+    }
+  },
+  {
+    "auto": {
+      "floor": "sample",
+      "floor_auto": "sample",
+      "floor_reason": "extra_mods",
+      "floor_sample_hits": 256,
+      "floor_attempts": 320,
+      "floor_hits": 256,
+      "floor_checked": 256,
+      "floor_mismatch": 0,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 811
+    },
+    "detected": {
+      "floor": "off",
+      "floor_auto": "sample",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 1237,
+      "floor_attempts": 1302,
+      "floor_hits": 1237,
+      "floor_checked": 1001,
+      "floor_mismatch": 1,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 3528
+    },
+    "locked": {
+      "floor": "off",
+      "floor_auto": "sample",
+      "floor_reason": "mismatch",
+      "floor_sample_hits": 1237,
+      "floor_attempts": 1302,
+      "floor_hits": 1237,
+      "floor_checked": 1001,
+      "floor_mismatch": 1,
+      "floor_section_scans": 0,
+      "floor_chunk_scans": 3528
+    },
+    "case": "fault",
+    "actors": 64,
+    "seed": 6301,
+    "jars": {
+      "fabric-api.jar": "789eaeb483dc47eb26946550e3df675c44051d92f7c5d1658a585e9c5fcc29a7",
+      "floor-fixture.jar": "c299df882ef86d60bb63d98402ae1a86dae96d9affe4f4a07e39bef1c6552ffe",
+      "nano.jar": "24a587229d7d5bfc173d01c4d968787cb9a9876d4c8912b43630006a6167ca59"
+    }
+  }
+]

@@ -15,7 +15,6 @@ import net.minecraft.util.AbortableIterationConsumer;
 import net.minecraft.util.Continuation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.EntityGetter;
 import net.minecraft.world.level.entity.EntityAccess;
@@ -38,7 +37,24 @@ public final class SpatialCache {
             long revision;
             Entity[] entities;
             int count;
+            // 26.4 AABB.intersects uses strict comparisons. On level ground
+            // most candidates overlap in Y. Test X and Z together (intentional
+            // boolean &) before height, preserving the native NaN behavior.
+            static boolean overlaps(AABB box,AABB area){
+                if(box.getClass()!=AABB.class)return box.intersects(area);
+                return (box.minX<area.maxX & box.maxX>area.minX & box.minZ<area.maxZ & box.maxZ>area.minZ)
+                    && box.minY<area.maxY && box.maxY>area.minY;
+            }
             void visit(AABB area,Consumer<Entity> sink){
+                // Nested queries bypass the cache. Only membership is stable,
+                // so read each box at its own turn, even after a previous hit.
+                Entity[] members=entities;
+                for(int i=0,n=count;i<n;i++){
+                    Entity e=members[i];
+                    if(overlaps(e.getBoundingBox(),area))sink.accept(e);
+                }
+            }
+            void visitNative(AABB area,Consumer<Entity> sink){
                 for(int i=0;i<count;i++){
                     Entity e=entities[i];
                     if(e.getBoundingBox().intersects(area))sink.accept(e);
@@ -137,10 +153,11 @@ public final class SpatialCache {
 
     public static SpatialCache begin(EntityGetter level,Entity entity,Predicate<?> filter,Kind kind){
         var cache=Nano.spatialQueries(level);
+        // Nano.reconcile admits only the six supported species. Their push and
+        // collision predicates stay in Level, regardless of the actor's type.
         if(cache==null || (!MEASURE && cache.mode.equals("off")) || cache.disabled
             || (kind==Kind.VISION && cache.mode.equals("auto"))
             || cache.actor!=null || !(entity instanceof Mob mob) || mob.level()!=level
-            || (kind!=Kind.VISION && mob.getType()!=EntityTypes.COW && mob.getType()!=EntityTypes.VILLAGER)
             || !Nano.managed(mob))return null;
         cache.actor=entity;
         cache.predicate=filter;
@@ -213,7 +230,9 @@ public final class SpatialCache {
                     return Continuation.CONTINUE;
                 });
             }
-            members.visit(area,sink);
+            // An external mod can change AABB.intersects even on the base class.
+            if(baseOnly && kind!=Kind.VISION)members.visit(area,sink);
+            else members.visitNative(area,sink);
             return Continuation.CONTINUE;
         };
         if(kind!=Kind.VISION && visitSmall(storage,area,visit)){

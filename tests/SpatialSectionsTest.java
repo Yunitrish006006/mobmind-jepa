@@ -30,7 +30,34 @@ public final class SpatialSectionsTest {
         if(SpatialCache.visitSmall(storage,box,s->{throw new AssertionError("Partial scan");}))
             throw new AssertionError("Expected vanilla traversal for "+box);
     }
+    private static void checkOverlap(AABB box,AABB area){
+        if(SpatialCache.Entries.Entry.overlaps(box,area)!=box.intersects(area))
+            throw new AssertionError("Candidate intersection for "+box+" vs "+area);
+    }
+    private static void intersections(){
+        var area=new AABB(-1,-1,-1,1,1,1);
+        // Contact, a single representable step on either side and invalid boxes.
+        for(double p:new double[]{Math.nextDown(-1d),-1,Math.nextUp(-1d),Math.nextDown(1d),1,
+                Math.nextUp(1d),Double.NaN,Double.NEGATIVE_INFINITY,Double.POSITIVE_INFINITY}){
+            for(var point:new AABB[]{new AABB(p,0,0,p,0,0),new AABB(0,p,0,0,p,0),new AABB(0,0,p,0,0,p)}){
+                checkOverlap(point,area);
+                checkOverlap(area,point);
+            }
+        }
+        // A special entity can supply a box with custom intersection semantics.
+        checkOverlap(new AABB(2,2,2,3,3,3){
+            @Override public boolean intersects(AABB query){return true;}
+        },area);
+        var random=new Random(9264);
+        var boxes=new AABB[SpatialCache.Entries.MAX_SIZE];
+        for(int i=0;i<boxes.length;i++){
+            double x=random.nextDouble(6),y=random.nextDouble(3),z=random.nextDouble(6);
+            boxes[i]=new AABB(x,y,z,x+random.nextDouble(2),y+random.nextDouble(4),z+random.nextDouble(2));
+        }
+        for(var query:boxes)for(var box:boxes)checkOverlap(box,query);
+    }
     public static void main(String[] args){
+        intersections();
         for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)for(int y=-3;y<=3;y++)
             storage.getOrCreateSection(SectionPos.asLong(x,y,z)).add(member);
         // All eight sections at the origin, then same-tick visibility,

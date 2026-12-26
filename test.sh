@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 export TMPDIR="$PWD/build"
+test_jar=${JEPA_TEST_JAR:-build/nano.jar}
 .venv/bin/python tests/test_training.py
 tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/RolloutParity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
 tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
@@ -39,7 +40,7 @@ tools/jdk/bin/java -ea -cp build/test nano.SocialTest
 .venv/bin/python -m unittest discover -s tests -p test_memory_report.py
 .venv/bin/python -m unittest discover -s tests -p test_scale_compare.py
 .venv/bin/python -B -m unittest discover -s tests -p test_movement_report.py
-.venv/bin/python -m unittest discover -s tests -p test_spatial_benchmark.py
+.venv/bin/python -m unittest discover -s tests -p 'test_spatial_*.py'
 .venv/bin/python -m unittest discover -s tests -p test_completion.py
 .venv/bin/python -m unittest discover -s tests -p test_behavior.py
 .venv/bin/python -B -m unittest discover -s tests -p test_compare_species.py
@@ -61,11 +62,12 @@ for weights in server/jepa/active.bin server/jepa/previous.bin; do
         tools/jdk/bin/java -ea -cp build/test nano.ChoiceTest "$weights"
     fi
 done
-tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java tests/SpatialSectionsTest.java tests/SearchTest.java tests/PathMemoTest.java
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTest
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SpatialSectionsTest
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SearchTest
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.PathMemoTest
+tools/jdk/bin/javac -proc:none -cp "$test_jar:build/cp/*" -d build/test tests/VisionTest.java tests/SpatialSectionsTest.java tests/FloorSectionTest.java tests/SearchTest.java tests/PathMemoTest.java
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.VisionTest
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.SpatialSectionsTest
+tools/jdk/bin/java -ea -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -cp "build/test:$test_jar:build/cp/*" nano.FloorSectionTest
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.SearchTest
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.PathMemoTest
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
 previous=server/jepa/previous.bin
 if ! test -f "$previous"; then

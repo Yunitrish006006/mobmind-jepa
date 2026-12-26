@@ -68,6 +68,11 @@ def exercise(b, expected, case):
         raise RuntimeError(counters(initial))
     b.sprint(130)
     after = b.stats(64)
+    if 'floor_section_scans' in after:
+        direct = int(after['floor_section_scans'])
+        via_chunk = int(after['floor_chunk_scans'])
+        if (direct > 0) != (expected == 'on') or (expected == 'sample' and not via_chunk):
+            raise RuntimeError('unexpected section read path: ' + str(counters(after)))
     if case == 'fault':
         result = dict(auto=counters(initial), detected=counters(after))
         if not (after['floor'] == 'off' and int(after['floor_mismatch']) == 1
@@ -107,10 +112,10 @@ def exercise(b, expected, case):
     return result
 
 
-def run(case, extra, expected):
+def run(case, extra, expected, *, module=BUILD/'nano.jar', logs=BUILD):
     with tempfile.TemporaryDirectory(prefix='compat-', dir=BUILD) as tmp:
         lab = Path(tmp)
-        prepare(lab, BUILD/'nano.jar')
+        prepare(lab, module)
         props = lab/'server.properties'
         props.write_text(props.read_text().replace(f'server-port={PORT}', f'server-port={25578+list(CASES).index(case) if case in CASES else 25582}'))
         if case in ('benign', 'conflict', 'fault'):
@@ -119,7 +124,7 @@ def run(case, extra, expected):
             shutil.copyfile(jar, lab/f'mods/extra-{i}.jar')
         args = [JDK/'java', '-Xmx2G', '-XX:TieredStopAtLevel=1', '-XX:ActiveProcessorCount=2', '-Djepa.floor=auto',
                 '-jar', 'fabric-server-launch.jar', 'nogui']
-        with (BUILD/f'floor-{case}.log').open('w', buffering=1) as log, subprocess.Popen(
+        with (logs/f'floor-{case}.log').open('w', buffering=1) as log, subprocess.Popen(
                 args, cwd=lab, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, text=True) as proc:
             b = Bench(proc, log)
@@ -146,11 +151,13 @@ def main():
     group.add_argument('--case', choices=CASES, action='append')
     parser.add_argument('--expect', choices=['off', 'sample'], default='sample')
     parser.add_argument('--output', type=Path, default=BUILD/'floor-compat.json')
+    parser.add_argument('--jar', type=Path, default=BUILD/'nano.jar')
     args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     cases = [('custom', args.expect)] if args.extra else [(key, CASES[key]) for key in args.case or CASES]
     report = []
     for case, expected in cases:
-        result = run(case, args.extra, expected)
+        result = run(case, args.extra, expected, module=args.jar, logs=args.output.parent)
         report.append(result)
         print(case, result['auto'], result.get('verify', result.get('detected')), flush=True)
     args.output.write_text(json.dumps(report, indent=2)+'\n')

@@ -9,6 +9,7 @@ import tempfile
 from floor_compat import BUILD, JDK, PORT, SEED, Bench, prepare
 from perception_test import install_probe
 from scale_test import check_spatial
+import search_probe
 
 
 def check(result):
@@ -27,11 +28,57 @@ def check(result):
         raise RuntimeError('no verified neighbour scans')
 
 
+def wait_for_arena(bench, edge):
+    corners = ' '.join(f'if loaded {x} 190 {z}' for x in (-edge, edge) for z in (-edge, edge))
+    for _ in range(50):
+        bench.sprint(100)
+        bench.send(f'execute {corners} run say movement_ready', 'say movement_checked')
+        ready = False
+        for line in bench.proc.stdout:
+            bench.log.write(line)
+            if 'movement_ready' in line:
+                ready = True
+            if 'movement_checked' in line:
+                break
+        if ready:
+            return
+    raise RuntimeError('arena unavailable')
+
+
+def measure_geometry(bench, lab):
+    # The outermost sweep crosses x/z = +/-32. Let deaths finish and wait
+    # for the additional chunks before rebuilding the floor and clearing walls.
+    bench.batch('kill @e[type=!player]', 'forceload add -48 -48 47 47')
+    wait_for_arena(bench, 36)
+    bench.batch('kill @e[type=!player]', 'fill -36 189 -36 36 189 36 stone',
+                'fill -36 190 -36 36 194 36 air',
+                'summon cow 0.5 190 0.5 {OnGround:1b,Tags:["floor_probe"]}')
+    bench.stats(1)
+    start = bench.game_time()
+    bench.send('measure_floor', 'say movement_geometry_done')
+    crossings = []
+    for line in bench.proc.stdout:
+        bench.log.write(line)
+        if 'JEPA floor_cross_section=' in line:
+            crossings.append(int(line.split('JEPA floor_cross_section=')[1]))
+        if 'movement_geometry_done' in line:
+            break
+    elapsed = bench.game_time() - start
+    path = lab / 'floor-count'
+    count = int(path.read_text()) if path.is_file() else None
+    if elapsed or crossings != [3] or count != 5145:
+        raise RuntimeError(f'floor geometry failed: count={count}, crossings={crossings}, elapsed={elapsed}')
+    return dict(geometry=count, geometry_cross_section=crossings[0],
+                geometry_elapsed_ticks=elapsed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jar', type=Path, default=BUILD/'nano.jar')
     parser.add_argument('--output', type=Path, default=BUILD/'movement.json')
     parser.add_argument('--extra', type=Path, action='append', default=[])
+    parser.add_argument('--geometry', action='store_true',
+                        help='Compare floor geometry against vanilla after both movement scenes')
     options = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='movement-', dir=BUILD) as tmp:
         lab = Path(tmp)
@@ -40,6 +87,10 @@ def main():
         props.write_text(props.read_text().replace(f'server-port={PORT}', 'server-port=25587'))
         for i, jar in enumerate(options.extra):
             shutil.copyfile(jar, lab/f'mods/extra-{i}.jar')
+        if options.geometry:
+            # Both compilers share probe-classes. Package the search probe
+            # first because it collects all classes in that directory.
+            search_probe.install(lab)
         install_probe(lab, 'SpatialNearbyProbe', 'spatial_nearby_probe')
         cmd = [JDK/'java', '-Xmx2G', '-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1',
                '-Djepa.spatialCache=verify', '-Djepa.search=on', '-Djepa.verifySearch=true',
@@ -54,21 +105,7 @@ def main():
                 if 'JEPA spatial nearby probe passed' not in logpath.read_text():
                     raise RuntimeError('detached candidate probe did not run')
                 b.batch('gamerule minecraft:spawn_mobs false', 'forceload add -32 -32 31 31')
-                for _ in range(50):
-                    b.sprint(100)
-                    b.send('execute if loaded -20 190 -20 if loaded 20 190 20 if loaded -20 190 20 '
-                           'if loaded 20 190 -20 run say ready', 'say checked')
-                    ready = False
-                    for line in proc.stdout:
-                        log.write(line)
-                        if 'ready' in line:
-                            ready = True
-                        if 'checked' in line:
-                            break
-                    if ready:
-                        break
-                else:
-                    raise RuntimeError('arena unavailable')
+                wait_for_arena(b, 20)
                 b.batch('tick freeze', 'time set noon', 'jepa rebirth chance 0', 'kill @e[type=!player]',
                         'fill -20 189 -20 20 189 20 stone', 'fill -21 189 -21 21 192 21 glass outline',
                         'fill -20 189 -20 20 189 20 stone', 'fill -20 190 -20 20 193 20 air',
@@ -96,6 +133,9 @@ def main():
                     report['scenes'][scene]['delta'] = delta
                     previous = stats
                     print(scene,delta,flush=True)
+                if options.geometry:
+                    report.update(measure_geometry(b, lab))
+                    print('geometry', report['geometry'], 'cross-section', report['geometry_cross_section'], flush=True)
             finally:
                 if proc.poll() is None:
                     b.send('stop')

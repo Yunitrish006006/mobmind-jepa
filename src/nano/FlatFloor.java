@@ -13,7 +13,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -26,7 +28,7 @@ public final class FlatFloor {
     private static final double EPS=1e-7;
     private final BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
     private String mode="off";
-    private long attempts,hits,checked,mismatch;
+    private long attempts,hits,checked,mismatch,sectionScans,chunkScans;
 
     static final int WARMUP=1000, INTERVAL=1000;
     private final FloorCompatibility policy;
@@ -57,7 +59,9 @@ public final class FlatFloor {
     String stats(){
         return " floor="+mode+" floor_auto="+policy.mode()+" floor_reason="+(mismatch!=0?"mismatch":policy.reason())
             +" floor_sample_hits="+sampledHits+" floor_attempts="+attempts+" floor_hits="+hits
-            +" floor_checked="+checked+" floor_mismatch="+mismatch+support.stats("support")+contact.stats("contact");
+            +" floor_checked="+checked+" floor_mismatch="+mismatch
+            +" floor_section_scans="+sectionScans+" floor_chunk_scans="+chunkScans
+            +support.stats("support")+contact.stats("contact");
     }
 
     public static FlatFloor forStep(Entity e,Level level){
@@ -113,22 +117,16 @@ public final class FlatFloor {
         int z0=Mth.floor(area.minZ-EPS),z1=Mth.floor(area.maxZ+EPS);
         int base=Mth.floor(area.minY),top=Mth.floor(area.maxY+EPS);
         if(!level.isInsideBuildHeight(base-1) || !level.isInsideBuildHeight(top+1))return false;
+        int first=level.getSectionIndex(base-1),last=level.getSectionIndex(top+1);
         for(int cx=(x0-1)>>4;cx<=(x1+1)>>4;cx++){
             for(int cz=(z0-1)>>4;cz<=(z1+1)>>4;cz++){
                 if(!(level.getChunkForCollisions(cx,cz) instanceof LevelChunk chunk))return false;
-                for(int sy=level.getSectionIndex(base-1);sy<=level.getSectionIndex(top+1);sy++){
+                for(int sy=first;sy<=last;sy++){
                     var section=chunk.getSection(sy);
                     if(section.maybeHas(s->s.hasLargeCollisionShape() || s.is(Blocks.MOVING_PISTON)))return false;
                 }
-                int maxX=Math.min(x1,(cx<<4)+15),maxZ=Math.min(z1,(cz<<4)+15);
-                for(int x=Math.max(x0,cx<<4);x<=maxX;x++)for(int z=Math.max(z0,cz<<4);z<=maxZ;z++){
-                    var state=chunk.getBlockState(pos.set(x,base,z));
-                    if(!Terrain.known(state) || state.getCollisionShape(level,pos)!=Shapes.block())return false;
-                    for(int y=base+1;y<=top;y++){
-                        var block=chunk.getBlockState(pos.set(x,y,z)).getBlock();
-                        if(block!=Blocks.AIR && block!=Blocks.CAVE_AIR)return false;
-                    }
-                }
+                if(!columns(level,chunk,Math.max(x0,cx<<4),Math.min(x1,(cx<<4)+15),
+                        base,top,Math.max(z0,cz<<4),Math.min(z1,(cz<<4)+15),true))return false;
             }
         }
         return true;
@@ -208,14 +206,58 @@ public final class FlatFloor {
         if(!level.isInsideBuildHeight(y0) || !level.isInsideBuildHeight(y1))return false;
         for(int cx=x0>>4;cx<=x1>>4;cx++)for(int cz=z0>>4;cz<=z1>>4;cz++){
             if(!(level.getChunkForCollisions(cx,cz) instanceof LevelChunk chunk))return false;
-            int maxX=Math.min(x1,(cx<<4)+15),maxZ=Math.min(z1,(cz<<4)+15);
-            for(int x=Math.max(x0,cx<<4);x<=maxX;x++)for(int z=Math.max(z0,cz<<4);z<=maxZ;z++)
-                for(int y=y0;y<=y1;y++){
-                    var block=chunk.getBlockState(pos.set(x,y,z)).getBlock();
-                    if(block!=Blocks.AIR && block!=Blocks.CAVE_AIR)return false;
-                }
+            if(!columns(level,chunk,Math.max(x0,cx<<4),Math.min(x1,(cx<<4)+15),
+                    y0,y1,Math.max(z0,cz<<4),Math.min(z1,(cz<<4)+15),false))return false;
         }
         return true;
+    }
+
+    // The caller clips X/Z to this chunk. The collision shell may cross
+    // another section even though the actual columns fit in one.
+    private boolean columns(Level level,LevelChunk chunk,int x0,int x1,int y0,int y1,int z0,int z1,boolean ground){
+        if(x0>x1 || z0>z1)return true; // shell only
+        // Extra mods and custom chunks keep their getBlockState hooks,
+        // even if an operator explicitly selects on or verify.
+        if((y0>>4)==(y1>>4) && policy.mode().equals("on") && chunk.getClass()==LevelChunk.class){
+            var section=chunk.getSection(chunk.getSectionIndex(y0));
+            if(section.getClass()==LevelChunkSection.class){
+                sectionScans++;
+                return sectionColumns(level,section,x0,x1,y0,y1,z0,z1,ground);
+            }
+        }
+        chunkScans++;
+        for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++){
+            if(ground){
+                pos.set(x,y0,z);
+                if(!full(level,pos,chunk.getBlockState(pos)))return false;
+            }
+            for(int y=ground?y0+1:y0;y<=y1;y++)
+                if(!passableAir(chunk.getBlockState(pos.set(x,y,z))))return false;
+        }
+        return true;
+    }
+
+    // Match LevelChunk.getBlockState's empty-section rule. Keep world
+    // coordinates for the collision shape and only mask palette indices.
+    boolean sectionColumns(BlockGetter level,LevelChunkSection section,int x0,int x1,int y0,int y1,int z0,int z1,boolean ground){
+        if(section.hasOnlyAir())return !ground;
+        for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++){
+            if(ground){
+                pos.set(x,y0,z);
+                if(!full(level,pos,section.getBlockState(x&15,y0&15,z&15)))return false;
+            }
+            for(int y=ground?y0+1:y0;y<=y1;y++)
+                if(!passableAir(section.getBlockState(x&15,y&15,z&15)))return false;
+        }
+        return true;
+    }
+
+    private static boolean full(BlockGetter level,BlockPos pos,BlockState state){
+        return Terrain.known(state) && state.getCollisionShape(level,pos)==Shapes.block();
+    }
+    private static boolean passableAir(BlockState state){
+        var block=state.getBlock();
+        return block==Blocks.AIR || block==Blocks.CAVE_AIR;
     }
 
     private static boolean checkAir(Level level,MovementData move,AABB end){
