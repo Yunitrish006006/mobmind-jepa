@@ -229,9 +229,20 @@ public final class InferenceTest {
         assert p.completed==3 && p.applied==2 && p.failures==0;
         reasons(p,"close","close","reset","close");
     }
+    private static void movement() {
+        try(Inference p=new Inference(ns->{throw new AssertionError("unexpected inference");})){
+            assert p.canDeferMovement(false,false);
+            assert !p.canDeferMovement(true,false);
+            assert !p.canDeferMovement(false,true);
+            assert !p.canDeferMovement(true,true);
+            assert p.stats().contains(" inline_path=2 inline_obstacle=1") : p.stats();
+            assert p.inflight()==0 && p.submitted==0 && p.stale==0 && p.rejected==0;
+        }
+    }
     public static void main(String[] args) throws Exception {
         if(!InferenceTest.class.desiredAssertionStatus())throw new AssertionError("enable -ea");
         Model model=new Model(Path.of(args[0]));
+        movement();
         batches(model,1);
         batches(model,4);
         stale(model);

@@ -105,6 +105,15 @@ final class Inference implements AutoCloseable {
         pool.prestartAllCoreThreads();
         for(int i=0;i<cap;i++)slots[i]=new Slot();
     }
+    private long inlinePath,inlineObstacle;
+    // A native path can redirect movement in the same AI step. A nearby
+    // obstacle can invalidate the reflex before a queued result is usable.
+    // Keep the full planner on these decisions, without touching the queue.
+    boolean canDeferMovement(boolean nativePath,boolean obstacle){
+        if(nativePath){inlinePath++;return false;}
+        if(obstacle){inlineObstacle++;return false;}
+        return true;
+    }
     boolean submit(Ticket ticket,Model model,Planner.Input source){
         if(pool==null || active>=limit){rejected++;return false;}
         if(ticket.pending())throw new IllegalStateException("duplicate inference");
@@ -195,6 +204,7 @@ final class Inference implements AutoCloseable {
         for(Stale reason:Stale.values())
             result.append(" stale_").append(reason.name().toLowerCase(Locale.ROOT)).append('=')
                 .append(staleByReason[reason.ordinal()]);
-        return result.toString();
+        return result.append(" inline_path=").append(inlinePath)
+            .append(" inline_obstacle=").append(inlineObstacle).toString();
     }
 }

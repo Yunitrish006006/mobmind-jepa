@@ -1,4 +1,4 @@
-# MobMind JEPA · v0.9.2 六物種效能候選版
+# MobMind JEPA · v0.9.3 導航推論候選版
 
 適用於 Minecraft Java 26.4 的 Fabric 伺服器。專案原名 MC-JEPA Nano，模組 ID 沿用 `mc_jepa_nano`，指令前綴仍為 `/jepa`。
 
@@ -8,7 +8,7 @@
 
 [0.9.2 六物種驗收](docs/core092.md)已完成。三輪千牛長測的主執行緒 CPU 時間均降低，但每分鐘推論失效率、部分耗時和 TPS 指標仍有超標。主線維持 0.9.0，候選版保留在 `feature/v092-spatial`。
 
-本分支供隔離測試。[0.9.2 六物種查詢與核心驗收](docs/core092.md)延續[0.9.1 長測](docs/steady.md)的門檻，社交功能預設關閉。
+本分支供隔離測試。0.9.3 對可步行且原本符合背景排程條件的生物，在原版路徑執行中或正前方近距離有方塊障礙時，當刻完成同一份模型評分。推論時限、轉向容差、配額與緊急中斷條件維持原值。[0.9.2 六物種查詢與核心驗收](docs/core092.md)延續[0.9.1 長測](docs/steady.md)的門檻，社交功能預設關閉。
 
 基礎模組環境下，六種生物的近距離碰撞查詢最多直接查八個區段，互推沿用原版適用範圍。每次重新讀取成員的碰撞箱，保留原版篩選條件和順序。牛與村民在符合條件的平地移動中直接讀取相同垂直區段內的方塊。額外模組環境自動停用實體索引，平地檢查沿用相容性策略。
 
@@ -265,6 +265,7 @@ python3 -B tools/package_release.py --research-v090
 - `workers` 是背景池大小。設定檔省略 workers 代表自動選擇，填 0 代表同步。啟動腳本沿用 JVM 偵測到的處理器數。效能模式 FULL 即使顯示有執行緒，決策仍同步。接管模式 FULL 搭配效能模式 AUTO 可使用背景推論。
 - `inflight` 是未回收的工作槽，`limit` 是上限。與等候一般決策配額的 `pending_ai` 分開。`submitted`、`batches`、`completed`、`applied` 分別累計已接收工作、送出批次、成功算完並讀取的結果、實際交給 NPC 的結果。採用的方向可能和規則相同。
 - `stale` 包含逾時與取消，可能在計算完成前或完成後被丟棄。`rejected` 表示提交時槽已滿。`failures` 是工作執行例外次數。上述計數跨設定切換累積，重啟歸零。`/jepa inspect` 的 thinking 與 async_applied 顯示個體是否仍在等候及本次接管已採用幾筆。
+- `stale_*` 依第一個取消原因分類。`stale_yaw` 表示偏轉超過 5 度，`stale_collision` 表示水平碰撞，`stale_ground` 表示著地狀態變化，`stale_expired` 表示逾時。`inline_path` 和 `inline_obstacle` 分別記錄因原版路徑和前方障礙而改用當刻評分的次數，兩者同時成立時只計入路徑。
 - `worker_cpu_ms` 為背景工作批次累積消耗的 CPU 毫秒數，多條執行緒相加。`worker_alloc_mb` 統計這些批次內累積配置的記憶體量，不等於現存用量。若 JVM 不支援則顯示 -1。`heap_mb` 和 `heap_max_mb` 為整個 JVM 目前使用與上限，單位 MiB。
 - `ai_tick_p95` 計算主執行緒 AI、排程與回收時間，背景計算另計。`infer_p95` 合併同步和背景單次模型評分時間，不含排隊。`predictions` 計算已完成並讀取的模型評分，可能包含最終未採用的結果。若要比較兩種執行方式，在同場景使用 workers 0 與 workers 1，保持其他設定一致，檢查整服耗時、採用率與丟棄數。
 

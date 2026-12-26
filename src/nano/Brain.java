@@ -527,7 +527,8 @@ final class Brain {
                 && owner.profile()!=Scheduler.Profile.FULL && !urgent() && !responsive()
                 // A grounded slime's only way to move is a committed jump.
                 && !(species==Species.SLIME && bot.onGround())
-                && !bot.horizontalCollision){
+                && !bot.horizontalCollision
+                && (!species.mayWalk() || owner.inference.canDeferMovement(!bot.getNavigation().isDone(),blocked))){
                 // Bounded overload policy: continue with the best legal rule
                 // command. Never run queued work on the server as backpressure.
                 queued=owner.inference.submit(pending,model,input);
