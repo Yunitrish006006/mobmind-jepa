@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.level.EntityGetter;
 import net.minecraft.world.level.entity.EntityAccess;
 import net.minecraft.world.level.entity.EntitySection;
@@ -34,10 +35,14 @@ public final class SpatialCache {
     // Keys are actual section instances, not coordinates shared by different worlds.
     static final class Entries {
         static final int LIMIT=256, MAX_SIZE=128;
+        private final boolean classifyCows;
+        Entries(){this(false);}
+        Entries(boolean classifyCows){this.classifyCows=classifyCows;}
         static final class Entry {
             long revision;
             Entity[] entities;
             int count;
+            boolean onlyCows;
             void visit(AABB area,Consumer<Entity> sink){
                 for(int i=0;i<count;i++){
                     Entity e=entities[i];
@@ -47,6 +52,7 @@ public final class SpatialCache {
             void clear(){
                 if(count>0)Arrays.fill(entities,0,count,null);
                 count=0;
+                onlyCows=false;
             }
         }
         private final IdentityHashMap<Members,Entry> table=new IdentityHashMap<>();
@@ -80,21 +86,48 @@ public final class SpatialCache {
                 grows++;
             }
             // Keep the complete order, including vehicles and non-living bodies.
-            for(Object member:section.jepaMembers())entry.entities[entry.count++]=(Entity)member;
+            boolean onlyCows=classifyCows && size>0;
+            for(Object member:section.jepaMembers()){
+                entry.entities[entry.count++]=(Entity)member;
+                if(onlyCows && member.getClass()!=Cow.class)onlyCows=false;
+            }
+            entry.onlyCows=onlyCows && entry.count==size;
             entry.revision=revision;
             return entry;
         }
     }
 
     private static final boolean MEASURE=Boolean.getBoolean("jepa.spatialMetrics");
-    private final Entries entries=new Entries();
+    private final Entries entries;
     final boolean baseOnly;
+    private final boolean cowCollision;
+    private long cowSkippedSections,cowCheckedSections,cowCheckedQueries,cowMismatches;
+    private IdentityHashMap<Entity,Boolean> proposedOmissions;
     private String mode="off";
     private boolean disabled;
     private long vision,push,collision,indexed,checked,mismatches,fallbacks,cpuNs,allocated;
 
     SpatialCache(){this(false);}
-    private SpatialCache(boolean baseOnly){this.baseOnly=baseOnly;}
+    private SpatialCache(boolean baseOnly){
+        this.baseOnly=baseOnly;
+        cowCollision=baseOnly && "on".equals(System.getProperty("jepa.cowCollision")) && vanillaCows();
+        entries=new Entries(cowCollision);
+    }
+
+    // 26.4's getEntityCollisions uses NO_SPECTATORS.and(actor::canCollideWith).
+    // Entity.canCollideWith first asks the target's canBeCollidedWith, which
+    // always returns false on Entity. Both cows must be exact vanilla classes.
+    private static boolean vanillaCows(){
+        try{
+            var minecraft=FabricLoader.getInstance().getModContainer("minecraft").orElseThrow();
+            return minecraft.getMetadata().getVersion().getFriendlyString().equals("26.4")
+                && Cow.class.getMethod("canCollideWith",Entity.class).getDeclaringClass()==Entity.class
+                && Cow.class.getMethod("canBeCollidedWith",Entity.class).getDeclaringClass()==Entity.class
+                && Cow.class.getMethod("isSpectator").getDeclaringClass()==Entity.class;
+        }catch(ReflectiveOperationException | RuntimeException | LinkageError error){
+            return false;
+        }
+    }
 
     static SpatialCache configured(){
         var cache=new SpatialCache(inspectBase());
@@ -123,6 +156,7 @@ public final class SpatialCache {
         mode=next;
         entries.hits=entries.misses=entries.bypasses=entries.grows=0;
         vision=push=collision=indexed=checked=mismatches=fallbacks=cpuNs=allocated=0;
+        cowSkippedSections=cowCheckedSections=cowCheckedQueries=cowMismatches=0;
         return true;
     }
     void clear(){entries.clear();}
@@ -149,6 +183,7 @@ public final class SpatialCache {
     }
 
     public void end(){
+        proposedOmissions=null;
         actor=null;
         predicate=null;
         kind=null;
@@ -205,24 +240,52 @@ public final class SpatialCache {
 
     private boolean scan(SectionAccess access,AABB area,Consumer<Entity> sink){
         var storage=access.jepaSections();
-        AbortableIterationConsumer<EntitySection<Entity>> visit=section->{
-            var members=entries.candidates((Members)section,section.size());
-            if(members==null){
-                return section.getEntities(area,e->{
-                    sink.accept(e);
-                    return Continuation.CONTINUE;
-                });
-            }
-            members.visit(area,sink);
-            return Continuation.CONTINUE;
-        };
-        if(kind!=Kind.VISION && visitSmall(storage,area,visit)){
+        boolean omitCows=cowCollision && kind==Kind.COLLISION && actor.getClass()==Cow.class;
+        if(kind!=Kind.VISION && visitSmall(storage,area,section->visit(section,area,sink,omitCows))){
             indexed++;
             return true;
         }
         if(mode.equals("auto"))return false;
-        storage.forEachAccessibleNonEmptySection(area,visit);
+        storage.forEachAccessibleNonEmptySection(area,section->visit(section,area,sink,false));
         return true;
+    }
+
+    private Continuation visit(EntitySection<Entity> section,AABB area,Consumer<Entity> sink,boolean omitCows){
+        var members=entries.candidates((Members)section,section.size());
+        if(members==null){
+            return section.getEntities(area,e->{
+                sink.accept(e);
+                return Continuation.CONTINUE;
+            });
+        }
+        if(omitCows && members.onlyCows){
+            if(!mode.equals("verify")){
+                cowSkippedSections++;
+                return Continuation.CONTINUE;
+            }
+            observeOmissions(members,area,sink);
+        }else members.visit(area,sink);
+        return Continuation.CONTINUE;
+    }
+
+    // Still compare the complete raw candidate order. Track the exact
+    // proposed omissions until Level's original predicate has run.
+    void observeOmissions(Entries.Entry members,AABB area,Consumer<Entity> sink){
+        cowCheckedSections++;
+        if(proposedOmissions==null)proposedOmissions=new IdentityHashMap<>();
+        members.visit(area,e->{proposedOmissions.put(e,Boolean.TRUE);sink.accept(e);});
+    }
+
+    // Never evaluate the predicate twice. A contradiction leaves the original
+    // result intact and locks out all spatial shortcuts until server restart.
+    public void checkCollisionResult(List<Entity> result){
+        if(proposedOmissions==null || disabled)return;
+        cowCheckedQueries++;
+        for(Entity entity:result)if(proposedOmissions.containsKey(entity)){
+            cowMismatches++;
+            mismatch();
+            return;
+        }
     }
 
     // 26.4 EntitySectionStorage walks the sorted set of all sections in each
@@ -258,12 +321,14 @@ public final class SpatialCache {
 
     void verify(List<Entity> expected,List<Entity> actual){
         checked++;
-        if(!sameOrder(expected,actual)){
-            mismatches++;
-            disabled=true;
-            clear();
-            System.err.println("[JEPA] Spatial candidate mismatch, reverting to vanilla queries");
-        }
+        if(!sameOrder(expected,actual))mismatch();
+    }
+
+    private void mismatch(){
+        mismatches++;
+        disabled=true;
+        clear();
+        System.err.println("[JEPA] Spatial candidate mismatch, reverting to vanilla queries");
     }
 
     static boolean sameOrder(List<?> a,List<?> b){
@@ -280,6 +345,8 @@ public final class SpatialCache {
         if(mode.equals("off"))return base;
         return base+" section_hits="+entries.hits+" section_misses="+entries.misses+
             " section_bypass="+entries.bypasses+" section_grows="+entries.grows+
-            " spatial_indexed="+indexed+" spatial_checked="+checked+" spatial_mismatch="+mismatches+" spatial_fallback="+fallbacks;
+            " spatial_indexed="+indexed+" spatial_checked="+checked+" spatial_mismatch="+mismatches+" spatial_fallback="+fallbacks+
+            " cow_collision="+(cowCollision && !disabled?"on":"off")+" cow_skipped_sections="+cowSkippedSections+
+            " cow_checked_sections="+cowCheckedSections+" cow_checked_queries="+cowCheckedQueries+" cow_mismatch="+cowMismatches;
     }
 }

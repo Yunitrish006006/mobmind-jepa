@@ -28,6 +28,41 @@ public final class SpatialNearbyProbe implements DedicatedServerModInitializer {
         check(SpatialCache.sameOrder(result,List.of(expected)));
     }
 
+    private static void checkCows(Entity cow,Entity other,Entity boat,AABB box){
+        var cache=new SpatialCache.Entries(true);
+        var section=new EntitySection<>(Entity.class,Visibility.TRACKED);
+        var members=(SpatialCache.Members)section;
+        section.add(cow);
+        section.add(other);
+        var first=cache.candidates(members,section.size());
+        check(first.onlyCows && !cow.canCollideWith(other));
+        compare(cache,section,box,cow,other);
+        // Replace one cow with a boat without changing the count, then back.
+        check(section.remove(other));
+        section.add(boat);
+        check(!cache.candidates(members,section.size()).onlyCows);
+        compare(cache,section,box,cow,boat);
+        check(section.remove(boat));
+        section.add(other);
+        check(cache.candidates(members,section.size()).onlyCows && cache.misses==3);
+        var fault=new SpatialCache();
+        check(fault.select("verify"));
+        var raw=new ArrayList<Entity>();
+        fault.observeOmissions(first,box,raw::add);
+        check(SpatialCache.sameOrder(raw,List.of(cow,other)));
+        fault.checkCollisionResult(List.of(boat));
+        check(fault.stats().contains("cow_checked_queries=1") && fault.stats().contains("cow_mismatch=0"));
+        fault.end();
+        // Per-query candidates must be released before the next query.
+        fault.checkCollisionResult(List.of(other));
+        check(fault.stats().contains("cow_checked_queries=1"));
+        fault.observeOmissions(first,box,raw::add);
+        fault.checkCollisionResult(List.of(other));
+        check(fault.stats().contains("cow_mismatch=1") && !fault.select("on"));
+        cache.clear();
+        check(first.count==0 && !first.onlyCows);
+    }
+
     public void onInitializeServer(){
         ServerLifecycleEvents.SERVER_STARTED.register(server->{
             var level=server.overworld();
@@ -42,6 +77,9 @@ public final class SpatialNearbyProbe implements DedicatedServerModInitializer {
                 section.add(e);
             }
             var box=new AABB(2,189,6,4,192,8);
+            var other=EntityTypes.COW.create(level,EntitySpawnReason.COMMAND);
+            other.setPos(3,190,7);
+            checkCows(cow,other,boat,box);
             compare(cache,section,box,boat,cow,cart,item);
             cart.setPos(6,190,7);
             compare(cache,section,box,boat,cow,item);

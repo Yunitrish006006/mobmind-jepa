@@ -1,0 +1,115 @@
+{
+  "label": "experimental",
+  "version": "0.9.1",
+  "jar_sha256": "92ca25c5457bc0b014d488267584619da2cb611caa8101ee8820ea0435778374",
+  "short_ms": {
+    "100": 11.88,
+    "300": 8.7,
+    "600": 22.92,
+    "1000": 29.61,
+    "P95": 53.4,
+    "P99": 98.1
+  },
+  "ticks": 12002,
+  "seconds": 600.031438761,
+  "tps": 20.002285254890698,
+  "min_60s_tps": 19.766666666666666,
+  "ms": {
+    "P95": 63.18724,
+    "P99": 78.609669
+  },
+  "vanilla_ms": {
+    "P95": 63.060829,
+    "P99": 78.379903
+  },
+  "cpu_ms": 33.58060227662057,
+  "wait_ms": 1.930948795367439,
+  "gc_ms": 1893,
+  "gc_count": 55,
+  "probe_ms": 0.1759078943509415,
+  "minutes": [
+    {
+      "ticks": 1202,
+      "min_decisions": 30,
+      "decisions": 32902,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 97.191127266719
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 29,
+      "decisions": 35178,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 93.69680316332685
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 29,
+      "decisions": 41103,
+      "max_gap": 43,
+      "max_wait": 3,
+      "applied_pct": 84.66280360004932
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 29,
+      "decisions": 42869,
+      "max_gap": 42,
+      "max_wait": 2,
+      "applied_pct": 80.56281944609533
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 30,
+      "decisions": 43322,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 83.98807490450608
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 30,
+      "decisions": 45322,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 84.59871230955568
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 29,
+      "decisions": 45484,
+      "max_gap": 42,
+      "max_wait": 2,
+      "applied_pct": 81.59898868436468
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 30,
+      "decisions": 47575,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 79.17888563049853
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 29,
+      "decisions": 44842,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 80.85834570069964
+    },
+    {
+      "ticks": 1200,
+      "min_decisions": 30,
+      "decisions": 47538,
+      "max_gap": 41,
+      "max_wait": 1,
+      "applied_pct": 79.35595169637723
+    }
+  ],
+  "failures": [
+    "tick tails"
+  ]
+}

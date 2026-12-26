@@ -45,7 +45,11 @@ interface CollisionQueryMixin {
                                        Operation<List<Entity>> original){
         var cache=SpatialCache.begin(level,actor,filter,SpatialCache.Kind.COLLISION);
         if(cache==null)return original.call(level,actor,area,filter);
-        try{return original.call(level,actor,area,filter);}
+        try{
+            var result=original.call(level,actor,area,filter);
+            cache.checkCollisionResult(result);
+            return result;
+        }
         finally{cache.end();}
     }
 }

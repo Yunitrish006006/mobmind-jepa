@@ -106,3 +106,19 @@ tools/jdk/bin/jar --create --file "$target/nano.jar" --date=2026-12-26T00:00:00Z
   -C "$target/classes" . -C src fabric.mod.json -C src nano.mixins.json
 sha256sum "$target/nano.jar"
 ```
+
+## 額外試驗　純牛區段的碰撞查詢
+
+本分支 `experiment/v091-cow-collision` 以 33d2c3f 為起點，獨立編譯的測試 JAR SHA-256 為 `92ca25c5457bc0b014d488267584619da2cb611caa8101ee8820ea0435778374`。此輪在正式三對測試之後執行，不計入三輪驗收。
+
+指定 `-Djepa.cowCollision=on` 才啟用。限 26.4 基礎模組環境，查詢者與該區段所有實體的類別均須為原版 Cow。原版碰撞篩選不接受其他普通牛作為實心碰撞體，因此小範圍索引可略過純牛區段的碰撞掃描。保留實體互推、視野、載具、混合區段及其他模組相容路徑。區段成員變更時重新分類。verify 模式仍由原版篩選，另核對準備略過的實體是否出現在結果中。
+
+- [逐次驗證](benchmarks/v091/experimental/verify.json)累計核對 1,368,000 次碰撞查詢、2,250,782 個待略過區段，未出現差異。
+- [短測](benchmarks/v091/experimental/short.json)啟用後，千牛 20 秒觀察值 19.745 TPS。
+- [額外長測](benchmarks/v091/experimental/result.json)完成 12,002 刻，平均 20.002 TPS，最差 60 秒為 19.767 TPS。P95 63.19 毫秒、P99 78.61 毫秒。即使平均 TPS 達標，P95 仍然失敗。這一輪缺少同步條件下的獨立配對，無法證明收益。實驗維持關閉。
+
+```bash
+python3 -B tools/steady_report.py docs/benchmarks/v091/experimental/steady.json.gz
+```
+
+[混合場與失效測試](benchmarks/v091/experimental/movement.json)中，64 隻牛與村民的稀疏、密集場景分別核對 16,108 和 16,096 次空間查詢。獨立測試探針確認同一刻替換等量成員、船隻進出、移動後碰撞箱及刻末清除。注入錯誤時加速會鎖定關閉。此測試載入額外探針模組，純環境的略過次數由前述獨立長測記錄。
