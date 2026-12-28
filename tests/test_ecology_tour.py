@@ -57,6 +57,23 @@ class TourTest(unittest.TestCase):
 
 
 class PlayServerTest(unittest.TestCase):
+    def test_port_after_online_shutdown(self):
+        import socket
+        from tools import play
+
+        with socket.socket() as server:
+            server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+            server.bind(('127.0.0.1',0))
+            port=server.getsockname()[1]
+            server.listen()
+            with self.assertRaises(OSError):
+                play.check_port(port)
+            with socket.create_connection(server.getsockname(),timeout=2) as client:
+                conn,_=server.accept()
+                conn.close()
+                self.assertEqual(client.recv(1),b'')
+        play.check_port(port)
+
     def test_private_world_and_restart(self):
         from tempfile import TemporaryDirectory
         from unittest.mock import patch

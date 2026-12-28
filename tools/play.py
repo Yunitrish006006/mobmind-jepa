@@ -59,9 +59,17 @@ motd=MobMind JEPA | 48 field stations | /safari
     write_pack(home/'field/datapacks/mobmind.zip')
 
 
-def main():
+def check_port(port):
+    # A clean stop with an online player can leave a TIME_WAIT socket.
+    # Allow that connection to drain, but reject any live listener.
     with socket.socket() as sock:
-        sock.bind(('127.0.0.1',PORT))
+        sock.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+        sock.bind(('127.0.0.1',port))
+        sock.listen()
+
+
+def main():
+    check_port(PORT)
     prepare(HOME,ROOT/'build/candidate/nano.jar',PORT)
     os.chdir(HOME)
     java=str(ROOT/'tools/jdk/bin/java')
