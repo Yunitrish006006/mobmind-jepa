@@ -8,7 +8,11 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
@@ -56,6 +60,16 @@ final class Pasture {
         if(!Ecology.ENABLED)return CAPACITY;
         var stock=((AttachmentTarget)level).getAttached(STOCK);
         return stock==null?CAPACITY:stock.remaining(key(pos,state),level.getGameTime());
+    }
+    // A meal can span several decisions. Replace only the vanilla moss
+    // after the last paid bite, keeping the floor and the position's debt.
+    static boolean stripMoss(ServerLevel level,BlockPos pos){
+        if(!level.getGameRules().get(GameRules.MOB_GRIEFING))return false;
+        var state=level.getBlockState(pos);
+        if(!state.is(Blocks.MOSS_BLOCK) && !state.is(Blocks.PALE_MOSS_BLOCK))return false;
+        if(!level.setBlockAndUpdate(pos,Blocks.DIRT.defaultBlockState()))return false;
+        level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK,pos,Block.getId(state));
+        return true;
     }
     static int consume(ServerLevel level,BlockPos pos,Species species,int requested){
         if(requested<=0 || !level.isLoaded(pos))return 0;

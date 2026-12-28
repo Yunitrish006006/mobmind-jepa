@@ -1,0 +1,372 @@
+{
+  "version": "1.0.0-alpha.3",
+  "seed": 10104,
+  "driver_sha256": "98f09d3578cbf411f68d9f099c260b9ad69343af296b4f894ab9d7b9eac3334d",
+  "passed": true,
+  "jar_sha256": "2ebcc970495d337d7cd08a7e5f9d213e269d9117622d7ba2260410ab33f43a92",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "grazers": {
+    "villager": {
+      "food": "hay_block",
+      "actor": {
+        "lineage": "aeb8bdcd-9f86-4189-aec1-c6b763113103",
+        "life": "1",
+        "traits": "ee0bf0",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "5400",
+        "ready_at": "0",
+        "hunger": "50.2",
+        "consumed": "5400",
+        "bites": "0",
+        "hits": "0",
+        "goal": "eat",
+        "driver": "jepa"
+      },
+      "stock": [
+        {
+          "stock": "villager",
+          "patches": "9",
+          "remaining": "102600",
+          "capacity": "108000"
+        }
+      ]
+    },
+    "slime": {
+      "food": "moss_block",
+      "actor": {
+        "lineage": "755844a4-0371-4a98-8331-a683263b6ca8",
+        "life": "1",
+        "traits": "23c417",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "3600",
+        "ready_at": "0",
+        "hunger": "65.2",
+        "consumed": "3600",
+        "bites": "0",
+        "hits": "0",
+        "goal": "eat",
+        "driver": "jepa"
+      },
+      "stock": [
+        {
+          "stock": "slime",
+          "patches": "9",
+          "remaining": "104400",
+          "capacity": "108000"
+        }
+      ]
+    },
+    "bat": {
+      "food": "oak_leaves[persistent=true]",
+      "actor": {
+        "lineage": "adb489ee-8d08-4d3c-9522-ccfa6f9475f8",
+        "life": "1",
+        "traits": "0a7dd0",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "7200",
+        "ready_at": "0",
+        "hunger": "35.0",
+        "consumed": "7200",
+        "bites": "0",
+        "hits": "0",
+        "goal": "eat",
+        "driver": "jepa"
+      },
+      "stock": [
+        {
+          "stock": "bat",
+          "patches": "9",
+          "remaining": "108000",
+          "capacity": "108000"
+        },
+        {
+          "stock": "bat",
+          "patches": "1",
+          "remaining": "4800",
+          "capacity": "12000"
+        }
+      ]
+    }
+  },
+  "native_cow": {
+    "parents": [
+      {
+        "lineage": "c66197b6-bdcd-45fd-9e6a-3f531aa39134",
+        "life": "1",
+        "traits": "657c2c",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "5947",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "2.8",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "goal": "explore",
+        "driver": "jepa"
+      },
+      {
+        "lineage": "46d887cc-40f0-4ecf-b744-933fb04acfcd",
+        "life": "1",
+        "traits": "2695f1",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "5947",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "2.8",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "goal": "explore",
+        "driver": "jepa"
+      }
+    ],
+    "child": {
+      "lineage": "8758c9c5-cbf5-4d1f-aecb-0ea630fb460a",
+      "life": "1",
+      "traits": "498c8b",
+      "parent_a": "c66197b6-bdcd-45fd-9e6a-3f531aa39134",
+      "parent_b": "46d887cc-40f0-4ecf-b744-933fb04acfcd",
+      "age_ticks": "-23948",
+      "nutrition": "0",
+      "ready_at": "0",
+      "hunger": "1.3",
+      "consumed": "0",
+      "bites": "0",
+      "hits": "0",
+      "goal": "explore",
+      "driver": "jepa"
+    },
+    "expected_traits": "498c8b",
+    "before": [
+      {
+        "lineage": "c66197b6-bdcd-45fd-9e6a-3f531aa39134",
+        "life": "1",
+        "traits": "657c2c",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "0.0",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "goal": "breed",
+        "driver": "native"
+      },
+      {
+        "lineage": "46d887cc-40f0-4ecf-b744-933fb04acfcd",
+        "life": "1",
+        "traits": "2695f1",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "0.0",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "goal": "breed",
+        "driver": "native"
+      }
+    ],
+    "counters": {
+      "ecology": "on",
+      "births": "0",
+      "deaths": "0",
+      "reborn": "0",
+      "food_used": "30600",
+      "living": "6",
+      "native_births": "1"
+    }
+  },
+  "wild_wolf": {
+    "parents": [
+      {
+        "lineage": "f13bcdd5-0191-4419-aed7-b8a9e75b3af3",
+        "life": "1",
+        "traits": "260b96",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "5997",
+        "nutrition": "3204",
+        "ready_at": "7198",
+        "hunger": "2.3",
+        "consumed": "9204",
+        "bites": "4",
+        "hits": "4",
+        "tamed": "false",
+        "goal": "court",
+        "driver": "jepa"
+      },
+      {
+        "lineage": "1c157216-e649-4dbe-b734-877d61579a94",
+        "life": "1",
+        "traits": "3f2241",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "5997",
+        "nutrition": "3216",
+        "ready_at": "7198",
+        "hunger": "2.2",
+        "consumed": "9216",
+        "bites": "4",
+        "hits": "4",
+        "tamed": "false",
+        "goal": "court",
+        "driver": "jepa"
+      }
+    ],
+    "child": {
+      "lineage": "7289fa2d-f41c-4c6f-92e6-079e8a5439e8",
+      "life": "1",
+      "traits": "2e175f",
+      "parent_a": "f13bcdd5-0191-4419-aed7-b8a9e75b3af3",
+      "parent_b": "1c157216-e649-4dbe-b734-877d61579a94",
+      "age_ticks": "-23997",
+      "nutrition": "0",
+      "ready_at": "0",
+      "hunger": "0.0",
+      "consumed": "0",
+      "bites": "0",
+      "hits": "0",
+      "tamed": "false",
+      "goal": "explore",
+      "driver": "jepa"
+    },
+    "expected_traits": "2e175f",
+    "before": [
+      {
+        "lineage": "f13bcdd5-0191-4419-aed7-b8a9e75b3af3",
+        "life": "1",
+        "traits": "260b96",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "75.0",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "tamed": "false",
+        "goal": "idle",
+        "driver": "jepa"
+      },
+      {
+        "lineage": "1c157216-e649-4dbe-b734-877d61579a94",
+        "life": "1",
+        "traits": "3f2241",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "0",
+        "ready_at": "0",
+        "hunger": "75.0",
+        "consumed": "0",
+        "bites": "0",
+        "hits": "0",
+        "tamed": "false",
+        "goal": "idle",
+        "driver": "jepa"
+      }
+    ],
+    "fed": [
+      {
+        "lineage": "f13bcdd5-0191-4419-aed7-b8a9e75b3af3",
+        "life": "1",
+        "traits": "260b96",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "9204",
+        "ready_at": "0",
+        "hunger": "0.3",
+        "consumed": "9204",
+        "bites": "4",
+        "hits": "4",
+        "tamed": "false",
+        "goal": "explore",
+        "driver": "jepa"
+      },
+      {
+        "lineage": "1c157216-e649-4dbe-b734-877d61579a94",
+        "life": "1",
+        "traits": "3f2241",
+        "parent_a": "none",
+        "parent_b": "none",
+        "age_ticks": "0",
+        "nutrition": "9216",
+        "ready_at": "0",
+        "hunger": "0.3",
+        "consumed": "9216",
+        "bites": "4",
+        "hits": "4",
+        "tamed": "false",
+        "goal": "explore",
+        "driver": "jepa"
+      }
+    ],
+    "hunt_ticks": 84,
+    "pairing_ticks": 82,
+    "counters": {
+      "ecology": "on",
+      "births": "1",
+      "deaths": "0",
+      "reborn": "0",
+      "food_used": "49020",
+      "living": "9",
+      "native_births": "1"
+    }
+  },
+  "access": {
+    "zombie": {
+      "lineage": "a2fa52f1-09d3-4956-a50f-5275a7aeb592",
+      "life": "1",
+      "traits": "88fc40",
+      "parent_a": "none",
+      "parent_b": "none",
+      "age_ticks": "0",
+      "nutrition": "3000",
+      "ready_at": "0",
+      "hunger": "65.1",
+      "consumed": "3000",
+      "bites": "1",
+      "hits": "1",
+      "goal": "combat",
+      "driver": "native"
+    },
+    "approach": {
+      "goal": "forage",
+      "hunger": "95.0",
+      "nutrition": "0",
+      "consumed": "0",
+      "eat_ticks": "0"
+    },
+    "meal": {
+      "goal": "eat",
+      "hunger": "20.8",
+      "nutrition": "9000",
+      "consumed": "9000",
+      "eat_ticks": "50"
+    },
+    "blocked": {
+      "goal": "search",
+      "hunger": "97.0",
+      "nutrition": "0",
+      "consumed": "0",
+      "eat_ticks": "0"
+    }
+  }
+}

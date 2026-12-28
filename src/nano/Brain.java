@@ -279,7 +279,10 @@ final class Brain {
             int taken=Pasture.consume(level,food,species,hungerBefore-next.hunger());
             next=new Needs(hungerBefore-taken,next.fatigue());
             nourish(nano,taken);
-            if(!Pasture.available(level,food,species,level.getBlockState(food))){
+            boolean available=Pasture.available(level,food,species,level.getBlockState(food));
+            if(taken>0 && species==Species.SLIME && (!available || !goals.wantsFood(next))
+                && Pasture.stripMoss(level,food))available=false;
+            if(!available){
                 food=null;near=false;sight.followPlant=false;
             }
         }

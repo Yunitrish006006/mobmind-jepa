@@ -1,0 +1,31 @@
+{
+  "suite": "moss",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "2ebcc970495d337d7cd08a7e5f9d213e269d9117622d7ba2260410ab33f43a92",
+  "driver_sha256": "5b6434057231d7243899d86ec9e26cb79c7d9c5772819863b1292625b7ba820f",
+  "suite_sha256": "dd8b7f66d327a29c2a029bf9fca4f21c51831027bb0157ad966e8cc80932cd6b",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "partial": 3600,
+    "normal": [
+      10800
+    ],
+    "pale": [
+      10800
+    ],
+    "shared": [
+      4800,
+      7200
+    ],
+    "protected": 10800,
+    "interrupted": [
+      3600
+    ],
+    "full": [
+      0
+    ]
+  }
+}
