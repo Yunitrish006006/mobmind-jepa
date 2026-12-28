@@ -1,0 +1,153 @@
+{
+  "suite": "care",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "49cd0887962145b8aadb31de834a3514d4bfc0a0d9f8788da8b4807724a84aed",
+  "driver_sha256": "4925cf581656a547c1360eb5604dae43ad2b83501ac8881e0284d771cc6be140",
+  "suite_sha256": "0ce03eabaf462d4d9dcfc9d74cd715d2e6e0fd2d7864b66965bc098626037aaf",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "cow": {
+      "blocked": [
+        {
+          "species": "cow",
+          "id": "6",
+          "age_ticks": "-23699",
+          "parent_a": "8615d761-ef00-42d0-b55b-f6f0e5132349",
+          "parent_b": "e4481293-8ebc-4115-b519-c9bd4773c4d0",
+          "lineage": "4478e71e-06da-46cb-9ef4-cc3b75afcd0b",
+          "goal": "follow_parent",
+          "driver": "native",
+          "family_id": "-1",
+          "nutrition": "0",
+          "consumed": "0"
+        },
+        {
+          "species": "cow",
+          "id": "1",
+          "age_ticks": "5699",
+          "parent_a": "none",
+          "parent_b": "none",
+          "lineage": "8615d761-ef00-42d0-b55b-f6f0e5132349",
+          "goal": "explore",
+          "driver": "jepa",
+          "family_id": "-1",
+          "nutrition": "4800",
+          "consumed": "10800"
+        }
+      ],
+      "follow": {
+        "species": "cow",
+        "id": "6",
+        "age_ticks": "-23639",
+        "parent_a": "8615d761-ef00-42d0-b55b-f6f0e5132349",
+        "parent_b": "e4481293-8ebc-4115-b519-c9bd4773c4d0",
+        "lineage": "4478e71e-06da-46cb-9ef4-cc3b75afcd0b",
+        "goal": "rejoin",
+        "driver": "ecology",
+        "family_id": "1",
+        "nutrition": "0",
+        "consumed": "0"
+      },
+      "return": {
+        "species": "cow",
+        "id": "1",
+        "age_ticks": "5645",
+        "parent_a": "none",
+        "parent_b": "none",
+        "lineage": "8615d761-ef00-42d0-b55b-f6f0e5132349",
+        "goal": "tend",
+        "driver": "ecology",
+        "family_id": "6",
+        "nutrition": "4800",
+        "consumed": "10800"
+      },
+      "near_tick": 60,
+      "threat": {
+        "species": "cow",
+        "id": "6",
+        "age_ticks": "-23623",
+        "parent_a": "8615d761-ef00-42d0-b55b-f6f0e5132349",
+        "parent_b": "e4481293-8ebc-4115-b519-c9bd4773c4d0",
+        "lineage": "4478e71e-06da-46cb-9ef4-cc3b75afcd0b",
+        "goal": "flee",
+        "driver": "jepa",
+        "family_id": "-1",
+        "nutrition": "0",
+        "consumed": "0"
+      }
+    },
+    "sheep": {
+      "blocked": [
+        {
+          "species": "sheep",
+          "id": "5",
+          "age_ticks": "-23680",
+          "parent_a": "8c522b3f-38fd-4d40-855a-c5e0f6ea85c4",
+          "parent_b": "4d215177-9f03-4aa9-a9fa-d4983cb27822",
+          "lineage": "58d9fc5a-5e50-41b4-b48e-f2866b198762",
+          "goal": "explore",
+          "driver": "native",
+          "family_id": "-1",
+          "nutrition": "0",
+          "consumed": "0"
+        },
+        {
+          "species": "sheep",
+          "id": "3",
+          "age_ticks": "5680",
+          "parent_a": "none",
+          "parent_b": "none",
+          "lineage": "8c522b3f-38fd-4d40-855a-c5e0f6ea85c4",
+          "goal": "explore",
+          "driver": "native",
+          "family_id": "-1",
+          "nutrition": "3180",
+          "consumed": "9180"
+        }
+      ],
+      "follow": {
+        "species": "sheep",
+        "id": "5",
+        "age_ticks": "-23632",
+        "parent_a": "8c522b3f-38fd-4d40-855a-c5e0f6ea85c4",
+        "parent_b": "4d215177-9f03-4aa9-a9fa-d4983cb27822",
+        "lineage": "58d9fc5a-5e50-41b4-b48e-f2866b198762",
+        "goal": "rejoin",
+        "driver": "ecology",
+        "family_id": "3",
+        "nutrition": "0",
+        "consumed": "0"
+      },
+      "return": {
+        "species": "sheep",
+        "id": "3",
+        "age_ticks": "5650",
+        "parent_a": "none",
+        "parent_b": "none",
+        "lineage": "8c522b3f-38fd-4d40-855a-c5e0f6ea85c4",
+        "goal": "tend",
+        "driver": "ecology",
+        "family_id": "5",
+        "nutrition": "3180",
+        "consumed": "9180"
+      },
+      "near_tick": 36,
+      "threat": {
+        "species": "sheep",
+        "id": "5",
+        "age_ticks": "-23604",
+        "parent_a": "8c522b3f-38fd-4d40-855a-c5e0f6ea85c4",
+        "parent_b": "4d215177-9f03-4aa9-a9fa-d4983cb27822",
+        "lineage": "58d9fc5a-5e50-41b4-b48e-f2866b198762",
+        "goal": "flee",
+        "driver": "ecology",
+        "family_id": "-1",
+        "nutrition": "0",
+        "consumed": "0"
+      }
+    }
+  }
+}

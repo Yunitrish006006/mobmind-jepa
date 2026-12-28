@@ -1,0 +1,49 @@
+{
+  "suite": "family_cost",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "45e8e868b63bac4b915ca7840d6a69a4d7f19fe9c085115416aee627e8d0243d",
+  "driver_sha256": "4925cf581656a547c1360eb5604dae43ad2b83501ac8881e0284d771cc6be140",
+  "suite_sha256": "03923c4c621c6b8de6853f2c3710f988811c3f512636ada54aed39b168fcfffc",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "pens": 24,
+    "actors": 72,
+    "min_decisions": 67,
+    "samples": [
+      {
+        "elapsed": 51,
+        "near": 2,
+        "ai_p95_ms": 4.0668
+      },
+      {
+        "elapsed": 102,
+        "near": 2,
+        "ai_p95_ms": 4.2439
+      },
+      {
+        "elapsed": 153,
+        "near": 2,
+        "ai_p95_ms": 4.3726
+      },
+      {
+        "elapsed": 204,
+        "near": 2,
+        "ai_p95_ms": 4.3726
+      },
+      {
+        "elapsed": 255,
+        "near": 2,
+        "ai_p95_ms": 4.2452
+      },
+      {
+        "elapsed": 306,
+        "near": 2,
+        "ai_p95_ms": 4.1545
+      }
+    ],
+    "near_total": 12
+  }
+}

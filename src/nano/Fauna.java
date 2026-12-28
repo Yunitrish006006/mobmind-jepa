@@ -194,7 +194,10 @@ final class Fauna {
             target==null?"none":EntityType.getKey(target.getType()).getPath();
         goals.choose(b.needs,flee,kind.feedingHabitat(mob),target!=null,false,0,
             meal!=null,meal!=null && meal.close(mob),b.mind.social(),b.mind.curiosity());
-        if(!flee)owner.ecology.compete(owner,level,b,goals);
+        if(!flee){
+            FamilyCare.compete(owner,level,b,goals);
+            owner.ecology.compete(owner,level,b,goals);
+        }
         if(!flee && kind==Species.MAGMA_CUBE && (heat=Nether.heat(mob))!=null)goals.offer(Goal.RETURN,100);
         if(!flee && mob instanceof Bee bee && bee.hasNectar() && hive!=null && b.pair==null)
             goals.offer(Goal.RETURN,100);
@@ -285,6 +288,10 @@ final class Fauna {
             decide(owner,actor,level);
         }
         switch(b.goal){
+            case TEND,REJOIN -> {
+                if(b.care==null || owner.collecting()){next=0;release();return false;}
+                own();b.care.drive(b);
+            }
             case COURT -> {
                 if(b.pair==null){next=0;release();return false;}
                 own();b.pair.drive(b);

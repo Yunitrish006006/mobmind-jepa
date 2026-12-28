@@ -30,6 +30,26 @@ public class NutritionTest {
         assert !reborn.related(Mind.offspring(c,d,new UUID(0,8)));
         assert !d.related(reborn);
     }
+    private static void grandparents(){
+        Mind a=Mind.initial("cow",new UUID(0,1)),b=Mind.initial("cow",new UUID(0,2));
+        Mind c=Mind.initial("cow",new UUID(0,3)),d=Mind.initial("cow",new UUID(0,4));
+        Mind left=Mind.offspring(a,b,new UUID(0,5)),right=Mind.offspring(c,d,new UUID(0,6));
+        Mind child=Mind.offspring(left,right,new UUID(0,7));
+        for(Mind grandparent:new Mind[]{a,b,c,d}){
+            assert child.related(grandparent) && grandparent.related(child);
+        }
+        Mind e=Mind.initial("cow",new UUID(0,8)),f=Mind.initial("cow",new UUID(0,9));
+        Mind aunt=Mind.offspring(e,d,new UUID(0,10)); // right's half-sister
+        Mind cousin=Mind.offspring(aunt,f,new UUID(0,11));
+        assert aunt.related(child) && child.related(aunt);
+        assert cousin.related(child) && child.related(cousin);
+        assert !child.related(Mind.offspring(e,f,new UUID(0,12)));
+        // d is beyond the two-generation window for the next generation.
+        Mind g=Mind.initial("cow",new UUID(0,13)),h=Mind.initial("cow",new UUID(0,14));
+        Mind next=Mind.offspring(child,g,new UUID(0,15));
+        assert next.related(right) && !next.related(d) && !d.related(next);
+        assert !next.related(Mind.offspring(cousin,h,new UUID(0,16)));
+    }
     private static void inheritance(){
         Mind a=Mind.initial("cow",new UUID(0,0x00ff40))
             .hurt("lava","nether",12,4,20).successor(80);
@@ -55,7 +75,8 @@ public class NutritionTest {
     public static void main(String[] args){
         reserve();
         relatives();
+        grandparents();
         inheritance();
-        System.out.println("Nutrition, cooldown, direct relatives and inherited traits OK");
+        System.out.println("Nutrition, cooldown, two-generation kinship and inherited traits OK");
     }
 }

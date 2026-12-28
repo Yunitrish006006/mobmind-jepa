@@ -208,8 +208,8 @@ final class Skills {
         if(fauna!=null)return fauna.controlling()?Driver.ECOLOGY:Driver.NATIVE;
         return active()?Driver.NATIVE:Driver.JEPA;
     }
-    String info(Fauna fauna){
-        String detail=" driver="+driver(fauna).id+" skill_ticks="+nativeTicks+" skill_starts="+starts;
+    String info(Fauna fauna,boolean caring){
+        String detail=" driver="+(caring?Driver.ECOLOGY:driver(fauna)).id+" skill_ticks="+nativeTicks+" skill_starts="+starts;
         if(mob instanceof Villager v){
             var b=v.getBrain();
             detail+=" activity="+b.getActiveNonCoreActivity().map(a->a.getName()).orElse("none")

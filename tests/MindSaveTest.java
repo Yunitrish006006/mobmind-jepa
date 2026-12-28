@@ -23,6 +23,33 @@ public class MindSaveTest {
         var reborn=restored.successor(200);
         assert reborn.life()==2 && reborn.related(a) && reborn.related(b);
         assert reborn.related(Mind.offspring(b,a,new UUID(0,4)));
-        System.out.println("Legacy mind saves and newborn lineage round-trip OK");
+
+        String twoParents="""
+            {"species":"cow","lineage":"00000000-0000-0000-0000-000000000005","life":1,
+             "dimension":"","parents":{"a":"00000000-0000-0000-0000-000000000001",
+                                       "b":"00000000-0000-0000-0000-000000000002"}}
+            """;
+        var sibling=json.fromJson(twoParents,Mind.class);
+        assert sibling.parents().equals(new Mind.Parents(a.lineage(),b.lineage()));
+        assert sibling.related(reborn) && a.related(sibling) && sibling.related(b);
+        var other=Mind.initial("cow",new UUID(0,6));
+        var grandchild=Mind.offspring(other,sibling,new UUID(0,7));
+        var loaded=json.fromJson(json.toJson(grandchild),Mind.class);
+        assert loaded.equals(grandchild) && loaded.related(a) && loaded.related(b);
+        assert reborn.related(loaded) && loaded.successor(300).related(reborn);
+
+        String oneParent="""
+            {"species":"slime","lineage":"00000000-0000-0000-0000-000000000008","life":1,
+             "dimension":"","parents":{"a":"00000000-0000-0000-0000-000000000009"}}
+            """;
+        var split=json.fromJson(oneParent,Mind.class);
+        var root=Mind.initial("slime",new UUID(0,9));
+        assert split.related(root) && !split.related(sibling);
+        var small=split.split(new UUID(0,10));
+        var saved=json.toJson(small);
+        assert json.fromJson(saved,Mind.class).related(root);
+        for(int i=11;i<=100;i++)small=small.split(new UUID(0,i));
+        assert !small.related(root) && json.toJson(small).length()==saved.length();
+        System.out.println("Legacy mind saves and bounded two-generation lineage round-trip OK");
     }
 }

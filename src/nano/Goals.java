@@ -5,7 +5,7 @@ package nano;
 final class Goals {
     enum Goal { IDLE, FLEE, PURSUE, GROUP, RETURN, EXPLORE, SEARCH, FORAGE, EAT, REST,
         TEMPT, FOLLOW_PARENT, BREED, SIT, FOLLOW_OWNER, BEG, DEFEND, AVOID,
-        COMBAT, SWIM, ROOST, TRADE, VILLAGE, SLEEP, BREAK_DOOR, TRAMPLE_EGG, TRAVEL, COURT }
+        COMBAT, SWIM, ROOST, TRADE, VILLAGE, SLEEP, BREAK_DOOR, TRAMPLE_EGG, TRAVEL, COURT, REJOIN, TEND }
     Goal best=Goal.IDLE,runner=Goal.IDLE;
     private Goal previous=Goal.IDLE;
     int score,second;

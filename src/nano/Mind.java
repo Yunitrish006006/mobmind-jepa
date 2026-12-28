@@ -7,18 +7,31 @@ import java.util.UUID;
 record Mind(String species, String lineage, int life, int temperament, int injuries,
             int heat, int falls, int attacks, String dimension, double x, double z,
             long when, float trace,Parents parents) {
-    // Legacy saves have no parents field. Kinship belongs to the lineage,
-    // so a new body still recognises direct relatives after rebirth.
-    record Parents(String a,String b) {
-        // Split offspring have one parent. Absent second parents are never kin.
-        boolean includes(String id){return a.equals(id) || b!=null && b.equals(id);}
+    // Older saves omit parents or only contain a and b. Each birth copies
+    // just those two slots from each parent, never an entire family tree.
+    record Parents(String a,String b,String aa,String ab,String ba,String bb) {
+        Parents(String a,String b){this(a,b,null,null,null,null);}
+        static Parents of(Mind first,Mind second){
+            Parents left=first.parents, right=second==null?null:second.parents;
+            return new Parents(first.lineage,second==null?null:second.lineage,
+                left==null?null:left.a,left==null?null:left.b,
+                right==null?null:right.a,right==null?null:right.b);
+        }
+        // A missing ancestor (including a split's second parent) never matches.
+        boolean includes(String id){
+            return id!=null && (id.equals(a) || id.equals(b) || id.equals(aa)
+                || id.equals(ab) || id.equals(ba) || id.equals(bb));
+        }
+        boolean overlaps(Parents other){
+            return other.includes(a) || other.includes(b) || other.includes(aa)
+                || other.includes(ab) || other.includes(ba) || other.includes(bb);
+        }
     }
     boolean related(Mind other){
         return lineage.equals(other.lineage)
             || parents!=null && parents.includes(other.lineage)
             || other.parents!=null && other.parents.includes(lineage)
-            || parents!=null && other.parents!=null &&
-                (other.parents.includes(parents.a) || other.parents.includes(parents.b));
+            || parents!=null && other.parents!=null && parents.overlaps(other.parents);
     }
     static Mind initial(String species,UUID uuid){
         return new Mind(species,uuid.toString(),1,uuid.hashCode(),0,0,0,0,"",0,0,0,0,null);
@@ -29,7 +42,7 @@ record Mind(String species, String lineage, int life, int temperament, int injur
     }
     Mind split(UUID uuid){
         return new Mind(species,uuid.toString(),1,temperament,0,0,0,0,"",0,0,0,0,
-            new Parents(lineage,null));
+            Parents.of(this,null));
     }
     static Mind offspring(Mind first,Mind second,UUID uuid){
         if(!first.species.equals(second.species))throw new IllegalArgumentException("Different species");
@@ -43,7 +56,7 @@ record Mind(String species, String lineage, int life, int temperament, int injur
             traits|=value<<shift;
         }
         return new Mind(first.species,uuid.toString(),1,traits,0,0,0,0,"",0,0,0,0,
-            new Parents(first.lineage,second.lineage));
+            Parents.of(first,second));
     }
     float caution(){return (temperament & 255)/255f;}
     float curiosity(){return ((temperament>>>8)&255)/255f;}

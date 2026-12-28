@@ -83,6 +83,8 @@ final class Brain {
     Needs needs;
     Nutrition nutrition;
     Ecology.Pair pair;
+    FamilyCare care;
+    boolean caring(){return goal==Goal.REJOIN || goal==Goal.TEND;}
     int nextMateCheck;
     private long consumed;
     void cancelCourt(){if(pair!=null)pair.cancel();}
@@ -118,11 +120,19 @@ final class Brain {
         return digestAt==0?0:Math.max(0,digestAt-bot.level().getGameTime());
     }
     int chewAt,chews,digested;
+    private static String grandparents(Mind.Parents p){
+        return " grand_a1="+(p==null || p.aa()==null?"none":p.aa())
+            +" grand_a2="+(p==null || p.ab()==null?"none":p.ab())
+            +" grand_b1="+(p==null || p.ba()==null?"none":p.ba())
+            +" grand_b2="+(p==null || p.bb()==null?"none":p.bb());
+    }
     String ecologyInfo(){
         if(!Ecology.ENABLED)return "";
         return " nutrition="+nutrition.reserve()+" ready_at="+nutrition.readyAt()
             +" parent_a="+(mind.parents()==null?"none":mind.parents().a())
             +" parent_b="+(mind.parents()==null || mind.parents().b()==null?"none":mind.parents().b())
+            +grandparents(mind.parents())
+            +" family_id="+(caring() && care!=null?care.id():-1)
             +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
             +" digest_at="+digestAt+" digest_ticks="+digestionLeft()+" chews="+chews+" digested="+digested
             +(combat==null?"":combat.info())
@@ -156,7 +166,7 @@ final class Brain {
             || goal==Goal.DEFEND;
     }
     boolean responsive(){
-        return pair!=null || skills.active() || goal==Goal.EAT || goal==Goal.FORAGE || goal==Goal.REST
+        return pair!=null || caring() || skills.active() || goal==Goal.EAT || goal==Goal.FORAGE || goal==Goal.REST
             || bot.isInWater() || bot.isSleeping() || bot.isBaby()
             || bot instanceof Wolf wolf && wolf.isTame()
             || bot instanceof net.minecraft.world.entity.animal.Animal animal && animal.isInLove()
@@ -182,7 +192,7 @@ final class Brain {
         cancelRoute();route=null;retryRoute=0;
         skills.stop();
         paths.reset();
-        groupId=-1;
+        groupId=-1;care=null;
         if(social!=null)social.reset();
         if(history!=null)history.reset();
         if(foodSearch!=null)foodSearch.reset();
@@ -216,7 +226,7 @@ final class Brain {
             species.id(),species.rays,species.memory,species.depth,species.interval,goal.name().toLowerCase(Locale.ROOT),seen,motion,
             decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
-            goals.second,eatTicks,restTicks,bites)+skills.info(fauna)+" thinking="+planning()+" async_applied="+accepted
+            goals.second,eatTicks,restTicks,bites)+skills.info(fauna,caring())+" thinking="+planning()+" async_applied="+accepted
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
@@ -318,7 +328,10 @@ final class Brain {
         if(WolfChoice.ENABLED && species==Species.WOLF && !emergency)
             skills.chooseWolf(goals,nano,this,observation);
         if(social!=null && social.react(nano,goals.best))goals.offer(Goal.FLEE,100);
-        if(Ecology.ENABLED && safe)nano.ecology.compete(nano,level,this,goals);
+        if(Ecology.ENABLED && safe){
+            FamilyCare.compete(nano,level,this,goals);
+            nano.ecology.compete(nano,level,this,goals);
+        }
         goal=goals.best;
         if(goal!=Goal.COURT)cancelCourt();
         groupId=goal==Goal.GROUP?target.getId():-1;
@@ -351,7 +364,7 @@ final class Brain {
             case GROUP -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-target.getX(),target.getZ()-bot.getZ()));}
             case RETURN -> {return (float)Math.toDegrees(Math.atan2(-back.x,back.z));}
             case FORAGE -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-food.getX()-.5,food.getZ()+.5-bot.getZ()));}
-            case EAT, REST, TRAVEL, COURT -> {return bot.getYRot();}
+            case EAT, REST, TRAVEL, COURT, REJOIN, TEND -> {return bot.getYRot();}
             default -> {}
         }
         if(now>=nextTurn || bot.horizontalCollision){
@@ -394,6 +407,11 @@ final class Brain {
     // Runs during serverAiStep. Vanilla LivingEntity.aiStep performs travel exactly once.
     void move(Nano owner,boolean hold) {
         activeTicks++;
+        if(caring()){
+            if(care!=null && !hold && !owner.collecting())care.drive(this);
+            else {bot.getNavigation().stop();bot.setZza(0);bot.setXxa(0);}
+            return;
+        }
         if(goal==Goal.COURT){
             if(pair!=null && !hold && !urgent() && !owner.collecting())pair.drive(this);
             else {bot.setZza(0);bot.setXxa(0);}
@@ -543,9 +561,9 @@ final class Brain {
             if(huntSearch.move(searching,obs,yaw,bot.getX(),bot.getZ()))desired=huntSearch.heading();
             inspect=huntSearch.glance();
         }
-        if(goal==Goal.COURT){
+        if(goal==Goal.COURT || caring()){
             stopSteering(owner.terrain);
-            speed=vertical=0;launch=false;bestRisk=0;motion="court";
+            speed=vertical=0;launch=false;bestRisk=0;motion=goal.name().toLowerCase(Locale.ROOT);
             return;
         }
         if(follow(owner,level))return;

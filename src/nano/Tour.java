@@ -86,6 +86,8 @@ final class Tour {
             case COMBAT -> "戰鬥";
             case PURSUE -> "追獵";
             case COURT -> "求偶";
+            case REJOIN -> "跟隨親代";
+            case TEND -> "照看幼體";
             case BREED -> "繁殖";
             case REST -> "休息";
             case SLEEP -> "睡眠";
@@ -116,7 +118,7 @@ final class Tour {
     }
 
     static Component overlay(Brain b){
-        var driver=b.skills.driver(b.fauna);
+        var driver=b.caring()?Skills.Driver.ECOLOGY:b.skills.driver(b.fauna);
         var source=switch(driver){
             case JEPA -> Component.literal("[JEPA]").withStyle(ChatFormatting.AQUA);
             case ECOLOGY -> Component.literal("[生態]").withStyle(ChatFormatting.GREEN);
