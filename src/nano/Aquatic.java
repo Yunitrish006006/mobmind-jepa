@@ -89,6 +89,7 @@ public final class Aquatic {
             Lineages.places(mob),Lineages.social(mob),((AttachmentTarget)mob).getAttachedOrElse(Prey.USED,0),Nano.test(mob),Lineages.digestAt(mob)));
         world.setAttached(BUCKETS,List.copyOf(records));
         CustomData.update(DataComponents.BUCKET_ENTITY_DATA,stack,tag->tag.putString(KEY,key));
+        Census.mark(mob,Census.Event.BUCKET_IN);
     }
 
     public static void release(Mob mob,CompoundTag tag){
@@ -103,6 +104,7 @@ public final class Aquatic {
             var next=new ArrayList<>(pending);
             next.remove(record);
             world.setAttached(BUCKETS,List.copyOf(next));
+            Census.mark(mob,Census.Event.BUCKET_OUT);
             Lineages.save(mob,record.mind);
             Lineages.saveBody(mob,record.body);
             Lineages.saveNutrition(mob,record.food);

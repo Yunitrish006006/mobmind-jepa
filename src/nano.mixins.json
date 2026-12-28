@@ -18,6 +18,7 @@
     "BreedPartner",
     "BirthMixin",
     "BeeAccess",
+    "HiveCensusMixin",
     "PollinationMixin",
     "GrazingMixin",
     "GardenMixin",

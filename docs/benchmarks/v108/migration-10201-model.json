@@ -1,0 +1,225 @@
+{
+  "suite": "migration",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "20ba5b298350f05e5eb1779f97449d5872aedca90b81632b9fa6f36bd410509f",
+  "driver_sha256": "fe64ad46f8fde8cbfaa49625ee1f18e9c4bd5f27e34ebac6d2b407c715a3b6bf",
+  "suite_sha256": "41c9339b3559525a0817f7fa11ddef74f46511387e3ee52f51e7544b37248c46",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "gate_opened": 91,
+    "lanes": {
+      "pig": {
+        "gated": {
+          "id": "1",
+          "lineage": "0000006c-0000-0008-0000-000100000001",
+          "goal": "search",
+          "controller": "vanilla",
+          "consumed": "0",
+          "last_meal": "none",
+          "migration_starts": "0",
+          "migration_success": "0",
+          "migration_steps": "0"
+        },
+        "baseline": [
+          {
+            "rx": -1,
+            "rz": -1,
+            "live": 1,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": -1,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "latest": {
+          "id": "1",
+          "lineage": "0000006c-0000-0008-0000-000100000001",
+          "goal": "eat",
+          "controller": "ecology",
+          "consumed": "360",
+          "last_meal": "block",
+          "migration_starts": "1",
+          "migration_success": "1",
+          "migration_steps": "12"
+        },
+        "started_by": 124,
+        "after": [
+          {
+            "rx": -1,
+            "rz": -1,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 1,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": -1,
+            "live": 1,
+            "migration_in": 1,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "debited": 360,
+        "fed_at": 212
+      },
+      "turtle": {
+        "gated": {
+          "id": "2",
+          "lineage": "0000006c-0000-0008-0000-00010000000b",
+          "goal": "search",
+          "controller": "vanilla",
+          "consumed": "0",
+          "last_meal": "none",
+          "migration_starts": "0",
+          "migration_success": "0",
+          "migration_steps": "0"
+        },
+        "baseline": [
+          {
+            "rx": -1,
+            "rz": 0,
+            "live": 1,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": 0,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "latest": {
+          "id": "2",
+          "lineage": "0000006c-0000-0008-0000-00010000000b",
+          "goal": "eat",
+          "controller": "ecology",
+          "consumed": "1620",
+          "last_meal": "block",
+          "migration_starts": "1",
+          "migration_success": "1",
+          "migration_steps": "11"
+        },
+        "started_by": 124,
+        "after": [
+          {
+            "rx": -1,
+            "rz": 0,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 1,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": 0,
+            "live": 1,
+            "migration_in": 1,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "debited": 1620,
+        "fed_at": 179
+      },
+      "bee": {
+        "gated": {
+          "id": "3",
+          "lineage": "0000006c-0000-0008-0000-000100000015",
+          "goal": "search",
+          "controller": "vanilla",
+          "consumed": "0",
+          "last_meal": "none",
+          "migration_starts": "0",
+          "migration_success": "0",
+          "migration_steps": "0"
+        },
+        "baseline": [
+          {
+            "rx": -1,
+            "rz": 0,
+            "live": 1,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": 0,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "latest": {
+          "id": "3",
+          "lineage": "0000006c-0000-0008-0000-000100000015",
+          "goal": "eat",
+          "controller": "ecology",
+          "consumed": "720",
+          "last_meal": "block",
+          "migration_starts": "1",
+          "migration_success": "1",
+          "migration_steps": "12"
+        },
+        "started_by": 124,
+        "after": [
+          {
+            "rx": -1,
+            "rz": 0,
+            "live": 0,
+            "migration_in": 0,
+            "migration_out": 1,
+            "residual": 0
+          },
+          {
+            "rx": 0,
+            "rz": 0,
+            "live": 1,
+            "migration_in": 1,
+            "migration_out": 0,
+            "residual": 0
+          }
+        ],
+        "debited": 720,
+        "fed_at": 234
+      }
+    },
+    "sealed": {
+      "pig": {
+        "migration_probes": "2",
+        "migration_starts": "0",
+        "consumed": "0",
+        "damage": "0"
+      },
+      "turtle": {
+        "migration_probes": "2",
+        "migration_starts": "0",
+        "consumed": "0",
+        "damage": "0"
+      },
+      "bee": {
+        "migration_probes": "2",
+        "migration_starts": "0",
+        "consumed": "0",
+        "damage": "0"
+      }
+    }
+  }
+}

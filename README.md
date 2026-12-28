@@ -1,4 +1,4 @@
-# MobMind JEPA · v1.0.0-alpha.7 開發版使用手冊
+# MobMind JEPA · v1.0.0-alpha.8 開發版使用手冊
 
 適用於 Minecraft Java 26.4 的 Fabric 伺服器。專案原名 MC-JEPA Nano，模組 ID 沿用 `mc_jepa_nano`，指令前綴仍為 `/jepa`。
 
@@ -7,6 +7,8 @@
 **[進入 48 站生態體驗](docs/play.md)**　已完成本機環境設定後，執行 `./play.sh`。用 Java 26.4 連上 `127.0.0.1:25565`，按 T 點物種或輸入 `/safari`。體驗服使用獨立存檔。
 
 ## 1.0.0 開發狀態
+
+[alpha.8 棲地移動與區域帳](docs/habitat.md)讓缺糧的動物探索附近棲地。管理員可用 `/jepa ecology region pig` 查閱每區收支。
 
 [alpha.7 群體行為](docs/company.md)加入熟悉同伴間的移動、共同覓食、單跳警報和野狼跟隨。
 
@@ -529,7 +531,7 @@ ln -s "$PWD/server/jepa/data" "$run/data"
 
 [1.0 各階段的功能、驗收條件與證據](docs/roadmap.md)
 
-**遊戲端開發版為 v1.0.0-alpha.7，離線風險研究進度為 v0.8.3。六物種已有配對行為基準，生態模式支援多物種地點記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
+**遊戲端開發版為 v1.0.0-alpha.8，離線風險研究進度為 v0.8.3。六物種已有配對行為基準，生態模式支援多物種地點記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
 
 | 版本 | 目標 | 狀態 |
 |---|---|---|

@@ -144,6 +144,7 @@ final class Ecology {
             if(Nano.test(mother)){
                 child.addTag("jepa_nano");child.setSilent(true);child.setPersistenceRequired();
             }
+            Census.mark(child,Census.Event.BIRTH);
             Lineages.inherit(child,a.mind,b.mind);
             if(level.addFreshEntity(child)){
                 a.spend(now);b.spend(now);

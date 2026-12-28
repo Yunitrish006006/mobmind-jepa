@@ -1,4 +1,6 @@
 """Frozen 26.4 transition checks for an empty, hard-difficulty FULL Matrix world."""
+from collections import Counter
+
 if __package__:
     from .ecology_population import fields, require
 else:
@@ -10,6 +12,48 @@ COOLDOWN = 987654
 PREY_USED = 6000
 IDENTITY = ('lineage', 'life', 'traits', 'parent_a', 'parent_b', 'injuries', 'heat', 'falls', 'attacks')
 RECORD = (*IDENTITY, 'species', 'nutrition', 'ready_at', 'hunger', 'fatigue')
+KINDS = ('villager', 'zombie_villager', 'zombie', 'husk', 'frostbite', 'tadpole', 'frog', 'slime')
+ENTRIES = 'birth natural spawn conversion_in split dimension_in migration_in reload hive_out bucket_out'.split()
+EXITS = 'death conversion_out dimension_out migration_out disappear removed unload hive_in bucket_in'.split()
+
+
+def region_counts(bench, kinds):
+    # Pens can straddle either axis. Query all four 64-block cells in the
+    # frozen tick, including the ones that are empty after a crossing.
+    totals = {}
+    for kind in kinds:
+        cells = {(x, z) for x in (-1, 0) for z in (-1, 0)}
+        lines = bench.query(*(f'execute positioned {x} 190 {z} run jepa ecology region {kind}'
+                              for x, z in sorted(cells)))
+        total = Counter()
+        for row in (fields(line) for line in lines if line.startswith('region=')):
+            cell = int(row['rx']), int(row['rz'])
+            require(row['region'] == kind and row['dimension'] == 'minecraft:overworld'
+                    and cell in cells and row['overflow'] == row['residual'] == '0', row)
+            cells.remove(cell)
+            events = {k: int(row[k]) for k in (*ENTRIES, *EXITS, 'reborn', 'live')}
+            require(min(events.values()) >= 0 and events['live'] ==
+                    sum(events[k] for k in ENTRIES)-sum(events[k] for k in EXITS), row)
+            total.update(events)
+        require(not cells, (kind, 'missing regions', cells))
+        totals[kind] = total
+    return totals
+
+
+def region_events(before, after, expected, live):
+    """Compare only this phase. World setup can already have recorded deaths."""
+    evidence = {}
+    for kind, current in after.items():
+        delta = current.copy()
+        delta.subtract(before[kind])
+        crossings = delta.pop('migration_in')
+        require(crossings == delta.pop('migration_out') >= 0, (kind, before[kind], current))
+        del delta['live']
+        changes = {k: v for k, v in delta.items() if v}
+        require(changes == expected.get(kind, {}) and current['live'] == live.get(kind, 0),
+                (kind, changes, expected, current, live))
+        evidence[kind] = dict(live=current['live'], crossings=crossings, **changes)
+    return evidence
 
 
 def snapshot(bench):
@@ -66,6 +110,17 @@ def changed(previous, state, kind):
 def run(bench):
     start = snapshot(bench)
     require(start['chance'] == '0%' and start['pending'] == 0 and not start['entities'], start)
+    previous = region_counts(bench, KINDS)
+
+    def check_regions(state, expected):
+        nonlocal previous
+        # The NoAI attacker remains a living zombie outside the managed set.
+        live = Counter(e['species'] for e in state['entities'].values())
+        live['zombie'] += 1
+        current = region_counts(bench, KINDS)
+        state['regions'] = region_events(previous, current, expected, live)
+        previous = current
+
     try:
         # Build separate pens. Give the victim a second life before infection to
         # catch false rebirth counts on either side of a conversion.
@@ -84,6 +139,8 @@ def run(bench):
         require(victim['life'] == '2' and original['chance'] == '100%' and all(
             int(e['nutrition']) == RESERVE and int(e['ready_at']) == COOLDOWN
             for e in original['entities'].values()), original)
+        check_regions(original, dict(villager=dict(spawn=2, death=1, reborn=1),
+                                     **{k: dict(spawn=1) for k in ('husk', 'frostbite', 'tadpole', 'slime', 'zombie')}))
 
         # A waiting donor of each destination species must survive every change.
         donors = ('zombie_villager', 'villager', 'zombie', 'frog', 'slime')
@@ -94,6 +151,10 @@ def run(bench):
         changed(victim, infected, 'zombie_villager')
         counter_check(start, infected, 6, 6, 1)
         check_prey(bench, infected)
+        infection = {kind: dict(spawn=1, death=1) for kind in donors}
+        infection['villager']['conversion_out'] = 1
+        infection['zombie_villager']['conversion_in'] = 1
+        check_regions(infected, infection)
 
         bench.query('data merge entity @e[type=zombie_villager,tag=!donor,limit=1] {ConversionTime:2}',
                     'kill @e[type=slime,tag=subject]')
@@ -114,12 +175,19 @@ def run(bench):
                         and c['parent_b'] == 'none' and int(c['ready_at']) == COOLDOWN for c in children)
                 and sum(int(c['nutrition']) for c in children) == RESERVE, split)
         check_prey(bench, split)
+        # The split parent's death and the later appearance of its children
+        # form one operation. No child should receive an ordinary birth credit.
+        check_regions(split, dict(zombie_villager=dict(conversion_out=1), villager=dict(conversion_in=1),
+                                  tadpole=dict(conversion_out=1), frog=dict(conversion_in=1),
+                                  husk=dict(conversion_out=1), frostbite=dict(conversion_out=1),
+                                  zombie=dict(conversion_in=2), slime=dict(death=1, split=len(children))))
         # Only ordinary spawns may now consume the saved queue.
         bench.query(*(f'summon {kind} 36.5 190 0.5 {{Tags:["returning"],Size:0}}' for kind in donors))
         restored = snapshot(bench)
         counter_check(start, restored, 7, 6, 6)
         require(all(e['life'] == '2' for key, e in restored['entities'].items()
                     if key not in split['entities']), restored)
+        check_regions(restored, {kind: dict(spawn=1, reborn=1) for kind in donors})
         return dict(start=start, original=original, infected=infected, converted=converted,
                     split=split, restored=restored)
     finally:

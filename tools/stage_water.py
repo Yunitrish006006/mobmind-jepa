@@ -7,10 +7,12 @@ import zipfile
 
 if __package__:
     from .ecology_population import fields, require
+    from .region_check import delta, regions
     from .stage_flight import condition, debit, spawn, totals
     from .stage_transitions import snapshot, check_prey, changed, one, spawn as seeded
 else:
     from ecology_population import fields, require
+    from region_check import delta, regions
     from stage_flight import condition, debit, spawn, totals
     from stage_transitions import snapshot, check_prey, changed, one, spawn as seeded
 
@@ -146,6 +148,10 @@ def school(bench):
     return dict(start=start,panic=panic,back=back)
 
 
+def bucket_regions(bench):
+    return regions(bench, BUCKETS, [(-1, -1), (-1, 0), (0, -1), (0, 0)])
+
+
 def capture(bench):
     bench.query('kill @e[type=!player]')
     bench.sprint(25)
@@ -158,6 +164,7 @@ def capture(bench):
     original = snapshot(bench)
     require(len(original['entities'])==len(BUCKETS) and original['pending']==1,original)
     check_prey(bench,original)
+    original['regions'] = bucket_regions(bench)
     bench.query('execute as @e[tag=subject] run waterprobe catch')
     for x in BUCKETS.values():
         require(condition(bench,f'if data block {x} 189 0 Items[0]'),x)
@@ -166,6 +173,9 @@ def capture(bench):
                 'item replace block 36 189 0 container.0 from block -12 189 0 container.0')
     stored = snapshot(bench)
     require(not stored['entities'] and all(original[k]==stored[k] for k in ('deaths','pending','reborn','births')),stored)
+    stored['regions'] = bucket_regions(bench)
+    for kind in BUCKETS:
+        delta(original['regions'][kind], stored['regions'][kind], live=-1, bucket_in=1)
     return dict(original=original,stored=stored)
 
 
@@ -176,6 +186,9 @@ def run(bench):
 
 def after(bench, state):
     before = state['buckets']['original']
+    stored = bucket_regions(bench)
+    for kind in BUCKETS:
+        delta({}, stored[kind])
     bench.query(*(f'setblock {x} 188 0 redstone_block' for x in BUCKETS.values()))
     bench.sprint(7)
     live = snapshot(bench)
@@ -184,6 +197,9 @@ def after(bench, state):
         changed(one(before,kind),live,kind)
     check_prey(bench,live)
     require(condition(bench,f'if entity @e[type=tropical_fish,nbt={{Variant:{VARIANT}}}]'),live)
+    live['regions'] = bucket_regions(bench)
+    for kind in BUCKETS:
+        delta(stored[kind], live['regions'][kind], adjacent=True, live=1, bucket_out=1)
     bench.query('setblock 36 188 0 redstone_block')
     bench.sprint(7)
     copied = snapshot(bench)
@@ -192,4 +208,8 @@ def after(bench, state):
             and copied['pending']==1 and copied['reborn']==0 and condition(bench,
                 'if entity @e[type=tropical_fish,nbt={"fabric:attachments":{"mc_jepa_nano:prey_v1":12000}}]'),copied)
     bench.query('jepa rebirth chance 0')
-    return dict(released=live,copy=extra)
+    regions_after_copy = bucket_regions(bench)
+    for kind in BUCKETS:
+        delta(live['regions'][kind], regions_after_copy[kind], adjacent=True,
+              **(dict(live=1, spawn=1) if kind == 'tropical_fish' else {}))
+    return dict(released=live,copy=extra,regions_after_copy=regions_after_copy)

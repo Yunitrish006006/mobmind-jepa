@@ -189,6 +189,7 @@ final class PlaceMemory {
         return checking=site;
     }
     void interrupt(){sweepPitch=0;checking=null;detourTarget=null;}
+    boolean recalling(){return checking!=null || detourTarget!=null || sweepPitch>0;}
     boolean hasDanger(){return hasDanger;}
     boolean followingDetour(){return detourTarget!=null;}
     void reset(){abandon();retries=null;crossing=null;dining=false;retryAfter=0;}

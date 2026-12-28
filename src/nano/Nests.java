@@ -120,6 +120,7 @@ public final class Nests {
                 Lineages.save(young,Mind.initial(Species.of(young).id(),young.getUUID()));
             return spawn.getAsBoolean();
         }
+        Census.mark(young,Census.Event.BIRTH);
         var family=clutch.parents;
         var child=Mind.offspring(family.first,family.second,young.getUUID());
         Lineages.save(young,child.asSpecies(Species.of(young).id()));

@@ -2,8 +2,10 @@
 
 if __package__:
     from .ecology_population import fields, require
+    from .region_check import delta, regions
 else:
     from ecology_population import fields, require
+    from region_check import delta, regions
 
 
 HIVE = '-39 190 0'
@@ -52,9 +54,14 @@ def inside(bench):
                             'unless entity @e[type=bee]')
 
 
+def hive_region(bench):
+    return regions(bench, ['bee'], [(-1, -1), (-1, 0)])['bee']
+
+
 def pollinate(bench):
     # Start beyond bite reach. Delay hive placement to observe the first completed
     # visit even if the bee could otherwise disappear into the hive immediately.
+    start = hive_region(bench)
     bench.query('time set noon', 'weather clear', 'fill -45 189 -2 -39 193 2 stone hollow',
                 'setblock -40 189 0 dirt', 'setblock -40 190 0 dandelion',
                 spawn('bee', -43, 'worker', y=191), 'execute as @e[type=bee] run jepa needs 90 0')
@@ -73,6 +80,8 @@ def pollinate(bench):
     bench.sprint(30)
     carried = one(bench, BEE)
     require(carried['consumed'] == bee['consumed'] and carried['visits'] == '1', carried)
+    flying = hive_region(bench)
+    delta(start, flying, adjacent=True, live=1, spawn=1)
     bench.query('setblock -40 190 0 air', f'setblock {HIVE} beehive[facing=west]')
     for _ in range(20):
         bench.sprint(25)
@@ -81,7 +90,9 @@ def pollinate(bench):
     else:
         raise ValueError(('bee did not enter hive', actors(bench, BEE)))
     require(totals(bench)['food_used'] == used, totals(bench))
-    return dict(seeking=seeking, collected=bee, in_hive=True)
+    stored = hive_region(bench)
+    delta(flying, stored, adjacent=True, live=-1, hive_in=1)
+    return dict(seeking=seeking, collected=bee, in_hive=True, regions=dict(flying=flying, stored=stored))
 
 
 def small_meals(bench):
@@ -158,6 +169,8 @@ def before(bench):
 
 def after(bench, state):
     require(inside(bench), 'expected one stored bee after restart')
+    stored = hive_region(bench)
+    delta({}, stored)
     require(one(bench, CHILD)['lineage'] == state['brood']['baby']['lineage'], state['brood'])
     original = {a['lineage']: a['nutrition'] for a in state['hunters']}
     bench.sprint(120)
@@ -179,4 +192,6 @@ def after(bench, state):
             bee)
     tally = totals(bench)
     require(tally['births'] == tally['native_births'] == tally['reborn'] == tally['deaths'] == 0, tally)
-    return dict(released=bee, hunters=hunters, totals=tally)
+    released = hive_region(bench)
+    delta(stored, released, adjacent=True, live=1, hive_out=1)
+    return dict(released=bee, hunters=hunters, totals=tally, regions=released)

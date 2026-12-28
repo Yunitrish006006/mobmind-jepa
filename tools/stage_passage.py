@@ -4,8 +4,10 @@ from uuid import UUID
 
 if __package__:
     from .ecology_population import fields, require
+    from .region_check import delta, regions
 else:
     from ecology_population import fields, require
+    from region_check import delta, regions
 
 
 HOME = 'minecraft:overworld'
@@ -59,6 +61,10 @@ def wait_chunk(bench, loading):
     raise RuntimeError(f'Nether chunk did not {"load" if loading else "unload"}')
 
 
+def ledgers(bench):
+    return {dim: regions(bench, IDS, [(x//64, z//64)], dim) for dim, (x, z) in PORTALS.items()}
+
+
 def census(bench, locations):
     rows = bench.query('jepa ecology', 'jepa rebirth')
     counts, = [fields(r) for r in rows if r.startswith('ecology=on ')]
@@ -83,7 +89,11 @@ def census(bench, locations):
                 and [mob[k] for k in KIN] == [str(UUID(int=uid+i)) for i in range(2, 8)]
                 and int(mob['nutrition']) == 7000+uid and mob['ready_at'] == '987654', mob)
         entities[kind] = dict(uuid=body, dimension=dimension, **{k: mob[k] for k in RECORD})
-    return dict(entities=entities, ecology=counts, rebirth=status)
+    regional = ledgers(bench)
+    for dim, rows in regional.items():
+        for kind, row in rows.items():
+            require(row['live'] == int(locations.get(kind) == dim), (dim, kind, locations, row))
+    return dict(entities=entities, ecology=counts, rebirth=status, regions=regional)
 
 
 def run(bench):
@@ -95,12 +105,20 @@ def run(bench):
     for dimension, (x, z) in PORTALS.items():
         require(bench.query(f'execute in {dimension} if block {x} 96 {z} nether_portal '
                             f'if block {x+1} 98 {z} nether_portal run jepa ecology'), dimension)
+    baseline = ledgers(bench)
     bench.query('jepa mode full', 'jepa rebirth chance 100', spawn('cow'), spawn('hoglin'))
     original = census(bench, BEFORE)
     bench.sprint(8)
     crossed = census(bench, AFTER)
     expected = {kind: dict(mob, dimension=AFTER[kind]) for kind, mob in original['entities'].items()}
     require(crossed['entities'] == expected, (original, crossed))
+    for kind, src in BEFORE.items():
+        dst = AFTER[kind]
+        for dim in PORTALS:
+            delta(baseline[dim][kind], original['regions'][dim][kind],
+                  **(dict(live=1, spawn=1) if dim == src else {}))
+        delta(original['regions'][src][kind], crossed['regions'][src][kind], live=-1, dimension_out=1)
+        delta(original['regions'][dst][kind], crossed['regions'][dst][kind], live=1, dimension_in=1)
 
     # Extinguish both portals before cooldown expires. Allow the vanilla portal
     # ticket to expire and observe actual absence before requesting this chunk again.
@@ -113,7 +131,14 @@ def run(bench):
     bench.sprint(25)
     restored = census(bench, AFTER)
     require(restored['entities'] == expected, (crossed, restored))
-    return dict(original=original, crossed=crossed, unloaded=unloaded, restored=restored)
+    for dim in PORTALS:
+        for kind in IDS:
+            cow = dim == NETHER and kind == 'cow'
+            delta(crossed['regions'][dim][kind], unloaded['regions'][dim][kind],
+                  **(dict(live=-1, unload=1) if cow else {}))
+            delta(unloaded['regions'][dim][kind], restored['regions'][dim][kind],
+                  **(dict(live=1, reload=1) if cow else {}))
+    return dict(baseline=baseline, original=original, crossed=crossed, unloaded=unloaded, restored=restored)
 
 
 def verify_restart(bench, original):
@@ -121,4 +146,6 @@ def verify_restart(bench, original):
     bench.sprint(25)
     current = census(bench, AFTER)
     require(current['entities'] == original['restored']['entities'], (original['restored'], current))
+    for kind, dim in AFTER.items():
+        delta({}, current['regions'][dim][kind], live=1, reload=1)
     return current

@@ -242,6 +242,7 @@ final class Fauna {
                 remembered=recall(level);
             else b.history.interrupt();
         }
+        if(Migration.ENABLED)b.exploreHabitat(owner,level,remembered==null && available);
         if(b.goal==Goal.FLEE){
             Vec3 away=threat==null?mob.getLookAngle():mob.position().subtract(threat.position());
             if(threat==null && b.company!=null && b.company.escape()!=null)away=b.company.escape();
@@ -256,7 +257,7 @@ final class Fauna {
             plan(owner,actor,escape);
             if(kind.move==Species.Move.WATER)escape=Aquatic.wetEscape(mob,escape);
         }
-        if(remembered!=null || b.goal==Goal.GROUP || b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
+        if(remembered!=null || b.travel!=null || b.goal==Goal.GROUP || b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
             own();
             Vec3 goal=destination();
             mob.getNavigation().moveTo(goal.x,goal.y,goal.z,b.goal==Goal.FLEE?1.3:1);
@@ -264,7 +265,7 @@ final class Fauna {
     }
     private Vec3 destination(){
         return switch(b.goal){
-            case SEARCH -> remembered;
+            case SEARCH -> b.travel!=null?b.travel:remembered;
             case GROUP -> b.company.point();
             case FLEE -> escape;
             case PURSUE -> target.position();
@@ -326,6 +327,8 @@ final class Fauna {
         if(nativeTask() || mob.getTarget()!=null && !prey(mob.getTarget())){
             if(b.history!=null)b.history.abandon();
             if(b.company!=null)b.company.reset();
+            if(b.migration!=null)b.migration.cancel();
+            b.travel=null;
             release();owner.scheduler.cancel(actor.ticket);
             b.goal=mob.getTarget()==null?Goal.IDLE:Goal.COMBAT;
             b.motion="native";next=0;
@@ -338,6 +341,12 @@ final class Fauna {
             }
             next=mob.tickCount+kind.interval;
             decide(owner,actor,level);
+        }
+        if(b.goal==Goal.SEARCH && b.travel!=null){
+            if(mob.getNavigation().isDone())step(null);
+            else step(b.travel);
+            b.motion="migrate";
+            return true;
         }
         if(b.goal==Goal.SEARCH && remembered!=null){
             // Remembered coordinates justify navigation only. Never walk

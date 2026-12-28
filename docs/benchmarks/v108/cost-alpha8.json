@@ -1,0 +1,43 @@
+{
+  "suite": "meal_cost",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "20ba5b298350f05e5eb1779f97449d5872aedca90b81632b9fa6f36bd410509f",
+  "driver_sha256": "fe64ad46f8fde8cbfaa49625ee1f18e9c4bd5f27e34ebac6d2b407c715a3b6bf",
+  "suite_sha256": "caa541910ae157a6c3d5ba551dad0ec8bcc214a3de0beff182bc2d54e8c5de29",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "actors": 96,
+    "min_decisions": 122,
+    "samples": [
+      {
+        "elapsed": 241,
+        "used": 881280,
+        "ai_p95_ms": 3.5529
+      },
+      {
+        "elapsed": 482,
+        "used": 1224480,
+        "ai_p95_ms": 4.8296
+      },
+      {
+        "elapsed": 723,
+        "used": 1224480,
+        "ai_p95_ms": 4.9612
+      },
+      {
+        "elapsed": 964,
+        "used": 1512960,
+        "ai_p95_ms": 5.5731
+      },
+      {
+        "elapsed": 1205,
+        "used": 1512960,
+        "ai_p95_ms": 5.6051
+      }
+    ],
+    "chews": 480
+  }
+}

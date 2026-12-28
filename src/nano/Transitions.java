@@ -24,11 +24,14 @@ public final class Transitions {
     static void convert(Mob from,Mob to,ConversionParams params){
         Mind mind=Lineages.mind(from);
         if(params.type()==ConversionType.SINGLE){
+            Census.mark(from,Census.Event.CONVERSION_OUT);
+            Census.mark(to,Census.Event.CONVERSION_IN);
             if(mind==null && Species.of(to)==null)return;
             String species=EntityType.getKey(to.getType()).getPath();
             Lineages.save(to,mind==null?Mind.initial(species,from.getUUID()):mind.asSpecies(species));
             Lineages.transferBody(from,to);
         }else if(params.type()==ConversionType.SPLIT_ON_DEATH && splits(from)){
+            Census.mark(to,Census.Event.SPLIT);
             if(mind==null)mind=Mind.initial(Species.of(from).id(),from.getUUID());
             Lineages.save(to,mind.split(to.getUUID()));
             Lineages.saveBody(to,Lineages.body(from));

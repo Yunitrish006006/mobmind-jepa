@@ -28,6 +28,8 @@ public final class Nano implements DedicatedServerModInitializer {
     static Nano instance;
     private Settings settings;
     final Ecology ecology=new Ecology();
+    final Migration.Budget migrationBudget=new Migration.Budget();
+    private final Census census=new Census();
     Brain brain(Mob mob){
         Actor actor=actors.get(mob);
         return actor==null?null:actor.brain;
@@ -35,6 +37,7 @@ public final class Nano implements DedicatedServerModInitializer {
     public static void inherit(Animal first,Animal second,AgeableMob child){
         if(!Ecology.ENABLED || instance==null)return;
         if(child==null){Nests.vanilla(first,second);return;}
+        Census.mark(child,Census.Event.BIRTH);
         if(!(child instanceof Animal young))return;
         Brain a=instance.brain(first),b=instance.brain(second);
         if(a==null || b==null)return;
@@ -119,7 +122,10 @@ public final class Nano implements DedicatedServerModInitializer {
             Actor actor=new Actor(mob,mind);
             actor.brain.memoryMode(settings.memory());
             actors.put(mob,actor);
-            if(fresh && !preseeded && mind.life()>1)reborn++;
+            if(fresh && !preseeded && mind.life()>1){
+                reborn++;
+                if(Ecology.ENABLED)census.reborn(mob);
+            }
         }
     }
     private int configure(CommandSourceStack src,Settings setting){
@@ -241,6 +247,10 @@ public final class Nano implements DedicatedServerModInitializer {
                         stock.then(literal(kind.id()).then(argument("radius",IntegerArgument.integer(0,16))
                             .executes(c->Ecology.stock(c.getSource(),kind,IntegerArgument.getInteger(c,"radius")))));
                     node.then(stock);
+                    var region=literal("region");
+                    for(Species kind:Species.values())
+                        region.then(literal(kind.id()).executes(c->census.report(c.getSource(),kind)));
+                    node.then(region);
                 }
                 if(name.equals("memory"))for(Places.Mode mode:Places.Mode.values())
                     node.then(literal(mode.name().toLowerCase(Locale.ROOT))
@@ -321,10 +331,17 @@ public final class Nano implements DedicatedServerModInitializer {
         });
         ServerEntityEvents.ENTITY_LOAD.register((e,level)->{
             if(Ecology.ENABLED && e instanceof AgeableMob young && ecology.nativeYoung.remove(young))ecology.nativeBirths++;
-            if(e instanceof Mob bot)reconcile(bot,((Managed)bot).jepaTakeNew());
+            if(e instanceof Mob bot){
+                boolean fresh=((Managed)bot).jepaTakeNew();
+                if(Ecology.ENABLED)census.load(bot,fresh);
+                reconcile(bot,fresh);
+            }
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((e,level)->{
-            if(e instanceof Mob mob)detach(mob);
+            if(e instanceof Mob mob){
+                if(Ecology.ENABLED)census.leave(mob,false);
+                detach(mob);
+            }
             if(e instanceof ServerPlayer)players.remove(e);
         });
         if(Ecology.ENABLED)ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim,source,amount)->{
@@ -342,6 +359,7 @@ public final class Nano implements DedicatedServerModInitializer {
         ServerLivingEntityEvents.AFTER_DEATH.register((e,source)->{
             if(!(e instanceof Mob converted && Transitions.converted(converted)))nativeHit(e,source);
             if(!(e instanceof Mob bot))return;
+            if(Ecology.ENABLED)census.leave(bot,true);
             var a=detach(bot);
             if(a==null || Transitions.converted(bot))return;
             deaths++;
@@ -366,7 +384,10 @@ public final class Nano implements DedicatedServerModInitializer {
             long begin=System.nanoTime();
             spatial.clear();
             inference.end();
-            if(Ecology.ENABLED)ecology.finish(this,s.overworld().getGameTime());
+            if(Ecology.ENABLED){
+                ecology.finish(this,s.overworld().getGameTime());
+                census.tick();
+            }
             aiNs+=System.nanoTime()-begin;
             if(tiers[0]+tiers[1]+tiers[2]>0){
                 aiTick.add(aiNs);
@@ -385,7 +406,7 @@ public final class Nano implements DedicatedServerModInitializer {
             if(!collect && recorder!=null && !hasPlayers()) stopRecording();
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(s->{spatial.clear();inference.close();stopRecording();});
-        ServerLifecycleEvents.SERVER_STOPPED.register(s->{instance=null;actors.clear();players.clear();});
+        ServerLifecycleEvents.SERVER_STOPPED.register(s->{instance=null;actors.clear();players.clear();census.clear();});
     }
     boolean hasPlayers(){return !players.isEmpty();}
     Model model(){return model;}
@@ -404,6 +425,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private void clearBots() {
         for(Actor a:List.copyOf(actors.values()))if(!a.player && test(a.brain.bot)){
             detach(a.entity);
+            Census.mark(a.entity,Census.Event.REMOVED);
             a.entity.discard();
         }
     }

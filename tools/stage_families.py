@@ -4,6 +4,7 @@ from ecology_species import family
 from stage_grass import spawn
 from stage_land import actors, hunger
 from stage_nether import IMMUNE
+from stage_transitions import region_counts, region_events
 
 # Keep warped fungi outside the hoglins' eight-block repellent scan.
 PENS = {'hoglin': -36, 'goat': -24, 'mooshroom': -12, 'armadillo': 0,
@@ -53,6 +54,7 @@ def pairs(bench):
 
 def run(bench):
     bench.query('gamerule minecraft:mob_griefing false')
+    baseline = region_counts(bench, PENS)
     for kind, x in PENS.items():
         prepare_pen(bench, kind, x)
     bench.query(hunger('breeder'))
@@ -60,6 +62,9 @@ def run(bench):
     require(all(p['parent_a'] == p['parent_b'] == 'none' and float(p['hunger']) == 90
                 and p['age_ticks'] == p['consumed'] == p['nutrition'] == p['ready_at'] == '0'
                 for pair in initial.values() for p in pair), initial)
+    founders_by_region = region_counts(bench, PENS)
+    arrivals = region_events(baseline, founders_by_region, {k: dict(spawn=2) for k in PENS},
+                             {k: len(pair) for k, pair in initial.items()})
 
     # Sample faster than the 60-tick contact requirement. Finish before a
     # newborn hoglin could convert in the overworld.
@@ -91,4 +96,6 @@ def run(bench):
     require(int(total['births']) == len(PENS) and int(total['living']) == 3*len(PENS)
             and total['native_births'] == total['deaths'] == total['reborn'] == '0'
             and int(total['food_used']) == used, total)
-    return dict(families=result, totals=total)
+    births = region_events(founders_by_region, region_counts(bench, PENS),
+                           {k: dict(birth=1) for k in PENS}, {k: 3 for k in PENS})
+    return dict(families=result, totals=total, regions=dict(founders=arrivals, births=births))

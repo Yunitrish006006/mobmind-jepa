@@ -52,6 +52,7 @@ final class Brain {
         if(!species.mayWalk() || skills.active())return false;
         Vec3 target;
         if(goal==Goal.TRAVEL)target=route.point;
+        else if(goal==Goal.SEARCH && travel!=null)target=travel;
         else if(goal==Goal.RETURN && !(bot instanceof Wolf w && w.isTame()))target=home;
         else if(goal==Goal.FORAGE && (history==null || !history.hasDanger())){
             // Stand above solid food, or in the same cell as edible plants.
@@ -85,6 +86,14 @@ final class Brain {
     Nutrition nutrition;
     Ecology.Pair pair;
     FamilyCare care;
+    Migration migration;
+    Vec3 travel;
+    void exploreHabitat(Nano owner,ServerLevel level,boolean eligible){
+        boolean hungry=eligible && goal==Goal.SEARCH && goals.wantsFood(needs);
+        if(migration==null && hungry && Migration.eligible(species) && (fauna!=null || species==Species.COW))
+            migration=new Migration();
+        travel=migration==null?null:migration.seek(owner,level,this,hungry);
+    }
     boolean caring(){return goal==Goal.REJOIN || goal==Goal.TEND;}
     int nextMateCheck;
     private long consumed;
@@ -107,6 +116,7 @@ final class Brain {
     }
     void nourish(Nano owner,int actual){
         if(!Ecology.ENABLED || actual<=0)return;
+        if(migration!=null)migration.ate(bot);
         Meal.paid(this);
         consumed+=actual;
         owner.ecology.foodUsed+=actual;
@@ -136,6 +146,7 @@ final class Brain {
             +" family_id="+(caring() && care!=null?care.id():-1)
             +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
             +" digest_at="+digestAt+" digest_ticks="+digestionLeft()+" chews="+chews+" digested="+digested
+            +(migration==null?" migration_starts=0 migration_success=0 migration_steps=0 migration_probes=0":migration.info())
             +(combat==null?"":combat.info())
             +(fauna==null?"":fauna.info())
             +" age_ticks="+(bot instanceof AgeableMob animal?animal.getAge():0);
@@ -195,7 +206,8 @@ final class Brain {
         cancelRoute();route=null;retryRoute=0;
         skills.stop();
         paths.reset();
-        groupId=-1;care=null;
+        groupId=-1;care=null;travel=null;
+        if(migration!=null)migration.cancel();
         if(social!=null)social.reset();
         if(company!=null)company.reset();
         if(history!=null)history.reset();
@@ -568,6 +580,10 @@ final class Brain {
     void decide(Nano owner,ServerLevel level,float[] obs,float[] action,int rays,int depth) {
         decisions++;
         float yaw=bot.getYRot(),desired=goalYaw(level,owner,obs);
+        if(species==Species.COW && Migration.ENABLED){
+            exploreHabitat(owner,level,history==null || !history.recalling());
+            if(travel==null && navigating() && route.owner==Goal.SEARCH)cancelRoute();
+        }
         // Do not compete with place recall, danger responses or native skills.
         if(foodSearch!=null)foodSearch.observe(goal==Goal.SEARCH && sight.seekFood && history==null
             && !urgent() && !skills.active() && bot.onGround() && !bot.isInWater(),yaw);

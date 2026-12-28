@@ -82,7 +82,7 @@ final class Tour {
             case FLEE -> "逃跑";
             case AVOID -> "避險";
             case FORAGE -> "靠近食物";
-            case SEARCH -> "找食物";
+            case SEARCH -> b.travel==null?"找食物":"遷往新棲地";
             case COMBAT -> "戰鬥";
             case PURSUE -> "追獵";
             case COURT -> "求偶";

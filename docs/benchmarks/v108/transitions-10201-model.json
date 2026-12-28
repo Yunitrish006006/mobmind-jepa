@@ -1,0 +1,879 @@
+{
+  "suite": "transitions",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "20ba5b298350f05e5eb1779f97449d5872aedca90b81632b9fa6f36bd410509f",
+  "driver_sha256": "fe64ad46f8fde8cbfaa49625ee1f18e9c4bd5f27e34ebac6d2b407c715a3b6bf",
+  "suite_sha256": "ca5b844ea639bd5e66c9c6f30a26c99dc8a583474a7038a061f0853738f14ed1",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "start": {
+      "entities": {},
+      "chance": "0%",
+      "pending": 0,
+      "deaths": 0,
+      "queued": 0,
+      "reborn": 0,
+      "births": 0,
+      "native_births": 0
+    },
+    "original": {
+      "entities": {
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+          "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+          "life": "2",
+          "traits": "78df24",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "villager",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+          "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+          "life": "1",
+          "traits": "a0e10e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "tadpole",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "d8b58812-efbb-4488-8125-d01e386d7243": {
+          "lineage": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "57482933-b522-4307-b040-dbd3138239bc": {
+          "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+          "life": "1",
+          "traits": "a8885b",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frostbite",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+          "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+          "life": "1",
+          "traits": "cc6017",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "husk",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        }
+      },
+      "chance": "100%",
+      "pending": 0,
+      "deaths": 1,
+      "queued": 1,
+      "reborn": 1,
+      "births": 0,
+      "native_births": 0,
+      "regions": {
+        "villager": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 2,
+          "death": 1,
+          "reborn": 1
+        },
+        "zombie_villager": {
+          "live": 0,
+          "crossings": 0
+        },
+        "zombie": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1
+        },
+        "husk": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1
+        },
+        "frostbite": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1
+        },
+        "tadpole": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1
+        },
+        "frog": {
+          "live": 0,
+          "crossings": 0
+        },
+        "slime": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1
+        }
+      }
+    },
+    "infected": {
+      "entities": {
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+          "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+          "life": "1",
+          "traits": "a0e10e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "tadpole",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "d8b58812-efbb-4488-8125-d01e386d7243": {
+          "lineage": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "57482933-b522-4307-b040-dbd3138239bc": {
+          "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+          "life": "1",
+          "traits": "a8885b",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frostbite",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+          "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+          "life": "1",
+          "traits": "cc6017",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "husk",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+          "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+          "life": "2",
+          "traits": "78df24",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie_villager",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        }
+      },
+      "chance": "100%",
+      "pending": 5,
+      "deaths": 6,
+      "queued": 6,
+      "reborn": 1,
+      "births": 0,
+      "native_births": 0,
+      "prey_used": {
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": 6000,
+        "d8b58812-efbb-4488-8125-d01e386d7243": 6000,
+        "57482933-b522-4307-b040-dbd3138239bc": 6000,
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": 6000,
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": 6000
+      },
+      "regions": {
+        "villager": {
+          "live": 0,
+          "crossings": 0,
+          "spawn": 1,
+          "death": 1,
+          "conversion_out": 1
+        },
+        "zombie_villager": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1,
+          "conversion_in": 1,
+          "death": 1
+        },
+        "zombie": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1,
+          "death": 1
+        },
+        "husk": {
+          "live": 1,
+          "crossings": 0
+        },
+        "frostbite": {
+          "live": 1,
+          "crossings": 0
+        },
+        "tadpole": {
+          "live": 1,
+          "crossings": 0
+        },
+        "frog": {
+          "live": 0,
+          "crossings": 0,
+          "spawn": 1,
+          "death": 1
+        },
+        "slime": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1,
+          "death": 1
+        }
+      }
+    },
+    "converted": {
+      "entities": {
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+          "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+          "life": "2",
+          "traits": "78df24",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "villager",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.1"
+        },
+        "57482933-b522-4307-b040-dbd3138239bc": {
+          "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+          "life": "1",
+          "traits": "a8885b",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+          "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+          "life": "1",
+          "traits": "a0e10e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frog",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.1",
+          "fatigue": "21.1"
+        },
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+          "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+          "life": "1",
+          "traits": "cc6017",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        }
+      },
+      "chance": "100%",
+      "pending": 5,
+      "deaths": 7,
+      "queued": 6,
+      "reborn": 1,
+      "births": 0,
+      "native_births": 0
+    },
+    "split": {
+      "entities": {
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+          "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+          "life": "2",
+          "traits": "78df24",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "villager",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.5",
+          "fatigue": "21.8"
+        },
+        "57482933-b522-4307-b040-dbd3138239bc": {
+          "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+          "life": "1",
+          "traits": "a8885b",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.2",
+          "fatigue": "21.2"
+        },
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+          "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+          "life": "1",
+          "traits": "a0e10e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frog",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.5",
+          "fatigue": "21.5"
+        },
+        "e49938c8-8668-4b0a-824d-3b0d3551d3db": {
+          "lineage": "e49938c8-8668-4b0a-824d-3b0d3551d3db",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "3666",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f1d0c8af-0270-439f-b6ae-f5133ec423ae": {
+          "lineage": "f1d0c8af-0270-439f-b6ae-f5133ec423ae",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "3667",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+          "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+          "life": "1",
+          "traits": "cc6017",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.2",
+          "fatigue": "21.2"
+        }
+      },
+      "chance": "100%",
+      "pending": 5,
+      "deaths": 7,
+      "queued": 6,
+      "reborn": 1,
+      "births": 0,
+      "native_births": 0,
+      "prey_used": {
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": 6000,
+        "57482933-b522-4307-b040-dbd3138239bc": 6000,
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": 6000,
+        "e49938c8-8668-4b0a-824d-3b0d3551d3db": 9000,
+        "f1d0c8af-0270-439f-b6ae-f5133ec423ae": 9000,
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": 6000
+      },
+      "regions": {
+        "villager": {
+          "live": 1,
+          "crossings": 1,
+          "conversion_in": 1
+        },
+        "zombie_villager": {
+          "live": 0,
+          "crossings": 0,
+          "conversion_out": 1
+        },
+        "zombie": {
+          "live": 3,
+          "crossings": 0,
+          "conversion_in": 2
+        },
+        "husk": {
+          "live": 0,
+          "crossings": 0,
+          "conversion_out": 1
+        },
+        "frostbite": {
+          "live": 0,
+          "crossings": 0,
+          "conversion_out": 1
+        },
+        "tadpole": {
+          "live": 0,
+          "crossings": 0,
+          "conversion_out": 1
+        },
+        "frog": {
+          "live": 1,
+          "crossings": 0,
+          "conversion_in": 1
+        },
+        "slime": {
+          "live": 2,
+          "crossings": 0,
+          "split": 2,
+          "death": 1
+        }
+      }
+    },
+    "restored": {
+      "entities": {
+        "6c0dbf35-1165-48bc-94db-f963f9346d33": {
+          "lineage": "6c0dbf35-1165-48bc-94db-f963f9346d33",
+          "life": "2",
+          "traits": "8763d9",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frog",
+          "nutrition": "0",
+          "ready_at": "0",
+          "hunger": "0.0",
+          "fatigue": "0.0"
+        },
+        "bc8fecde-7673-4243-9f35-a183693d762e": {
+          "lineage": "bc8fecde-7673-4243-9f35-a183693d762e",
+          "life": "2",
+          "traits": "f47930",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "0",
+          "ready_at": "0",
+          "hunger": "0.0",
+          "fatigue": "0.0"
+        },
+        "59729486-602d-4683-8263-b654f40d897f": {
+          "lineage": "59729486-602d-4683-8263-b654f40d897f",
+          "life": "2",
+          "traits": "31ed2e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "0",
+          "ready_at": "0",
+          "hunger": "0.0",
+          "fatigue": "0.0"
+        },
+        "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+          "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+          "life": "2",
+          "traits": "78df24",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "villager",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.5",
+          "fatigue": "21.8"
+        },
+        "57482933-b522-4307-b040-dbd3138239bc": {
+          "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+          "life": "1",
+          "traits": "a8885b",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.2",
+          "fatigue": "21.2"
+        },
+        "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+          "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+          "life": "1",
+          "traits": "a0e10e",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "frog",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.5",
+          "fatigue": "21.5"
+        },
+        "e49938c8-8668-4b0a-824d-3b0d3551d3db": {
+          "lineage": "e49938c8-8668-4b0a-824d-3b0d3551d3db",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "3666",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f1d0c8af-0270-439f-b6ae-f5133ec423ae": {
+          "lineage": "f1d0c8af-0270-439f-b6ae-f5133ec423ae",
+          "life": "1",
+          "traits": "466ec7",
+          "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "slime",
+          "nutrition": "3667",
+          "ready_at": "987654",
+          "hunger": "31.0",
+          "fatigue": "21.0"
+        },
+        "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+          "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+          "life": "1",
+          "traits": "cc6017",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "0",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie",
+          "nutrition": "7333",
+          "ready_at": "987654",
+          "hunger": "31.2",
+          "fatigue": "21.2"
+        },
+        "e3765a0e-d5ec-4312-8b83-100830260c41": {
+          "lineage": "e3765a0e-d5ec-4312-8b83-100830260c41",
+          "life": "2",
+          "traits": "3f0555",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "zombie_villager",
+          "nutrition": "0",
+          "ready_at": "0",
+          "hunger": "0.0",
+          "fatigue": "0.0"
+        },
+        "185eeac5-153c-4e94-8000-8490aadd6047": {
+          "lineage": "185eeac5-153c-4e94-8000-8490aadd6047",
+          "life": "2",
+          "traits": "bf4086",
+          "parent_a": "none",
+          "parent_b": "none",
+          "injuries": "1",
+          "heat": "0",
+          "falls": "0",
+          "attacks": "0",
+          "species": "villager",
+          "nutrition": "0",
+          "ready_at": "0",
+          "hunger": "0.0",
+          "fatigue": "0.0"
+        }
+      },
+      "chance": "100%",
+      "pending": 0,
+      "deaths": 7,
+      "queued": 6,
+      "reborn": 6,
+      "births": 0,
+      "native_births": 0,
+      "regions": {
+        "villager": {
+          "live": 2,
+          "crossings": 0,
+          "spawn": 1,
+          "reborn": 1
+        },
+        "zombie_villager": {
+          "live": 1,
+          "crossings": 0,
+          "spawn": 1,
+          "reborn": 1
+        },
+        "zombie": {
+          "live": 4,
+          "crossings": 0,
+          "spawn": 1,
+          "reborn": 1
+        },
+        "husk": {
+          "live": 0,
+          "crossings": 0
+        },
+        "frostbite": {
+          "live": 0,
+          "crossings": 0
+        },
+        "tadpole": {
+          "live": 0,
+          "crossings": 0
+        },
+        "frog": {
+          "live": 2,
+          "crossings": 0,
+          "spawn": 1,
+          "reborn": 1
+        },
+        "slime": {
+          "live": 3,
+          "crossings": 0,
+          "spawn": 1,
+          "reborn": 1
+        }
+      }
+    }
+  },
+  "reloaded": {
+    "entities": {
+      "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": {
+        "lineage": "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083",
+        "life": "1",
+        "traits": "cc6017",
+        "parent_a": "none",
+        "parent_b": "none",
+        "injuries": "0",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "zombie",
+        "nutrition": "7333",
+        "ready_at": "987654",
+        "hunger": "31.2",
+        "fatigue": "21.2"
+      },
+      "f1d0c8af-0270-439f-b6ae-f5133ec423ae": {
+        "lineage": "f1d0c8af-0270-439f-b6ae-f5133ec423ae",
+        "life": "1",
+        "traits": "466ec7",
+        "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+        "parent_b": "none",
+        "injuries": "0",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "slime",
+        "nutrition": "3667",
+        "ready_at": "987654",
+        "hunger": "31.0",
+        "fatigue": "21.0"
+      },
+      "adc9fc5b-e58c-4096-9f92-65e8c2af0601": {
+        "lineage": "adc9fc5b-e58c-4096-9f92-65e8c2af0601",
+        "life": "2",
+        "traits": "78df24",
+        "parent_a": "none",
+        "parent_b": "none",
+        "injuries": "1",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "villager",
+        "nutrition": "7333",
+        "ready_at": "987654",
+        "hunger": "31.5",
+        "fatigue": "21.8"
+      },
+      "e49938c8-8668-4b0a-824d-3b0d3551d3db": {
+        "lineage": "e49938c8-8668-4b0a-824d-3b0d3551d3db",
+        "life": "1",
+        "traits": "466ec7",
+        "parent_a": "d8b58812-efbb-4488-8125-d01e386d7243",
+        "parent_b": "none",
+        "injuries": "0",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "slime",
+        "nutrition": "3666",
+        "ready_at": "987654",
+        "hunger": "31.0",
+        "fatigue": "21.0"
+      },
+      "b8054f77-0c5f-4d18-8468-4998dd92aaf9": {
+        "lineage": "b8054f77-0c5f-4d18-8468-4998dd92aaf9",
+        "life": "1",
+        "traits": "a0e10e",
+        "parent_a": "none",
+        "parent_b": "none",
+        "injuries": "0",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "frog",
+        "nutrition": "7333",
+        "ready_at": "987654",
+        "hunger": "31.5",
+        "fatigue": "21.5"
+      },
+      "57482933-b522-4307-b040-dbd3138239bc": {
+        "lineage": "57482933-b522-4307-b040-dbd3138239bc",
+        "life": "1",
+        "traits": "a8885b",
+        "parent_a": "none",
+        "parent_b": "none",
+        "injuries": "0",
+        "heat": "0",
+        "falls": "0",
+        "attacks": "0",
+        "species": "zombie",
+        "nutrition": "7333",
+        "ready_at": "987654",
+        "hunger": "31.2",
+        "fatigue": "21.2"
+      }
+    },
+    "chance": "0%",
+    "pending": 0,
+    "deaths": 0,
+    "queued": 0,
+    "reborn": 0,
+    "births": 0,
+    "native_births": 0,
+    "prey_used": {
+      "f2f2cbbb-5ab4-4e45-8cc3-f56a4d491083": 6000,
+      "f1d0c8af-0270-439f-b6ae-f5133ec423ae": 9000,
+      "adc9fc5b-e58c-4096-9f92-65e8c2af0601": 6000,
+      "e49938c8-8668-4b0a-824d-3b0d3551d3db": 9000,
+      "b8054f77-0c5f-4d18-8468-4998dd92aaf9": 6000,
+      "57482933-b522-4307-b040-dbd3138239bc": 6000
+    }
+  }
+}
