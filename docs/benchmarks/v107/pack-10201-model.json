@@ -1,0 +1,99 @@
+{
+  "suite": "pack",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "250ac43aa658caf8451f31cc39e07f22be5b7d89c2cbb93387ca49bee78b3dd5",
+  "driver_sha256": "de16da8a5a79de62ae49540dac8f6ff032fd7c010b70d23a8fcb40176d59344e",
+  "suite_sha256": "116d2ff5bae87e3993ec5d78c309d670bec7ef585c52a1a143f3987d9287516f",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "friends": [
+      {
+        "goal": "rest",
+        "seen": "none",
+        "driver": "jepa",
+        "tamed": "false",
+        "company_strength": "4",
+        "company_scans": "4",
+        "pack_assists": "0",
+        "consumed": "0",
+        "damage": "0",
+        "bites": "0",
+        "hits": "0"
+      },
+      {
+        "goal": "rest",
+        "seen": "none",
+        "driver": "jepa",
+        "tamed": "false",
+        "company_strength": "4",
+        "company_scans": "4",
+        "pack_assists": "0",
+        "consumed": "0",
+        "damage": "0",
+        "bites": "0",
+        "hits": "0"
+      }
+    ],
+    "cue": {
+      "goal": "group",
+      "seen": "none",
+      "driver": "jepa",
+      "tamed": "false",
+      "company_strength": "4",
+      "company_scans": "5",
+      "pack_assists": "1",
+      "consumed": "0",
+      "damage": "0",
+      "bites": "0",
+      "hits": "0"
+    },
+    "approach": {
+      "tick": 10,
+      "actor": {
+        "goal": "group",
+        "seen": "none",
+        "driver": "jepa",
+        "tamed": "false",
+        "company_strength": "4",
+        "company_scans": "5",
+        "pack_assists": "3",
+        "consumed": "0",
+        "damage": "0",
+        "bites": "0",
+        "hits": "0"
+      }
+    },
+    "wolves": [
+      {
+        "goal": "return",
+        "seen": "none",
+        "driver": "jepa",
+        "tamed": "false",
+        "company_strength": "4",
+        "company_scans": "9",
+        "pack_assists": "0",
+        "consumed": "9000",
+        "damage": "0",
+        "bites": "3",
+        "hits": "3"
+      },
+      {
+        "goal": "search",
+        "seen": "none",
+        "driver": "jepa",
+        "tamed": "false",
+        "company_strength": "4",
+        "company_scans": "10",
+        "pack_assists": "4",
+        "consumed": "0",
+        "damage": "0",
+        "bites": "0",
+        "hits": "0"
+      }
+    ],
+    "total": 9000
+  }
+}

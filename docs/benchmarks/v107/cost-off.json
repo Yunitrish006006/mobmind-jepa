@@ -1,0 +1,54 @@
+{
+  "suite": "flock_cost",
+  "seed": 10701,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "250ac43aa658caf8451f31cc39e07f22be5b7d89c2cbb93387ca49bee78b3dd5",
+  "driver_sha256": "de16da8a5a79de62ae49540dac8f6ff032fd7c010b70d23a8fcb40176d59344e",
+  "suite_sha256": "6d987894e0d4ce0d9106b01b60487df4be84d6ed053b92f4212f413f389684eb",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "social": "off",
+    "actors": 72,
+    "samples": [
+      {
+        "tick": 65,
+        "near": 3,
+        "ai_p95_ms": 1.8166
+      },
+      {
+        "tick": 130,
+        "near": 0,
+        "ai_p95_ms": 1.6267
+      },
+      {
+        "tick": 195,
+        "near": 0,
+        "ai_p95_ms": 1.3808
+      },
+      {
+        "tick": 260,
+        "near": 0,
+        "ai_p95_ms": 1.3354
+      },
+      {
+        "tick": 325,
+        "near": 0,
+        "ai_p95_ms": 1.2749
+      },
+      {
+        "tick": 390,
+        "near": 0,
+        "ai_p95_ms": 1.2022
+      }
+    ],
+    "near_total": 3,
+    "min_decisions": 48,
+    "max_scans": 0,
+    "scans": 0,
+    "moves": 0,
+    "bonds": 0,
+    "alarms": 0
+  }
+}

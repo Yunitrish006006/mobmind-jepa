@@ -69,6 +69,9 @@ def check_port(port):
 
 
 def main():
+    social=os.environ.get('JEPA_PLAY_SOCIAL','off')
+    if social not in ('off','familiar','alarm'):
+        raise ValueError('JEPA_PLAY_SOCIAL must be off, familiar or alarm')
     check_port(PORT)
     prepare(HOME,ROOT/'build/candidate/nano.jar',PORT)
     os.chdir(HOME)
@@ -77,7 +80,7 @@ def main():
           'On first start wait for "48 stations ready".',flush=True)
     os.execv(java,[java,'-Xms1G','-Xmx4G','-XX:ActiveProcessorCount=4',
                    '-Djava.io.tmpdir='+str(HOME/'tmp'),'-Djepa.ecology=on','-Djepa.tour=true',
-                   '-Djepa.social=off','-jar','fabric-server-launch.jar','nogui'])
+                   '-Djepa.social='+social,'-jar','fabric-server-launch.jar','nogui'])
 
 
 if __name__=='__main__':

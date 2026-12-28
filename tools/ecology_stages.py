@@ -11,7 +11,7 @@ from threading import Timer
 from ecology_population import Matrix, digest, fields, require, scale
 
 LAB = scale.ROOT/'build/stages'
-SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss','strikes','loot','harvest','meals','meal_cost','generations','care','families','passage')
+SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss','strikes','loot','harvest','meals','meal_cost','generations','care','families','passage','company','experience','pack','flock_cost')
 
 
 def prepare(lab, jar, seed, mode, port=25592):
@@ -29,9 +29,9 @@ def prepare(lab, jar, seed, mode, port=25592):
         (lab/'jepa/active.bin').unlink()
 
 
-def launch(lab, log_file, restarting, action, mode):
+def launch(lab, log_file, restarting, action, mode, social="off"):
     args = [scale.ROOT/'tools/jdk/bin/java','-Xms1G','-Xmx3G','-XX:ActiveProcessorCount=2',
-            '-XX:TieredStopAtLevel=1','-Djava.io.tmpdir='+str(lab),'-Djepa.ecology=on','-Djepa.social=off']
+            '-XX:TieredStopAtLevel=1','-Djava.io.tmpdir='+str(lab),'-Djepa.ecology=on','-Djepa.social='+social]
     if (lab/'mods/workspace_proxy.jar').is_file():
         args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
     tour=(lab/'bench/datapacks/mobmind.zip').is_file()
@@ -62,7 +62,7 @@ def launch(lab, log_file, restarting, action, mode):
                 bench.sprint(25)
                 bench.query('jepa mode full')
                 if mode=='model':
-                    bench.expected.update(profile='FULL',workers='0',social='off')
+                    bench.expected.update(profile='FULL',workers='0',social=social)
                     bench.stats(0)
             status, = [fields(r) for r in bench.query('jepa ecology') if r.startswith('ecology=on ')]
             require(restarting or status['living']=='0',status)
@@ -97,12 +97,13 @@ def run(suite,jar,seed,output,mode,port=25592):
             if hasattr(module,"prepare"):
                 module.prepare(lab)
             before=module.before if hasattr(module,'before') else module.run
-            res=launch(lab,output/(name+'.log'),False,before,mode)
+            social=getattr(module,'SOCIAL','off')
+            res=launch(lab,output/(name+'.log'),False,before,mode,social)
             report['result']=res
             after=getattr(module,'verify_restart',getattr(module,'after',None))
             if after:
                 report['reloaded']=launch(lab,output/(name+'-restart.log'),True,
-                                            lambda b: after(b,res),mode)
+                                            lambda b: after(b,res),mode,social)
         report['passed']=True
     finally:
         (output/(name+'.json')).write_text(json.dumps(report,indent=2)+'\n')

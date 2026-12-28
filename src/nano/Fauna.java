@@ -232,6 +232,7 @@ final class Fauna {
         if(!flee && kind==Species.MAGMA_CUBE && (heat=Nether.heat(mob))!=null)goals.offer(Goal.RETURN,100);
         if(!flee && mob instanceof Bee bee && bee.hasNectar() && hive!=null && b.pair==null)
             goals.offer(Goal.RETURN,100);
+        if(b.company!=null)b.company.decide(owner,level,b,threat);
         b.goal=goals.best;
         if(b.goal!=Goal.COURT)b.cancelCourt();
         remembered=null;
@@ -243,6 +244,7 @@ final class Fauna {
         }
         if(b.goal==Goal.FLEE){
             Vec3 away=threat==null?mob.getLookAngle():mob.position().subtract(threat.position());
+            if(threat==null && b.company!=null && b.company.escape()!=null)away=b.company.escape();
             escape=mob.position().add(away.multiply(1,0,1).normalize().scale(5));
             if(b.history!=null && threat!=null){
                 var refuge=b.history.refuge(level,away.x,away.z);
@@ -254,7 +256,7 @@ final class Fauna {
             plan(owner,actor,escape);
             if(kind.move==Species.Move.WATER)escape=Aquatic.wetEscape(mob,escape);
         }
-        if(remembered!=null || b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
+        if(remembered!=null || b.goal==Goal.GROUP || b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
             own();
             Vec3 goal=destination();
             mob.getNavigation().moveTo(goal.x,goal.y,goal.z,b.goal==Goal.FLEE?1.3:1);
@@ -263,6 +265,7 @@ final class Fauna {
     private Vec3 destination(){
         return switch(b.goal){
             case SEARCH -> remembered;
+            case GROUP -> b.company.point();
             case FLEE -> escape;
             case PURSUE -> target.position();
             case RETURN -> Vec3.atCenterOf(kind==Species.MAGMA_CUBE?heat:hive);
@@ -322,6 +325,7 @@ final class Fauna {
         }
         if(nativeTask() || mob.getTarget()!=null && !prey(mob.getTarget())){
             if(b.history!=null)b.history.abandon();
+            if(b.company!=null)b.company.reset();
             release();owner.scheduler.cancel(actor.ticket);
             b.goal=mob.getTarget()==null?Goal.IDLE:Goal.COMBAT;
             b.motion="native";next=0;
@@ -362,6 +366,11 @@ final class Fauna {
                 eat(owner,level);
             }
             case REST -> {own();step(null);}
+            case GROUP -> {
+                own();
+                if(mob.getNavigation().isDone() || mob.distanceToSqr(destination())<=4)step(null);
+                else step(destination());
+            }
             case FLEE,FORAGE -> {
                 own();
                 // A rabbit can land and jump again between two decisions.

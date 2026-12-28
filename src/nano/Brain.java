@@ -72,6 +72,7 @@ final class Brain {
     final Skills skills;
     final Memory memory;
     final Herd social;
+    final Company company;
     private int groupId=-1,directSightings;
     final Vision.Sight sight=new Vision.Sight();
     private final Vec3 home;
@@ -181,6 +182,7 @@ final class Brain {
         foodSearch=FoodSearch.ENABLED && (species==Species.COW || species==Species.SLIME)?new FoodSearch():null;
         huntSearch=HuntSearch.ENABLED && (species==Species.ZOMBIE || species==Species.WOLF)?new HuntSearch():null;
         social=species==Species.COW && Herd.MODE!=Herd.Mode.OFF?new Herd(bot):null;
+        company=Company.supported(species)?new Company(bot):null;
         if(social!=null)sight.contacts=new Herd.Contacts();
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
@@ -195,6 +197,7 @@ final class Brain {
         paths.reset();
         groupId=-1;care=null;
         if(social!=null)social.reset();
+        if(company!=null)company.reset();
         if(history!=null)history.reset();
         if(foodSearch!=null)foodSearch.reset();
         if(huntSearch!=null)huntSearch.reset();
@@ -232,6 +235,7 @@ final class Brain {
             +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
             +(history==null?" places=0 recall=none misses=0 rescan_rays=0 rescan_hits=0 safe_visits=0 learned_meals=0 learned_hurts=0":history.info())
+            +(company==null?"":company.info(Herd.clock((ServerLevel)bot.level())))
             +(species==Species.COW?Herd.info(social,Herd.clock((ServerLevel)bot.level()))+" group_id="+groupId+" direct="+directSightings:"");
     }
     void setNeeds(Needs value){
@@ -333,9 +337,10 @@ final class Brain {
             FamilyCare.compete(nano,level,this,goals);
             nano.ecology.compete(nano,level,this,goals);
         }
+        if(company!=null && safe)company.decide(nano,level,this,null);
         goal=goals.best;
         if(goal!=Goal.COURT)cancelCourt();
-        groupId=goal==Goal.GROUP?target.getId():-1;
+        groupId=goal==Goal.GROUP?(company!=null && company.guiding()?company.peer():target.getId()):-1;
         if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
@@ -369,7 +374,10 @@ final class Brain {
                 return bot.getYRot();
             }
             case PURSUE -> {return (float)memory.bearing(prey,bot.getX(),bot.getZ());}
-            case GROUP -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-target.getX(),target.getZ()-bot.getZ()));}
+            case GROUP -> {
+                Vec3 point=company!=null && company.guiding()?company.point():target.position();
+                return (float)Math.toDegrees(Math.atan2(bot.getX()-point.x,point.z-bot.getZ()));
+            }
             case RETURN -> {return (float)Math.toDegrees(Math.atan2(-back.x,back.z));}
             case FORAGE -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-food.getX()-.5,food.getZ()+.5-bot.getZ()));}
             case EAT, REST, TRAVEL, COURT, REJOIN, TEND -> {return bot.getYRot();}

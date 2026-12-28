@@ -13,6 +13,10 @@ record Harvest(BlockPos block,ItemEntity drop) {
     static boolean visible(Mob mob,Vec3 point,BlockPos block){
         // A dropped item can rest inside the outline of a harvested crop.
         // Test physical obstructions for items, edible outlines for plants.
+        // For a solid food block below our feet the visible surface is the
+        // top face. A ray to the buried center hits the floor in front of it.
+        if(block!=null && block.getY()<mob.getBlockY() && mob.level().getBlockState(block).isSolidRender())
+            point=point.add(0,.499,0);
         var hit=mob.level().clip(new ClipContext(mob.getEyePosition(),point,
             block==null?ClipContext.Block.COLLIDER:ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,mob));
         return hit.getType()==HitResult.Type.MISS || hit.getBlockPos().equals(block);

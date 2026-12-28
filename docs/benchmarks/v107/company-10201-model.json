@@ -1,0 +1,116 @@
+{
+  "suite": "company",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "250ac43aa658caf8451f31cc39e07f22be5b7d89c2cbb93387ca49bee78b3dd5",
+  "driver_sha256": "de16da8a5a79de62ae49540dac8f6ff032fd7c010b70d23a8fcb40176d59344e",
+  "suite_sha256": "f83c1fc21e3a55746a19e7c813ba0569a576fe9d702d1b8bb3530809c7452df3",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "alarm": {
+      "strengths": {
+        "watch": 5,
+        "listener": 5,
+        "third": 5,
+        "screened": 5
+      },
+      "detected_by_tick": 24,
+      "watch": {
+        "id": "1",
+        "goal": "flee",
+        "seen": "wolf",
+        "consumed": "0",
+        "company_strength": "5",
+        "company_scans": "5",
+        "company_alerts": "0",
+        "company_id": "-1",
+        "company_moves": "0",
+        "company_meals": "0"
+      },
+      "listener": {
+        "id": "2",
+        "goal": "flee",
+        "seen": "none",
+        "consumed": "0",
+        "company_strength": "5",
+        "company_scans": "6",
+        "company_alerts": "1",
+        "company_id": "1",
+        "company_moves": "0",
+        "company_meals": "0"
+      },
+      "controls": {
+        "third": {
+          "id": "3",
+          "goal": "explore",
+          "seen": "none",
+          "consumed": "0",
+          "company_strength": "5",
+          "company_scans": "7",
+          "company_alerts": "0",
+          "company_id": "-1",
+          "company_moves": "0",
+          "company_meals": "0"
+        },
+        "screened": {
+          "id": "4",
+          "goal": "explore",
+          "seen": "none",
+          "consumed": "0",
+          "company_strength": "5",
+          "company_scans": "7",
+          "company_alerts": "0",
+          "company_id": "-1",
+          "company_moves": "0",
+          "company_meals": "0"
+        },
+        "stranger": {
+          "id": "5",
+          "goal": "explore",
+          "seen": "none",
+          "consumed": "0",
+          "company_strength": "0",
+          "company_scans": "3",
+          "company_alerts": "0",
+          "company_id": "-1",
+          "company_moves": "0",
+          "company_meals": "0"
+        }
+      },
+      "moved_away": true,
+      "after_expiry": "group"
+    },
+    "meal": {
+      "strengths": {
+        "eater": 5,
+        "seeker": 5
+      },
+      "eater": {
+        "id": "7",
+        "goal": "explore",
+        "seen": "none",
+        "consumed": "9180",
+        "company_strength": "6",
+        "company_scans": "8",
+        "company_alerts": "0",
+        "company_id": "-1",
+        "company_moves": "0",
+        "company_meals": "0"
+      },
+      "seeker": {
+        "id": "8",
+        "goal": "eat",
+        "seen": "none",
+        "consumed": "1440",
+        "company_strength": "6",
+        "company_scans": "8",
+        "company_alerts": "0",
+        "company_id": "-1",
+        "company_moves": "0",
+        "company_meals": "3"
+      }
+    }
+  }
+}
