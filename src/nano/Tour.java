@@ -67,6 +67,10 @@ final class Tour {
         var text=Component.empty().append(best.bot.getDisplayName()).append(best.bot.isBaby()?" §b幼體":"")
             .append("  §e"+action+"  §f飢餓 "+best.needs.hunger()/120+"%  疲勞 "+best.needs.fatigue()/120
                 +"%  §a營養 "+best.nutrition.reserve()+"  §7生命 "+best.mind.life());
+        if(best.digestAt>0){
+            long seconds=(best.digestionLeft()+19)/20;
+            text.append(seconds>0?"  §b消化中 "+seconds+" 秒":"  §b準備排泄");
+        }
         player.sendOverlayMessage(text);
     }
 }

@@ -3,6 +3,10 @@ package nano;
 import java.util.Arrays;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.gamerules.GameRules;
 import nano.Goals.Goal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
@@ -112,12 +116,25 @@ final class Brain {
             Lineages.saveNutrition(bot,next);
         }
     }
+    long digestAt;
+    long digestionLeft(){
+        return digestAt==0?0:Math.max(0,digestAt-bot.level().getGameTime());
+    }
+    void digest(ServerLevel level){
+        if(level.getGameTime()<digestAt || !bot.onGround() || bot.isInWater() || urgent())return;
+        digestAt=0;
+        Lineages.digestAt(bot,0);
+        if(level.getGameRules().get(GameRules.MOB_DROPS))bot.spawnAtLocation(level,Items.SLIME_BALL);
+        level.sendParticles(ParticleTypes.ITEM_SLIME,bot.getX(),bot.getY()+.15,bot.getZ(),8,.2,.08,.2,.05);
+        bot.playSound(SoundEvents.SLIME_SQUISH,.7f,.65f);
+    }
     String ecologyInfo(){
         if(!Ecology.ENABLED)return "";
         return " nutrition="+nutrition.reserve()+" ready_at="+nutrition.readyAt()
             +" parent_a="+(mind.parents()==null?"none":mind.parents().a())
             +" parent_b="+(mind.parents()==null || mind.parents().b()==null?"none":mind.parents().b())
             +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
+            +(species==Species.SLIME?" digest_at="+digestAt+" digest_ticks="+digestionLeft():"")
             +(fauna==null?"":fauna.info())
             +" age_ticks="+(bot instanceof AgeableMob animal?animal.getAge():0);
     }
@@ -166,6 +183,7 @@ final class Brain {
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
+        if(Ecology.ENABLED && species==Species.SLIME)digestAt=Lineages.digestAt(bot);
         nutrition=Ecology.ENABLED?Lineages.nutrition(bot):Nutrition.EMPTY;
         home=bot.position();health=bot.getHealth();
     }
@@ -281,7 +299,15 @@ final class Brain {
             nourish(nano,taken);
             boolean available=Pasture.available(level,food,species,level.getBlockState(food));
             if(taken>0 && species==Species.SLIME && (!available || !goals.wantsFood(next))
-                && Pasture.stripMoss(level,food))available=false;
+                && Pasture.stripMoss(level,food)){
+                available=false;
+                // One occupied stomach. Re-issuing tour hunger can't queue
+                // additional outputs or postpone the original meal.
+                if(digestAt==0){
+                    digestAt=level.getGameTime()+200;
+                    Lineages.digestAt(bot,digestAt);
+                }
+            }
             if(!available){
                 food=null;near=false;sight.followPlant=false;
             }

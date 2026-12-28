@@ -29,6 +29,16 @@ final class Lineages {
         Identifier.fromNamespaceAndPath("mc_jepa_nano","nutrition_v1"),FOOD);
     static Nutrition nutrition(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(NUTRITION,Nutrition.EMPTY);}
     static void saveNutrition(Mob mob,Nutrition n){((AttachmentTarget)mob).setAttached(NUTRITION,n);}
+    // A pending meal belongs only to this living slime. Splits and
+    // rebirths never inherit the parent's pending output.
+    private static final AttachmentType<Long> DIGEST_AT=AttachmentRegistry.createPersistent(
+        Identifier.fromNamespaceAndPath("mc_jepa_nano","slime_digest_at_v1"),Codec.LONG);
+    static long digestAt(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(DIGEST_AT,0L);}
+    static void digestAt(Mob mob,long tick){
+        var target=(AttachmentTarget)mob;
+        if(tick>0)target.setAttached(DIGEST_AT,tick);
+        else target.removeAttached(DIGEST_AT);
+    }
     // This history belongs to a single living animal. It never enters WAITING.
     private static final AttachmentType<Places> PLACES=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","places_v1"),

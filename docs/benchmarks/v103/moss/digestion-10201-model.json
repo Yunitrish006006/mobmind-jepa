@@ -1,0 +1,46 @@
+{
+  "suite": "moss",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "0f1f4b5ede70b6af25b631e39a076689fe0722c6926d63f3e4d6a9880f977d93",
+  "driver_sha256": "5b6434057231d7243899d86ec9e26cb79c7d9c5772819863b1292625b7ba820f",
+  "suite_sha256": "075d505f570cc15aa62ff8d045558ff5d19c19960d61600f2629f1076a8a16f4",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "due": [
+      1140,
+      1160,
+      1160
+    ],
+    "partial": 3600,
+    "normal": [
+      10800
+    ],
+    "pale": [
+      10800
+    ],
+    "shared": [
+      4800,
+      7200
+    ],
+    "protected": 10800,
+    "interrupted": [
+      3600
+    ],
+    "full": [
+      0
+    ]
+  },
+  "reloaded": {
+    "due": [
+      1140,
+      1160,
+      1160
+    ],
+    "balls": 3,
+    "split_children": 2,
+    "suppressed": true
+  }
+}
