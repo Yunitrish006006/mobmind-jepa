@@ -1,0 +1,3315 @@
+{
+  "suite": "mixed",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "3c92ea64a2466ecaa7198ec5a537affe39509e60cf56ae0def4825e93a3b3a6c",
+  "driver_sha256": "604d7c62a894a8fd313824cb85d468af0053af51c57d36daf17df590bd9923a3",
+  "suite_sha256": "d3fcf218638af86064ec8dec4a29c39d42b8526dd0657ad4a9ee6067eb0e0309",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "summary": {
+      "cow_rich": {
+        "peak": 12,
+        "extinct": false,
+        "boom": false,
+        "stable": false,
+        "minimum_stock": 53375,
+        "below_quarter": false,
+        "recovered": true,
+        "living": 12,
+        "births": 8,
+        "deaths": 0,
+        "remaining": 64680,
+        "consumed": 1060085,
+        "restored": 1016765,
+        "mature_offspring": 4,
+        "hungry": 1,
+        "species": {
+          "cow": {
+            "living": 12,
+            "consumed": 1060085
+          }
+        }
+      },
+      "mixed_rich": {
+        "peak": 16,
+        "extinct": false,
+        "boom": false,
+        "stable": false,
+        "minimum_stock": 57020,
+        "below_quarter": false,
+        "recovered": true,
+        "living": 16,
+        "births": 12,
+        "deaths": 0,
+        "remaining": 60380,
+        "consumed": 953930,
+        "restored": 906310,
+        "mature_offspring": 4,
+        "hungry": 1,
+        "species": {
+          "sheep": {
+            "living": 8,
+            "consumed": 374925
+          },
+          "cow": {
+            "living": 8,
+            "consumed": 579005
+          }
+        }
+      },
+      "cow_poor": {
+        "peak": 4,
+        "extinct": false,
+        "boom": false,
+        "stable": true,
+        "minimum_stock": 0,
+        "below_quarter": true,
+        "recovered": true,
+        "living": 4,
+        "births": 0,
+        "deaths": 0,
+        "remaining": 45,
+        "consumed": 177150,
+        "restored": 165195,
+        "mature_offspring": 0,
+        "hungry": 4,
+        "species": {
+          "cow": {
+            "living": 4,
+            "consumed": 177150
+          }
+        }
+      },
+      "mixed_poor": {
+        "peak": 8,
+        "extinct": false,
+        "boom": false,
+        "stable": false,
+        "minimum_stock": 55,
+        "below_quarter": true,
+        "recovered": true,
+        "living": 8,
+        "births": 4,
+        "deaths": 0,
+        "remaining": 2325,
+        "consumed": 175405,
+        "restored": 165730,
+        "mature_offspring": 2,
+        "hungry": 8,
+        "species": {
+          "sheep": {
+            "living": 6,
+            "consumed": 155795
+          },
+          "cow": {
+            "living": 2,
+            "consumed": 19610
+          }
+        }
+      }
+    },
+    "samples": [
+      {
+        "tick": 0,
+        "living": 16,
+        "births": 0,
+        "deaths": 0,
+        "food_used": 0,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 108000,
+            "consumed": 0,
+            "restored": 0,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 0
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 108000,
+            "consumed": 0,
+            "restored": 0,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 2,
+                "consumed": 0
+              },
+              "sheep": {
+                "living": 2,
+                "consumed": 0
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 12000,
+            "consumed": 0,
+            "restored": 0,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 0
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 12000,
+            "consumed": 0,
+            "restored": 0,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 2,
+                "consumed": 0
+              },
+              "sheep": {
+                "living": 2,
+                "consumed": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 101,
+        "living": 16,
+        "births": 0,
+        "deaths": 0,
+        "food_used": 102360,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 64800,
+            "consumed": 43200,
+            "restored": 0,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 43200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 68130,
+            "consumed": 39960,
+            "restored": 90,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 2,
+                "consumed": 21600
+              },
+              "sheep": {
+                "living": 2,
+                "consumed": 18360
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 4850,
+            "consumed": 7200,
+            "restored": 50,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 7200
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 155,
+            "consumed": 12000,
+            "restored": 155,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              },
+              "sheep": {
+                "living": 2,
+                "consumed": 10200
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 201,
+        "living": 20,
+        "births": 4,
+        "deaths": 0,
+        "food_used": 104160,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 66580,
+            "consumed": 43200,
+            "restored": 1780,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 43200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 70020,
+            "consumed": 39960,
+            "restored": 1980,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 3,
+                "consumed": 21600
+              },
+              "sheep": {
+                "living": 3,
+                "consumed": 18360
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 3345,
+            "consumed": 9000,
+            "restored": 345,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 9000
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 655,
+            "consumed": 12000,
+            "restored": 655,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              },
+              "sheep": {
+                "living": 2,
+                "consumed": 10200
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 601,
+        "living": 20,
+        "births": 4,
+        "deaths": 0,
+        "food_used": 107610,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 74580,
+            "consumed": 43200,
+            "restored": 9780,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 43200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 78020,
+            "consumed": 39960,
+            "restored": 9980,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 18360
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 21600
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1645,
+            "consumed": 12450,
+            "restored": 2095,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 12450
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2655,
+            "consumed": 12000,
+            "restored": 2655,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 2,
+                "consumed": 10200
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 1201,
+        "living": 20,
+        "births": 4,
+        "deaths": 0,
+        "food_used": 113820,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 86580,
+            "consumed": 43200,
+            "restored": 21780,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 43200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 90020,
+            "consumed": 39960,
+            "restored": 21980,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 18360
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 21600
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1195,
+            "consumed": 15650,
+            "restored": 4845,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 15650
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2380,
+            "consumed": 15010,
+            "restored": 5390,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 2,
+                "consumed": 13210
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 1801,
+        "living": 20,
+        "births": 4,
+        "deaths": 0,
+        "food_used": 120270,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 98580,
+            "consumed": 43200,
+            "restored": 33780,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 43200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 102020,
+            "consumed": 39960,
+            "restored": 33980,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 18360
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 21600
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 545,
+            "consumed": 19050,
+            "restored": 7595,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 19050
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2085,
+            "consumed": 18060,
+            "restored": 8145,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "sheep": {
+                "living": 2,
+                "consumed": 16260
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 2401,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 182535,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 83025,
+            "consumed": 75600,
+            "restored": 50625,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 75600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 92870,
+            "consumed": 63720,
+            "restored": 48590,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 25920
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 37800
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 245,
+            "consumed": 22100,
+            "restored": 10345,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 22100
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 1770,
+            "consumed": 21115,
+            "restored": 10885,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 19315
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 3001,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 189390,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 99785,
+            "consumed": 75600,
+            "restored": 67385,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 75600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 102270,
+            "consumed": 67500,
+            "restored": 61770,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 29700
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 37800
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 3245,
+            "consumed": 22100,
+            "restored": 13345,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 22100
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 1455,
+            "consumed": 24190,
+            "restored": 13645,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 22390
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 3601,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 195800,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 107195,
+            "consumed": 75600,
+            "restored": 74795,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 75600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 107810,
+            "consumed": 67500,
+            "restored": 67310,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 29700
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 37800
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2595,
+            "consumed": 25500,
+            "restored": 16095,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 25500
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 1180,
+            "consumed": 27200,
+            "restored": 16380,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 25400
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1800
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 4201,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 254965,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 88935,
+            "consumed": 104400,
+            "restored": 85335,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 104400
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 93040,
+            "consumed": 91260,
+            "restored": 76300,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 37260
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 54000
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1745,
+            "consumed": 29100,
+            "restored": 18845,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 29100
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 895,
+            "consumed": 30205,
+            "restored": 19100,
+            "mature_offspring": 0,
+            "hungry": 2,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 28280
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 1925
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 4801,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 264800,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 102745,
+            "consumed": 104400,
+            "restored": 99145,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 104400
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 102995,
+            "consumed": 95040,
+            "restored": 90035,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 41040
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 54000
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1395,
+            "consumed": 32150,
+            "restored": 21545,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 32150
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 645,
+            "consumed": 33210,
+            "restored": 21855,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 29900
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 3310
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 5401,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 282250,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 100970,
+            "consumed": 115200,
+            "restored": 108170,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 115200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 107255,
+            "consumed": 95040,
+            "restored": 94295,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 41040
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 54000
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 545,
+            "consumed": 35750,
+            "restored": 24295,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 35750
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 345,
+            "consumed": 36260,
+            "restored": 24605,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 30980
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 5280
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 6001,
+        "living": 21,
+        "births": 5,
+        "deaths": 0,
+        "food_used": 332415,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 93980,
+            "consumed": 136800,
+            "restored": 122780,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 6,
+                "consumed": 136800
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 90255,
+            "consumed": 118800,
+            "restored": 101055,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 48600
+              },
+              "cow": {
+                "living": 3,
+                "consumed": 70200
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1700,
+            "consumed": 37550,
+            "restored": 27250,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 37550
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 75,
+            "consumed": 39265,
+            "restored": 27340,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 33985
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 5280
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 6601,
+        "living": 25,
+        "births": 9,
+        "deaths": 0,
+        "food_used": 334835,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 105440,
+            "consumed": 136800,
+            "restored": 134240,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 136800
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 102160,
+            "consumed": 118800,
+            "restored": 112960,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 48600
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 70200
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2795,
+            "consumed": 39250,
+            "restored": 30045,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 39250
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 2340,
+            "consumed": 39985,
+            "restored": 30325,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 34705
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 5280
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 7201,
+        "living": 25,
+        "births": 9,
+        "deaths": 0,
+        "food_used": 355505,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 98690,
+            "consumed": 147600,
+            "restored": 138290,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 147600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 104760,
+            "consumed": 122580,
+            "restored": 119340,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 52380
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 70200
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1745,
+            "consumed": 43000,
+            "restored": 32745,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 43000
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 2785,
+            "consumed": 42325,
+            "restored": 33110,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 35245
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7080
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 8401,
+        "living": 25,
+        "births": 9,
+        "deaths": 0,
+        "food_used": 427280,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 92505,
+            "consumed": 180000,
+            "restored": 164505,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 180000
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 99220,
+            "consumed": 151740,
+            "restored": 142960,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 59940
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 91800
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2945,
+            "consumed": 47200,
+            "restored": 38145,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 47200
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 2235,
+            "consumed": 48340,
+            "restored": 38575,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 41260
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7080
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 9601,
+        "living": 25,
+        "births": 9,
+        "deaths": 0,
+        "food_used": 500340,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 84895,
+            "consumed": 212400,
+            "restored": 189295,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 212400
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 90655,
+            "consumed": 180180,
+            "restored": 162835,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 72180
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 108000
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2295,
+            "consumed": 53350,
+            "restored": 43645,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 53350
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 1620,
+            "consumed": 54410,
+            "restored": 44030,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 47330
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7080
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 10801,
+        "living": 25,
+        "births": 9,
+        "deaths": 0,
+        "food_used": 546135,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 91625,
+            "consumed": 232200,
+            "restored": 215825,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 232200
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 100795,
+            "consumed": 192960,
+            "restored": 185755,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 79560
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 113400
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 645,
+            "consumed": 60450,
+            "restored": 49095,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 60450
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 5,
+            "births": 1,
+            "deaths": 0,
+            "remaining": 1000,
+            "consumed": 60525,
+            "restored": 49525,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 3,
+                "consumed": 53445
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7080
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 12001,
+        "living": 26,
+        "births": 10,
+        "deaths": 0,
+        "food_used": 619615,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 89990,
+            "consumed": 262785,
+            "restored": 244775,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 8,
+                "consumed": 262785
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 91185,
+            "consumed": 223565,
+            "restored": 206750,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 90180
+              },
+              "cow": {
+                "living": 4,
+                "consumed": 133385
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 0,
+            "consumed": 66600,
+            "restored": 54600,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 66600
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 345,
+            "consumed": 66665,
+            "restored": 55010,
+            "mature_offspring": 0,
+            "hungry": 3,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 59200
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7465
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 13201,
+        "living": 30,
+        "births": 14,
+        "deaths": 0,
+        "food_used": 687280,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 80250,
+            "consumed": 300585,
+            "restored": 272835,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 10,
+                "consumed": 300585
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 94580,
+            "consumed": 247325,
+            "restored": 233905,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 97740
+              },
+              "cow": {
+                "living": 5,
+                "consumed": 149585
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2695,
+            "consumed": 69650,
+            "restored": 60345,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 69650
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 3010,
+            "consumed": 69720,
+            "restored": 60730,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 62255
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7465
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 14401,
+        "living": 30,
+        "births": 14,
+        "deaths": 0,
+        "food_used": 758125,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 78265,
+            "consumed": 331485,
+            "restored": 301750,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 10,
+                "consumed": 331485
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 93665,
+            "consumed": 274865,
+            "restored": 260530,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 109080
+              },
+              "cow": {
+                "living": 5,
+                "consumed": 165785
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1895,
+            "consumed": 75950,
+            "restored": 65845,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 75950
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 2120,
+            "consumed": 75825,
+            "restored": 65945,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 68360
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 7465
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 15601,
+        "living": 30,
+        "births": 14,
+        "deaths": 0,
+        "food_used": 834225,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 79340,
+            "consumed": 363885,
+            "restored": 335225,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 10,
+                "consumed": 363885
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 93580,
+            "consumed": 306185,
+            "restored": 291765,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 124200
+              },
+              "cow": {
+                "living": 5,
+                "consumed": 181985
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1095,
+            "consumed": 82250,
+            "restored": 71345,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 82250
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 1495,
+            "consumed": 81905,
+            "restored": 71400,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 73750
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 8155
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 16801,
+        "living": 30,
+        "births": 14,
+        "deaths": 0,
+        "food_used": 917615,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 66195,
+            "consumed": 408455,
+            "restored": 366650,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 10,
+                "consumed": 408455
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 88955,
+            "consumed": 335345,
+            "restored": 316300,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 131760
+              },
+              "cow": {
+                "living": 5,
+                "consumed": 203585
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 3245,
+            "consumed": 85850,
+            "restored": 77095,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 85850
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 6,
+            "births": 2,
+            "deaths": 0,
+            "remaining": 925,
+            "consumed": 87965,
+            "restored": 76890,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 4,
+                "consumed": 78010
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 9955
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 18001,
+        "living": 31,
+        "births": 15,
+        "deaths": 0,
+        "food_used": 984630,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 78070,
+            "consumed": 435455,
+            "restored": 405525,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 10,
+                "consumed": 435455
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 10,
+            "births": 6,
+            "deaths": 0,
+            "remaining": 92785,
+            "consumed": 362885,
+            "restored": 347670,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 143100
+              },
+              "cow": {
+                "living": 5,
+                "consumed": 219785
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2345,
+            "consumed": 92250,
+            "restored": 82595,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 92250
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 7,
+            "births": 3,
+            "deaths": 0,
+            "remaining": 295,
+            "consumed": 94040,
+            "restored": 82335,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 83770
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 10270
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 19201,
+        "living": 35,
+        "births": 19,
+        "deaths": 0,
+        "food_used": 1066035,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 82535,
+            "consumed": 472610,
+            "restored": 447145,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 472610
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 82025,
+            "consumed": 397985,
+            "restored": 372010,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 162000
+              },
+              "cow": {
+                "living": 6,
+                "consumed": 235985
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1745,
+            "consumed": 98350,
+            "restored": 88095,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 98350
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 7,
+            "births": 3,
+            "deaths": 0,
+            "remaining": 2995,
+            "consumed": 97090,
+            "restored": 88085,
+            "mature_offspring": 0,
+            "hungry": 6,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 84850
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 12240
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 20401,
+        "living": 35,
+        "births": 19,
+        "deaths": 0,
+        "food_used": 1167135,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 61625,
+            "consumed": 526085,
+            "restored": 479710,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 526085
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 80255,
+            "consumed": 432545,
+            "restored": 404800,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 169560
+              },
+              "cow": {
+                "living": 6,
+                "consumed": 262985
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 0,
+            "consumed": 105400,
+            "restored": 93400,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 105400
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 7,
+            "births": 3,
+            "deaths": 0,
+            "remaining": 2475,
+            "consumed": 103105,
+            "restored": 93580,
+            "mature_offspring": 0,
+            "hungry": 6,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 89295
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 13810
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 21601,
+        "living": 35,
+        "births": 19,
+        "deaths": 0,
+        "food_used": 1232420,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 75585,
+            "consumed": 552740,
+            "restored": 520325,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 552740
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 83950,
+            "consumed": 462065,
+            "restored": 438015,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 184680
+              },
+              "cow": {
+                "living": 6,
+                "consumed": 277385
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2645,
+            "consumed": 108500,
+            "restored": 99145,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 108500
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 7,
+            "births": 3,
+            "deaths": 0,
+            "remaining": 1945,
+            "consumed": 109115,
+            "restored": 99060,
+            "mature_offspring": 0,
+            "hungry": 7,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 94335
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 14780
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 22801,
+        "living": 35,
+        "births": 19,
+        "deaths": 0,
+        "food_used": 1324395,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 66680,
+            "consumed": 596415,
+            "restored": 555095,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 596415
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 85295,
+            "consumed": 496805,
+            "restored": 474100,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 196020
+              },
+              "cow": {
+                "living": 6,
+                "consumed": 300785
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 345,
+            "consumed": 116050,
+            "restored": 104395,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 116050
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 7,
+            "births": 3,
+            "deaths": 0,
+            "remaining": 1430,
+            "consumed": 115125,
+            "restored": 104555,
+            "mature_offspring": 0,
+            "hungry": 6,
+            "species": {
+              "sheep": {
+                "living": 5,
+                "consumed": 100345
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 14780
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 24001,
+        "living": 36,
+        "births": 20,
+        "deaths": 0,
+        "food_used": 1422115,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 57590,
+            "consumed": 646800,
+            "restored": 596390,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 646800
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 80395,
+            "consumed": 535070,
+            "restored": 507465,
+            "mature_offspring": 0,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 211140
+              },
+              "cow": {
+                "living": 6,
+                "consumed": 323930
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2945,
+            "consumed": 119100,
+            "restored": 110045,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 119100
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 870,
+            "consumed": 121145,
+            "restored": 110015,
+            "mature_offspring": 0,
+            "hungry": 5,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 106365
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 14780
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 25201,
+        "living": 38,
+        "births": 22,
+        "deaths": 0,
+        "food_used": 1507245,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 63880,
+            "consumed": 684600,
+            "restored": 640480,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 684600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 14,
+            "births": 10,
+            "deaths": 0,
+            "remaining": 76150,
+            "consumed": 570170,
+            "restored": 538320,
+            "mature_offspring": 2,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 7,
+                "consumed": 230040
+              },
+              "cow": {
+                "living": 7,
+                "consumed": 340130
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2295,
+            "consumed": 125250,
+            "restored": 115545,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 125250
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 310,
+            "consumed": 127225,
+            "restored": 115535,
+            "mature_offspring": 0,
+            "hungry": 7,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 109415
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 17810
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 26401,
+        "living": 38,
+        "births": 22,
+        "deaths": 0,
+        "food_used": 1599545,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 64095,
+            "consumed": 726620,
+            "restored": 682715,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 726620
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 14,
+            "births": 10,
+            "deaths": 0,
+            "remaining": 72925,
+            "consumed": 610130,
+            "restored": 575055,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 7,
+                "consumed": 237600
+              },
+              "cow": {
+                "living": 7,
+                "consumed": 372530
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1395,
+            "consumed": 131650,
+            "restored": 121045,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 131650
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 2110,
+            "consumed": 131145,
+            "restored": 121255,
+            "mature_offspring": 1,
+            "hungry": 6,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 113335
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 17810
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 27601,
+        "living": 38,
+        "births": 22,
+        "deaths": 0,
+        "food_used": 1700115,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 53375,
+            "consumed": 775960,
+            "restored": 721335,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 775960
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 14,
+            "births": 10,
+            "deaths": 0,
+            "remaining": 66540,
+            "consumed": 649840,
+            "restored": 608380,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "sheep": {
+                "living": 7,
+                "consumed": 255710
+              },
+              "cow": {
+                "living": 7,
+                "consumed": 394130
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 545,
+            "consumed": 138000,
+            "restored": 126545,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 138000
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 2485,
+            "consumed": 136315,
+            "restored": 126800,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 116705
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 28801,
+        "living": 38,
+        "births": 22,
+        "deaths": 0,
+        "food_used": 1784505,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 69700,
+            "consumed": 807250,
+            "restored": 768950,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 807250
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 14,
+            "births": 10,
+            "deaths": 0,
+            "remaining": 62330,
+            "consumed": 690730,
+            "restored": 645060,
+            "mature_offspring": 2,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 7,
+                "consumed": 280400
+              },
+              "cow": {
+                "living": 7,
+                "consumed": 410330
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 0,
+            "consumed": 144200,
+            "restored": 132200,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 144200
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 1980,
+            "consumed": 142325,
+            "restored": 132305,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 122715
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 30001,
+        "living": 38,
+        "births": 22,
+        "deaths": 0,
+        "food_used": 1860155,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 71505,
+            "consumed": 841380,
+            "restored": 804885,
+            "mature_offspring": 2,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 841380
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 14,
+            "births": 10,
+            "deaths": 0,
+            "remaining": 70575,
+            "consumed": 722885,
+            "restored": 685460,
+            "mature_offspring": 2,
+            "hungry": 2,
+            "species": {
+              "sheep": {
+                "living": 7,
+                "consumed": 287690
+              },
+              "cow": {
+                "living": 7,
+                "consumed": 435195
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2245,
+            "consumed": 147550,
+            "restored": 137795,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 147550
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 1500,
+            "consumed": 148340,
+            "restored": 137840,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 128730
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 31201,
+        "living": 40,
+        "births": 24,
+        "deaths": 0,
+        "food_used": 1973975,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 57345,
+            "consumed": 897465,
+            "restored": 846810,
+            "mature_offspring": 4,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 897465
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 16,
+            "births": 12,
+            "deaths": 0,
+            "remaining": 66220,
+            "consumed": 768405,
+            "restored": 726625,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 8,
+                "consumed": 305815
+              },
+              "cow": {
+                "living": 8,
+                "consumed": 462590
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1545,
+            "consumed": 153750,
+            "restored": 143295,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 153750
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 1030,
+            "consumed": 154355,
+            "restored": 143385,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 134745
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 32401,
+        "living": 40,
+        "births": 24,
+        "deaths": 0,
+        "food_used": 2054980,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 64860,
+            "consumed": 931700,
+            "restored": 888560,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 931700
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 16,
+            "births": 12,
+            "deaths": 0,
+            "remaining": 72055,
+            "consumed": 804710,
+            "restored": 768765,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 8,
+                "consumed": 320135
+              },
+              "cow": {
+                "living": 8,
+                "consumed": 484575
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 2495,
+            "consumed": 158200,
+            "restored": 148695,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 158200
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 550,
+            "consumed": 160370,
+            "restored": 148920,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 140760
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 33601,
+        "living": 40,
+        "births": 24,
+        "deaths": 0,
+        "food_used": 2170645,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 56740,
+            "consumed": 978600,
+            "restored": 927340,
+            "mature_offspring": 4,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 978600
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 16,
+            "births": 12,
+            "deaths": 0,
+            "remaining": 57020,
+            "consumed": 861360,
+            "restored": 810380,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 8,
+                "consumed": 342815
+              },
+              "cow": {
+                "living": 8,
+                "consumed": 518545
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1895,
+            "consumed": 164300,
+            "restored": 154195,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 164300
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 55,
+            "consumed": 166385,
+            "restored": 154440,
+            "mature_offspring": 1,
+            "hungry": 7,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 146775
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 34801,
+        "living": 40,
+        "births": 24,
+        "deaths": 0,
+        "food_used": 2263585,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 61425,
+            "consumed": 1019225,
+            "restored": 972650,
+            "mature_offspring": 4,
+            "hungry": 0,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 1019225
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 16,
+            "births": 12,
+            "deaths": 0,
+            "remaining": 61020,
+            "consumed": 904320,
+            "restored": 857340,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 8,
+                "consumed": 360585
+              },
+              "cow": {
+                "living": 8,
+                "consumed": 543735
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 1045,
+            "consumed": 170650,
+            "restored": 159695,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 170650
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 2810,
+            "consumed": 169390,
+            "restored": 160200,
+            "mature_offspring": 1,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 149780
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      },
+      {
+        "tick": 36001,
+        "living": 40,
+        "births": 24,
+        "deaths": 0,
+        "food_used": 2366570,
+        "reborn": 0,
+        "pens": {
+          "cow_rich": {
+            "living": 12,
+            "births": 8,
+            "deaths": 0,
+            "remaining": 64680,
+            "consumed": 1060085,
+            "restored": 1016765,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "cow": {
+                "living": 12,
+                "consumed": 1060085
+              }
+            }
+          },
+          "mixed_rich": {
+            "living": 16,
+            "births": 12,
+            "deaths": 0,
+            "remaining": 60380,
+            "consumed": 953930,
+            "restored": 906310,
+            "mature_offspring": 4,
+            "hungry": 1,
+            "species": {
+              "sheep": {
+                "living": 8,
+                "consumed": 374925
+              },
+              "cow": {
+                "living": 8,
+                "consumed": 579005
+              }
+            }
+          },
+          "cow_poor": {
+            "living": 4,
+            "births": 0,
+            "deaths": 0,
+            "remaining": 45,
+            "consumed": 177150,
+            "restored": 165195,
+            "mature_offspring": 0,
+            "hungry": 4,
+            "species": {
+              "cow": {
+                "living": 4,
+                "consumed": 177150
+              }
+            }
+          },
+          "mixed_poor": {
+            "living": 8,
+            "births": 4,
+            "deaths": 0,
+            "remaining": 2325,
+            "consumed": 175405,
+            "restored": 165730,
+            "mature_offspring": 2,
+            "hungry": 8,
+            "species": {
+              "sheep": {
+                "living": 6,
+                "consumed": 155795
+              },
+              "cow": {
+                "living": 2,
+                "consumed": 19610
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

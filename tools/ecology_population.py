@@ -112,13 +112,13 @@ class Matrix(scale.Bench):
             samples.append(measure(elapsed, totals, pens, history, samples[-1] if samples else None))
 
 
-def measure(tick, totals, pens, history, previous):
+def measure(tick, totals, pens, history, previous, *, layout=PENS, species=None):
     """Join lineages across frozen snapshots. A missed meal or newborn fails reconciliation."""
     before = previous['pens'] if previous else {}
     elapsed = tick - previous['tick'] if previous else 0
     result = {}
     seen = set()
-    for name, (_, patches) in PENS.items():
+    for name, (_, patches) in layout.items():
         stock, cows = pens[name]
         capacity = patches*CAPACITY
         remaining = int(stock['remaining'])
@@ -129,7 +129,7 @@ def measure(tick, totals, pens, history, previous):
         current = {}
         for cow in cows:
             key = cow['lineage']
-            require(key not in seen and cow['species'] == 'cow' and cow['life'] == '1', cow)
+            require(key not in seen and cow['species'] in (species[name] if species else ('cow',)) and cow['life'] == '1', cow)
             seen.add(key)
             parents = cow['parent_a'], cow['parent_b']
             if not previous:
@@ -140,12 +140,13 @@ def measure(tick, totals, pens, history, previous):
                 require(set(parents) <= (founders if tick < MATURITY else prior.keys())
                         and len(set(parents)) == 2 and int(cow['age_ticks']) < 0, ('unexpected newcomer', cow))
                 a, b = (prior[k] for k in parents)
+                require(a['species'] == b['species'] == cow['species'], ('cross-species birth', cow))
                 family_a = {a['lineage'], a['parent_a'], a['parent_b']} - {'none'}
                 family_b = {b['lineage'], b['parent_a'], b['parent_b']} - {'none'}
                 require(not family_a & family_b, ('related parents', cow))
             else:
                 old = prior[key]
-                require(parents == (old['parent_a'], old['parent_b'])
+                require(cow['species'] == old['species'] and parents == (old['parent_a'], old['parent_b'])
                         and int(cow['consumed']) >= int(old['consumed'])
                         and int(cow['decisions']) > int(old['decisions']), ('inactive or reset', cow))
             current[key] = cow
@@ -174,16 +175,19 @@ def measure(tick, totals, pens, history, previous):
     return dict(tick=tick, **counts, pens=result)
 
 
-def summarize(samples):
+def summarize(samples, layout=PENS):
     require(len(samples) == len(TICKS) and samples[-1]['tick'] >= TICKS[-1], 'Incomplete observation')
     summary = {}
-    for name, (_, patches) in PENS.items():
+    for name, (_, patches) in layout.items():
         rows = [s['pens'][name] for s in samples]
         peak = max(r['living'] for r in rows)
         # Check cooldowns before calves mature and the local population
         # limit throughout, including the next generation.
         extinct = any(r['living'] == 0 for r in rows)
-        boom = peak > LIMIT or any(s['tick'] < MATURITY and
+        # One enclosure may have several species. Apply the population cap
+        # separately, while the maximum number of founder pairs stays fixed.
+        peak_per_species = max((kind['living'] for r in rows for kind in r.get('species', {}).values()), default=peak)
+        boom = peak_per_species > LIMIT or any(s['tick'] < MATURITY and
                     r['births'] > len(STARTS)//2 * (1+s['tick']//COOLDOWN) for s, r in zip(samples, rows))
         summary[name] = dict(peak=peak, extinct=extinct, boom=boom,
                              stable=all(r['living'] == len(STARTS) for r in rows),

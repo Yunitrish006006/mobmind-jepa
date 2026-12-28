@@ -1,0 +1,381 @@
+{
+  "suite": "nests",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "3c92ea64a2466ecaa7198ec5a537affe39509e60cf56ae0def4825e93a3b3a6c",
+  "driver_sha256": "604d7c62a894a8fd313824cb85d468af0053af51c57d36daf17df590bd9923a3",
+  "suite_sha256": "e00e30d3ec9fb36a1f02ba711650f0f7ba327e5f05f9df721f23e3fc0f37487b",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "parents": {
+      "hunters": [
+        {
+          "goal": "explore",
+          "hunger": "28.1",
+          "lineage": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+          "life": "1",
+          "nutrition": "3000",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9000",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5375"
+        },
+        {
+          "goal": "explore",
+          "hunger": "28.1",
+          "lineage": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+          "life": "1",
+          "nutrition": "3000",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9000",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5375"
+        }
+      ],
+      "grazers": [
+        {
+          "goal": "explore",
+          "hunger": "25.8",
+          "lineage": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+          "life": "1",
+          "nutrition": "3180",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9180",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5375"
+        },
+        {
+          "goal": "explore",
+          "hunger": "25.8",
+          "lineage": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+          "life": "1",
+          "nutrition": "3180",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9180",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5375"
+        }
+      ],
+      "vanilla": [
+        {
+          "goal": "explore",
+          "hunger": "10.1",
+          "lineage": "12dbabeb-5586-455a-8766-910b145c3c0a",
+          "life": "1",
+          "nutrition": "0",
+          "ready_at": "0",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "0",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5454"
+        },
+        {
+          "goal": "explore",
+          "hunger": "10.1",
+          "lineage": "9348d1a3-1d88-4ce0-8a65-ea9d76f24ec6",
+          "life": "1",
+          "nutrition": "0",
+          "ready_at": "0",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "0",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5453"
+        }
+      ],
+      "broken": [
+        {
+          "goal": "explore",
+          "hunger": "10.1",
+          "lineage": "c01d0e5a-75c8-4f8a-b711-4d962534552d",
+          "life": "1",
+          "nutrition": "0",
+          "ready_at": "0",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "0",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5454"
+        },
+        {
+          "goal": "explore",
+          "hunger": "10.1",
+          "lineage": "64e0fc44-cc5c-4419-a1a6-3848abfb8e66",
+          "life": "1",
+          "nutrition": "0",
+          "ready_at": "0",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "0",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5453"
+        }
+      ]
+    },
+    "eggs": {
+      "grazers": 4,
+      "vanilla": 3,
+      "broken": 3
+    },
+    "paid": {
+      "hunters": [
+        {
+          "goal": "idle",
+          "hunger": "18.0",
+          "lineage": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+          "life": "1",
+          "nutrition": "3000",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9000",
+          "controller": "vanilla",
+          "pregnant": "true",
+          "age_ticks": "5979"
+        },
+        {
+          "goal": "explore",
+          "hunger": "18.0",
+          "lineage": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+          "life": "1",
+          "nutrition": "3000",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9000",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5979"
+        }
+      ],
+      "grazers": [
+        {
+          "goal": "idle",
+          "hunger": "15.7",
+          "lineage": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+          "life": "1",
+          "nutrition": "3180",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9180",
+          "controller": "vanilla",
+          "pregnant": "true",
+          "age_ticks": "5979"
+        },
+        {
+          "goal": "explore",
+          "hunger": "15.7",
+          "lineage": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+          "life": "1",
+          "nutrition": "3180",
+          "ready_at": "7039",
+          "parent_a": "none",
+          "parent_b": "none",
+          "consumed": "9180",
+          "controller": "vanilla",
+          "pregnant": "false",
+          "age_ticks": "5979"
+        }
+      ]
+    }
+  },
+  "reloaded": {
+    "turtles": [
+      {
+        "goal": "explore",
+        "hunger": "3.6",
+        "lineage": "67087453-f685-466a-b567-83ee95b90cc1",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "9348d1a3-1d88-4ce0-8a65-ea9d76f24ec6",
+        "parent_b": "12dbabeb-5586-455a-8766-910b145c3c0a",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23782"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.6",
+        "lineage": "f16a8874-d8f7-4a4d-a7f5-2028ba4ccbe7",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "9348d1a3-1d88-4ce0-8a65-ea9d76f24ec6",
+        "parent_b": "12dbabeb-5586-455a-8766-910b145c3c0a",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23782"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.6",
+        "lineage": "96862162-4295-4c05-aa22-5a64bad24aad",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "9348d1a3-1d88-4ce0-8a65-ea9d76f24ec6",
+        "parent_b": "12dbabeb-5586-455a-8766-910b145c3c0a",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23782"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.4",
+        "lineage": "c6287bae-af78-4d92-9c13-e87e42e135ad",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+        "parent_b": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23794"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.4",
+        "lineage": "bd7b65dc-3b84-494c-8d8a-ae6bae70f3e1",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+        "parent_b": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23794"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.4",
+        "lineage": "2c1584aa-2565-4718-8d09-7c5136ed5fc0",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+        "parent_b": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23794"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.4",
+        "lineage": "fdf79ff7-47ce-4ad3-a18c-ba6062924e84",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "4bd5d323-df1f-472a-91d2-8d266d93ba41",
+        "parent_b": "81e05aa4-41cc-43bb-8062-97be9a9f5ed7",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23794"
+      },
+      {
+        "goal": "explore",
+        "hunger": "3.3",
+        "lineage": "cb7d91ff-3971-4ca8-81df-2b56ac676148",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "none",
+        "parent_b": "none",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "-23805"
+      }
+    ],
+    "tadpoles": [
+      {
+        "goal": "explore",
+        "hunger": "20.1",
+        "lineage": "a3bd8f06-646a-4514-b645-39718060e587",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+        "parent_b": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "0"
+      },
+      {
+        "goal": "explore",
+        "hunger": "20.1",
+        "lineage": "b1dee0b9-7078-4c1b-aa3a-a3d798857089",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+        "parent_b": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "0"
+      },
+      {
+        "goal": "explore",
+        "hunger": "20.1",
+        "lineage": "583af6a8-06f5-43fb-bf4a-96bbedc10a7e",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+        "parent_b": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "0"
+      },
+      {
+        "goal": "explore",
+        "hunger": "20.1",
+        "lineage": "3a7e18f6-240f-4213-84ab-074bc597e966",
+        "life": "1",
+        "nutrition": "0",
+        "ready_at": "0",
+        "parent_a": "887256cd-02f8-4bcd-94ec-699c1f205fa5",
+        "parent_b": "a4aaf72b-04a0-474d-821e-0aee907d5b90",
+        "consumed": "0",
+        "controller": "vanilla",
+        "pregnant": "false",
+        "age_ticks": "0"
+      }
+    ],
+    "totals": {
+      "births": 8,
+      "native_births": 3,
+      "reborn": 0
+    }
+  }
+}

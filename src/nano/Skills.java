@@ -91,7 +91,9 @@ final class Skills {
         if(mob instanceof Villager v){
             if(v.isTrading())goals.offer(Goal.TRADE,180);
             else if(v.isSleeping())goals.offer(Goal.SLEEP,175);
-            else if(hasVillage(level,v))goals.offer(Goal.VILLAGE,80);
+            else if(Ecology.ENABLED && (v.getBrain().hasMemoryValue(MemoryModuleType.BREED_TARGET)
+                || needs.hunger()>=5400 && VillageLife.food(v)>0))goals.offer(Goal.VILLAGE,145);
+            else if(hasVillage(level,v) || Ecology.ENABLED && v.canBreed())goals.offer(Goal.VILLAGE,80);
         }else if(mob instanceof Bat bat){
             if(bat.tickCount>=nextRoost && (bat.isResting() || (goals.best==Goal.REST && needs.fatigue()>=7200))
                 && ceiling(level)
@@ -140,6 +142,8 @@ final class Skills {
                 SWIM,ROOST,TRADE,VILLAGE,SLEEP,BREAK_DOOR,TRAMPLE_EGG -> chosen;
             default -> Goal.IDLE;
         };
+        if(Ecology.ENABLED && mob instanceof Villager v && next!=Goal.VILLAGE)
+            v.getBrain().eraseMemory(MemoryModuleType.BREED_TARGET);
         if(next==task)return;
         stop();
         task=next;
@@ -176,6 +180,8 @@ final class Skills {
             if(!bat.isResting())nextRoost=bat.tickCount+40;
             return;
         }
+        if(Ecology.ENABLED && task==Goal.VILLAGE && mob instanceof Villager v && v.tickCount%20==0)
+            VillageLife.eat(v);
         if(current!=null){
             if(fullTick() || current.requiresUpdateEveryTick()){
                 // A partner may already have bred since the last auction.
@@ -193,13 +199,16 @@ final class Skills {
         mob.getLookControl().tick();
         mob.getJumpControl().tick();
     }
-    String info(){
-        String detail=" driver="+(active()?"native":"jepa")+" skill_ticks="+nativeTicks+" skill_starts="+starts;
+    String info(Fauna fauna){
+        String driver=fauna==null?(active()?"native":"jepa"):(fauna.controlling()?"ecology":"native");
+        String detail=" driver="+driver+" skill_ticks="+nativeTicks+" skill_starts="+starts;
         if(mob instanceof Villager v){
             var b=v.getBrain();
             detail+=" activity="+b.getActiveNonCoreActivity().map(a->a.getName()).orElse("none")
                 +" job="+b.hasMemoryValue(MemoryModuleType.JOB_SITE)
                 +" bed="+b.hasMemoryValue(MemoryModuleType.HOME)+" sleeping="+v.isSleeping();
+            if(Ecology.ENABLED)detail+=" inventory_food="+VillageLife.food(v)+" trading="+v.isTrading()
+                +" breed_target="+b.hasMemoryValue(MemoryModuleType.BREED_TARGET);
         }else if(mob instanceof Wolf w)detail+=" tamed="+w.isTame()+" sitting="+w.isInSittingPose();
         else if(mob instanceof Bat b)detail+=" hanging="+b.isResting();
         else if(mob instanceof Slime s)detail+=" size="+s.getSize();

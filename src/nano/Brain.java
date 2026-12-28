@@ -77,30 +77,32 @@ final class Brain {
     private final Vec3 home;
     private int cooldown, nextTurn;
     private float health, wander, speed, vertical;
-    private final Goals goals=new Goals();
-    private Goal goal=Goal.IDLE;
-    private Needs needs;
+    final Goals goals=new Goals();
+    final Fauna fauna;
+    Goal goal=Goal.IDLE;
+    Needs needs;
     Nutrition nutrition;
     Ecology.Pair pair;
     int nextMateCheck;
     private long consumed;
     void cancelCourt(){if(pair!=null)pair.cancel();}
     boolean canCourt(long now){
-        return (species==Species.COW || species==Species.WOLF) && nutrition.ready(now)
+        return species.pairs() && nutrition.ready(now)
             && bot instanceof Animal animal && animal.getAge()==0 && !animal.isInLove()
             && !(animal instanceof Wolf w && w.isTame())
             && needs.hunger()<5400 && needs.fatigue()<7200
             && !urgent() && memory.recent(Memory.DANGER,bot.tickCount)<0
             && !skills.active() && !navigating() && goal!=Goal.EAT && goal!=Goal.REST
             && bot.isAlive() && bot.getHealth()>=bot.getMaxHealth()*.75f
-            && bot.onGround() && !bot.isInWater() && !bot.isPassenger() && !bot.isSleeping() && !bot.isNoAi();
+            && species.feedingHabitat(bot) && (fauna==null || fauna.eligible())
+            && !bot.isVehicle() && !bot.isPassenger() && !bot.isSleeping() && !bot.isNoAi();
     }
     void spend(long now){
         nutrition=nutrition.spent(now);
         Lineages.saveNutrition(bot,nutrition);
         ((Animal)bot).setAge(Nutrition.COOLDOWN);
     }
-    private void nourish(Nano owner,int actual){
+    void nourish(Nano owner,int actual){
         if(!Ecology.ENABLED || actual<=0)return;
         consumed+=actual;
         owner.ecology.foodUsed+=actual;
@@ -114,15 +116,16 @@ final class Brain {
         if(!Ecology.ENABLED)return "";
         return " nutrition="+nutrition.reserve()+" ready_at="+nutrition.readyAt()
             +" parent_a="+(mind.parents()==null?"none":mind.parents().a())
-            +" parent_b="+(mind.parents()==null?"none":mind.parents().b())
+            +" parent_b="+(mind.parents()==null || mind.parents().b()==null?"none":mind.parents().b())
             +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
-            +" age_ticks="+(bot instanceof Animal animal?animal.getAge():0);
+            +(fauna==null?"":fauna.info())
+            +" age_ticks="+(bot instanceof AgeableMob animal?animal.getAge():0);
     }
     void overrideNeeds(Needs value){
         if(Ecology.ENABLED){cancelCourt();activeTicks=0;}
         setNeeds(value);
     }
-    private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
+    int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
     private BlockPos food;
     private boolean foodSeen,focused;
     private int focusRays,pruned;
@@ -132,9 +135,9 @@ final class Brain {
     void memoryMode(Places.Mode mode){
         history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
     }
-    private String motion="idle", seen="none";
-    private double bestRisk;
-    private int decisions,changed,hits,doors,jumps,damage;
+    String motion="idle", seen="none";
+    double bestRisk;
+    int decisions,changed,hits,doors,jumps,damage;
     private boolean launch;
     boolean interruptAlarm(ServerLevel level){
         return social!=null && social.interrupt(bot.tickCount<panicUntil,Herd.clock(level));
@@ -155,6 +158,7 @@ final class Brain {
     Brain(Mob bot,Mind mind) {
         this.mind=mind;
         this.bot=bot;species=Species.of(bot);
+        fauna=species.extended()?new Fauna(this):null;
         foodSearch=FoodSearch.ENABLED && (species==Species.COW || species==Species.SLIME)?new FoodSearch():null;
         huntSearch=HuntSearch.ENABLED && (species==Species.ZOMBIE || species==Species.WOLF)?new HuntSearch():null;
         social=species==Species.COW && Herd.MODE!=Herd.Mode.OFF?new Herd(bot):null;
@@ -203,7 +207,7 @@ final class Brain {
             species.id(),species.rays,species.memory,species.depth,species.interval,goal.name().toLowerCase(Locale.ROOT),seen,motion,
             decisions,changed,bestRisk,hits,doors,jumps,damage,bot.getHealth(),
             needs.hunger()/120f,needs.fatigue()/120f,goals.score,goals.runner.name().toLowerCase(Locale.ROOT),
-            goals.second,eatTicks,restTicks,bites)+skills.info()+" thinking="+planning()+" async_applied="+accepted
+            goals.second,eatTicks,restTicks,bites)+skills.info(fauna)+" thinking="+planning()+" async_applied="+accepted
             +" focused="+focused+" focus_rays="+focusRays+" pruned="+pruned+" food_seen="+foodSeen+" memory_mode="+(history==null?"off":history.mode.name().toLowerCase(Locale.ROOT))
             +" route="+(route==null?"none":route.state.name().toLowerCase(Locale.ROOT))
             +" steering="+(steer!=null && steer.active())
@@ -344,6 +348,7 @@ final class Brain {
 
     void release(){
         cancelRoute();
+        if(fauna!=null)fauna.release();
         skills.stop();
         bot.getNavigation().stop();bot.setZza(0);bot.setXxa(0);bot.setJumping(false);
     }
@@ -417,17 +422,24 @@ final class Brain {
 
     // Native attacks enter through Fabric damage events. JEPA melee is counted
     // here in attack() instead, so neither impact nor feeding is counted twice.
-    private void bite(Nano owner){
-        var next=needs.bite();
+    private void bite(Nano owner,LivingEntity victim){
+        int taken=Prey.take(victim,Math.min(needs.hunger(),Needs.MAX/4));
+        if(taken<=0)return;
+        var next=new Needs(needs.hunger()-taken,needs.fatigue());
         nourish(owner,needs.hunger()-next.hunger());
         setNeeds(next);
         bites++;
     }
     void nativeHit(Nano owner,LivingEntity victim){
+        if(fauna!=null){
+            hits++;
+            if(fauna.prey(victim) && needs.hunger()>0)bite(owner,victim);
+            return;
+        }
         if(!skills.active())return;
         hits++;
         if(goal==Goal.COMBAT && species.hunts(victim.getType()) && needs.hunger()>0){
-            bite(owner);
+            bite(owner,victim);
         }
     }
     private boolean attack(Nano owner,ServerLevel level,float[] a) {
@@ -439,7 +451,7 @@ final class Brain {
         bot.swingForAttack(net.minecraft.world.InteractionHand.MAIN_HAND);
         if(bot.doHurtTarget(level,target)){
             hits++;
-            if(needs.hunger()>0){bite(owner);}
+            if(needs.hunger()>0){bite(owner,target);}
         }
         a[10]=1;
         return true;

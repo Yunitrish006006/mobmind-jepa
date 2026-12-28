@@ -25,7 +25,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private final Map<LivingEntity,Actor> actors=new IdentityHashMap<>();
     private Experience recorder;
     private boolean collect;
-    private static Nano instance;
+    static Nano instance;
     private Settings settings;
     final Ecology ecology=new Ecology();
     Brain brain(Mob mob){
@@ -33,7 +33,9 @@ public final class Nano implements DedicatedServerModInitializer {
         return actor==null?null:actor.brain;
     }
     public static void inherit(Animal first,Animal second,AgeableMob child){
-        if(!Ecology.ENABLED || instance==null || !(child instanceof Animal young))return;
+        if(!Ecology.ENABLED || instance==null)return;
+        if(child==null){Nests.vanilla(first,second);return;}
+        if(!(child instanceof Animal young))return;
         Brain a=instance.brain(first),b=instance.brain(second);
         if(a!=null && b!=null && a.species==b.species && Species.of(child)==a.species){
             Lineages.inherit(child,a.mind,b.mind);
@@ -73,12 +75,20 @@ public final class Nano implements DedicatedServerModInitializer {
         return a;
     }
     static boolean test(Mob mob){return mob.entityTags().contains("jepa_nano");}
-    static boolean managed(LivingEntity e){return instance!=null && e instanceof Mob && instance.actors.containsKey(e);}
+    public static boolean managed(LivingEntity e){return instance!=null && e instanceof Mob && instance.actors.containsKey(e);}
     public static boolean drive(Mob mob) {
         if(instance==null)return false;
         Actor a=instance.actors.get(mob);
         if(a==null || !mob.isAlive())return false;
         long start=System.nanoTime();
+        if(a.brain.fauna!=null){
+            boolean owns=a.brain.fauna.tick(instance,a);
+            instance.aiNs+=System.nanoTime()-start;
+            instance.tiers[a.tier.ordinal()]++;
+            if(!owns)return false;
+            mob.setNoActionTime(mob.getNoActionTime()+1);
+            return true;
+        }
         mob.setNoActionTime(mob.getNoActionTime()+1);
         mob.getSensing().tick();
         if(!mob.isPassenger() && (!mob.isSleeping() || a.brain.species==Species.VILLAGER))a.tick(instance);
@@ -89,20 +99,21 @@ public final class Nano implements DedicatedServerModInitializer {
     }
     private void reconcile(Mob mob,boolean fresh) {
         Species type=Species.of(mob);
-        if(type==null || !mob.isAlive())return;
+        if(type==null || !mob.isAlive() || type.extended() && !Ecology.ENABLED)return;
         boolean manual=test(mob);
         if(manual && mob.isNoAi())mob.setNoAi(false); // migrate v0.2 test villagers
         if(!manual && (!settings.enabled(type) || mob.isNoAi())) {
             Actor old=detach(mob);
             if(old!=null)old.brain.release();
         } else if(!actors.containsKey(mob)){
+            boolean preseeded=Lineages.hasMind(mob);
             Mind mind=Lineages.join(mob,type,fresh);
             ((Managed)mob).jepaStopGoals();
             mob.getNavigation().stop();mob.setTarget(null);
             Actor actor=new Actor(mob,mind);
             actor.brain.memoryMode(settings.memory());
             actors.put(mob,actor);
-            if(fresh && mind.life()>1)reborn++;
+            if(fresh && !preseeded && mind.life()>1)reborn++;
         }
     }
     private int configure(CommandSourceStack src,Settings setting){
@@ -171,6 +182,8 @@ public final class Nano implements DedicatedServerModInitializer {
     public void onInitializeServer() {
         Lineages.init();
         Pasture.init();
+        Prey.init();
+        Nests.init();
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
             spatial=SpatialCache.configured();
@@ -295,7 +308,7 @@ public final class Nano implements DedicatedServerModInitializer {
             d.register(root);
         });
         ServerEntityEvents.ENTITY_LOAD.register((e,level)->{
-            if(Ecology.ENABLED && e instanceof Animal young && ecology.nativeYoung.remove(young))ecology.nativeBirths++;
+            if(Ecology.ENABLED && e instanceof AgeableMob young && ecology.nativeYoung.remove(young))ecology.nativeBirths++;
             if(e instanceof Mob bot)reconcile(bot,((Managed)bot).jepaTakeNew());
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((e,level)->{
@@ -308,13 +321,13 @@ public final class Nano implements DedicatedServerModInitializer {
             if(a!=null && !a.player && e.isAlive())a.brain.sensePain(source.getMsgId());
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((e,source)->{
-            nativeHit(e,source);
+            if(!(e instanceof Mob converted && Transitions.converted(converted)))nativeHit(e,source);
             if(!(e instanceof Mob bot))return;
             var a=detach(bot);
-            if(a==null)return;
+            if(a==null || Transitions.converted(bot))return;
             deaths++;
             a.brain.injury(source.getMsgId());
-            if(Lineages.offer((ServerLevel)bot.level(),a.brain.mind,settings.chance()))queued++;
+            if(!Transitions.splits(bot) && Lineages.offer((ServerLevel)bot.level(),a.brain.mind,settings.chance()))queued++;
         });
         ServerLifecycleEvents.SERVER_STARTED.register(s->{
             try {

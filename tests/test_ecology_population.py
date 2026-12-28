@@ -65,6 +65,30 @@ class PopulationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             matrix.verify(summary)
 
+    def test_mixed_lineages(self):
+        allowed = {name: ('cow', 'sheep') for name in matrix.PENS}
+        def mixed(tick):
+            total, pens = fixture(tick)
+            pens['abundant'][1][1]['species'] = 'sheep'
+            return total, pens
+        history = {name: {} for name in matrix.PENS}
+        start = matrix.measure(0, *mixed(0), history, None, species=allowed)
+        with self.assertRaisesRegex(ValueError, 'cross-species birth'):
+            matrix.measure(200, *mixed(200), history, start, species=allowed)
+        with self.assertRaisesRegex(ValueError, 'inactive or reset'):
+            matrix.measure(100, *fixture(100), history, start, species=allowed)
+
+    def test_mixed_cap(self):
+        samples = []
+        for t in matrix.TICKS:
+            row = dict(living=14, births=10 if t>=matrix.MATURITY else 0,
+                       species={'cow':dict(living=8), 'sheep':dict(living=6)}, remaining=30)
+            samples.append(dict(tick=t, pens={'herd':row}))
+        layout = {'herd':(0,1)}
+        self.assertFalse(matrix.summarize(samples, layout)['herd']['boom'])
+        samples[-1]['pens']['herd']['species']['sheep']['living'] = 13
+        self.assertTrue(matrix.summarize(samples, layout)['herd']['boom'])
+
     def test_missing_or_reborn(self):
         for field in ('living', 'births', 'deaths', 'reborn', 'food_used'):
             totals, pens = fixture(100)

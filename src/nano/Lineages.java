@@ -6,6 +6,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
 import net.fabricmc.fabric.api.attachment.v1.*;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
@@ -51,7 +52,10 @@ final class Lineages {
         Identifier.fromNamespaceAndPath("mc_jepa_nano","mind_v1"),CODEC);
     private static final AttachmentType<List<Mind>> WAITING=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","waiting_v1"),CODEC.listOf());
-    static void init(){} // register attachment codecs before loading any world
+    static void init(){
+        // Fabric fires this before addFreshEntity, so join sees the assigned identity.
+        if(Ecology.ENABLED)ServerLivingEntityEvents.MOB_CONVERSION.register(Transitions::convert);
+    }
     static final int PER_SPECIES=128;
     private static AttachmentTarget pool(ServerLevel level){
         return (AttachmentTarget)level.getServer().overworld();
@@ -60,6 +64,19 @@ final class Lineages {
         return pool(level).getAttachedOrElse(WAITING,List.of());
     }
     static void save(Mob mob,Mind mind){((AttachmentTarget)mob).setAttached(INDIVIDUAL,mind);}
+    static Mind mind(Mob mob){return ((AttachmentTarget)mob).getAttached(INDIVIDUAL);}
+    static boolean hasMind(Mob mob){return mind(mob)!=null;}
+    private static <T> void transfer(Mob from,Mob to,AttachmentType<T> type){
+        T value=((AttachmentTarget)from).getAttached(type);
+        if(value!=null)((AttachmentTarget)to).setAttached(type,value);
+    }
+    static void transferBody(Mob from,Mob to){
+        transfer(from,to,BODY);
+        transfer(from,to,NUTRITION);
+        transfer(from,to,PLACES);
+        transfer(from,to,SOCIAL);
+        transfer(from,to,Prey.USED);
+    }
     // Seed the newborn before entity load. join() then returns its own mind
     // without looking for a deceased individual in the world's queue.
     static void inherit(Mob child,Mind a,Mind b){
@@ -67,7 +84,7 @@ final class Lineages {
     }
     static Mind join(Mob mob,Species species,boolean fresh) {
         var level=(ServerLevel)mob.level();
-        Mind current=((AttachmentTarget)mob).getAttached(INDIVIDUAL);
+        Mind current=mind(mob);
         if(current!=null && current.species().equals(species.id()))return current;
         Mind mind=null;
         if(fresh) {

@@ -10,7 +10,8 @@ record Mind(String species, String lineage, int life, int temperament, int injur
     // Legacy saves have no parents field. Kinship belongs to the lineage,
     // so a new body still recognises direct relatives after rebirth.
     record Parents(String a,String b) {
-        boolean includes(String id){return a.equals(id) || b.equals(id);}
+        // Split offspring have one parent. Absent second parents are never kin.
+        boolean includes(String id){return a.equals(id) || b!=null && b.equals(id);}
     }
     boolean related(Mind other){
         return lineage.equals(other.lineage)
@@ -21,6 +22,14 @@ record Mind(String species, String lineage, int life, int temperament, int injur
     }
     static Mind initial(String species,UUID uuid){
         return new Mind(species,uuid.toString(),1,uuid.hashCode(),0,0,0,0,"",0,0,0,0,null);
+    }
+    Mind asSpecies(String species){
+        return new Mind(species,lineage,life,temperament,injuries,heat,falls,attacks,
+            dimension,x,z,when,trace,parents);
+    }
+    Mind split(UUID uuid){
+        return new Mind(species,uuid.toString(),1,temperament,0,0,0,0,"",0,0,0,0,
+            new Parents(lineage,null));
     }
     static Mind offspring(Mind first,Mind second,UUID uuid){
         if(!first.species.equals(second.species))throw new IllegalArgumentException("Different species");

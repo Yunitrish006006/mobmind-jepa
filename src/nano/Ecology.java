@@ -16,7 +16,7 @@ final class Ecology {
     long births,nativeBirths,foodUsed;
     // Only count a vanilla child once the level accepts it. Failed spawns
     // must not keep entity or level references alive.
-    final java.util.Set<Animal> nativeYoung=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    final java.util.Set<net.minecraft.world.entity.AgeableMob> nativeYoung=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     static int stock(CommandSourceStack source,Species kind,int radius){
         var level=source.getLevel();
@@ -97,7 +97,9 @@ final class Ecology {
             if(self==a)first=now;else second=now;
             if(mob.distanceToSqr(mate)>4)
                 mob.getMoveControl().setWantedPosition(mate.getX(),mate.getY(),mate.getZ(),.8);
+            if(self.fauna!=null && mob.distanceToSqr(mate)>9)self.fauna.hop();
             mob.getMoveControl().tick();
+            mob.getJumpControl().tick();
             mob.getLookControl().setLookAt(mate,30,30);
             mob.getLookControl().tick();
         }
@@ -116,6 +118,10 @@ final class Ecology {
             var mother=(Animal)a.bot;
             if(level.getEntitiesOfClass(Animal.class,mother.getBoundingBox().inflate(8),
                 m->m.getType()==mother.getType() && m.isAlive()).size()>=LOCAL_LIMIT)return false;
+            if(a.species.family==Species.Family.EGGS){
+                if(Nests.lay(level,a,b)){a.spend(now);b.spend(now);}
+                return false;
+            }
             var child=mother.getBreedOffspring(level,(Animal)b.bot);
             if(child==null || child.getType()!=mother.getType())return false;
             child.setBaby(true);
