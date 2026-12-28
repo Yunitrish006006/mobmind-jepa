@@ -16,7 +16,7 @@ record Harvest(BlockPos block,ItemEntity drop) {
         return hit.getType()==HitResult.Type.MISS || hit.getBlockPos().equals(block);
     }
     private static boolean edible(ItemEntity item,Species kind){
-        return item.isAlive() && !item.hasPickUpDelay() && item.getOwner()==null && kind.eats(item.getItem());
+        return item.isAlive() && !item.hasPickUpDelay() && item.getOwner()==null && kind.eats(item.getItem()) && !Nether.spent(item);
     }
     static Harvest find(ServerLevel level,Mob mob,Species kind){
         double limit=36;
@@ -46,7 +46,10 @@ record Harvest(BlockPos block,ItemEntity drop) {
         return best;
     }
     Vec3 target(){return drop==null?Vec3.atCenterOf(block):drop.position();}
-    boolean close(Mob mob){return mob.distanceToSqr(target())<=2.25;}
+    boolean close(Mob mob){
+        // A camel can reach a cactus without walking into its collision box.
+        return mob.distanceToSqr(target())<=(mob.getType()==net.minecraft.world.entity.EntityTypes.CAMEL?5.76:2.25);
+    }
     boolean valid(ServerLevel level,Mob mob,Species kind){
         return (drop==null?level.isLoaded(block) && Pasture.available(level,block,kind,level.getBlockState(block)):
             drop.level()==level && edible(drop,kind)) && mob.distanceToSqr(target())<=36 && visible(mob,target(),block);

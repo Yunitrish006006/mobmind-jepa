@@ -119,7 +119,7 @@ final class Ecology {
             if(level.getEntitiesOfClass(Animal.class,mother.getBoundingBox().inflate(8),
                 m->m.getType()==mother.getType() && m.isAlive()).size()>=LOCAL_LIMIT)return false;
             if(a.species.family==Species.Family.EGGS){
-                if(Nests.lay(level,a,b)){a.spend(now);b.spend(now);}
+                if(a.species==Species.SNIFFER?Land.lay(level,a,b):Nests.lay(level,a,b)){a.spend(now);b.spend(now);}
                 return false;
             }
             var child=mother.getBreedOffspring(level,(Animal)b.bot);

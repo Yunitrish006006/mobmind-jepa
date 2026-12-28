@@ -37,7 +37,12 @@ public final class Nano implements DedicatedServerModInitializer {
         if(child==null){Nests.vanilla(first,second);return;}
         if(!(child instanceof Animal young))return;
         Brain a=instance.brain(first),b=instance.brain(second);
-        if(a!=null && b!=null && a.species==b.species && Species.of(child)==a.species){
+        if(a==null || b==null)return;
+        if(Species.of(child)==Species.MULE &&
+            (a.species==Species.HORSE && b.species==Species.DONKEY || a.species==Species.DONKEY && b.species==Species.HORSE)){
+            Lineages.inherit(child,a.mind.asSpecies("mule"),b.mind.asSpecies("mule"));
+            instance.ecology.nativeYoung.add(young);
+        }else if(a.species==b.species && Species.of(child)==a.species){
             Lineages.inherit(child,a.mind,b.mind);
             instance.ecology.nativeYoung.add(young);
         }
@@ -81,6 +86,7 @@ public final class Nano implements DedicatedServerModInitializer {
         Actor a=instance.actors.get(mob);
         if(a==null || !mob.isAlive())return false;
         long start=System.nanoTime();
+        if(Tour.ENABLED)Tour.request(a.brain);
         if(a.brain.fauna!=null){
             boolean owns=a.brain.fauna.tick(instance,a);
             instance.aiNs+=System.nanoTime()-start;
@@ -184,6 +190,8 @@ public final class Nano implements DedicatedServerModInitializer {
         Pasture.init();
         Prey.init();
         Nests.init();
+        Aquatic.init();
+        Tour.init();
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
             spatial=SpatialCache.configured();
@@ -329,6 +337,7 @@ public final class Nano implements DedicatedServerModInitializer {
             a.brain.injury(source.getMsgId());
             if(!Transitions.splits(bot) && Lineages.offer((ServerLevel)bot.level(),a.brain.mind,settings.chance()))queued++;
         });
+        Nether.init();
         ServerLifecycleEvents.SERVER_STARTED.register(s->{
             try {
                 Files.createDirectories(DIR);

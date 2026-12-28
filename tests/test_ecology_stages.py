@@ -20,6 +20,11 @@ class StagesTest(unittest.TestCase):
                          'sheep pig chicken rabbit fox cat zombie_villager husk frostbite spider '
                          'cave_spider bee parrot frog tadpole turtle axolotl'.split())
 
+        self.assertEqual([ids[i] for i in range(24,49)],
+                         'cod salmon tropical_fish pufferfish squid glow_squid dolphin nautilus drowned '
+                         'horse donkey mule camel llama goat mooshroom panda armadillo sniffer polar_bear '
+                         'ocelot hoglin piglin strider magma_cube'.split())
+
     def test_matched_founders(self):
         commands=list(stage_mixed.setup())
         summoned=[cmd for cmd in commands if cmd.startswith('summon ')]

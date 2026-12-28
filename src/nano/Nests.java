@@ -54,7 +54,7 @@ public final class Nests {
         Brain a=Nano.instance.brain(parent),b=Nano.instance.brain(mate);
         if(a!=null && b!=null && a.species==b.species)remember(a,b,true);
     }
-    private static void remember(Brain a,Brain b,boolean vanilla){
+    static void remember(Brain a,Brain b,boolean vanilla){
         ((AttachmentTarget)a.bot).setAttached(CARRIER,new Parents(a.mind,b.mind,vanilla,Nano.test(a.bot)));
     }
 
@@ -81,7 +81,7 @@ public final class Nests {
         else target.setAttached(CLUTCHES,List.copyOf(list));
     }
     public static void changed(LevelChunk chunk,BlockPos pos,BlockState old,BlockState next){
-        if(old==null || !(old.is(Blocks.TURTLE_EGG) || old.is(Blocks.FROGSPAWN)))return;
+        if(old==null || !(old.is(Blocks.TURTLE_EGG) || old.is(Blocks.FROGSPAWN) || old.is(Blocks.SNIFFER_EGG)))return;
         var clutch=get(chunk,pos);
         if(clutch==null)return;
         if(!next.is(old.getBlock()))replace(chunk,pos,null);

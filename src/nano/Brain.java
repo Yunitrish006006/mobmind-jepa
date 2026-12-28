@@ -143,7 +143,7 @@ final class Brain {
         return social!=null && social.interrupt(bot.tickCount<panicUntil,Herd.clock(level));
     }
     boolean urgent(){
-        return bot.tickCount<panicUntil || bot.isOnFire() || bot.isInLava() || bot.getAirSupply()<0
+        return bot.tickCount<panicUntil || !bot.fireImmune() && (bot.isOnFire() || bot.isInLava()) || bot.getAirSupply()<0
             || bot.getTarget()!=null || goal==Goal.FLEE || goal==Goal.PURSUE || goal==Goal.COMBAT
             || goal==Goal.DEFEND;
     }
@@ -433,7 +433,7 @@ final class Brain {
     void nativeHit(Nano owner,LivingEntity victim){
         if(fauna!=null){
             hits++;
-            if(fauna.prey(victim) && needs.hunger()>0)bite(owner,victim);
+            if((species!=Species.PIGLIN || goal==Goal.PURSUE) && fauna.prey(victim) && needs.hunger()>0)bite(owner,victim);
             return;
         }
         if(!skills.active())return;

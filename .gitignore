@@ -27,3 +27,4 @@ Thumbs.db
 # libraries, server configuration, and future captures out of Git.
 # Only the reviewed model/data snapshot is explicitly tracked.
 /server/
+/play-local/

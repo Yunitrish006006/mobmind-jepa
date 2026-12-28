@@ -2,7 +2,7 @@ package nano;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.monster.cubemob.Slime;
+import net.minecraft.world.entity.monster.cubemob.AbstractCubeMob;
 
 // Server-thread conversion callbacks. A replacement must be seeded before ENTITY_LOAD,
 // even if the source was outside the set of species controlled in HYBRID mode.
@@ -17,7 +17,8 @@ public final class Transitions {
         return Ecology.ENABLED && mob.getRemovalReason()==Entity.RemovalReason.DISCARDED;
     }
     static boolean splits(Mob mob){
-        return Ecology.ENABLED && mob.getType()==EntityTypes.SLIME && ((Slime)mob).getSize()>1;
+        return Ecology.ENABLED && (mob.getType()==EntityTypes.SLIME || mob.getType()==EntityTypes.MAGMA_CUBE)
+            && ((AbstractCubeMob)mob).getSize()>1;
     }
 
     static void convert(Mob from,Mob to,ConversionParams params){
@@ -28,7 +29,7 @@ public final class Transitions {
             Lineages.save(to,mind==null?Mind.initial(species,from.getUUID()):mind.asSpecies(species));
             Lineages.transferBody(from,to);
         }else if(params.type()==ConversionType.SPLIT_ON_DEATH && splits(from)){
-            if(mind==null)mind=Mind.initial(Species.SLIME.id(),from.getUUID());
+            if(mind==null)mind=Mind.initial(Species.of(from).id(),from.getUUID());
             Lineages.save(to,mind.split(to.getUUID()));
             Lineages.saveBody(to,Lineages.body(from));
             Nutrition balance=Lineages.nutrition(from);

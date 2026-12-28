@@ -1,0 +1,324 @@
+{
+  "suite": "nether",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "a732d73803d3fba7fef32e6bca5e1ef71a392f4d85bbc2b6f528a4f1d21fb51b",
+  "driver_sha256": "cb22435458093349fea126853c1595ff74cdcccf665a4549575d910f0fc7690a",
+  "suite_sha256": "8cd1406d30a23f4a712c55bc2f275b8273e777aa6c0d5ceff6d3e3caa76d9c53",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "transitions": {
+      "original": {
+        "entities": {
+          "54e46a41-d04b-438c-88fe-788cf337ef9e": {
+            "lineage": "54e46a41-d04b-438c-88fe-788cf337ef9e",
+            "life": "1",
+            "traits": "66bedf",
+            "parent_a": "none",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "hoglin",
+            "nutrition": "7333",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          },
+          "ca5b873e-0e7b-49b8-8a38-d66bb2db8f8a": {
+            "lineage": "ca5b873e-0e7b-49b8-8a38-d66bb2db8f8a",
+            "life": "1",
+            "traits": "c39767",
+            "parent_a": "none",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "piglin",
+            "nutrition": "7333",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          },
+          "7807ad06-d0a3-4414-a971-326d95d4e291": {
+            "lineage": "7807ad06-d0a3-4414-a971-326d95d4e291",
+            "life": "1",
+            "traits": "0139ee",
+            "parent_a": "none",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "magma_cube",
+            "nutrition": "7333",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          }
+        },
+        "chance": "100%",
+        "pending": 0,
+        "deaths": 0,
+        "queued": 0,
+        "reborn": 0,
+        "births": 0,
+        "native_births": 0
+      },
+      "final": {
+        "entities": {
+          "50973cdc-7b1a-40ff-9a45-d6e5de75cebe": {
+            "lineage": "50973cdc-7b1a-40ff-9a45-d6e5de75cebe",
+            "life": "1",
+            "traits": "0139ee",
+            "parent_a": "7807ad06-d0a3-4414-a971-326d95d4e291",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "magma_cube",
+            "nutrition": "1833",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          },
+          "8a1f290b-d1b2-4eff-acd1-285bbcc7cec1": {
+            "lineage": "8a1f290b-d1b2-4eff-acd1-285bbcc7cec1",
+            "life": "1",
+            "traits": "0139ee",
+            "parent_a": "7807ad06-d0a3-4414-a971-326d95d4e291",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "magma_cube",
+            "nutrition": "1833",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          },
+          "17ad8765-2ad9-4193-a9de-8d188b1399ed": {
+            "lineage": "17ad8765-2ad9-4193-a9de-8d188b1399ed",
+            "life": "1",
+            "traits": "0139ee",
+            "parent_a": "7807ad06-d0a3-4414-a971-326d95d4e291",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "magma_cube",
+            "nutrition": "1833",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          },
+          "cbc61f6d-ffee-478f-afdf-173719fb32fb": {
+            "lineage": "cbc61f6d-ffee-478f-afdf-173719fb32fb",
+            "life": "1",
+            "traits": "0139ee",
+            "parent_a": "7807ad06-d0a3-4414-a971-326d95d4e291",
+            "parent_b": "none",
+            "injuries": "0",
+            "heat": "0",
+            "falls": "0",
+            "attacks": "0",
+            "species": "magma_cube",
+            "nutrition": "1834",
+            "ready_at": "987654",
+            "hunger": "0.0",
+            "fatigue": "0.0"
+          }
+        },
+        "chance": "100%",
+        "pending": 0,
+        "deaths": 1,
+        "queued": 0,
+        "reborn": 0,
+        "births": 0,
+        "native_births": 0
+      },
+      "child_prey_used": 10500
+    },
+    "feeding": {
+      "blocked": {
+        "trade": {
+          "species": "piglin",
+          "lineage": "3b4d7cbc-1a4b-4ea3-9192-4396a8b09217",
+          "hp": "16.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "92.7",
+          "nutrition": "0",
+          "consumed": "0",
+          "last_meal": "none",
+          "eat_ticks": "0",
+          "controller": "vanilla"
+        },
+        "grazer": {
+          "species": "hoglin",
+          "lineage": "b1f74749-58c9-41c0-816f-0119833b31ec",
+          "hp": "40.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "92.7",
+          "nutrition": "0",
+          "consumed": "0",
+          "last_meal": "none",
+          "eat_ticks": "0",
+          "controller": "vanilla"
+        },
+        "mount": {
+          "species": "strider",
+          "lineage": "2ac6124d-0af9-4648-b009-b0511b7627ea",
+          "hp": "20.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "92.7",
+          "nutrition": "0",
+          "consumed": "0",
+          "last_meal": "none",
+          "eat_ticks": "0",
+          "controller": "vanilla"
+        },
+        "hot": {
+          "species": "magma_cube",
+          "lineage": "e6e64f14-ddba-45f2-b371-956e7fd47fd4",
+          "hp": "1.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "0.0",
+          "nutrition": "0",
+          "consumed": "0",
+          "last_meal": "none",
+          "eat_ticks": "0",
+          "controller": "vanilla"
+        }
+      },
+      "opened": {
+        "trade": {
+          "species": "piglin",
+          "lineage": "3b4d7cbc-1a4b-4ea3-9192-4396a8b09217",
+          "hp": "16.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "68.5",
+          "nutrition": "3000",
+          "consumed": "3000",
+          "last_meal": "item",
+          "eat_ticks": "1",
+          "controller": "vanilla"
+        },
+        "grazer": {
+          "species": "hoglin",
+          "lineage": "b1f74749-58c9-41c0-816f-0119833b31ec",
+          "hp": "40.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "26.8",
+          "nutrition": "7920",
+          "consumed": "7920",
+          "last_meal": "block",
+          "eat_ticks": "44",
+          "controller": "ecology"
+        },
+        "mount": {
+          "species": "strider",
+          "lineage": "2ac6124d-0af9-4648-b009-b0511b7627ea",
+          "hp": "20.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "16.2",
+          "nutrition": "9180",
+          "consumed": "9180",
+          "last_meal": "block",
+          "eat_ticks": "51",
+          "controller": "ecology"
+        },
+        "hot": {
+          "species": "magma_cube",
+          "lineage": "e6e64f14-ddba-45f2-b371-956e7fd47fd4",
+          "hp": "1.0",
+          "hits": "0",
+          "bites": "0",
+          "damage": "0",
+          "hunger": "0.0",
+          "nutrition": "0",
+          "consumed": "0",
+          "last_meal": "none",
+          "eat_ticks": "0",
+          "controller": "vanilla"
+        }
+      }
+    },
+    "hunt": [
+      {
+        "species": "piglin",
+        "lineage": "51263ae0-5f70-4190-a19e-457b907ca3f8",
+        "hp": "16.0",
+        "hits": "1",
+        "bites": "1",
+        "damage": "0",
+        "hunger": "83.7",
+        "nutrition": "1000",
+        "consumed": "1000",
+        "last_meal": "prey",
+        "eat_ticks": "0",
+        "controller": "vanilla"
+      },
+      {
+        "species": "piglin",
+        "lineage": "a8228f87-00b4-483a-979b-c7e90aae2963",
+        "hp": "16.0",
+        "hits": "0",
+        "bites": "0",
+        "damage": "0",
+        "hunger": "92.0",
+        "nutrition": "0",
+        "consumed": "0",
+        "last_meal": "none",
+        "eat_ticks": "0",
+        "controller": "vanilla"
+      }
+    ],
+    "cubes": {
+      "tiny": {
+        "goal": "flee",
+        "seen": "frog",
+        "hunger": "0.0",
+        "consumed": "0"
+      },
+      "large": {
+        "goal": "return",
+        "seen": "none",
+        "hunger": "0.0",
+        "consumed": "0"
+      },
+      "hot": {
+        "goal": "explore",
+        "seen": "none",
+        "hunger": "0.0",
+        "consumed": "0"
+      },
+      "wall": {
+        "goal": "explore",
+        "seen": "none",
+        "hunger": "0.0",
+        "consumed": "0"
+      }
+    }
+  }
+}

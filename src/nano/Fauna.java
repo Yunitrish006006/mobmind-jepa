@@ -29,7 +29,7 @@ final class Fauna {
     private LivingEntity target;
     private int next,attackAt,hopAt,searchAt,visits,predictions;
     private boolean control;
-    private BlockPos hive;
+    private BlockPos hive,heat;
     private String source="none";
 
     Fauna(Brain brain){
@@ -39,7 +39,7 @@ final class Fauna {
     String info(){
         return " source_id="+kind.source+" controller="+(control?"ecology":"vanilla")
             +" last_meal="+source+" visits="+visits+" forecasts="+predictions
-            +" pregnant="+Nests.pregnant(mob)
+            +" pregnant="+Nests.pregnant(mob)+Land.info(mob)
             +(mob instanceof Bee bee?" nectar="+bee.hasNectar()+" hive="+bee.hasHive():"")
             +(mob instanceof Sheep sheep?" sheared="+sheep.isSheared():"")
             +(mob instanceof TamableAnimal pet?" tamed="+pet.isTame()+" sitting="+pet.isInSittingPose():"")
@@ -52,12 +52,13 @@ final class Fauna {
             || mob instanceof Axolotl ax && ax.isPlayingDead()
             || mob instanceof Zombie || Nests.pregnant(mob)
             || mob instanceof Bee bee && (bee.isAngry() || bee.hasStung())
-            || mob.isOnFire() || mob.isInLava() || mob.getAirSupply()<=0
+            || Aquatic.nativeTask(mob) || Land.nativeTask(mob) || Nether.nativeTask(mob)
+            || !mob.fireImmune() && (mob.isOnFire() || mob.isInLava()) || mob.getAirSupply()<=0
             || (kind.move==Species.Move.WATER && !mob.isInWater())
             || (mob.isInWater() && !kind.water());
     }
     boolean eligible(){
-        if(nativeTask() || !kind.pairs())return false;
+        if(nativeTask() || !kind.pairs() || !Land.eligible(mob))return false;
         if(mob instanceof Bee bee){
             var level=(ServerLevel)bee.level();
             return hive!=null && level.isLoaded(hive) && hive.closerToCenterThan(mob.position(),8)
@@ -66,13 +67,15 @@ final class Fauna {
         return true;
     }
     boolean prey(LivingEntity other){
-        if(!kind.hunts(other.getType()))return false;
+        if(!kind.hunts(other.getType()) || kind==Species.PIGLIN && (mob.isBaby() || other.isBaby()))return false;
         if(mob instanceof TamableAnimal pet && pet.isTame())return false;
         if(mob instanceof ZombieVillager v && v.isConverting())return false;
         return kind!=Species.FROG || Frog.canEat(other);
     }
     private boolean danger(LivingEntity other){
         if(!kind.fears(other.getType()) || other instanceof Wolf w && w.isTame())return false;
+        if(kind==Species.HOGLIN && other.isBaby())return false;
+        if(kind==Species.MAGMA_CUBE && !Frog.canEat(mob))return false;
         return kind!=Species.TURTLE || mob.isBaby() && !mob.isInWater();
     }
     private LivingEntity nearby(ServerLevel level,boolean hunting){
@@ -111,17 +114,21 @@ final class Fauna {
     private void step(Vec3 point){
         if(point!=null){
             mob.getLookControl().setLookAt(point.x,point.y,point.z);
-            if(mob.getNavigation().isDone())
-                mob.getMoveControl().setWantedPosition(point.x,point.y,point.z,1);
+            if(mob.getNavigation().isDone()){
+                if(kind!=Species.GOAT && kind!=Species.CAMEL)
+                    mob.getMoveControl().setWantedPosition(point.x,point.y,point.z,1);
+            }
             else mob.getNavigation().tick();
             hop();
         }else{
             mob.getNavigation().stop();
             mob.setZza(0);mob.setXxa(0);
         }
+        Nether.steer(mob,point);
         mob.getMoveControl().tick();
         mob.getJumpControl().tick();
         mob.getLookControl().tick();
+        Aquatic.swim(mob,point);
     }
     private void plan(Nano owner,Actor actor,Vec3 point){
         // Rank short escape headings by risk. Keep actual path selection
@@ -171,7 +178,7 @@ final class Fauna {
         b.decisions++;
         b.bestRisk=0;
         var goals=b.goals;
-        boolean hungry=goals.wantsFood(b.needs);
+        boolean hungry=kind.diet!=Species.Diet.NONE && goals.wantsFood(b.needs);
         var threat=nearby(level,false);
         boolean flee=threat!=null || mob.tickCount<b.panicUntil;
         if(threat!=null)b.memory.put(Memory.DANGER,threat.getX(),threat.getZ(),mob.tickCount);
@@ -179,13 +186,14 @@ final class Fauna {
         boolean available=hungry && !flee && !(mob instanceof Bee bee && bee.hasNectar());
         if(!available)meal=null;
         else if(meal==null || !meal.valid(level,mob,kind))meal=Harvest.find(level,mob,kind);
-        target=available && meal==null && (kind.diet==Species.Diet.HUNT || kind==Species.FOX)
+        target=available && meal==null && kind.predator()
             ?nearby(level,true):null;
         b.seen=threat!=null?EntityType.getKey(threat.getType()).getPath():
             target==null?"none":EntityType.getKey(target.getType()).getPath();
         goals.choose(b.needs,flee,kind.feedingHabitat(mob),target!=null,false,0,
             meal!=null,meal!=null && meal.close(mob),b.mind.social(),b.mind.curiosity());
         if(!flee)owner.ecology.compete(owner,level,b,goals);
+        if(!flee && kind==Species.MAGMA_CUBE && (heat=Nether.heat(mob))!=null)goals.offer(Goal.RETURN,100);
         if(!flee && mob instanceof Bee bee && bee.hasNectar() && hive!=null && b.pair==null)
             goals.offer(Goal.RETURN,100);
         b.goal=goals.best;
@@ -194,6 +202,7 @@ final class Fauna {
             Vec3 away=threat==null?mob.getLookAngle():mob.position().subtract(threat.position());
             escape=mob.position().add(away.multiply(1,0,1).normalize().scale(5));
             plan(owner,actor,escape);
+            if(kind.move==Species.Move.WATER)escape=Aquatic.wetEscape(mob,escape);
         }
         if(b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
             own();
@@ -205,7 +214,7 @@ final class Fauna {
         return switch(b.goal){
             case FLEE -> escape;
             case PURSUE -> target.position();
-            case RETURN -> Vec3.atCenterOf(hive);
+            case RETURN -> Vec3.atCenterOf(kind==Species.MAGMA_CUBE?heat:hive);
             case FORAGE -> meal.target();
             default -> null;
         };
@@ -251,7 +260,7 @@ final class Fauna {
     boolean tick(Nano owner,Actor actor){
         var level=(ServerLevel)mob.level();
         b.sensePain();
-        if(b.goal!=Goal.EAT || !control)
+        if(kind.diet!=Species.Diet.NONE && (b.goal!=Goal.EAT || !control))
             b.setNeeds(b.needs.advance(1,kind.metabolism,kind.effort,b.goal==Goal.FLEE,b.goal==Goal.REST,false));
         if(mob instanceof ZombieVillager curing && curing.isConverting()){
             owner.scheduler.cancel(actor.ticket);
@@ -280,18 +289,34 @@ final class Fauna {
             }
             case EAT -> {own();step(null);eat(owner,level);}
             case REST -> {own();step(null);}
-            case FLEE,FORAGE -> {own();step(destination());}
+            case FLEE,FORAGE -> {
+                own();
+                if(b.goal==Goal.FORAGE && kind==Species.CAMEL && meal.close(mob)){
+                    step(null);next=0;
+                }else step(destination());
+            }
             case PURSUE -> {own();hunt(level);}
             case RETURN -> {
                 own();
-                if(hive.closerToCenterThan(mob.position(),1.6) && Harvest.visible(mob,Vec3.atCenterOf(hive),hive)
+                if(mob instanceof Bee bee && hive.closerToCenterThan(mob.position(),1.6) && Harvest.visible(mob,Vec3.atCenterOf(hive),hive)
                     && level.getBlockEntity(hive) instanceof BeehiveBlockEntity home
-                    && !home.isFull() && mob instanceof Bee bee && bee.hasNectar()){
+                    && !home.isFull() && bee.hasNectar()){
                     home.addOccupant(bee);return true;
                 }
                 step(destination());
             }
-            default -> {release();b.motion="native";return false;}
+            default -> {
+                // Stop vanilla wandering from driving the camel straight into
+                // the block it just ate from. Back out using a real path.
+                var cactus=Land.cactus(mob);
+                if(cactus==null){release();b.motion="native";return false;}
+                own();
+                var away=mob.position().subtract(Vec3.atCenterOf(cactus)).multiply(1,0,1).normalize();
+                var safe=mob.position().add(away.scale(2));
+                if(mob.getNavigation().isDone())
+                    mob.getNavigation().moveTo(safe.x,safe.y,safe.z,.8);
+                step(safe);
+            }
         }
         b.motion=b.goal.name().toLowerCase(java.util.Locale.ROOT);
         return true;

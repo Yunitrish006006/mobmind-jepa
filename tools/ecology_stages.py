@@ -11,7 +11,7 @@ from threading import Timer
 from ecology_population import Matrix, digest, fields, require, scale
 
 LAB = scale.ROOT/'build/stages'
-SUITES = ('grass','village','night','flight','transitions','nests','mixed')
+SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour')
 
 
 def prepare(lab, jar, seed, mode):
@@ -34,6 +34,9 @@ def launch(lab, log_file, restarting, action, mode):
             '-XX:TieredStopAtLevel=1','-Djava.io.tmpdir='+str(lab),'-Djepa.ecology=on','-Djepa.social=off']
     if (lab/'mods/workspace_proxy.jar').is_file():
         args.append('-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts')
+    tour=(lab/'bench/datapacks/mobmind.zip').is_file()
+    if tour:
+        args.append('-Djepa.tour=true')
     args.extend(['-jar','fabric-server-launch.jar','nogui'])
     with log_file.open('w', buffering=1) as log, subprocess.Popen(
             args, cwd=lab, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -55,7 +58,7 @@ def launch(lab, log_file, restarting, action, mode):
                 bench.query('gamerule minecraft:spawn_mobs false', 'gamerule minecraft:random_tick_speed 0',
                             'time set midnight','forceload add -48 -16 47 15')
                 bench.sprint(850)
-                bench.batch('kill @e[type=!player]')
+                bench.batch('kill @e[type=!player,tag=!mm_label]' if tour else 'kill @e[type=!player]')
                 bench.sprint(25)
                 bench.query('jepa mode full')
                 if mode=='model':
@@ -91,6 +94,8 @@ def run(suite,jar,seed,output,mode):
         with tempfile.TemporaryDirectory(dir=LAB,prefix=name+'-') as temp:
             lab=Path(temp)
             prepare(lab,jar,seed,mode)
+            if hasattr(module,"prepare"):
+                module.prepare(lab)
             before=module.before if hasattr(module,'before') else module.run
             res=launch(lab,output/(name+'.log'),False,before,mode)
             report['result']=res

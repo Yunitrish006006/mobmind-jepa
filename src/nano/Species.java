@@ -40,10 +40,36 @@ enum Species {
     FROG(EntityTypes.FROG,20,9,8,2,10,.15f,2,2,Move.AMPHIBIOUS,Diet.HUNT,Family.EGGS),
     TADPOLE(EntityTypes.TADPOLE,21,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.CHANGE),
     TURTLE(EntityTypes.TURTLE,22,9,8,2,10,.15f,2,2,Move.AMPHIBIOUS,Diet.SEAGRASS,Family.EGGS),
-    AXOLOTL(EntityTypes.AXOLOTL,23,9,8,2,10,.15f,2,2,Move.WATER,Diet.HUNT,Family.PAIR);
+    AXOLOTL(EntityTypes.AXOLOTL,23,9,8,2,10,.15f,2,2,Move.WATER,Diet.HUNT,Family.PAIR),
+    COD(EntityTypes.COD,24,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    SALMON(EntityTypes.SALMON,25,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    TROPICAL_FISH(EntityTypes.TROPICAL_FISH,26,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    PUFFERFISH(EntityTypes.PUFFERFISH,27,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    SQUID(EntityTypes.SQUID,28,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    GLOW_SQUID(EntityTypes.GLOW_SQUID,29,9,8,2,10,.15f,2,2,Move.WATER,Diet.PLANKTON,Family.NONE),
+    DOLPHIN(EntityTypes.DOLPHIN,30,9,8,2,10,.15f,2,2,Move.WATER,Diet.FISH,Family.NONE),
+    NAUTILUS(EntityTypes.NAUTILUS,31,9,8,2,10,.15f,2,2,Move.WATER,Diet.FISH,Family.NATIVE),
+    DROWNED(EntityTypes.DROWNED,32,9,8,2,10,.15f,2,2,Move.AMPHIBIOUS,Diet.HUNT,Family.NONE),
+    HORSE(EntityTypes.HORSE,33,9,8,2,10,.15f,2,2,Move.LAND,Diet.HAY,Family.NATIVE),
+    DONKEY(EntityTypes.DONKEY,34,9,8,2,10,.15f,2,2,Move.LAND,Diet.HAY,Family.NATIVE),
+    MULE(EntityTypes.MULE,35,9,8,2,10,.15f,2,2,Move.LAND,Diet.HAY,Family.NONE),
+    CAMEL(EntityTypes.CAMEL,36,9,8,2,10,.15f,2,2,Move.LAND,Diet.CACTUS,Family.PAIR),
+    LLAMA(EntityTypes.LLAMA,37,9,8,2,10,.15f,2,2,Move.LAND,Diet.HAY,Family.NATIVE),
+    GOAT(EntityTypes.GOAT,38,9,8,2,10,.15f,2,2,Move.LAND,Diet.GRASS,Family.PAIR),
+    MOOSHROOM(EntityTypes.MOOSHROOM,39,9,8,2,10,.15f,2,2,Move.LAND,Diet.MUSHROOM,Family.PAIR),
+    PANDA(EntityTypes.PANDA,40,9,8,2,10,.15f,2,2,Move.LAND,Diet.BAMBOO,Family.PAIR),
+    ARMADILLO(EntityTypes.ARMADILLO,41,9,8,2,10,.15f,2,2,Move.LAND,Diet.BUGS,Family.PAIR),
+    SNIFFER(EntityTypes.SNIFFER,42,9,8,2,10,.15f,2,2,Move.LAND,Diet.SEEDBED,Family.EGGS),
+    POLAR_BEAR(EntityTypes.POLAR_BEAR,43,9,8,2,10,.15f,2,2,Move.AMPHIBIOUS,Diet.HUNT,Family.NONE),
+    OCELOT(EntityTypes.OCELOT,44,9,8,2,10,.15f,2,2,Move.LAND,Diet.FISH,Family.PAIR),
+    HOGLIN(EntityTypes.HOGLIN,45,9,8,2,10,.15f,2,2,Move.LAND,Diet.CRIMSON,Family.PAIR),
+    PIGLIN(EntityTypes.PIGLIN,46,9,8,2,10,.15f,2,2,Move.LAND,Diet.PORK,Family.NONE),
+    STRIDER(EntityTypes.STRIDER,47,9,8,2,10,.15f,2,2,Move.LAVA,Diet.WARPED,Family.PAIR),
+    MAGMA_CUBE(EntityTypes.MAGMA_CUBE,48,9,8,2,10,.15f,0,2,Move.HOP,Diet.NONE,Family.SPLIT);
 
-    enum Move { LAND, HOP, CLIMB, AIR, AMPHIBIOUS, WATER }
-    enum Diet { CROP, GRASS, HUNT, MOSS, CANOPY, ROOT, SEED, GARDEN, BERRY, INSECT, CAVE, NECTAR, DROP, PLANKTON, SEAGRASS }
+    enum Move { LAND, HOP, CLIMB, AIR, AMPHIBIOUS, WATER, LAVA }
+    enum Diet { CROP, GRASS, HUNT, MOSS, CANOPY, ROOT, SEED, GARDEN, BERRY, INSECT, CAVE, NECTAR, DROP, PLANKTON, SEAGRASS,
+        FISH, HAY, CACTUS, MUSHROOM, BAMBOO, BUGS, SEEDBED, CRIMSON, PORK, WARPED, NONE }
     enum Family { NONE, PAIR, VILLAGE, NATIVE, SPLIT, HIVE, EGGS, CHANGE }
     final Move move;
     final Diet diet;
@@ -53,6 +79,8 @@ enum Species {
     boolean pairs(){return family==Family.PAIR || family==Family.HIVE || family==Family.EGGS;}
     boolean water(){return move==Move.AMPHIBIOUS || move==Move.WATER;}
     boolean feedingHabitat(Mob mob){
+        if(this==GLOW_SQUID && mob.level().getMaxLocalRawBrightness(mob.blockPosition())>0)return false;
+        if(move==Move.LAVA && mob.isInLava())return true;
         if(move==Move.WATER)return mob.isInWater();
         if(mob.isInWater())return water();
         return mob.onGround() || flies() || move==Move.CLIMB && mob.onClimbable();
@@ -77,31 +105,56 @@ enum Species {
         return switch(this){
             case COW, SHEEP, FOX -> other==EntityTypes.WOLF;
             case RABBIT -> other==EntityTypes.WOLF || other==EntityTypes.FOX || other==EntityTypes.CAT;
-            case CHICKEN, TURTLE -> other==EntityTypes.FOX;
+            case CHICKEN -> other==EntityTypes.FOX || Ecology.ENABLED && other==EntityTypes.OCELOT;
+            case TURTLE -> other==EntityTypes.FOX;
+            case COD, SALMON -> other==EntityTypes.AXOLOTL || other==EntityTypes.POLAR_BEAR;
+            case TROPICAL_FISH -> other==EntityTypes.AXOLOTL;
+            case SQUID, GLOW_SQUID -> other==EntityTypes.GUARDIAN || other==EntityTypes.ELDER_GUARDIAN
+                || other==EntityTypes.AXOLOTL;
+            case HOGLIN -> other==EntityTypes.PIGLIN;
+            case MAGMA_CUBE -> other==EntityTypes.FROG;
             case SLIME -> Ecology.ENABLED && other==EntityTypes.FROG;
             case TADPOLE -> other==EntityTypes.AXOLOTL;
             case VILLAGER -> other==EntityTypes.ZOMBIE || Ecology.ENABLED && (other==EntityTypes.ZOMBIE_VILLAGER
-                || other==EntityTypes.HUSK || other==EntityTypes.FROSTBITE);
+                || other==EntityTypes.HUSK || other==EntityTypes.FROSTBITE || other==EntityTypes.DROWNED);
             default -> false;
         };
     }
     boolean hunts(EntityType<?> other){
         return switch(this){
             case WOLF -> other==EntityTypes.COW || other==EntityTypes.SHEEP || Ecology.ENABLED && other==EntityTypes.RABBIT;
-            case ZOMBIE, HUSK, FROSTBITE, ZOMBIE_VILLAGER -> other==EntityTypes.VILLAGER;
+            case POLAR_BEAR -> other==EntityTypes.COD || other==EntityTypes.SALMON;
+            case OCELOT -> other==EntityTypes.CHICKEN;
+            case PIGLIN -> other==EntityTypes.HOGLIN;
+            case ZOMBIE, HUSK, FROSTBITE, ZOMBIE_VILLAGER, DROWNED -> other==EntityTypes.VILLAGER;
             case FOX -> other==EntityTypes.CHICKEN || other==EntityTypes.RABBIT;
             case CAT -> other==EntityTypes.RABBIT;
             case FROG -> other==EntityTypes.SLIME || other==EntityTypes.MAGMA_CUBE;
             case AXOLOTL -> other==EntityTypes.COD || other==EntityTypes.SALMON || other==EntityTypes.TROPICAL_FISH
-                || other==EntityTypes.PUFFERFISH || other==EntityTypes.TADPOLE;
+                || other==EntityTypes.PUFFERFISH || other==EntityTypes.TADPOLE
+                || other==EntityTypes.SQUID || other==EntityTypes.GLOW_SQUID;
             default -> false;
         };
     }
     boolean follows(EntityType<?> other){return (this==COW || this==WOLF || this==SHEEP) && other==type;}
-    boolean grazes(){return diet!=Diet.HUNT && diet!=Diet.DROP;}
-    boolean eatsItems(){return diet==Diet.ROOT || diet==Diet.SEED || diet==Diet.DROP || diet==Diet.INSECT;}
+    boolean grazes(){
+        return switch(diet){
+            case NONE, HUNT, DROP, FISH, PORK -> false;
+            default -> true;
+        };
+    }
+    boolean predator(){return diet==Diet.HUNT || this==FOX || this==OCELOT || this==PIGLIN;}
+    boolean eatsItems(){
+        return switch(diet){
+            case ROOT, SEED, DROP, INSECT, FISH, BAMBOO, PORK -> true;
+            default -> false;
+        };
+    }
     boolean eats(ItemStack stack){
         return switch(diet){
+            case FISH -> stack.is(Items.COD) || stack.is(Items.SALMON) || this!=OCELOT && stack.is(Items.TROPICAL_FISH);
+            case PORK -> stack.is(Items.PORKCHOP) || stack.is(Items.COOKED_PORKCHOP);
+            case BAMBOO -> stack.is(Items.BAMBOO) || stack.is(Items.CAKE);
             case ROOT -> stack.is(ItemTags.PIG_FOOD);
             case SEED -> stack.is(ItemTags.CHICKEN_FOOD);
             case DROP -> stack.is(ItemTags.PARROT_FOOD);
@@ -116,6 +169,14 @@ enum Species {
         boolean ripe=block.getBlock() instanceof CropBlock crop && crop.isMaxAge(block);
         return switch(diet){
             case GRASS -> grass(block);
+            case HAY -> grass(block) || block.is(Blocks.HAY_BLOCK);
+            case CACTUS -> block.is(Blocks.CACTUS);
+            case MUSHROOM -> block.is(Blocks.MYCELIUM) || block.is(Blocks.RED_MUSHROOM) || block.is(Blocks.BROWN_MUSHROOM);
+            case BAMBOO -> block.is(Blocks.BAMBOO);
+            case BUGS -> block.is(Blocks.SHORT_GRASS) || block.is(Blocks.TALL_GRASS);
+            case SEEDBED -> block.is(BlockTags.SNIFFER_DIGGABLE_BLOCK) || block.is(Blocks.TORCHFLOWER);
+            case CRIMSON -> block.is(Blocks.CRIMSON_FUNGUS) || block.is(Blocks.CRIMSON_ROOTS);
+            case WARPED -> block.is(Blocks.WARPED_FUNGUS);
             case CROP -> block.is(Blocks.HAY_BLOCK) || ripe;
             case CANOPY -> block.is(BlockTags.LEAVES) || block.is(BlockTags.FLOWERS);
             case MOSS -> block.is(BlockTags.MOSS_BLOCKS);
