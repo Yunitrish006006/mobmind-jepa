@@ -108,6 +108,13 @@ final class Tour {
         };
     }
 
+    private static String health(float hp){
+        // Keep whole points compact and never label a living mob as dead.
+        if(hp>0 && hp<.1f)return "<0.1";
+        int tenths=Math.round(hp*10);
+        return tenths%10==0?Integer.toString(tenths/10):tenths/10+"."+tenths%10;
+    }
+
     static Component overlay(Brain b){
         var driver=b.skills.driver(b.fauna);
         var source=switch(driver){
@@ -125,8 +132,10 @@ final class Tour {
             .append(source).append(" ").append(activity)
             .append(Component.literal(" ｜ ").withStyle(ChatFormatting.DARK_GRAY))
             .append("飢餓 "+b.needs.hunger()/120+"%  疲勞 "+b.needs.fatigue()/120+"%")
-            .append(Component.literal("  營養 "+b.nutrition.reserve()).withStyle(ChatFormatting.GREEN))
-            .append(Component.literal("  生命 "+b.mind.life()).withStyle(ChatFormatting.GRAY));
+            .append(Component.literal("  營養 "+b.nutrition.reserve()*100/Nutrition.MAX+"%").withStyle(ChatFormatting.GREEN))
+            .append(Component.literal("  第 "+b.mind.life()+" 世").withStyle(ChatFormatting.GRAY))
+            .append(Component.literal("  血量 "+health(b.bot.getHealth())+"/"+health(b.bot.getMaxHealth()))
+                .withStyle(ChatFormatting.RED));
         if(b.digestAt>0){
             long seconds=(b.digestionLeft()+19)/20;
             text.append(Component.literal(seconds>0?"  消化中 "+seconds+" 秒":"  準備排泄").withStyle(ChatFormatting.AQUA));

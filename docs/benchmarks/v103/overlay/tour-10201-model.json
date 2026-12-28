@@ -3,9 +3,9 @@
   "seed": 10201,
   "mode": "model",
   "passed": true,
-  "jar_sha256": "efeffff8ba4fb5acd7f62ac7aeb7a6613c37c66a117a62146502b052412a40da",
+  "jar_sha256": "6a1fb6be9152ea62722d6e07e3261555dcc0faa86b19cc950ff294d2a4bf22c7",
   "driver_sha256": "5b6434057231d7243899d86ec9e26cb79c7d9c5772819863b1292625b7ba820f",
-  "suite_sha256": "885b6218457d0ffd95e34410f786cb5aef2e561bf27714e85f4d6b626c6814fe",
+  "suite_sha256": "c62b0a545da0431bfd9ec9b0369f0d7bb65191541e04bd5540eb395b9cb83ffa",
   "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
   "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
   "result": {
@@ -15,15 +15,18 @@
       "forced_chunks_preserved": true
     },
     "overlay": {
-      "swim": "Slime [原版] 游泳 ｜ 飢餓 0%  疲勞 0%  營養 0  生命 1",
-      "hunt": "Fox [生態] 追獵Chicken ｜ 飢餓 90%  疲勞 0%  營養 0  生命 1",
-      "dry": "Slime [JEPA] 進食 ｜ 飢餓 60%  疲勞 0%  營養 3600  生命 1",
-      "digestion": "Slime [JEPA] 探索 ｜ 飢餓 0%  疲勞 0%  營養 10800  生命 1  消化中 8 秒"
+      "swim": "Slime [原版] 游泳 ｜ 飢餓 0%  疲勞 0%  營養 0%  第 1 世  血量 1/1",
+      "hunt": "Fox [生態] 追獵Chicken ｜ 飢餓 90%  疲勞 0%  營養 0%  第 1 世  血量 10/10",
+      "dry": "Slime [JEPA] 進食 ｜ 飢餓 60%  疲勞 0%  營養 30%  第 1 世  血量 1/1",
+      "digestion": "Slime [JEPA] 探索 ｜ 飢餓 0%  疲勞 0%  營養 90%  第 1 世  血量 1/1  消化中 8 秒",
+      "full": "Cow [JEPA] 閒置 ｜ 飢餓 0%  疲勞 0%  營養 80%  第 1 世  血量 10/10",
+      "hurt": "Cow [JEPA] 閒置 ｜ 飢餓 0%  疲勞 0%  營養 80%  第 1 世  血量 7.5/10",
+      "reborn": "Cow [JEPA] 閒置 ｜ 飢餓 0%  疲勞 0%  營養 0%  第 2 世  血量 10/10"
     },
     "wild": {
       "trigger": "0",
-      "x": "656",
-      "z": "617",
+      "x": "626",
+      "z": "718",
       "y": "-60",
       "creative": "false",
       "hud": "true",

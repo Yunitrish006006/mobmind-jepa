@@ -68,7 +68,8 @@ def check_overlay(bench):
         actor,=[fields(r) for r in rows if r.startswith('id=')]
         line,=[r.removeprefix('hud=') for r in rows if r.startswith('hud=')]
         require(actor['driver']==driver and marker in line and '原版活動' not in line,(actor,line))
-        require(all(k in line for k in ('飢餓','疲勞','營養','生命')),line)
+        require(all(k in line for k in ('飢餓','疲勞','血量',f"第 {actor['life']} 世",
+                                        f"營養 {int(actor['nutrition'])//120}%")),line)
         return line
 
     # Observe one animal changing hands, plus an ecology hunter with a
@@ -89,7 +90,18 @@ def check_overlay(bench):
     dry=read('switcher','jepa','[JEPA] 進食')
     bench.sprint(80)
     digestion=read('switcher','jepa','消化中')
-    return dict(swim=swim,hunt=hunt,dry=dry,digestion=digestion)
+    # Check a non-full reserve, fractional health, and a fresh body carrying
+    # the next life of the same cow. All mutations are in the disposable lab.
+    bench.query('fill -10 189 -2 -6 194 2 stone hollow',
+                'summon cow -7.5 190 0.5 {Tags:["vitals"],"fabric:attachments":'
+                '{"mc_jepa_nano:nutrition_v1":{reserve:9600,readyAt:0L}}}')
+    full=read('vitals','jepa','營養 80%  第 1 世  血量 10/10')
+    bench.query('damage @e[tag=vitals,limit=1] 2.5 minecraft:generic')
+    hurt=read('vitals','jepa','營養 80%  第 1 世  血量 7.5/10')
+    bench.query('jepa rebirth chance 100','kill @e[tag=vitals]',
+                'summon cow -7.5 190 0.5 {Tags:["reborn_hud"]}','jepa rebirth chance 0')
+    reborn=read('reborn_hud','jepa','營養 0%  第 2 世  血量 10/10')
+    return dict(swim=swim,hunt=hunt,dry=dry,digestion=digestion,full=full,hurt=hurt,reborn=reborn)
 
 
 def run(bench):
