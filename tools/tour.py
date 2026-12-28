@@ -90,6 +90,27 @@ def spot(i):
     return 16*(i%8),16*(i//8)
 
 
+def pool_surfaces():
+    # Inclusive X/Z bounds of the exposed water, including farm irrigation.
+    for i,kind in enumerate(KINDS):
+        x,z=spot(i)
+        if kind in WATER:
+            yield kind,(x+2,z+2,x+13,z+11)
+        elif kind in ('frog','turtle','polar_bear'):
+            yield kind,(x+2,z+2,x+13,z+6)
+        elif kind in ('pig','rabbit'):
+            yield kind,(x+2,z+6,x+13,z+6)
+
+
+def protect_pools():
+    # ServerLevel.tickPrecipitation reads the biome ABOVE the water. Set
+    # both that block and the surface, without changing the terrain below.
+    for _,(x,z,x2,z2) in pool_surfaces():
+        yield f'fillbiome {x} {BASE} {z} {x2} {BASE+1} {z2} minecraft:plains'
+        yield f'fill {x} {BASE} {z} {x2} {BASE} {z2} minecraft:water replace minecraft:ice'
+    yield 'data modify storage safari:state pools_v1 set value 1b'
+
+
 def station(i,kind):
     # Occupy one chunk well above terrain in the dedicated new world.
     x,z=spot(i)
@@ -230,7 +251,26 @@ def menu():
 def functions():
     # On a fresh play world wait for every chunk before constructing the
     # galleries. Never rebuild scenery on a normal save/restart or datapack reload.
-    yield 'load',['execute unless data storage safari:state ready run function safari:init']
+    yield 'load',['execute unless data storage safari:state ready run function safari:init',
+                  'execute if data storage safari:state ready unless data storage safari:state pools_v1 '
+                  'in minecraft:overworld run function safari:pools/start']
+    yield 'pools/protect',list(protect_pools())
+    # Legacy worlds need all water chunks once. Remember only tickets we added,
+    # even if the pack reloads partway through the upgrade.
+    pools={k:(x,z) for k,(x,z,_,_) in pool_surfaces()}
+    yield 'pools/start',[
+        *(f'execute unless data storage safari:state tickets.{k} store success storage safari:state '
+          f'tickets.{k} byte 1 run forceload add {x} {z}' for k,(x,z) in pools.items()),
+        'schedule function safari:pools/wait 1s replace']
+    wet_checks=' '.join(f'if loaded {x} {BASE} {z}' for x,z in pools.values())
+    yield 'pools/wait',[
+        f'execute in minecraft:overworld {wet_checks} run function safari:pools/upgrade',
+        'execute unless data storage safari:state pools_v1 run schedule function safari:pools/wait 1s replace']
+    yield 'pools/upgrade',[
+        'function safari:pools/protect',
+        *(f'execute if data storage safari:state tickets{{{k}:1b}} run forceload remove {x} {z}'
+          for k,(x,z) in pools.items()),
+        'data remove storage safari:state tickets']
     yield 'init',['scoreboard objectives add safari trigger','scoreboard objectives add mm_last dummy',
                   'execute in minecraft:overworld run forceload add 0 0 127 95',
                   'schedule function safari:wait 1s replace']
@@ -238,6 +278,7 @@ def functions():
     yield 'wait',[f'execute in minecraft:overworld {checks} run function safari:build',
                   'execute unless data storage safari:state ready run schedule function safari:wait 1s replace']
     yield 'build',[*(f'function safari:build/{k}' for k in KINDS),
+                   'function safari:pools/protect',
                    'setworldspawn 8 306 14 180 30','forceload remove 0 0 127 95',
                    'data modify storage safari:state ready set value 1b','say MobMind 48 stations ready']
     yield 'tick',['execute if data storage safari:state ready as @a[tag=!mm_joined] run function safari:join',

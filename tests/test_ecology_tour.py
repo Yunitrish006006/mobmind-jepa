@@ -17,6 +17,27 @@ class TourTest(unittest.TestCase):
         self.assertEqual(len(set(map(tour.spot,range(len(names))))),48)
         self.assertEqual(len(names),48)
 
+    def test_ice_repair_matches_built_water(self):
+        # Independent of the water inventory used by the migration. Include
+        # shorelines and irrigation channels, but never the strider lava.
+        surfaces=[]
+        for i,kind in enumerate(tour.KINDS):
+            for cmd in tour.station(i,kind):
+                if cmd.startswith('fill ') and cmd.endswith(' water'):
+                    x,_,z,x2,y,z2=map(int,cmd.split()[1:7])
+                    surfaces.append((x,y,z,x2,z2))
+        self.assertEqual(len(surfaces),16)
+        protect=list(tour.protect_pools())
+        self.assertEqual(len(protect),2*len(surfaces)+1)
+        for i,(x,y,z,x2,z2) in enumerate(surfaces):
+            self.assertEqual(protect[i*2],
+                             f'fillbiome {x} {y} {z} {x2} {y+1} {z2} minecraft:plains')
+            self.assertEqual(protect[i*2+1],
+                             f'fill {x} {y} {z} {x2} {y} {z2} minecraft:water replace minecraft:ice')
+        functions=dict(tour.functions())
+        self.assertIn('function safari:pools/protect',functions['build'])
+        self.assertFalse(any('pools/' in cmd for cmd in functions['tick']))
+
     def test_links(self):
         data=io.BytesIO()
         tour.write_pack(data)
@@ -87,6 +108,7 @@ class RecordedPlayTest(unittest.TestCase):
             self.assertEqual(len({r[key] for r in runs.values()}),1)
         self.assertTrue(all(r['passed'] for r in runs.values()))
         demo=runs['tour-10201-model']['result']
+        self.assertEqual(demo['pools'],dict(control='ice',after_upgrade='water',forced_chunks_preserved=True))
         self.assertEqual(len(demo['selected']),demo['labels'])
         self.assertEqual(sum(demo['selected'].values()),demo['managed'])
         self.assertEqual(demo['labels'],48)

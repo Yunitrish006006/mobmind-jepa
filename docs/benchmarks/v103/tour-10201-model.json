@@ -5,14 +5,19 @@
   "passed": true,
   "jar_sha256": "a732d73803d3fba7fef32e6bca5e1ef71a392f4d85bbc2b6f528a4f1d21fb51b",
   "driver_sha256": "cb22435458093349fea126853c1595ff74cdcccf665a4549575d910f0fc7690a",
-  "suite_sha256": "33fa68bcc3af0884aa5f99e668a0fde7b1934727014551de7d33f26837763045",
+  "suite_sha256": "134116bf0c8736378f2d082fb41b096105ca959ee860c28b35de5ce0389610a8",
   "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
   "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
   "result": {
+    "pools": {
+      "control": "ice",
+      "after_upgrade": "water",
+      "forced_chunks_preserved": true
+    },
     "wild": {
       "trigger": "0",
       "x": "584",
-      "z": "616",
+      "z": "592",
       "y": "-60",
       "creative": "false",
       "hud": "true",
@@ -97,7 +102,7 @@
     },
     "labels": 48,
     "managed": 77,
-    "tour_sha256": "2757fba1be248a4b9993a0c358a98e6cdfc1c2e8aaf3825b8bf17b2b36047829",
-    "probe_sha256": "935197cdb615d0dd823acde49c27353d9e2206e1193d0e25a62dbb9210334944"
+    "tour_sha256": "21910a5b1f7ef75806eb46fbf4e2fc9b6180fbd4e863049461097bd7968f0aef",
+    "probe_sha256": "da69e83b692111797c5eaca84c1c7a25a58394a4c262eff680baca93b8b84103"
   }
 }

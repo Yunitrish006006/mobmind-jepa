@@ -34,6 +34,7 @@ public final class TourProbe implements DedicatedServerModInitializer {
                         case 3 -> commands.performPrefixedCommand(server,"function safari:select");
                         case 4 -> commands.performPrefixedCommand(server,"function safari:arrive");
                         case 5 -> commands.performPrefixedCommand(server,"function safari:join");
+                        case 6 -> src.getLevel().tickPrecipitation(net.minecraft.core.BlockPos.containing(src.getPosition()));
                         default -> commands.performPrefixedCommand(visitor,"trigger safari set "+action);
                     }
                     return 1;
