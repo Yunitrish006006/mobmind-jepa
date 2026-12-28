@@ -2,10 +2,15 @@ package nano;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
 
 // Only the private play launcher enables the companion datapack and this overlay.
 // The alias forwards a vanilla trigger with the player's original permissions.
@@ -47,30 +52,85 @@ final class Tour {
             player.sendOverlayMessage(Component.literal("§b/safari §f開啟生態導覽  §7·  看向生物查看需求"));
             return;
         }
-        String action=switch(best.goal){
+        player.sendOverlayMessage(overlay(best));
+    }
+
+    // Read only the selected mob. Never run a selector or canUse() to label it.
+    private static String action(Brain b,Skills.Driver driver){
+        Mob mob=b.bot;
+        if(mob.isPassenger())return "乘坐中";
+        if(mob.isVehicle())return "載乘中";
+        if(mob.isSleeping())return "睡眠";
+        if(b.goal==Goals.Goal.IDLE && "cure".equals(b.motion))return "治療中";
+        if(driver==Skills.Driver.NATIVE && b.fauna!=null){
+            if(Nests.pregnant(mob))return "待產";
+            if(mob instanceof TamableAnimal pet && pet.isInSittingPose())return "坐下";
+            if(mob instanceof Axolotl ax && ax.isPlayingDead())return "裝死";
+            if(mob instanceof Animal animal && animal.isInLove())return "求偶";
+            if(mob.getTarget()!=null && mob.getTarget().isAlive())return "戰鬥";
+            for(var goal:((Managed)mob).jepaActions().getAvailableGoals())
+                if(goal.isRunning() && goal.getGoal() instanceof TemptGoal)return "受食物吸引";
+            // Vanilla owns movement now. A previously selected ecology goal
+            // may still be recorded while the next decision is deferred.
+            if(!mob.getNavigation().isDone())return "移動";
+            if(mob.isInWater() && mob.getDeltaMovement().lengthSqr()>.001)return "游泳";
+            return mob.getDeltaMovement().horizontalDistanceSqr()>.001?"移動":"閒置";
+        }
+        return switch(b.goal){
+            case IDLE -> "閒置";
             case EAT -> "進食";
-            case FLEE, AVOID -> "避險";
-            case FORAGE, SEARCH -> "找食物";
-            case COMBAT, PURSUE -> "追擊";
-            case COURT, BREED -> "求偶";
-            case REST, SLEEP, ROOST -> "休息";
-            case RETURN -> best.species==Species.BEE?"回巢":"返回";
+            case FLEE -> "逃跑";
+            case AVOID -> "避險";
+            case FORAGE -> "靠近食物";
+            case SEARCH -> "找食物";
+            case COMBAT -> "戰鬥";
+            case PURSUE -> "追獵";
+            case COURT -> "求偶";
+            case BREED -> "繁殖";
+            case REST -> "休息";
+            case SLEEP -> "睡眠";
+            case ROOST -> "倒掛";
+            case RETURN -> b.species==Species.BEE?"回巢":b.species==Species.MAGMA_CUBE?"靠近熱源":"返回";
             case SWIM -> "游泳";
             case VILLAGE -> "村落活動";
-            case GROUP, FOLLOW_PARENT, FOLLOW_OWNER -> "跟隨";
+            case GROUP -> "群聚";
+            case FOLLOW_PARENT -> "跟隨親代";
+            case FOLLOW_OWNER -> "跟隨主人";
             case TRADE -> "交易";
             case SIT -> "坐下";
             case DEFEND -> "防衛";
             case EXPLORE -> "探索";
-            default -> Nests.pregnant(best.bot)?"待產":"原版活動";
+            case TEMPT -> "受食物吸引";
+            case BEG -> "乞食";
+            case BREAK_DOOR -> "破門";
+            case TRAMPLE_EGG -> "踩踏龜蛋";
+            case TRAVEL -> "前往目的地";
         };
-        var text=Component.empty().append(best.bot.getDisplayName()).append(best.bot.isBaby()?" §b幼體":"")
-            .append("  §e"+action+"  §f飢餓 "+best.needs.hunger()/120+"%  疲勞 "+best.needs.fatigue()/120
-                +"%  §a營養 "+best.nutrition.reserve()+"  §7生命 "+best.mind.life());
-        if(best.digestAt>0){
-            long seconds=(best.digestionLeft()+19)/20;
-            text.append(seconds>0?"  §b消化中 "+seconds+" 秒":"  §b準備排泄");
+    }
+
+    static Component overlay(Brain b){
+        var driver=b.skills.driver(b.fauna);
+        var source=switch(driver){
+            case JEPA -> Component.literal("[JEPA]").withStyle(ChatFormatting.AQUA);
+            case ECOLOGY -> Component.literal("[生態]").withStyle(ChatFormatting.GREEN);
+            case NATIVE -> Component.literal("[原版]").withStyle(ChatFormatting.LIGHT_PURPLE);
+        };
+        var activity=Component.literal(action(b,driver)).withStyle(ChatFormatting.YELLOW);
+        if(b.goal==Goals.Goal.PURSUE && driver!=Skills.Driver.NATIVE){
+            var target=b.fauna==null?b.sight.target:b.fauna.quarry();
+            if(target!=null && target.isAlive() && b.species.hunts(target.getType()))
+                activity.append(target.getType().getDescription());
         }
-        player.sendOverlayMessage(text);
+        var text=Component.empty().append(b.bot.getDisplayName()).append(b.bot.isBaby()?" 幼體 ":" ")
+            .append(source).append(" ").append(activity)
+            .append(Component.literal(" ｜ ").withStyle(ChatFormatting.DARK_GRAY))
+            .append("飢餓 "+b.needs.hunger()/120+"%  疲勞 "+b.needs.fatigue()/120+"%")
+            .append(Component.literal("  營養 "+b.nutrition.reserve()).withStyle(ChatFormatting.GREEN))
+            .append(Component.literal("  生命 "+b.mind.life()).withStyle(ChatFormatting.GRAY));
+        if(b.digestAt>0){
+            long seconds=(b.digestionLeft()+19)/20;
+            text.append(Component.literal(seconds>0?"  消化中 "+seconds+" 秒":"  準備排泄").withStyle(ChatFormatting.AQUA));
+        }
+        return text;
     }
 }

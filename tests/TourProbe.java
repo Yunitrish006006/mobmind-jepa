@@ -1,10 +1,11 @@
-package probe;
+package nano;
 
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.server.permissions.PermissionSet;
 import static net.minecraft.commands.Commands.*;
 
@@ -35,6 +36,11 @@ public final class TourProbe implements DedicatedServerModInitializer {
                         case 4 -> commands.performPrefixedCommand(server,"function safari:arrive");
                         case 5 -> commands.performPrefixedCommand(server,"function safari:join");
                         case 6 -> src.getLevel().tickPrecipitation(net.minecraft.core.BlockPos.containing(src.getPosition()));
+                        case 7 -> {
+                            if(!(src.getEntity() instanceof Mob mob) || !Nano.managed(mob))return 0;
+                            var line=Tour.overlay(Nano.instance.brain(mob)).getString();
+                            src.sendSuccess(()->Component.literal("[JEPA] hud="+line),false);
+                        }
                         default -> commands.performPrefixedCommand(visitor,"trigger safari set "+action);
                     }
                     return 1;

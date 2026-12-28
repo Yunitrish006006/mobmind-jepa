@@ -36,6 +36,7 @@ final class Fauna {
         b=brain;mob=b.bot;kind=b.species;
     }
     boolean controlling(){return control;}
+    LivingEntity quarry(){return control && b.goal==Goal.PURSUE?target:null;}
     String info(){
         return " source_id="+kind.source+" controller="+(control?"ecology":"vanilla")
             +" last_meal="+source+" visits="+visits+" forecasts="+predictions

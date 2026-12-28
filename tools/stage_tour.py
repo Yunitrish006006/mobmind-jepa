@@ -14,12 +14,12 @@ def prepare(lab):
     folder.mkdir(parents=True)
     tour.write_pack(folder/'mobmind.zip')
     subprocess.run([scale.ROOT/'tools/jdk/bin/javac','-proc:none','-cp',
-                    'build/cp/*:server/libraries/net/fabricmc/fabric-loader/0.20.1/*',
+                    str(lab/'mods/nano.jar')+':build/cp/*:server/libraries/net/fabricmc/fabric-loader/0.20.1/*',
                     '-d',lab,PROBE],check=True,cwd=scale.ROOT)
     with zipfile.ZipFile(lab/'mods/probe.jar','w') as jar:
         jar.writestr('fabric.mod.json',json.dumps(dict(schemaVersion=1,id='tour_probe',version='1.0.0',
-                     environment='server',entrypoints=dict(server=['probe.TourProbe']))))
-        jar.write(lab/'probe/TourProbe.class','probe/TourProbe.class')
+                     environment='server',entrypoints=dict(server=['nano.TourProbe']))))
+        jar.write(lab/'nano/TourProbe.class','nano/TourProbe.class')
 
 
 def state(bench,*actions):
@@ -61,6 +61,37 @@ def check_pools(bench):
     return dict(control='ice',after_upgrade='water',forced_chunks_preserved=True)
 
 
+def check_overlay(bench):
+    def read(tag,driver,marker):
+        prefix=f'execute as @e[tag={tag}] run '
+        rows=bench.query(prefix+'jepa inspect',prefix+'tourprobe 7')
+        actor,=[fields(r) for r in rows if r.startswith('id=')]
+        line,=[r.removeprefix('hud=') for r in rows if r.startswith('hud=')]
+        require(actor['driver']==driver and marker in line and '原版活動' not in line,(actor,line))
+        require(all(k in line for k in ('飢餓','疲勞','營養','生命')),line)
+        return line
+
+    # Observe one animal changing hands, plus an ecology hunter with a
+    # live target. No client or mutation of the production brain is needed.
+    bench.query('fill -42 189 -3 -36 194 3 stone hollow','fill -41 190 -2 -37 192 2 water',
+                'summon slime -39.5 190 0.5 {Size:0,Tags:["switcher"],PersistenceRequired:1b}',
+                'fill -26 189 -3 -17 194 3 stone hollow',
+                'summon fox -24.5 190 0.5 {Tags:["hunter"],PersistenceRequired:1b}',
+                'summon chicken -19.5 190 0.5 {NoAI:1b}',
+                'execute as @e[tag=hunter] run jepa needs 90 0')
+    bench.sprint(8)
+    swim=read('switcher','native','[原版] 游泳')
+    hunt=read('hunter','ecology','[生態] 追獵')
+    require(hunt.split('追獵',1)[1].split('｜',1)[0].strip(),hunt)
+    bench.query('fill -41 190 -2 -37 192 2 air','fill -41 189 -2 -37 189 2 moss_block',
+                'execute as @e[tag=switcher] run jepa needs 90 0')
+    bench.sprint(50)
+    dry=read('switcher','jepa','[JEPA] 進食')
+    bench.sprint(80)
+    digestion=read('switcher','jepa','消化中')
+    return dict(swim=swim,hunt=hunt,dry=dry,digestion=digestion)
+
+
 def run(bench):
     bench.query('forceload add 0 0 127 95')
     for _ in range(30):
@@ -98,8 +129,9 @@ def run(bench):
     require(not bench.query('execute as @e[tag=mm_meal] run jepa ecology'),'meal request not processed')
     for a in herd:
         require(float(a['hunger'])>0 or a['species']=='magma_cube',a)
+    overlay=check_overlay(bench)
     wild=state(bench,2,64,3)
     require(wild['creative']=='false' and all(560<=int(wild[key])<=720 for key in ('x','z')),wild)
     require(state(bench,2,62,3,4)==entry,'return from survival')
-    return dict(pools=pools,wild=wild,selected=selected,entry=entry,menu=opened,wrap=wrap,labels=len(labels),managed=len(herd),
+    return dict(pools=pools,overlay=overlay,wild=wild,selected=selected,entry=entry,menu=opened,wrap=wrap,labels=len(labels),managed=len(herd),
                 tour_sha256=digest(Path(tour.__file__)),probe_sha256=digest(PROBE))
