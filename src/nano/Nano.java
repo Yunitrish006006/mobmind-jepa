@@ -232,6 +232,10 @@ public final class Nano implements DedicatedServerModInitializer {
                         })));
                 } else node.executes(c->command(c.getSource(),name));
                 if(name.equals("ecology")){
+                    node.then(literal("deaths").executes(c->{
+                        c.getSource().sendSuccess(()->Component.literal(ecology.mortality()),false);
+                        return 1;
+                    }));
                     var stock=literal("stock");
                     for(Species kind:Species.values())
                         stock.then(literal(kind.id()).then(argument("radius",IntegerArgument.integer(0,16))
@@ -323,6 +327,13 @@ public final class Nano implements DedicatedServerModInitializer {
             if(e instanceof Mob mob)detach(mob);
             if(e instanceof ServerPlayer)players.remove(e);
         });
+        if(Ecology.ENABLED)ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim,source,amount)->{
+            if(amount>0 && source.getDirectEntity() instanceof Mob mob && source.getEntity()==mob){
+                var attacker=brain(mob);
+                if(attacker!=null)attacker.combat().preview(attacker,victim);
+            }
+            return true;
+        });
         ServerLivingEntityEvents.AFTER_DAMAGE.register((e,source,base,taken,blocked)->{
             if(e.isAlive() && !blocked && taken>0)nativeHit(e,source);
             Actor a=actors.get(e);
@@ -334,6 +345,7 @@ public final class Nano implements DedicatedServerModInitializer {
             var a=detach(bot);
             if(a==null || Transitions.converted(bot))return;
             deaths++;
+            if(Ecology.ENABLED)ecology.death(a.brain,source);
             a.brain.injury(source.getMsgId());
             if(!Transitions.splits(bot) && Lineages.offer((ServerLevel)bot.level(),a.brain.mind,settings.chance()))queued++;
         });

@@ -1,0 +1,172 @@
+{
+  "suite": "strikes",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "45e8e868b63bac4b915ca7840d6a69a4d7f19fe9c085115416aee627e8d0243d",
+  "driver_sha256": "b274846fa5640cccd14bc02b0f9444e77d24778c501a9d700c8f5d285431785f",
+  "suite_sha256": "4ef24c9ebd7ba13d2a5ca36788f2ad483e557b77bec164456455282aa2f65c28",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "probe_sha256": "086adcf73379a4925424a6940d2dce0ea89e5c1c1b1533a9073111fbc972419c",
+    "pairs": {
+      "wolf_cow": {
+        "driver": "jepa",
+        "hp": 10,
+        "damage": 4,
+        "hits": 3,
+        "died": true,
+        "control_gaps": [
+          21,
+          21
+        ],
+        "managed_gaps": [
+          21,
+          20
+        ]
+      },
+      "wolf_sheep": {
+        "driver": "jepa",
+        "hp": 8,
+        "damage": 4,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          21
+        ]
+      },
+      "wolf_rabbit": {
+        "driver": "jepa",
+        "hp": 3,
+        "damage": 4,
+        "hits": 1,
+        "died": true,
+        "control_gaps": [],
+        "managed_gaps": []
+      },
+      "fox_chicken": {
+        "driver": "ecology",
+        "hp": 4,
+        "damage": 2,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          20
+        ]
+      },
+      "fox_rabbit": {
+        "driver": "ecology",
+        "hp": 3,
+        "damage": 2,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          22
+        ]
+      },
+      "cat_rabbit": {
+        "driver": "ecology",
+        "hp": 3,
+        "damage": 3,
+        "hits": 1,
+        "died": true,
+        "control_gaps": [],
+        "managed_gaps": []
+      },
+      "ocelot_chicken": {
+        "driver": "ecology",
+        "hp": 4,
+        "damage": 3,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          20
+        ]
+      },
+      "polar_bear_salmon": {
+        "driver": "ecology",
+        "hp": 3,
+        "damage": 6,
+        "hits": 1,
+        "died": true,
+        "control_gaps": [],
+        "managed_gaps": []
+      },
+      "axolotl_cod": {
+        "driver": "ecology",
+        "hp": 3,
+        "damage": 2,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          20
+        ]
+      },
+      "axolotl_salmon": {
+        "driver": "ecology",
+        "hp": 3,
+        "damage": 2,
+        "hits": 2,
+        "died": true,
+        "control_gaps": [
+          21
+        ],
+        "managed_gaps": [
+          20
+        ]
+      },
+      "frog_slime": {
+        "driver": "ecology",
+        "hp": 1,
+        "damage": 10,
+        "hits": 1,
+        "died": true,
+        "control_gaps": [],
+        "managed_gaps": []
+      }
+    },
+    "mortality": "last_death=cow/mob/wolf causes=mob=11",
+    "native_cat": {
+      "targeted": {
+        "hits": "1",
+        "bites": "1",
+        "kills": "1",
+        "hit_role": "hunt",
+        "consumed": "3000",
+        "last_meal": "prey"
+      },
+      "incidental": {
+        "hits": "1",
+        "bites": "0",
+        "kills": "1",
+        "hit_role": "combat",
+        "consumed": "0",
+        "last_meal": "none"
+      },
+      "provoked": {
+        "hits": "1",
+        "bites": "0",
+        "kills": "1",
+        "hit_role": "retaliate",
+        "consumed": "0",
+        "last_meal": "none"
+      }
+    }
+  }
+}

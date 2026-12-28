@@ -86,7 +86,7 @@ class Matrix(scale.Bench):
     def observe(self, seed, samples):
         self.wait('Done (')
         self.query('tick freeze', 'gamerule minecraft:spawn_mobs false',
-                   'gamerule minecraft:random_tick_speed 0', 'forceload add -48 -16 47 15')
+                   'gamerule minecraft:random_tick_speed 0', 'gamerule minecraft:mob_griefing false', 'forceload add -48 -16 47 15')
         self.sprint(850)
         self.batch('kill @e[type=!player]')
         self.sprint(25)

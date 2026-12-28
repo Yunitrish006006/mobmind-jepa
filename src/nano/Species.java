@@ -120,6 +120,18 @@ enum Species {
             default -> false;
         };
     }
+    // Skip a bounding-box query on every decision when no entity can
+    // match. Include unmanaged predators from fears() as well.
+    private static final class Threats {
+        static final java.util.EnumSet<Species> KINDS=java.util.EnumSet.noneOf(Species.class);
+        static {
+            for(var kind:ALL){
+                if(kind.fears(EntityTypes.GUARDIAN) || kind.fears(EntityTypes.ELDER_GUARDIAN))KINDS.add(kind);
+                for(var other:ALL)if(kind.fears(other.type)){KINDS.add(kind);break;}
+            }
+        }
+    }
+    boolean hasThreats(){return Threats.KINDS.contains(this);}
     boolean hunts(EntityType<?> other){
         return switch(this){
             case WOLF -> other==EntityTypes.COW || other==EntityTypes.SHEEP || Ecology.ENABLED && other==EntityTypes.RABBIT;
@@ -149,6 +161,12 @@ enum Species {
             case ROOT, SEED, DROP, INSECT, FISH, BAMBOO, PORK -> true;
             default -> false;
         };
+    }
+    // A different species may scavenge the drop. Resolve food tags at death
+    // through the same predicates as Harvest, including data pack additions.
+    static boolean feedsAnySpecies(ItemStack stack){
+        for(var kind:ALL)if(kind.eatsItems() && kind.eats(stack))return true;
+        return false;
     }
     boolean eats(ItemStack stack){
         return switch(diet){

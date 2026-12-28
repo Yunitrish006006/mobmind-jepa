@@ -91,8 +91,7 @@ public final class Nether {
 
     public static void loot(LivingEntity victim,ItemEntity item){
         if(!Ecology.ENABLED || item==null || !victim.isDeadOrDying())return;
-        var stack=item.getItem();
-        if(Species.PIGLIN.eats(stack) || Species.DOLPHIN.eats(stack))
+        if(Species.feedsAnySpecies(item.getItem()))
             ((AttachmentTarget)victim).getAttachedOrCreate(DROPS,ArrayList::new).add(item);
     }
     static void init(){

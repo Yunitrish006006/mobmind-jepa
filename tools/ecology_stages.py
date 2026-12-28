@@ -11,10 +11,10 @@ from threading import Timer
 from ecology_population import Matrix, digest, fields, require, scale
 
 LAB = scale.ROOT/'build/stages'
-SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss')
+SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss','strikes','loot','harvest','meals','meal_cost')
 
 
-def prepare(lab, jar, seed, mode):
+def prepare(lab, jar, seed, mode, port=25592):
     scale.prepare(lab, jar)
     settings = lab/'jepa/settings.json'
     config = json.loads(settings.read_text())
@@ -22,7 +22,7 @@ def prepare(lab, jar, seed, mode):
     settings.write_text(json.dumps(config))
     props = lab/'server.properties'
     lines = dict(line.split('=', 1) for line in props.read_text().splitlines())
-    lines.update({'level-seed':seed, 'server-ip':'127.0.0.1','server-port':25592,
+    lines.update({'level-seed':seed, 'server-ip':'127.0.0.1','server-port':port,
                   'white-list':'true','difficulty':'hard'})
     props.write_text(''.join(f'{k}={v}\n' for k, v in lines.items()))
     if mode == 'rules':
@@ -82,7 +82,7 @@ def launch(lab, log_file, restarting, action, mode):
         return result
 
 
-def run(suite,jar,seed,output,mode):
+def run(suite,jar,seed,output,mode,port=25592):
     module=importlib.import_module('stage_'+suite)
     report=dict(suite=suite,seed=seed,mode=mode,passed=False,jar_sha256=digest(jar),
                 driver_sha256=digest(Path(__file__)),suite_sha256=digest(Path(module.__file__)),
@@ -93,7 +93,7 @@ def run(suite,jar,seed,output,mode):
     try:
         with tempfile.TemporaryDirectory(dir=LAB,prefix=name+'-') as temp:
             lab=Path(temp)
-            prepare(lab,jar,seed,mode)
+            prepare(lab,jar,seed,mode,port)
             if hasattr(module,"prepare"):
                 module.prepare(lab)
             before=module.before if hasattr(module,'before') else module.run
@@ -116,7 +116,8 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path,default=LAB/'reports')
     parser.add_argument('--seed',type=int,default=10201)
     parser.add_argument('--mode',choices=['rules','model'],default='model')
+    parser.add_argument('--port',type=int,default=25592,help='isolated loopback port (0 for an ephemeral port)')
     args=parser.parse_args()
     LAB.mkdir(exist_ok=True,parents=True)
     for suite in args.suites:
-        run(suite,args.jar,args.seed,args.output,args.mode)
+        run(suite,args.jar,args.seed,args.output,args.mode,args.port)

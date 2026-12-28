@@ -66,7 +66,7 @@ public final class Aquatic {
 
     // Vanilla retains variant, health, age and name. Keep the living body's data
     // server-side. A copied bucket can redeem its transfer only once, in any dimension.
-    private record Stored(String key,Mind mind,Needs body,Nutrition food,Places places,Social social,int used,boolean manual){}
+    private record Stored(String key,Mind mind,Needs body,Nutrition food,Places places,Social social,int used,boolean manual,long mealAt){}
     private static final String KEY="mc_jepa_nano:bucket_v1";
     private static final int LIMIT=4096;
     private static final Gson JSON=new Gson();
@@ -86,7 +86,7 @@ public final class Aquatic {
         // Discarded items never report a release. Bound the outstanding records.
         if(records.size()==LIMIT)records.removeFirst();
         records.add(new Stored(key,mind,Lineages.body(mob),Lineages.nutrition(mob),
-            Lineages.places(mob),Lineages.social(mob),((AttachmentTarget)mob).getAttachedOrElse(Prey.USED,0),Nano.test(mob)));
+            Lineages.places(mob),Lineages.social(mob),((AttachmentTarget)mob).getAttachedOrElse(Prey.USED,0),Nano.test(mob),Lineages.digestAt(mob)));
         world.setAttached(BUCKETS,List.copyOf(records));
         CustomData.update(DataComponents.BUCKET_ENTITY_DATA,stack,tag->tag.putString(KEY,key));
     }
@@ -106,6 +106,7 @@ public final class Aquatic {
             Lineages.save(mob,record.mind);
             Lineages.saveBody(mob,record.body);
             Lineages.saveNutrition(mob,record.food);
+            Lineages.digestAt(mob,record.mealAt);
             Lineages.savePlaces(mob,record.places);
             Lineages.saveSocial(mob,record.social);
             ((AttachmentTarget)mob).setAttached(Prey.USED,record.used);

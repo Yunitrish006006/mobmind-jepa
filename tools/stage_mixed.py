@@ -36,7 +36,8 @@ def census(bench):
 
 def run(bench):
     history={name:{} for name in PENS}
-    bench.query(*setup())
+    # Hold patch count constant across layouts and disable vanilla regrowth.
+    bench.query("gamerule minecraft:mob_griefing false", *setup())
     start=bench.game_time()
     samples=[]
     for target in TICKS:

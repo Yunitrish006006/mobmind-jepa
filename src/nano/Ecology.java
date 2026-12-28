@@ -14,6 +14,20 @@ final class Ecology {
     private static final int CONTACT=60, TIMEOUT=240, LOCAL_LIMIT=12;
     private final ArrayList<Pair> pairs=new ArrayList<>();
     long births,nativeBirths,foodUsed;
+    private final java.util.Map<String,Long> causes=new java.util.TreeMap<>();
+    private String lastDeath="none";
+    void death(Brain victim,net.minecraft.world.damagesource.DamageSource source){
+        String cause=source.getMsgId();
+        causes.merge(cause,1L,Long::sum);
+        var attacker=source.getEntity();
+        lastDeath=victim.species.id()+"/"+cause+"/"+(attacker==null?"none":
+            net.minecraft.world.entity.EntityType.getKey(attacker.getType()).getPath());
+    }
+    String mortality(){
+        var totals=new java.util.StringJoiner(",");
+        causes.forEach((cause,count)->totals.add(cause+"="+count));
+        return "[JEPA] last_death="+lastDeath+" causes="+(causes.isEmpty()?"none":totals);
+    }
     // Only count a vanilla child once the level accepts it. Failed spawns
     // must not keep entity or level references alive.
     final java.util.Set<net.minecraft.world.entity.AgeableMob> nativeYoung=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());

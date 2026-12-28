@@ -29,15 +29,20 @@ final class Lineages {
         Identifier.fromNamespaceAndPath("mc_jepa_nano","nutrition_v1"),FOOD);
     static Nutrition nutrition(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(NUTRITION,Nutrition.EMPTY);}
     static void saveNutrition(Mob mob,Nutrition n){((AttachmentTarget)mob).setAttached(NUTRITION,n);}
-    // A pending meal belongs only to this living slime. Splits and
-    // rebirths never inherit the parent's pending output.
+    // Keep the original key for existing slime saves. Other species use a
+    // distinct clock so a conversion cannot create a slimeball payout.
     private static final AttachmentType<Long> DIGEST_AT=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","slime_digest_at_v1"),Codec.LONG);
-    static long digestAt(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(DIGEST_AT,0L);}
+    private static final AttachmentType<Long> MEAL_AT=AttachmentRegistry.createPersistent(
+        Identifier.fromNamespaceAndPath("mc_jepa_nano","meal_at_v1"),Codec.LONG);
+    private static AttachmentType<Long> clock(Mob mob){
+        return mob.getType()==net.minecraft.world.entity.EntityTypes.SLIME?DIGEST_AT:MEAL_AT;
+    }
+    static long digestAt(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(clock(mob),0L);}
     static void digestAt(Mob mob,long tick){
         var target=(AttachmentTarget)mob;
-        if(tick>0)target.setAttached(DIGEST_AT,tick);
-        else target.removeAttached(DIGEST_AT);
+        if(tick>0)target.setAttached(clock(mob),tick);
+        else target.removeAttached(clock(mob));
     }
     // This history belongs to a single living animal. It never enters WAITING.
     private static final AttachmentType<Places> PLACES=AttachmentRegistry.createPersistent(
@@ -83,6 +88,7 @@ final class Lineages {
     static void transferBody(Mob from,Mob to){
         transfer(from,to,BODY);
         transfer(from,to,NUTRITION);
+        transfer(from,to,MEAL_AT);
         transfer(from,to,PLACES);
         transfer(from,to,SOCIAL);
         transfer(from,to,Prey.USED);

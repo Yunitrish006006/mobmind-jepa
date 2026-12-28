@@ -25,6 +25,8 @@ def stock(bench,x,kind='cow'):
 
 
 def shared(bench):
+    # Hold terrain constant to isolate the resource recovery clock.
+    bench.query("gamerule minecraft:mob_griefing false")
     # Isolate two adults above the same block. The sheep must not grow
     # wool by invoking a separate, free vanilla grazing action.
     bench.query('fill -1 189 -1 1 193 1 stone hollow','setblock 0 189 0 grass_block',
@@ -43,6 +45,7 @@ def shared(bench):
     bench.sprint(450)
     final=inspect(bench,'tag=herd')
     require(sum(int(a['consumed']) for a in final)>12000,final)
+    bench.query("gamerule minecraft:mob_griefing true")
     return dict(empty=mixed,closed=recovering,renewed=final)
 
 

@@ -89,7 +89,7 @@ class Trial(Matrix):
     def before(self, report):
         self.wait('Done (')
         self.query('tick freeze', 'gamerule minecraft:spawn_mobs false',
-                   'gamerule minecraft:random_tick_speed 0', 'forceload add 0 0 15 15')
+                   'gamerule minecraft:random_tick_speed 0', 'gamerule minecraft:mob_griefing false', 'forceload add 0 0 15 15')
         self.sprint(850)
         self.batch('kill @e[type=!player]')
         self.sprint(25)

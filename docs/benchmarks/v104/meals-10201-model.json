@@ -1,0 +1,185 @@
+{
+  "suite": "meals",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "45e8e868b63bac4b915ca7840d6a69a4d7f19fe9c085115416aee627e8d0243d",
+  "driver_sha256": "b274846fa5640cccd14bc02b0f9444e77d24778c501a9d700c8f5d285431785f",
+  "suite_sha256": "397d1e0bd56e72ca856835fcb86e93a46e2a204fb5e603b6cef6943440f14f47",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "first": {
+      "cow": {
+        "nutrition": 3600,
+        "consumed": 3600,
+        "chews": 1,
+        "digested": 0,
+        "digest_at": 1500,
+        "digest_ticks": 589
+      },
+      "pig": {
+        "nutrition": 5760,
+        "consumed": 5760,
+        "chews": 2,
+        "digested": 0,
+        "digest_at": 1279,
+        "digest_ticks": 368
+      },
+      "cod": {
+        "nutrition": 5940,
+        "consumed": 5940,
+        "chews": 2,
+        "digested": 0,
+        "digest_at": 1119,
+        "digest_ticks": 208
+      },
+      "parrot": {
+        "nutrition": 3000,
+        "consumed": 3000,
+        "chews": 1,
+        "digested": 0,
+        "digest_at": 1039,
+        "digest_ticks": 128
+      }
+    },
+    "final": {
+      "cow": {
+        "nutrition": 10800,
+        "consumed": 10800,
+        "chews": 3,
+        "digested": 0,
+        "digest_at": 1500,
+        "digest_ticks": 528
+      },
+      "pig": {
+        "nutrition": 12000,
+        "consumed": 15000,
+        "chews": 4,
+        "digested": 0,
+        "digest_at": 1279,
+        "digest_ticks": 307
+      },
+      "cod": {
+        "nutrition": 9180,
+        "consumed": 9180,
+        "chews": 3,
+        "digested": 0,
+        "digest_at": 1119,
+        "digest_ticks": 147
+      },
+      "parrot": {
+        "nutrition": 3000,
+        "consumed": 3000,
+        "chews": 1,
+        "digested": 0,
+        "digest_at": 1039,
+        "digest_ticks": 67
+      }
+    }
+  },
+  "reloaded": {
+    "reloaded": {
+      "cow": {
+        "nutrition": 10800,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 0,
+        "digest_at": 1500,
+        "digest_ticks": 522
+      },
+      "pig": {
+        "nutrition": 12000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 0,
+        "digest_at": 1279,
+        "digest_ticks": 301
+      },
+      "cod": {
+        "nutrition": 9180,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 0,
+        "digest_at": 1119,
+        "digest_ticks": 141
+      },
+      "parrot": {
+        "nutrition": 3000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 0,
+        "digest_at": 1039,
+        "digest_ticks": 61
+      }
+    },
+    "at_deadline": {
+      "parrot": {
+        "nutrition": 3000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "cod": {
+        "nutrition": 9180,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "pig": {
+        "nutrition": 12000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "cow": {
+        "nutrition": 10800,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 0,
+        "digest_at": 1500,
+        "digest_ticks": 0
+      }
+    },
+    "final": {
+      "cow": {
+        "nutrition": 10800,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "pig": {
+        "nutrition": 12000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "cod": {
+        "nutrition": 9180,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      },
+      "parrot": {
+        "nutrition": 3000,
+        "consumed": 0,
+        "chews": 0,
+        "digested": 1,
+        "digest_at": 0,
+        "digest_ticks": 0
+      }
+    }
+  }
+}

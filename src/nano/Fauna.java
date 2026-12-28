@@ -36,6 +36,7 @@ final class Fauna {
         b=brain;mob=b.bot;kind=b.species;
     }
     boolean controlling(){return control;}
+    void atePrey(){source="prey";}
     LivingEntity quarry(){return control && b.goal==Goal.PURSUE?target:null;}
     String info(){
         return " source_id="+kind.source+" controller="+(control?"ecology":"vanilla")
@@ -180,7 +181,7 @@ final class Fauna {
         b.bestRisk=0;
         var goals=b.goals;
         boolean hungry=kind.diet!=Species.Diet.NONE && goals.wantsFood(b.needs);
-        var threat=nearby(level,false);
+        var threat=kind.hasThreats()?nearby(level,false):null;
         boolean flee=threat!=null || mob.tickCount<b.panicUntil;
         if(threat!=null)b.memory.put(Memory.DANGER,threat.getX(),threat.getZ(),mob.tickCount);
         if(mob instanceof Bee bee)locateHive(level,bee);
@@ -221,11 +222,11 @@ final class Fauna {
         };
     }
     private void eat(Nano owner,ServerLevel level){
-        if(meal==null || !kind.feedingHabitat(mob) || !meal.close(mob) || !meal.valid(level,mob,kind)){
+        if(meal==null || !kind.feedingHabitat(mob)){
             next=0;return;
         }
-        int taken=meal.debit(level,kind,b.needs.hunger(),1);
-        if(taken<=0){next=0;return;}
+        int taken=meal.debit(level,mob,kind,b.needs.hunger());
+        if(taken<=0){meal=null;next=0;return;}
         b.nourish(owner,taken);
         b.setNeeds(new Needs(b.needs.hunger()-taken,b.needs.fatigue()));
         source=meal.drop()==null?"block":"item";
@@ -250,17 +251,17 @@ final class Fauna {
         if(mob instanceof Frog frog)frog.setTongueTarget(target);
         mob.swingForAttack(net.minecraft.world.InteractionHand.MAIN_HAND);
         int before=b.bites;
-        mob.doHurtTarget(level,target);
+        b.strike(level,target);
         if(mob instanceof Frog frog){
             frog.eraseTongueTarget();
             if(b.bites>before)frog.playEatingSound();
         }
-        if(b.bites>before)source="prey";
         next=0;
     }
     boolean tick(Nano owner,Actor actor){
         var level=(ServerLevel)mob.level();
         b.sensePain();
+        if(b.digestAt>0)Meal.finish(b,level);
         if(kind.diet!=Species.Diet.NONE && (b.goal!=Goal.EAT || !control))
             b.setNeeds(b.needs.advance(1,kind.metabolism,kind.effort,b.goal==Goal.FLEE,b.goal==Goal.REST,false));
         if(mob instanceof ZombieVillager curing && curing.isConverting()){
@@ -288,7 +289,15 @@ final class Fauna {
                 if(b.pair==null){next=0;release();return false;}
                 own();b.pair.drive(b);
             }
-            case EAT -> {own();step(null);eat(owner,level);}
+            case EAT -> {
+                own();
+                if(meal!=null){
+                    var point=meal.target();
+                    mob.getLookControl().setLookAt(point.x,point.y,point.z);
+                }
+                step(null);
+                eat(owner,level);
+            }
             case REST -> {own();step(null);}
             case FLEE,FORAGE -> {
                 own();

@@ -1,0 +1,43 @@
+{
+  "suite": "harvest",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "45e8e868b63bac4b915ca7840d6a69a4d7f19fe9c085115416aee627e8d0243d",
+  "driver_sha256": "b274846fa5640cccd14bc02b0f9444e77d24778c501a9d700c8f5d285431785f",
+  "suite_sha256": "9eac44b0740e06662f385c98ff3815342b6f35cd8457b87f89774f51f24d7595",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "partial": {
+      "crop": 4500,
+      "bush": 4500,
+      "vine": 4500,
+      "grass": 4500,
+      "tall": 4500,
+      "sea": 4680,
+      "tall_sea": 4680,
+      "plankton": 4680,
+      "nectar": 4680,
+      "bugs": 4500
+    },
+    "depleted": {
+      "crop": 12000,
+      "bush": 12000,
+      "vine": 12000,
+      "grass": 12000,
+      "tall": 12000,
+      "sea": 12000,
+      "tall_sea": 12000,
+      "plankton": 12000,
+      "nectar": 12000,
+      "bugs": 12000
+    },
+    "shared": {
+      "cow": 4500,
+      "sheep": 7500
+    },
+    "protected": 12000,
+    "food_used": 144000
+  }
+}

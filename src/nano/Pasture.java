@@ -79,8 +79,15 @@ final class Pasture {
         var target=(AttachmentTarget)level;
         var stock=target.getAttached(STOCK);
         if(stock==null)stock=new FoodStock();
-        int taken=stock.consume(key(pos,state),level.getGameTime(),requested);
-        if(taken>0)target.setAttached(STOCK,stock);
+        long patch=key(pos,state),now=level.getGameTime();
+        int taken=stock.consume(patch,now,requested);
+        if(taken>0){
+            // Persist the debit before notifying neighbors. Replanting the
+            // same position must not give the next animal a fresh patch.
+            target.setAttached(STOCK,stock);
+            if(stock.remaining(patch,now)==0 && level.getGameRules().get(GameRules.MOB_GRIEFING))
+                ForageBlocks.deplete(level,pos,state,species);
+        }
         return taken;
     }
 }

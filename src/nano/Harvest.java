@@ -11,8 +11,10 @@ import net.minecraft.world.phys.*;
 // again before each debit. No chunk loads and no access to inventories.
 record Harvest(BlockPos block,ItemEntity drop) {
     static boolean visible(Mob mob,Vec3 point,BlockPos block){
+        // A dropped item can rest inside the outline of a harvested crop.
+        // Test physical obstructions for items, edible outlines for plants.
         var hit=mob.level().clip(new ClipContext(mob.getEyePosition(),point,
-            ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,mob));
+            block==null?ClipContext.Block.COLLIDER:ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,mob));
         return hit.getType()==HitResult.Type.MISS || hit.getBlockPos().equals(block);
     }
     private static boolean edible(ItemEntity item,Species kind){
@@ -24,7 +26,7 @@ record Harvest(BlockPos block,ItemEntity drop) {
         if(kind.eatsItems()){
             for(var item:level.getEntitiesOfClass(ItemEntity.class,mob.getBoundingBox().inflate(5),i->edible(i,kind))){
                 double d=mob.distanceToSqr(item);
-                if(d<limit && visible(mob,item.position(),null)){
+                if(d<limit && visible(mob,item.getBoundingBox().getCenter(),null)){
                     best=new Harvest(null,item);
                     limit=d;
                 }
@@ -45,18 +47,27 @@ record Harvest(BlockPos block,ItemEntity drop) {
         }
         return best;
     }
-    Vec3 target(){return drop==null?Vec3.atCenterOf(block):drop.position();}
-    boolean close(Mob mob){
+    Vec3 target(){return drop==null?Vec3.atCenterOf(block):drop.getBoundingBox().getCenter();}
+    boolean close(Mob mob){return close(mob,target());}
+    private boolean close(Mob mob,Vec3 point){
         // A camel can reach a cactus without walking into its collision box.
-        return mob.distanceToSqr(target())<=(mob.getType()==net.minecraft.world.entity.EntityTypes.CAMEL?5.76:2.25);
+        return mob.distanceToSqr(point)<=(mob.getType()==net.minecraft.world.entity.EntityTypes.CAMEL?5.76:2.25);
     }
     boolean valid(ServerLevel level,Mob mob,Species kind){
+        var point=target();
         return (drop==null?level.isLoaded(block) && Pasture.available(level,block,kind,level.getBlockState(block)):
-            drop.level()==level && edible(drop,kind)) && mob.distanceToSqr(target())<=36 && visible(mob,target(),block);
+            drop.level()==level && edible(drop,kind)) && mob.distanceToSqr(point)<=36 && visible(mob,point,block);
     }
-    int debit(ServerLevel level,Species kind,int hunger,int ticks){
-        if(drop==null)return Pasture.consume(level,block,kind,Math.min(hunger,ticks*180));
-        if(hunger==0 || !edible(drop,kind))return 0;
+    int debit(ServerLevel level,Mob mob,Species kind,int hunger){
+        // Revalidate after movement. consume() already checks both the
+        // actual plant and the shared stock, including concurrent last bites.
+        if(hunger<=0)return 0;
+        if(drop==null){
+            if(!level.isLoaded(block))return 0;
+        }else if(drop.level()!=level || !edible(drop,kind))return 0;
+        var point=target();
+        if(!close(mob,point) || !visible(mob,point,block))return 0;
+        if(drop==null)return Pasture.consume(level,block,kind,Math.min(hunger,180));
         var stack=drop.getItem().copy();
         stack.shrink(1);
         if(stack.isEmpty())drop.discard();

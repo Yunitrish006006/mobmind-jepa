@@ -3,10 +3,6 @@ package nano;
 import java.util.Arrays;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.gamerules.GameRules;
 import nano.Goals.Goal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
@@ -108,6 +104,7 @@ final class Brain {
     }
     void nourish(Nano owner,int actual){
         if(!Ecology.ENABLED || actual<=0)return;
+        Meal.paid(this);
         consumed+=actual;
         owner.ecology.foodUsed+=actual;
         var next=nutrition.gain(actual);
@@ -120,21 +117,15 @@ final class Brain {
     long digestionLeft(){
         return digestAt==0?0:Math.max(0,digestAt-bot.level().getGameTime());
     }
-    void digest(ServerLevel level){
-        if(level.getGameTime()<digestAt || !bot.onGround() || bot.isInWater() || urgent())return;
-        digestAt=0;
-        Lineages.digestAt(bot,0);
-        if(level.getGameRules().get(GameRules.MOB_DROPS))bot.spawnAtLocation(level,Items.SLIME_BALL);
-        level.sendParticles(ParticleTypes.ITEM_SLIME,bot.getX(),bot.getY()+.15,bot.getZ(),8,.2,.08,.2,.05);
-        bot.playSound(SoundEvents.SLIME_SQUISH,.7f,.65f);
-    }
+    int chewAt,chews,digested;
     String ecologyInfo(){
         if(!Ecology.ENABLED)return "";
         return " nutrition="+nutrition.reserve()+" ready_at="+nutrition.readyAt()
             +" parent_a="+(mind.parents()==null?"none":mind.parents().a())
             +" parent_b="+(mind.parents()==null || mind.parents().b()==null?"none":mind.parents().b())
             +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
-            +(species==Species.SLIME?" digest_at="+digestAt+" digest_ticks="+digestionLeft():"")
+            +" digest_at="+digestAt+" digest_ticks="+digestionLeft()+" chews="+chews+" digested="+digested
+            +(combat==null?"":combat.info())
             +(fauna==null?"":fauna.info())
             +" age_ticks="+(bot instanceof AgeableMob animal?animal.getAge():0);
     }
@@ -183,7 +174,7 @@ final class Brain {
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
-        if(Ecology.ENABLED && species==Species.SLIME)digestAt=Lineages.digestAt(bot);
+        if(Ecology.ENABLED)digestAt=Lineages.digestAt(bot);
         nutrition=Ecology.ENABLED?Lineages.nutrition(bot):Nutrition.EMPTY;
         home=bot.position();health=bot.getHealth();
     }
@@ -301,12 +292,7 @@ final class Brain {
             if(taken>0 && species==Species.SLIME && (!available || !goals.wantsFood(next))
                 && Pasture.stripMoss(level,food)){
                 available=false;
-                // One occupied stomach. Re-issuing tour hunger can't queue
-                // additional outputs or postpone the original meal.
-                if(digestAt==0){
-                    digestAt=level.getGameTime()+200;
-                    Lineages.digestAt(bot,digestAt);
-                }
+                Meal.begin(this);
             }
             if(!available){
                 food=null;near=false;sight.followPlant=false;
@@ -437,7 +423,9 @@ final class Brain {
             if(bot.isInWater())bot.getJumpControl().jump();
             bot.getMoveControl().tick();
             bot.getJumpControl().tick();
-            bot.getLookControl().setLookAt(bot.getX()+dx*2,bot.getEyeY(),bot.getZ()+dz*2);
+            if(Ecology.ENABLED && goal==Goal.EAT && food!=null)
+                bot.getLookControl().setLookAt(bot.getX()+dx,food.getY()+.5,bot.getZ()+dz);
+            else bot.getLookControl().setLookAt(bot.getX()+dx*2,bot.getEyeY(),bot.getZ()+dz*2);
             bot.getLookControl().tick();
         } else {
             if(species.flies())((Bat)bot).setResting(false);
@@ -449,8 +437,14 @@ final class Brain {
         launch=false;
     }
 
-    // Native attacks enter through Fabric damage events. JEPA melee is counted
-    // here in attack() instead, so neither impact nor feeding is counted twice.
+    private Combat combat;
+    Combat combat(){
+        if(combat==null)combat=new Combat();
+        return combat;
+    }
+    boolean strike(ServerLevel level,LivingEntity victim){
+        return Ecology.ENABLED?combat().strike(level,bot,victim):bot.doHurtTarget(level,victim);
+    }
     private void bite(Nano owner,LivingEntity victim){
         int taken=Prey.take(victim,Math.min(needs.hunger(),Needs.MAX/4));
         if(taken<=0)return;
@@ -458,11 +452,12 @@ final class Brain {
         nourish(owner,needs.hunger()-next.hunger());
         setNeeds(next);
         bites++;
+        if(fauna!=null)fauna.atePrey();
     }
     void nativeHit(Nano owner,LivingEntity victim){
-        if(fauna!=null){
+        if(Ecology.ENABLED){
             hits++;
-            if((species!=Species.PIGLIN || goal==Goal.PURSUE) && fauna.prey(victim) && needs.hunger()>0)bite(owner,victim);
+            if(combat().impact(this,victim) && needs.hunger()>0)bite(owner,victim);
             return;
         }
         if(!skills.active())return;
@@ -478,7 +473,9 @@ final class Brain {
             || !bot.hasLineOfSight(target) || !bot.canAttack(target))return false;
         cooldown=bot.tickCount+20;
         bot.swingForAttack(net.minecraft.world.InteractionHand.MAIN_HAND);
-        if(bot.doHurtTarget(level,target)){
+        // Ecology credits actual hits inside the damage/death callback,
+        // before the loot observer decides whether this kill was paid.
+        if(strike(level,target) && !Ecology.ENABLED){
             hits++;
             if(needs.hunger()>0){bite(owner,target);}
         }
