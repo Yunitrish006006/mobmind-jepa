@@ -88,7 +88,7 @@ public final class Nano implements DedicatedServerModInitializer {
         long start=System.nanoTime();
         if(Tour.ENABLED)Tour.request(a.brain);
         if(a.brain.fauna!=null){
-            boolean owns=a.brain.fauna.tick(instance,a);
+            boolean owns=a.tickFauna(instance);
             instance.aiNs+=System.nanoTime()-start;
             instance.tiers[a.tier.ordinal()]++;
             if(!owns)return false;
@@ -140,7 +140,7 @@ public final class Nano implements DedicatedServerModInitializer {
             Settings next=settings.memory(mode);
             try{next.write();}catch(IOException e){src.sendFailure(Component.literal(e.toString()));return 0;}
             settings=next;
-            for(Actor a:actors.values())if(a.brain.species==Species.COW){
+            for(Actor a:actors.values())if(a.brain.species.remembers()){
                 scheduler.cancel(a.ticket);
                 a.reset(this);
                 a.brain.memoryMode(mode);
@@ -452,7 +452,7 @@ public final class Nano implements DedicatedServerModInitializer {
                     s.sendSuccess(()->Component.literal(message),false);return 1;
                 }
                 case "memory" -> {
-                    String message="[JEPA] memory_mode="+settings.memory().name().toLowerCase(Locale.ROOT)+" species=cow";
+                    String message="[JEPA] memory_mode="+settings.memory().name().toLowerCase(Locale.ROOT)+" species="+(Ecology.ENABLED?"cow,land_ecology":"cow");
                     s.sendSuccess(()->Component.literal(message),false);return 1;
                 }
                 case "performance" -> {
@@ -500,7 +500,11 @@ public final class Nano implements DedicatedServerModInitializer {
                     startRecording();collect=true;
                     for(Actor a:actors.values()){scheduler.cancel(a.ticket);a.reset(this);}
                 }
-                case "collect stop" -> {collect=false;if(!hasPlayers())stopRecording();}
+                case "collect stop" -> {
+                    collect=false;
+                    for(Actor a:actors.values())a.stopFaunaCapture();
+                    if(!hasPlayers())stopRecording();
+                }
                 case "record on" -> {
                     var p=s.getPlayerOrException();startRecording();players.put(p,new Actor(p,null));
                 }

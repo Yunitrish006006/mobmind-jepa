@@ -1,0 +1,532 @@
+{
+  "protocol": "ecology-feeding-v1",
+  "sha256": {
+    "jar": "73c22e58ab94eaca1c1bb6807355b2ef75c67c55bab598f4ea447bbcf72aaeb8",
+    "model": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "server": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+    "collector": "dace15f466360e0ecac0668be891767306304762d7e8924717b202d8b899dc8e",
+    "validator": "e496c545909e9ad384260b84a0add1829f63883d3a3357df3f308cf24f2eefab"
+  },
+  "port": 25584,
+  "splits": {
+    "train": {
+      "ticks": 95,
+      "actors": {
+        "sheep": {
+          "source": 7,
+          "uuid": "6e401cca-3e96-5924-aa3a-8deaeb21cde8",
+          "center": -24,
+          "pose": [
+            -23.5,
+            190,
+            -1.5,
+            0
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            -24,
+            190,
+            1
+          ],
+          "food": "grass_block"
+        },
+        "pig": {
+          "source": 8,
+          "uuid": "fb2e5fdc-a4aa-534c-b5a9-2bffe09c1638",
+          "center": 0,
+          "pose": [
+            0.5,
+            190,
+            -1.5,
+            0
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            0,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        },
+        "rabbit": {
+          "source": 10,
+          "uuid": "07c754c1-51f4-58c9-bfbb-9d20d07abd3a",
+          "center": 24,
+          "pose": [
+            24.5,
+            190,
+            -1.5,
+            0
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            24,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        }
+      },
+      "initial": {
+        "sheep": {
+          "id": "1",
+          "lineage": "6e401cca-3e96-5924-aa3a-8deaeb21cde8",
+          "source_id": "7",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "fb2e5fdc-a4aa-534c-b5a9-2bffe09c1638",
+          "source_id": "8",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "07c754c1-51f4-58c9-bfbb-9d20d07abd3a",
+          "source_id": "10",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        }
+      },
+      "final": {
+        "sheep": {
+          "id": "1",
+          "lineage": "6e401cca-3e96-5924-aa3a-8deaeb21cde8",
+          "source_id": "7",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "fb2e5fdc-a4aa-534c-b5a9-2bffe09c1638",
+          "source_id": "8",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "07c754c1-51f4-58c9-bfbb-9d20d07abd3a",
+          "source_id": "10",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "2",
+          "decisions": "12",
+          "forecasts": "0"
+        }
+      },
+      "model": "1797769274401/planner",
+      "recorder_rows": 44,
+      "dropped": 0,
+      "seed": 630701,
+      "rows": 44,
+      "players": 0,
+      "sources": {
+        "sheep": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 4,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "pig": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 5,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "rabbit": {
+          "rows": 16,
+          "damage_events": 0,
+          "motion_rows": 7,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 16
+        }
+      },
+      "recording": "train.jep",
+      "sha256": "5ef8098bc9e6257f77146552b8c7bd9a9e03db7798a834d5fb910ac79c99ebbe",
+      "log_sha256": "35aee1561b5bdf96d2a0e5190bd559cfc75b18362329a088180a13e583bed216"
+    },
+    "valid": {
+      "ticks": 95,
+      "actors": {
+        "sheep": {
+          "source": 7,
+          "uuid": "83f00bb0-681d-52a5-86af-57594371e7df",
+          "center": -24,
+          "pose": [
+            -23.5,
+            190,
+            -1.5,
+            15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            -25,
+            190,
+            1
+          ],
+          "food": "grass_block"
+        },
+        "pig": {
+          "source": 8,
+          "uuid": "da127423-5d9e-50aa-87b6-278e91a846c6",
+          "center": 0,
+          "pose": [
+            0.5,
+            190,
+            -1.5,
+            15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            -1,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        },
+        "rabbit": {
+          "source": 10,
+          "uuid": "9c392cbd-8ef0-57e2-87a5-f76415d16e8d",
+          "center": 24,
+          "pose": [
+            24.5,
+            190,
+            -1.5,
+            15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            23,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        }
+      },
+      "initial": {
+        "sheep": {
+          "id": "1",
+          "lineage": "83f00bb0-681d-52a5-86af-57594371e7df",
+          "source_id": "7",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "da127423-5d9e-50aa-87b6-278e91a846c6",
+          "source_id": "8",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "9c392cbd-8ef0-57e2-87a5-f76415d16e8d",
+          "source_id": "10",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        }
+      },
+      "final": {
+        "sheep": {
+          "id": "1",
+          "lineage": "83f00bb0-681d-52a5-86af-57594371e7df",
+          "source_id": "7",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "da127423-5d9e-50aa-87b6-278e91a846c6",
+          "source_id": "8",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "9c392cbd-8ef0-57e2-87a5-f76415d16e8d",
+          "source_id": "10",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "2",
+          "decisions": "12",
+          "forecasts": "0"
+        }
+      },
+      "model": "1797769274401/planner",
+      "recorder_rows": 44,
+      "dropped": 0,
+      "seed": 630702,
+      "rows": 44,
+      "players": 0,
+      "sources": {
+        "sheep": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 5,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "pig": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 5,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "rabbit": {
+          "rows": 16,
+          "damage_events": 0,
+          "motion_rows": 7,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 16
+        }
+      },
+      "recording": "valid.jep",
+      "sha256": "9e9fd4399b000035c69e90def5ac4859f391456ab1f94a1c4c13c90a2bcc39a1",
+      "log_sha256": "3eca91005c00f5953ab95631d7352f4d184d7c53e32292a88993e322de8a2efa"
+    },
+    "test": {
+      "ticks": 95,
+      "actors": {
+        "sheep": {
+          "source": 7,
+          "uuid": "be471c39-0ad8-5975-9e84-387f9c76481c",
+          "center": -24,
+          "pose": [
+            -23.5,
+            190,
+            -1.5,
+            -15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            -23,
+            190,
+            1
+          ],
+          "food": "grass_block"
+        },
+        "pig": {
+          "source": 8,
+          "uuid": "0cf70ae0-0beb-56f8-9924-57d47e177bd4",
+          "center": 0,
+          "pose": [
+            0.5,
+            190,
+            -1.5,
+            -15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            1,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        },
+        "rabbit": {
+          "source": 10,
+          "uuid": "7db5c964-0f8d-59b3-9289-f321565b6d62",
+          "center": 24,
+          "pose": [
+            24.5,
+            190,
+            -1.5,
+            -15
+          ],
+          "hunger": 90,
+          "fatigue": 0,
+          "target": [
+            25,
+            190,
+            1
+          ],
+          "food": "carrots[age=7]"
+        }
+      },
+      "initial": {
+        "sheep": {
+          "id": "1",
+          "lineage": "be471c39-0ad8-5975-9e84-387f9c76481c",
+          "source_id": "7",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "0cf70ae0-0beb-56f8-9924-57d47e177bd4",
+          "source_id": "8",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "7db5c964-0f8d-59b3-9289-f321565b6d62",
+          "source_id": "10",
+          "hunger": "90.0",
+          "fatigue": "0.0",
+          "consumed": "0",
+          "last_meal": "none",
+          "jumps": "0",
+          "decisions": "0",
+          "forecasts": "0"
+        }
+      },
+      "final": {
+        "sheep": {
+          "id": "1",
+          "lineage": "be471c39-0ad8-5975-9e84-387f9c76481c",
+          "source_id": "7",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "pig": {
+          "id": "2",
+          "lineage": "0cf70ae0-0beb-56f8-9924-57d47e177bd4",
+          "source_id": "8",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "0",
+          "decisions": "11",
+          "forecasts": "0"
+        },
+        "rabbit": {
+          "id": "3",
+          "lineage": "7db5c964-0f8d-59b3-9289-f321565b6d62",
+          "source_id": "10",
+          "hunger": "14.2",
+          "fatigue": "0.7",
+          "consumed": "9180",
+          "last_meal": "block",
+          "jumps": "2",
+          "decisions": "12",
+          "forecasts": "0"
+        }
+      },
+      "model": "1797769274401/planner",
+      "recorder_rows": 44,
+      "dropped": 0,
+      "seed": 630703,
+      "rows": 44,
+      "players": 0,
+      "sources": {
+        "sheep": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 5,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "pig": {
+          "rows": 14,
+          "damage_events": 0,
+          "motion_rows": 5,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 14
+        },
+        "rabbit": {
+          "rows": 16,
+          "damage_events": 0,
+          "motion_rows": 7,
+          "gaps": 0,
+          "runs": 1,
+          "longest_run": 16
+        }
+      },
+      "recording": "test.jep",
+      "sha256": "959ad95840ae61d52568fa458c555918129d6a9297a1021b59cd31c8d9802baa",
+      "log_sha256": "952ed35f9f9904319e1cd92ef1405a18ad34f1a6d4b6d5fabd2a2f2444e08edc"
+    }
+  }
+}

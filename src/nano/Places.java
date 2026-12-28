@@ -8,7 +8,7 @@ import java.util.Objects;
 // Immutable snapshots for entity attachments. No world access, UUIDs or entity references.
 record Places(List<Site> sites) {
     enum Mode { OFF, PLACES, ADAPTIVE }
-    enum Kind { FOOD, HURT }
+    enum Kind { FOOD, HURT, SAFE, HUNT }
     static final int LIMIT=8, DAY=24000;
     static final Places EMPTY=new Places(List.of());
 
@@ -73,7 +73,7 @@ record Places(List<Site> sites) {
         Site result=null;
         double best=0;
         for(Site s:sites){
-            if(s.kind!=Kind.FOOD || !s.nearLevel(dim,y))continue;
+            if((s.kind!=Kind.FOOD && s.kind!=Kind.HUNT) || !s.nearLevel(dim,y))continue;
             if(retries!=null && now<retries.getOrDefault(s,0L))continue;
             double distance=s.distanceSq(x,z);
             if(distance>24*24)continue;
@@ -81,6 +81,24 @@ record Places(List<Site> sites) {
             if(score>best){best=score;result=s;}
         }
         return result;
+    }
+
+    // Only consider refuges in the escape cone. A new injury overrides older trust.
+    Site refuge(String dim,double x,int y,double z,long now,Mode mode,double dx,double dz){
+        Site best=null;
+        double score=0;
+        for(Site s:sites){
+            if(s.kind!=Kind.SAFE || !s.nearLevel(dim,y))continue;
+            double d=s.distanceSq(x,z);
+            if(d<4 || d>144)continue;
+            double dot=(s.x+.5-x)*dx+(s.z+.5-z)*dz;
+            if(dot<=0 || 2*dot*dot<d*(dx*dx+dz*dz))continue;
+            double value=s.weight(now,mode)/d;
+            if(value>score && hazard(dim,s.x+.5,y,s.z+.5,now,mode,false)==0){
+                best=s;score=value;
+            }
+        }
+        return best;
     }
 
     private static double clearanceRadius(double weight){

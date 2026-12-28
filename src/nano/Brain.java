@@ -147,11 +147,12 @@ final class Brain {
     private BlockPos food;
     private boolean foodSeen,focused;
     private int focusRays,pruned;
-    private CowMemory history;
+    PlaceMemory history;
     private final FoodSearch foodSearch;
     private final HuntSearch huntSearch;
     void memoryMode(Places.Mode mode){
-        history=species==Species.COW && mode!=Places.Mode.OFF?new CowMemory(bot,mode):null;
+        history=mode!=Places.Mode.OFF && species.remembers()?new PlaceMemory(bot,mode):null;
+        if(fauna!=null)fauna.forgetRoute();
     }
     String motion="idle", seen="none";
     double bestRisk;
@@ -338,7 +339,14 @@ final class Brain {
         if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
         skills.select(goal);
-        if(history!=null){
+        if(history!=null && species==Species.WOLF){
+            history.decided(level,goal==Goal.FLEE,goal==Goal.PURSUE || goal==Goal.COMBAT,false);
+            if(goal==Goal.SEARCH && !emergency && !skills.active()){
+                var site=history.recall(level,null);
+                if(site!=null)return (float)Math.toDegrees(Math.atan2(bot.getX()-site.x()-.5,site.z()+.5-bot.getZ()));
+            }else history.interrupt();
+        }
+        if(history!=null && species==Species.COW){
             history.scanned(sight);
             if(goal!=Goal.SEARCH)history.interrupt();
             history.observe(level,eating?previousFood:food,eating && needs.hunger()<hungerBefore,safe && !urgent());
@@ -471,6 +479,7 @@ final class Brain {
         setNeeds(next);
         bites++;
         if(fauna!=null)fauna.atePrey();
+        if(history!=null)history.hunted((ServerLevel)bot.level());
     }
     void nativeHit(Nano owner,LivingEntity victim){
         if(Ecology.ENABLED){

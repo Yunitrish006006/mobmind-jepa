@@ -75,6 +75,10 @@ enum Species {
     final Diet diet;
     final Family family;
     private static final Species[] ALL=values();
+    boolean remembers(){
+        return this==COW || Ecology.ENABLED && (this==WOLF || extended() && (move==Move.LAND || move==Move.HOP)
+            && diet!=Diet.NONE && (grazes() || predator()) && this!=ZOMBIE_VILLAGER && this!=HUSK && this!=FROSTBITE);
+    }
     boolean extended(){return source>6;}
     boolean pairs(){return family==Family.PAIR || family==Family.HIVE || family==Family.EGGS;}
     boolean water(){return move==Move.AMPHIBIOUS || move==Move.WATER;}

@@ -1,0 +1,116 @@
+{
+  "protocol": "ecology-feeding-v1",
+  "manifest_sha256": "9ee91fe5769057afc5625782e988853692f0125bc4f3ed9710ecfeb78ca634ae",
+  "sha256": {
+    "jar": "73c22e58ab94eaca1c1bb6807355b2ef75c67c55bab598f4ea447bbcf72aaeb8",
+    "model": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+    "server": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+    "collector": "dace15f466360e0ecac0668be891767306304762d7e8924717b202d8b899dc8e",
+    "validator": "e496c545909e9ad384260b84a0add1829f63883d3a3357df3f308cf24f2eefab"
+  },
+  "version": 1797769274401,
+  "seeds": {
+    "train": 630701,
+    "valid": 630702,
+    "test": 630703
+  },
+  "horizon_ticks": 5,
+  "baseline": "Per-species training means",
+  "train": {
+    "sheep": {
+      "rows": 14,
+      "damage_events": 0,
+      "risk": 0.0,
+      "clearance_blocks": 0.7737769782543182
+    },
+    "pig": {
+      "rows": 14,
+      "damage_events": 0,
+      "risk": 0.0,
+      "clearance_blocks": 0.6535215675830841
+    },
+    "rabbit": {
+      "rows": 16,
+      "damage_events": 0,
+      "risk": 0.0,
+      "clearance_blocks": 1.2237730622291565
+    }
+  },
+  "scores": {
+    "valid": {
+      "sheep": {
+        "n": 14,
+        "damage_events": 0,
+        "brier": 7.83710762952694e-10,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 2.7688045520335436e-05,
+        "clearance_mae": 0.4580044150352478,
+        "constant_clearance_mae": 0.51265949010849
+      },
+      "pig": {
+        "n": 14,
+        "damage_events": 0,
+        "brier": 2.095798201651178e-09,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 4.509720383794047e-05,
+        "clearance_mae": 0.7550692558288574,
+        "constant_clearance_mae": 0.5193064212799072
+      },
+      "rabbit": {
+        "n": 16,
+        "damage_events": 0,
+        "brier": 2.222899198045525e-09,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 4.296670522307977e-05,
+        "clearance_mae": 0.7330314517021179,
+        "constant_clearance_mae": 1.5940135717391968
+      }
+    },
+    "test": {
+      "sheep": {
+        "n": 14,
+        "damage_events": 0,
+        "brier": 8.40789660117025e-10,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 2.867169678211212e-05,
+        "clearance_mae": 0.2583911418914795,
+        "constant_clearance_mae": 0.51265949010849
+      },
+      "pig": {
+        "n": 14,
+        "damage_events": 0,
+        "brier": 2.5452213670007495e-09,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 4.9656366172712296e-05,
+        "clearance_mae": 0.7828622460365295,
+        "constant_clearance_mae": 0.5193064212799072
+      },
+      "rabbit": {
+        "n": 16,
+        "damage_events": 0,
+        "brier": 2.6012418885557054e-09,
+        "constant_brier": 0.0,
+        "estimated_risk_on_damage": null,
+        "estimated_risk_on_no_damage": 4.605735375662334e-05,
+        "clearance_mae": 0.7116842269897461,
+        "constant_clearance_mae": 1.5940135717391968
+      }
+    }
+  },
+  "units": {
+    "clearance_mae": "blocks",
+    "constant_clearance_mae": "blocks"
+  },
+  "trained": false,
+  "promotion_eligible": false,
+  "limitations": [
+    "One feeding episode per seed, with correlated transitions.",
+    "Injury sensitivity cannot be estimated in cells without damage events.",
+    "Offline predictions do not establish a behavioral benefit."
+  ]
+}

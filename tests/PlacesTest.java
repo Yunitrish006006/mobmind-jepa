@@ -77,6 +77,22 @@ public class PlacesTest {
         assert crowded.detour("other",x,64,z,300,ADAPTIVE,180,6)==180;
         assert crowded.detour(dim,x,70,z,300,ADAPTIVE,180,6)==180;
         assert crowded.detour(dim,x,64,10,300,ADAPTIVE,180,12)==180;
+        var success=Places.EMPTY.recordVisit(SAFE,dim,6,64,1,100,ADAPTIVE);
+        assert success.food(dim,0,64,0,101,ADAPTIVE)==null;
+        var refuge=success.refuge(dim,.5,64,.5,101,ADAPTIVE,1,0);
+        assert refuge!=null && refuge.kind()==SAFE;
+        assert success.refuge(dim,.5,64,.5,101,ADAPTIVE,-1,0)==null;
+        assert success.refuge(dim,.5,64,.5,101,ADAPTIVE,0,1)==null;
+        assert success.refuge(dim,.5,64,.5,101,ADAPTIVE,0,0)==null;
+        assert success.refuge(dim,.5,64,.5,101,OFF,1,0)==null;
+        assert success.refuge("other",.5,64,.5,101,ADAPTIVE,1,0)==null;
+        assert success.refuge(dim,.5,64,.5,100+Places.DAY,ADAPTIVE,1,0)==null;
+        assert success.refuge(dim,-8,64,.5,101,ADAPTIVE,1,0)==null;
+        assert success.recordVisit(HURT,dim,6,64,1,104,ADAPTIVE)
+            .refuge(dim,.5,64,.5,105,ADAPTIVE,1,0)==null;
+        var hunt=success.recordVisit(HUNT,dim,2,64,1,103,ADAPTIVE);
+        var prey=hunt.food(dim,.5,64,.5,104,ADAPTIVE);
+        assert prey.kind()==HUNT && hunt.contradict(prey,105,ADAPTIVE).equals(success);
         assert Places.EMPTY.sites().isEmpty();
         System.out.println("Place confidence, expiry, bounds, modes, isolation and eviction OK");
     }

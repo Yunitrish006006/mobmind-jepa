@@ -15,6 +15,7 @@ final class Actor {
     float[] obs=new float[128],next=new float[128];
     private ServerLevel last;
     private int phase,untilDecision;
+    private long lastFaunaTick;
     private float yaw,pitch;
     private Vec3 start;
     final Scheduler.Ticket ticket=new Scheduler.Ticket();
@@ -84,6 +85,62 @@ final class Actor {
         if(!player){brain.cancelCourt();brain.cancelRoute();brain.cancelPlan();brain.stopSteering(owner.terrain);}
     }
     void event(int index){if(phase!=0)action[index]=1;}
+    void stopFaunaCapture(){
+        if(brain.fauna!=null)phase=0;
+    }
+    private boolean faunaFrame(ServerLevel level){
+        // Fauna.plan may overwrite obs on any tick. Keep the open window's
+        // start in next until all five controls have been applied.
+        if(phase==5){
+            float[] old=obs;obs=next;next=old;
+        }
+        if(!Vision.read(level,entity,next,brain.species,null))return false;
+        for(float value:next)if(!Float.isFinite(value) || Math.abs(value)>100)return false;
+        for(int ray=0;ray<120;ray+=8)if(next[ray]<0 || next[ray]>1.001f)return false;
+        return next[123]>=0 && next[123]<=1 && Math.abs(next[126])<=1;
+    }
+    private boolean faunaWindow(Nano owner){
+        var level=(ServerLevel)entity.level();
+        if(!brain.fauna.controlling() || entity.isSpectator() || !level.isPositionEntityTicking(entity.blockPosition())
+            || !Float.isFinite(entity.getYRot()) || !Float.isFinite(entity.getXRot()))return false;
+        long now=level.getGameTime();
+        if(phase>0 && (level!=last || now!=lastFaunaTick+1 || start.distanceToSqr(entity.position())>=64))phase=0;
+        last=level;lastFaunaTick=now;
+        if(phase==0 || phase==5){
+            if(!faunaFrame(level))return false;
+            if(phase==5)owner.sample(this,level);
+            phase=0;start=entity.position();
+            yaw=entity.getYRot();pitch=entity.getXRot();
+            Arrays.fill(action,0);
+            Brain.facing(action,yaw);
+        }
+        return true;
+    }
+    boolean tickFauna(Nano owner){
+        if(!owner.collecting() || (brain.species!=Species.SHEEP && brain.species!=Species.PIG && brain.species!=Species.RABBIT))
+            return brain.fauna.tick(owner,this);
+        boolean ready=faunaWindow(owner);
+        int jumps=brain.jumps;
+        boolean owns=brain.fauna.tick(owner,this);
+        Mob mob=brain.bot;
+        if(!ready || !owns || !Float.isFinite(mob.zza) || !Float.isFinite(mob.xxa)
+            || !Float.isFinite(mob.getYRot()) || !(Math.abs(mob.getXRot())<=90)){
+            phase=0;
+            return owns;
+        }
+        // Read control output before physics, never infer intent from displacement.
+        if(mob.zza>0)action[0]+=.2f;
+        if(mob.zza<0)action[1]+=.2f;
+        if(mob.xxa>0)action[2]+=.2f;
+        if(mob.xxa<0)action[3]+=.2f;
+        if(mob.isJumping() || brain.jumps!=jumps)action[4]=1;
+        if(mob.isShiftKeyDown())action[5]=1;
+        if(mob.isSprinting() || mob.zza>0 && mob.getMoveControl().getSpeedModifier()>1)action[6]=1;
+        action[7]=(float)Math.IEEEremainder((double)mob.getYRot()-yaw,360)/180;
+        action[8]=(mob.getXRot()-pitch)/180;
+        phase++;
+        return true;
+    }
     void tick(Nano owner) {
         ServerLevel level=(ServerLevel)entity.level();
         if(level!=last || entity.isSpectator() || !level.isPositionEntityTicking(entity.blockPosition())) {

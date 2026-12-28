@@ -6,8 +6,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 
 // Server thread only. A site suggests a heading, never a live food or threat observation.
-final class CowMemory {
-    private final Mob cow;
+final class PlaceMemory {
+    private final Mob mob;
     final Places.Mode mode;
     private Places places;
     private boolean hasDanger;
@@ -25,11 +25,15 @@ final class CowMemory {
     private long retryAfter;
     private double closest;
     private long progressAt;
+    private int clearAt,escapes,interrupted,hunts,returns;
+    private BlockPos flight;
+    private String flightDim;
+    private boolean hunting;
 
-    CowMemory(Mob cow,Places.Mode mode){
-        this.cow=cow;
+    PlaceMemory(Mob mob,Places.Mode mode){
+        this.mob=mob;
         this.mode=mode;
-        setPlaces(Lineages.places(cow));
+        setPlaces(Lineages.places(mob));
     }
     private void setPlaces(Places next){
         places=next;
@@ -41,17 +45,18 @@ final class CowMemory {
     private void save(Places next){
         if(next==places)return;
         setPlaces(next);
-        Lineages.savePlaces(cow,next);
+        Lineages.savePlaces(mob,next);
     }
     private void visit(Places.Kind kind,BlockPos pos,String dim,long now){
         save(places.recordVisit(kind,dim,pos.getX(),pos.getY(),pos.getZ(),now,mode));
     }
     void hurt(String dim,long now){
         hits++;
+        if(flight!=null){flight=null;interrupted++;}
         sweepPitch=0;
         crossing=null;
         detourTarget=null;
-        visit(Places.Kind.HURT,cow.blockPosition(),dim,now);
+        visit(Places.Kind.HURT,mob.blockPosition(),dim,now);
         checking=null;
     }
     // Wait for late damage. One crossing can weaken a single old injury once.
@@ -62,7 +67,7 @@ final class CowMemory {
         }
         if(crossing!=null){
             if(!crossing.dimension().equals(dim))crossing=null;
-            else if(cow.tickCount>=confirmAt && crossing.distanceSq(cow.getX(),cow.getZ())>2.25){
+            else if(mob.tickCount>=confirmAt && crossing.distanceSq(mob.getX(),mob.getZ())>2.25){
                 Places next=places.contradict(crossing,now,mode);
                 if(next!=places){
                     safeVisits++;
@@ -74,10 +79,10 @@ final class CowMemory {
         }
         for(var site:places.sites()){
             if(site.kind()==Places.Kind.HURT && site.dimension().equals(dim)
-                && site.y()==cow.getBlockY() && site.distanceSq(cow.getX(),cow.getZ())<=1
+                && site.y()==mob.getBlockY() && site.distanceSq(mob.getX(),mob.getZ())<=1
                 && now-site.tick()>2400 && site.weight(now,mode)>0){
                 crossing=site;
-                confirmAt=cow.tickCount+40;
+                confirmAt=mob.tickCount+40;
                 break;
             }
         }
@@ -94,9 +99,51 @@ final class CowMemory {
         dining=ate;
         if(food!=null)checking=null;
     }
+    void hunted(ServerLevel level){
+        if(hunting)return;
+        hunting=true;
+        hunts++;
+        visit(Places.Kind.HUNT,mob.blockPosition(),level.dimension().identifier().toString(),
+            level.getServer().overworld().getGameTime());
+        retryAfter=0;
+    }
+    void decided(ServerLevel level,boolean fled,boolean pursuing,boolean eating){
+        if(!pursuing)hunting=false;
+        if(!eating)dining=false;
+        if(!fled && flight==null && !hasDanger)return;
+        String dim=level.dimension().identifier().toString();
+        long now=level.getServer().overworld().getGameTime();
+        if(hasDanger)checkSafety(dim,now,!fled && !pursuing);
+        if(fled){
+            if(flight==null || !dim.equals(flightDim)){
+                flight=mob.blockPosition();flightDim=dim;
+            }
+            clearAt=mob.tickCount+40;
+        }else if(flight!=null && mob.tickCount>=clearAt){
+            if(dim.equals(flightDim) && mob.onGround() && !mob.isInWater() && !pursuing
+                && flight.distSqr(mob.blockPosition())>=16){
+                visit(Places.Kind.SAFE,mob.blockPosition(),dim,now);
+                escapes++;
+            }
+            flight=null;
+        }
+    }
+    Places.Site refuge(ServerLevel level,double dx,double dz){
+        if(places.sites().isEmpty())return null;
+        var site=places.refuge(level.dimension().identifier().toString(),mob.getX(),mob.getBlockY(),mob.getZ(),
+            level.getServer().overworld().getGameTime(),mode,dx,dz);
+        if(site!=null)returns++;
+        return site;
+    }
+    void ate(ServerLevel level,BlockPos food){
+        if(dining)return;
+        visit(Places.Kind.FOOD,food,level.dimension().identifier().toString(),level.getServer().overworld().getGameTime());
+        meals++;dining=true;retryAfter=0;
+    }
+    void abandon(){flight=null;crossing=null;dining=hunting=false;interrupt();}
     int sweepPitch(){return sweepPitch;}
     Places.Site checkSite(){
-        return mode==Places.Mode.ADAPTIVE && checking!=null && checking.distanceSq(cow.getX(),cow.getZ())<=16
+        return mode==Places.Mode.ADAPTIVE && checking!=null && checking.distanceSq(mob.getX(),mob.getZ())<=16
             ?checking:null;
     }
     void scanned(Vision.Sight sight){
@@ -108,13 +155,13 @@ final class CowMemory {
         long now=level.getServer().overworld().getGameTime();
         if(places.sites().isEmpty() || now<retryAfter)return null;
         String dim=level.dimension().identifier().toString();
-        var site=places.food(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode,retries);
+        var site=places.food(dim,mob.getX(),mob.getBlockY(),mob.getZ(),now,mode,retries);
         if(site!=null){
             // SEARCH found no food even underfoot. Never query a distant block.
-            BlockPos here=cow.blockPosition();
+            BlockPos here=mob.blockPosition();
             boolean underfoot=site.x()==here.getX() && site.z()==here.getZ()
                 && (site.y()==here.getY() || site.y()==here.getY()-1);
-            if(cow.onGround() && (underfoot || site==emptySite)){
+            if(mob.onGround() && (underfoot || site==emptySite)){
                 misses++;
                 // Spend one search decision looking farther along the ground.
                 // A blocked route or an expired record never arms this check.
@@ -129,7 +176,7 @@ final class CowMemory {
                 checking=null;
                 return null;
             }
-            double d=site.distanceSq(cow.getX(),cow.getZ());
+            double d=site.distanceSq(mob.getX(),mob.getZ());
             if(site!=checking || d+.25<closest){
                 closest=d;
                 progressAt=now;
@@ -144,20 +191,20 @@ final class CowMemory {
     void interrupt(){sweepPitch=0;checking=null;detourTarget=null;}
     boolean hasDanger(){return hasDanger;}
     boolean followingDetour(){return detourTarget!=null;}
-    void reset(){interrupt();retries=null;crossing=null;dining=false;retryAfter=0;}
+    void reset(){abandon();retries=null;crossing=null;dining=false;retryAfter=0;}
     float detour(String dim,long now,float heading,BlockPos food){
         // Turning away from danger can take the visible patch outside the ray fan.
         // Retain only a short search waypoint. Never set Brain.food or authorize EAT.
         if(food!=null)detourTarget=null;
         if(detourTarget!=null && (now>=detourUntil || !dim.equals(detourDimension)
-            || detourTarget.distSqr(cow.blockPosition())<=1 || detourTarget.distSqr(cow.blockPosition())>144))
+            || detourTarget.distSqr(mob.blockPosition())<=1 || detourTarget.distSqr(mob.blockPosition())>144))
             detourTarget=null;
         if(detourTarget!=null)
-            heading=(float)Math.toDegrees(Math.atan2(cow.getX()-detourTarget.getX()-.5,detourTarget.getZ()+.5-cow.getZ()));
+            heading=(float)Math.toDegrees(Math.atan2(mob.getX()-detourTarget.getX()-.5,detourTarget.getZ()+.5-mob.getZ()));
         BlockPos target=food!=null?food:detourTarget;
-        double range=target!=null?Math.hypot(cow.getX()-target.getX()-.5,cow.getZ()-target.getZ()-.5)
-            :checking!=null?Math.sqrt(checking.distanceSq(cow.getX(),cow.getZ())):0;
-        float course=places.detour(dim,cow.getX(),cow.getBlockY(),cow.getZ(),now,mode,heading,range);
+        double range=target!=null?Math.hypot(mob.getX()-target.getX()-.5,mob.getZ()-target.getZ()-.5)
+            :checking!=null?Math.sqrt(checking.distanceSq(mob.getX(),mob.getZ())):0;
+        float course=places.detour(dim,mob.getX(),mob.getBlockY(),mob.getZ(),now,mode,heading,range);
         if(course!=heading && food!=null){
             detourTarget=food;
             detourDimension=dim;
@@ -166,13 +213,14 @@ final class CowMemory {
         return course;
     }
     double cost(String dim,double x,double z,long now,boolean guided){
-        return places.hazard(dim,x,cow.getBlockY(),z,now,mode,guided);
+        return places.hazard(dim,x,mob.getBlockY(),z,now,mode,guided);
     }
     String info(){
-        long now=((ServerLevel)cow.level()).getServer().overworld().getGameTime();
+        long now=((ServerLevel)mob.level()).getServer().overworld().getGameTime();
         long count=places.sites().stream().filter(s->s.weight(now,mode)>0).count();
         return " places="+count+" recall="+(detourTarget!=null?"detour":checking==null?"none":"food")+" misses="+misses
             +" rescan_rays="+rescanRays+" rescan_hits="+rescanHits
+            +" escapes="+escapes+" interrupted_escapes="+interrupted+" hunts="+hunts+" refuge_uses="+returns
             +" safe_visits="+safeVisits+" learned_meals="+meals+" learned_hurts="+hits;
     }
 }

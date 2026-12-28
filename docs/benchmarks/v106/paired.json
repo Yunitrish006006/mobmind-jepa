@@ -1,0 +1,298 @@
+{
+  "worlds": 12,
+  "seeds": [
+    630801,
+    630802,
+    630803
+  ],
+  "sha256": {
+    "jar": "73c22e58ab94eaca1c1bb6807355b2ef75c67c55bab598f4ea447bbcf72aaeb8",
+    "script": "778ad11941b9d6579d0d8e98aa1a06ac48c6af9f5c48aa6b5a10551a1d49e20b",
+    "driver": "4925cf581656a547c1360eb5604dae43ad2b83501ac8881e0284d771cc6be140",
+    "server": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+    "model": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8"
+  },
+  "arms": {
+    "rules": {
+      "species": {
+        "sheep": {
+          "meals": 0,
+          "opportunities": 3,
+          "meal_ticks": [],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "pig": {
+          "meals": 0,
+          "opportunities": 3,
+          "meal_ticks": [],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 0,
+          "reactions": 0,
+          "false_alarms": 0,
+          "negative_controls": 9,
+          "reaction_ticks": [],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "rabbit": {
+          "meals": 0,
+          "opportunities": 3,
+          "meal_ticks": [],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        }
+      },
+      "deaths": 0,
+      "ai_p95_ms": [
+        1.2563,
+        1.5468,
+        1.015
+      ],
+      "median_p95_ms": 1.2563
+    },
+    "memory": {
+      "species": {
+        "sheep": {
+          "meals": 3,
+          "opportunities": 3,
+          "meal_ticks": [
+            100,
+            100,
+            100
+          ],
+          "removed_forgotten": 3,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "pig": {
+          "meals": 3,
+          "opportunities": 3,
+          "meal_ticks": [
+            80,
+            80,
+            80
+          ],
+          "removed_forgotten": 3,
+          "blocked_forgotten": 0,
+          "threats": 0,
+          "reactions": 0,
+          "false_alarms": 0,
+          "negative_controls": 9,
+          "reaction_ticks": [],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "rabbit": {
+          "meals": 3,
+          "opportunities": 3,
+          "meal_ticks": [
+            160,
+            160,
+            160
+          ],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        }
+      },
+      "deaths": 0,
+      "ai_p95_ms": [
+        2.5227,
+        1.2311,
+        1.8134
+      ],
+      "median_p95_ms": 1.8134
+    },
+    "model": {
+      "species": {
+        "sheep": {
+          "meals": 0,
+          "opportunities": 3,
+          "meal_ticks": [],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 9,
+          "changed": 0
+        },
+        "pig": {
+          "meals": 1,
+          "opportunities": 3,
+          "meal_ticks": [
+            90
+          ],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 0,
+          "reactions": 0,
+          "false_alarms": 0,
+          "negative_controls": 9,
+          "reaction_ticks": [],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "rabbit": {
+          "meals": 0,
+          "opportunities": 3,
+          "meal_ticks": [],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 12,
+          "changed": 5
+        }
+      },
+      "deaths": 0,
+      "ai_p95_ms": [
+        3.3601,
+        0.9881,
+        0.9579
+      ],
+      "median_p95_ms": 0.9881
+    },
+    "combined": {
+      "species": {
+        "sheep": {
+          "meals": 3,
+          "opportunities": 3,
+          "meal_ticks": [
+            100,
+            100,
+            100
+          ],
+          "removed_forgotten": 3,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 9,
+          "changed": 0
+        },
+        "pig": {
+          "meals": 3,
+          "opportunities": 3,
+          "meal_ticks": [
+            80,
+            80,
+            80
+          ],
+          "removed_forgotten": 3,
+          "blocked_forgotten": 0,
+          "threats": 0,
+          "reactions": 0,
+          "false_alarms": 0,
+          "negative_controls": 9,
+          "reaction_ticks": [],
+          "injuries": 0,
+          "forecasts": 0,
+          "changed": 0
+        },
+        "rabbit": {
+          "meals": 2,
+          "opportunities": 3,
+          "meal_ticks": [
+            160,
+            160
+          ],
+          "removed_forgotten": 0,
+          "blocked_forgotten": 0,
+          "threats": 3,
+          "reactions": 3,
+          "false_alarms": 0,
+          "negative_controls": 6,
+          "reaction_ticks": [
+            10,
+            10,
+            10
+          ],
+          "injuries": 0,
+          "forecasts": 15,
+          "changed": 1
+        }
+      },
+      "deaths": 0,
+      "ai_p95_ms": [
+        2.1103,
+        1.575,
+        1.6446
+      ],
+      "median_p95_ms": 1.6446
+    }
+  }
+}

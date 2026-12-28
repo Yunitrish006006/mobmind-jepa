@@ -159,7 +159,38 @@ final class Fauna {
             escape=mob.position().add(point.subtract(mob.position()).yRot(chosen==1?-.61f:.61f));
         }
     }
-    private Vec3 escape;
+    private Vec3 escape,remembered;
+    void forgetRoute(){
+        if(remembered!=null){release();remembered=null;}
+        next=0;
+    }
+    private Vec3 recall(ServerLevel level){
+        var history=b.history;
+        if(history==null)return null;
+        // Only contradict after Harvest and prey checks failed locally. A
+        // hidden or unloaded destination is never evidence of an empty site.
+        var old=history.checkSite();
+        if(old!=null){
+            BlockPos p=new BlockPos(old.x(),old.y(),old.z());
+            if(p.distToCenterSqr(mob.position())>6.25 || !level.isLoaded(p)
+                || !Harvest.visible(mob,Vec3.atCenterOf(p),p))old=null;
+        }
+        var site=history.recall(level,old);
+        if(site==null)return null;
+        BlockPos pos=new BlockPos(site.x(),site.y(),site.z());
+        if(!level.isLoaded(pos))return null;
+        Vec3 point=Vec3.atBottomCenterOf(pos);
+        if(history.hasDanger()){
+            float yaw=(float)Math.toDegrees(Math.atan2(mob.getX()-point.x,point.z-mob.getZ()));
+            float angle=history.detour(level.dimension().identifier().toString(),
+                    level.getServer().overworld().getGameTime(),yaw,null);
+            if(yaw!=angle){
+                Vec3 via=mob.position().add(Vec3.directionFromRotation(0,angle).scale(3));
+                return level.isLoaded(BlockPos.containing(via))?via:null;
+            }
+        }
+        return point;
+    }
 
     private void locateHive(ServerLevel level,Bee bee){
         BlockPos pos=bee.getHivePos();
@@ -203,13 +234,27 @@ final class Fauna {
             goals.offer(Goal.RETURN,100);
         b.goal=goals.best;
         if(b.goal!=Goal.COURT)b.cancelCourt();
+        remembered=null;
+        if(b.history!=null){
+            b.history.decided(level,threat!=null,b.goal==Goal.PURSUE,b.goal==Goal.EAT);
+            if(b.goal==Goal.SEARCH && available && target==null && meal==null)
+                remembered=recall(level);
+            else b.history.interrupt();
+        }
         if(b.goal==Goal.FLEE){
             Vec3 away=threat==null?mob.getLookAngle():mob.position().subtract(threat.position());
             escape=mob.position().add(away.multiply(1,0,1).normalize().scale(5));
+            if(b.history!=null && threat!=null){
+                var refuge=b.history.refuge(level,away.x,away.z);
+                if(refuge!=null){
+                    Vec3 delta=new Vec3(refuge.x()+.5-mob.getX(),0,refuge.z()+.5-mob.getZ());
+                    escape=mob.position().add(delta.normalize().scale(5));
+                }
+            }
             plan(owner,actor,escape);
             if(kind.move==Species.Move.WATER)escape=Aquatic.wetEscape(mob,escape);
         }
-        if(b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
+        if(remembered!=null || b.goal==Goal.FLEE || b.goal==Goal.FORAGE || b.goal==Goal.PURSUE || b.goal==Goal.RETURN){
             own();
             Vec3 goal=destination();
             mob.getNavigation().moveTo(goal.x,goal.y,goal.z,b.goal==Goal.FLEE?1.3:1);
@@ -217,6 +262,7 @@ final class Fauna {
     }
     private Vec3 destination(){
         return switch(b.goal){
+            case SEARCH -> remembered;
             case FLEE -> escape;
             case PURSUE -> target.position();
             case RETURN -> Vec3.atCenterOf(kind==Species.MAGMA_CUBE?heat:hive);
@@ -232,6 +278,7 @@ final class Fauna {
         if(taken<=0){meal=null;next=0;return;}
         b.nourish(owner,taken);
         b.setNeeds(new Needs(b.needs.hunger()-taken,b.needs.fatigue()));
+        if(b.history!=null)b.history.ate(level,meal.block()!=null?meal.block():mob.blockPosition());
         source=meal.drop()==null?"block":"item";
         b.eatTicks++;
         if(mob instanceof Sheep sheep && sheep.isSheared())sheep.ate();
@@ -274,6 +321,7 @@ final class Fauna {
             return true;
         }
         if(nativeTask() || mob.getTarget()!=null && !prey(mob.getTarget())){
+            if(b.history!=null)b.history.abandon();
             release();owner.scheduler.cancel(actor.ticket);
             b.goal=mob.getTarget()==null?Goal.IDLE:Goal.COMBAT;
             b.motion="native";next=0;
@@ -286,6 +334,14 @@ final class Fauna {
             }
             next=mob.tickCount+kind.interval;
             decide(owner,actor,level);
+        }
+        if(b.goal==Goal.SEARCH && remembered!=null){
+            // Remembered coordinates justify navigation only. Never walk
+            // blindly past a failed path, and never debit via a remembered site.
+            if(mob.getNavigation().isDone())step(null);
+            else step(remembered);
+            b.motion="recall";
+            return true;
         }
         switch(b.goal){
             case TEND,REJOIN -> {
@@ -308,8 +364,11 @@ final class Fauna {
             case REST -> {own();step(null);}
             case FLEE,FORAGE -> {
                 own();
-                if(b.goal==Goal.FORAGE && kind==Species.CAMEL && meal.close(mob)){
-                    step(null);next=0;
+                // A rabbit can land and jump again between two decisions.
+                // Hold the last approach, then revalidate the meal on the ground.
+                if(b.goal==Goal.FORAGE && (kind==Species.CAMEL || kind==Species.RABBIT) && meal.close(mob)){
+                    step(null);
+                    if(mob.onGround())next=0;
                 }else step(destination());
             }
             case PURSUE -> {own();hunt(level);}
