@@ -255,11 +255,11 @@ final class Vision {
         var state=level.getBlockState(pos);
         if(!state.getFluidState().isEmpty())return;
         if(sight.followFood!=null){
-            if(Species.COW.food(state)){
+            if(Pasture.available(level,pos,Species.COW,state)){
                 sight.food=pos;
                 sight.foodDistance=sight.foodScore(actor.position(),pos,eye.distanceToSqr(hit.getLocation()));
             }
-        }else if(!Species.COW.food(state))sight.emptySite=sight.checkSite;
+        }else if(!Pasture.available(level,pos,Species.COW,state))sight.emptySite=sight.checkSite;
     }
 
     // One rule-only fan between the horizontal and downward model rays.
@@ -272,7 +272,7 @@ final class Vision {
             var hit=level.clip(new ClipContext(eye,end,ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,actor));
             if(hit.getType()!=HitResult.Type.BLOCK)continue;
             var state=level.getBlockState(hit.getBlockPos());
-            if(!state.getFluidState().isEmpty() || !Species.COW.food(state))continue;
+            if(!state.getFluidState().isEmpty() || !Pasture.available(level,hit.getBlockPos(),Species.COW,state))continue;
             double d=sight.foodScore(actor.position(),hit.getBlockPos(),eye.distanceToSqr(hit.getLocation()));
             if(d>=sight.foodDistance || occluded(eye,hit.getLocation(),null,near,visibility,bounds))continue;
             sight.food=hit.getBlockPos();
@@ -392,7 +392,7 @@ final class Vision {
                 else if(b instanceof DoorBlock || b instanceof LeverBlock || b instanceof ButtonBlock
                     || b instanceof ChestBlock || b instanceof CraftingTableBlock || b instanceof TrapDoorBlock)kind=2;
                 else kind=1;
-                if(sight!=null && sight.seekFood && kind==1 && self.food(s)){
+                if(sight!=null && sight.seekFood && kind==1 && Pasture.available(level,pos,self,s)){
                     double score=sight.foodScore(actor.position(),pos,d);
                     if(score<sight.foodDistance){
                         sight.food=pos;sight.foodDistance=score;

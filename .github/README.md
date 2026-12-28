@@ -1,12 +1,14 @@
 # MobMind JEPA
 
-Minecraft Java 26.4 · Fabric 伺服器端模組 · v0.9.0 遊戲端開發版
+Minecraft Java 26.4 · Fabric 伺服器端模組 · v1.0.0-alpha.1 遊戲端開發版
 
 村民遇到殭屍會逃跑，牛會在吃草和休息之間選擇，狼可以追獵或跟隨主人。MobMind JEPA 讓生物依據需求、視線、個性和受傷經驗選擇目標，再用一份 15,618 參數的世界模型比較可行動作。碰撞、傷害、死亡與專屬任務沿用 Minecraft 原生機制。
 
 **[下載穩定版 v0.6.1](https://github.com/Yunitrish006006/mobmind-jepa/raw/main/dist/mobmind-jepa-v0.6.1-mc26.4.zip)**
 
 **[安裝與打包手冊](../README.md)** · [測試結果](../RESULTS.md) · [架構與效能圖表](../docs/inference.pdf)
+
+[v1.0.0-alpha.1 生態試驗](../docs/ecology.md)讓六種生物從實際進食取得營養。牛和野狼能在安全、吃飽且有合適同伴時繁殖。子代繼承雙親個性，建立自己的世系。以開發版原始碼建置後，在 `-jar` 前加入 `-Djepa.ecology=on` 啟用，預設關閉。
 
 v0.9.0 可讓牛記住經常見面的同伴。伺服器啟動時在 `-jar` 前加上 `-Djepa.social=familiar`，牛在群聚時會優先靠近看得見的熟牛。改用 `-Djepa.social=alarm`，還可依熟牛親眼看見野狼時的逃生方向短暫避險。預設 `off`。[牛群試驗](../docs/herd.md)中，警報組 16 場都在第一刻逃跑。持續追擊下三組每場都有牛受傷和死亡。雙狼限時追擊時，警報組在 16 場中分別少受傷、少走散各一場。兩種社交模式都超過成本門檻。詳見[限時暴露](../docs/herd-window.md)、[重啟與轉生](../docs/social-life.md)及[負載測試](../docs/social-cost.md)。
 

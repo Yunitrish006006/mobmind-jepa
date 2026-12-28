@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 export TMPDIR="$PWD/build"
+test_jar=${JEPA_TEST_JAR:-build/nano.jar}
 .venv/bin/python tests/test_training.py
 tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/RolloutParity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
 tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
@@ -45,9 +46,15 @@ tools/jdk/bin/java -ea -cp build/test nano.SocialTest
 .venv/bin/python -B -m unittest discover -s tests -p test_compare_species.py
 .venv/bin/python -m unittest discover -s tests -p test_behavior_profile.py
 tools/jdk/bin/java -ea -cp build/test nano.MindTest
+tools/jdk/bin/javac -proc:none -cp "build/test:build/cp/*" -d build/test tests/MindSaveTest.java
+tools/jdk/bin/java -ea -cp "build/test:build/cp/*" nano.MindSaveTest
 tools/jdk/bin/javac -d build/test src/nano/Needs.java src/nano/Goals.java src/nano/PathRetry.java tests/NeedsTest.java tests/PathRetryTest.java
 tools/jdk/bin/java -ea -cp build/test nano.PathRetryTest
 tools/jdk/bin/java -ea -cp build/test nano.NeedsTest
+tools/jdk/bin/javac -cp build/test -d build/test src/nano/Nutrition.java src/nano/FoodStock.java tests/NutritionTest.java tests/FoodStockTest.java
+tools/jdk/bin/java -ea -cp build/test nano.NutritionTest
+tools/jdk/bin/java -ea -cp build/test nano.FoodStockTest
+.venv/bin/python -B -m unittest discover -s tests -p 'test_ecology_*.py'
 for input in server/jepa/reports/*.parity; do
     if test -f "$input"; then
         tools/jdk/bin/java -cp build/test nano.Parity "${input%.parity}.bin" "$input"
@@ -61,10 +68,10 @@ for weights in server/jepa/active.bin server/jepa/previous.bin; do
         tools/jdk/bin/java -ea -cp build/test nano.ChoiceTest "$weights"
     fi
 done
-tools/jdk/bin/javac -proc:none -cp 'build/nano.jar:build/cp/*' -d build/test tests/VisionTest.java tests/SearchTest.java tests/PathMemoTest.java
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.VisionTest
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.SearchTest
-tools/jdk/bin/java -ea -cp 'build/test:build/nano.jar:build/cp/*' nano.PathMemoTest
+tools/jdk/bin/javac -proc:none -cp "$test_jar:build/cp/*" -d build/test tests/VisionTest.java tests/SearchTest.java tests/PathMemoTest.java
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.VisionTest
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.SearchTest
+tools/jdk/bin/java -ea -cp "build/test:$test_jar:build/cp/*" nano.PathMemoTest
 tools/jdk/bin/javac -cp build/test -d build/test src/nano/Planner.java src/nano/Inference.java tests/PlannerTest.java tests/InferenceTest.java
 previous=server/jepa/previous.bin
 if ! test -f "$previous"; then

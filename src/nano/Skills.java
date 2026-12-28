@@ -5,6 +5,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.cubemob.Slime;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -178,8 +179,8 @@ final class Skills {
         if(current!=null){
             if(fullTick() || current.requiresUpdateEveryTick()){
                 // A partner may already have bred since the last auction.
-                if(task!=Goal.BREED || !(mob instanceof Wolf wolf)
-                    || (wolf.isInLove() && current.canContinueToUse()))current.tick();
+                if(task!=Goal.BREED || mob instanceof Animal animal
+                    && animal.isInLove() && current.canContinueToUse())current.tick();
             }
         }else if(combat(task)){
             var actions=nativeAI.jepaActions();

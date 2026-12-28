@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.phys.*;
@@ -79,6 +80,48 @@ final class Brain {
     private final Goals goals=new Goals();
     private Goal goal=Goal.IDLE;
     private Needs needs;
+    Nutrition nutrition;
+    Ecology.Pair pair;
+    int nextMateCheck;
+    private long consumed;
+    void cancelCourt(){if(pair!=null)pair.cancel();}
+    boolean canCourt(long now){
+        return (species==Species.COW || species==Species.WOLF) && nutrition.ready(now)
+            && bot instanceof Animal animal && animal.getAge()==0 && !animal.isInLove()
+            && !(animal instanceof Wolf w && w.isTame())
+            && needs.hunger()<5400 && needs.fatigue()<7200
+            && !urgent() && memory.recent(Memory.DANGER,bot.tickCount)<0
+            && !skills.active() && !navigating() && goal!=Goal.EAT && goal!=Goal.REST
+            && bot.isAlive() && bot.getHealth()>=bot.getMaxHealth()*.75f
+            && bot.onGround() && !bot.isInWater() && !bot.isPassenger() && !bot.isSleeping() && !bot.isNoAi();
+    }
+    void spend(long now){
+        nutrition=nutrition.spent(now);
+        Lineages.saveNutrition(bot,nutrition);
+        ((Animal)bot).setAge(Nutrition.COOLDOWN);
+    }
+    private void nourish(Nano owner,int actual){
+        if(!Ecology.ENABLED || actual<=0)return;
+        consumed+=actual;
+        owner.ecology.foodUsed+=actual;
+        var next=nutrition.gain(actual);
+        if(next!=nutrition){
+            nutrition=next;
+            Lineages.saveNutrition(bot,next);
+        }
+    }
+    String ecologyInfo(){
+        if(!Ecology.ENABLED)return "";
+        return " nutrition="+nutrition.reserve()+" ready_at="+nutrition.readyAt()
+            +" parent_a="+(mind.parents()==null?"none":mind.parents().a())
+            +" parent_b="+(mind.parents()==null?"none":mind.parents().b())
+            +" consumed="+consumed+" courting="+(pair==null?0:pair.contact)
+            +" age_ticks="+(bot instanceof Animal animal?animal.getAge():0);
+    }
+    void overrideNeeds(Needs value){
+        if(Ecology.ENABLED){cancelCourt();activeTicks=0;}
+        setNeeds(value);
+    }
     private int activeTicks,panicUntil,foodUntil,restTicks,eatTicks,bites;
     private BlockPos food;
     private boolean foodSeen,focused;
@@ -102,7 +145,7 @@ final class Brain {
             || goal==Goal.DEFEND;
     }
     boolean responsive(){
-        return skills.active() || goal==Goal.EAT || goal==Goal.FORAGE || goal==Goal.REST
+        return pair!=null || skills.active() || goal==Goal.EAT || goal==Goal.FORAGE || goal==Goal.REST
             || bot.isInWater() || bot.isSleeping() || bot.isBaby()
             || bot instanceof Wolf wolf && wolf.isTame()
             || bot instanceof net.minecraft.world.entity.animal.Animal animal && animal.isInLove()
@@ -119,6 +162,7 @@ final class Brain {
         skills=new Skills(bot,species);
         memory=new Memory(species.memory);
         needs=Lineages.body(bot);
+        nutrition=Ecology.ENABLED?Lineages.nutrition(bot):Nutrition.EMPTY;
         home=bot.position();health=bot.getHealth();
     }
     void reset(){
@@ -147,6 +191,7 @@ final class Brain {
             memory.put(Memory.PAIN,bot.getX(),bot.getZ(),bot.tickCount);
             var source=bot.getLastDamageSource();
             injury(cause!=null?cause:source==null?"unknown":source.getMsgId());
+            cancelCourt();
             damage++;
             panicUntil=bot.tickCount+40;
         }
@@ -186,15 +231,15 @@ final class Brain {
     private BlockPos findFood(ServerLevel level,int now){
         if(!seekingFood())return null;
         var here=bot.blockPosition();
-        if(species.food(level.getBlockState(here)))return here;
-        if(bot.onGround() && species.food(level.getBlockState(here.below())))return here.below();
+        if(Pasture.available(level,here,species,level.getBlockState(here)))return here;
+        if(bot.onGround() && Pasture.available(level,here.below(),species,level.getBlockState(here.below())))return here.below();
         if(sight.food!=null){
             foodUntil=now+40;
             return sight.food;
         }
         // Adaptive cows already re-checked the visible surface and occluders.
         if(sight.followFood!=null)return null;
-        if(food!=null && now<=foodUntil && food.distSqr(here)<144 && species.food(level.getBlockState(food))){
+        if(food!=null && now<=foodUntil && food.distSqr(here)<144 && Pasture.available(level,food,species,level.getBlockState(food))){
             var hit=level.clip(new ClipContext(bot.getEyePosition(),Vec3.atCenterOf(food),
                 ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,bot));
             if(hit.getType()==HitResult.Type.BLOCK && hit.getBlockPos().equals(food))return food;
@@ -223,10 +268,19 @@ final class Brain {
         boolean eating=safe && goal==Goal.EAT && near && food.equals(previousFood);
         boolean resting=safe && (goal==Goal.REST || skills.resting());
         if(resting)restTicks+=activeTicks;
-        if(eating)eatTicks+=activeTicks;
         int hungerBefore=needs.hunger();
-        setNeeds(needs.advance(activeTicks,species.metabolism,speed>0 || skills.active()?species.effort:1,
-            goal==Goal.FLEE,resting,eating));
+        Needs next=needs.advance(activeTicks,species.metabolism,speed>0 || skills.active()?species.effort:1,
+            goal==Goal.FLEE,resting,eating);
+        if(eating && Ecology.ENABLED){
+            int taken=Pasture.consume(level,food,species,hungerBefore-next.hunger());
+            next=new Needs(hungerBefore-taken,next.fatigue());
+            nourish(nano,taken);
+            if(!Pasture.available(level,food,species,level.getBlockState(food))){
+                food=null;near=false;sight.followPlant=false;
+            }
+        }
+        if(eating && next.hunger()<hungerBefore)eatTicks+=activeTicks;
+        setNeeds(next);
         activeTicks=0;
         LivingEntity owner=tame?((Wolf)bot).getOwner():null;
         Vec3 back=(owner!=null?owner.position():tame?bot.position():home).subtract(bot.position());
@@ -245,7 +299,9 @@ final class Brain {
         if(WolfChoice.ENABLED && species==Species.WOLF && !emergency)
             skills.chooseWolf(goals,nano,this,observation);
         if(social!=null && social.react(nano,goals.best))goals.offer(Goal.FLEE,100);
+        if(Ecology.ENABLED && safe)nano.ecology.compete(nano,level,this,goals);
         goal=goals.best;
+        if(goal!=Goal.COURT)cancelCourt();
         groupId=goal==Goal.GROUP?target.getId():-1;
         if(navigating() && goal!=route.owner)cancelRoute();
         if(goal!=previous && !skills.active())bot.getNavigation().stop();
@@ -253,7 +309,7 @@ final class Brain {
         if(history!=null){
             history.scanned(sight);
             if(goal!=Goal.SEARCH)history.interrupt();
-            history.observe(level,food,eating && needs.hunger()<hungerBefore,safe && !urgent());
+            history.observe(level,eating?previousFood:food,eating && needs.hunger()<hungerBefore,safe && !urgent());
             // Hunger may have crossed the search threshold during advance().
             // A skipped food scan is never evidence that a remembered patch is empty.
             if(goal==Goal.SEARCH && sight.seekFood && !emergency && !skills.active()){
@@ -276,7 +332,7 @@ final class Brain {
             case GROUP -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-target.getX(),target.getZ()-bot.getZ()));}
             case RETURN -> {return (float)Math.toDegrees(Math.atan2(-back.x,back.z));}
             case FORAGE -> {return (float)Math.toDegrees(Math.atan2(bot.getX()-food.getX()-.5,food.getZ()+.5-bot.getZ()));}
-            case EAT, REST, TRAVEL -> {return bot.getYRot();}
+            case EAT, REST, TRAVEL, COURT -> {return bot.getYRot();}
             default -> {}
         }
         if(now>=nextTurn || bot.horizontalCollision){
@@ -318,6 +374,11 @@ final class Brain {
     // Runs during serverAiStep. Vanilla LivingEntity.aiStep performs travel exactly once.
     void move(Nano owner,boolean hold) {
         activeTicks++;
+        if(goal==Goal.COURT){
+            if(pair!=null && !hold && !urgent() && !owner.collecting())pair.drive(this);
+            else {bot.setZza(0);bot.setXxa(0);}
+            return;
+        }
         if(skills.active()){stopSteering(owner.terrain);skills.tick();return;}
         if(navigating()){
             if(goal==route.owner)route.tick(bot,owner.terrain,species.speed/.16);
@@ -356,14 +417,20 @@ final class Brain {
 
     // Native attacks enter through Fabric damage events. JEPA melee is counted
     // here in attack() instead, so neither impact nor feeding is counted twice.
-    void nativeHit(LivingEntity victim){
+    private void bite(Nano owner){
+        var next=needs.bite();
+        nourish(owner,needs.hunger()-next.hunger());
+        setNeeds(next);
+        bites++;
+    }
+    void nativeHit(Nano owner,LivingEntity victim){
         if(!skills.active())return;
         hits++;
         if(goal==Goal.COMBAT && species.hunts(victim.getType()) && needs.hunger()>0){
-            setNeeds(needs.bite());bites++;
+            bite(owner);
         }
     }
-    private boolean attack(ServerLevel level,float[] a) {
+    private boolean attack(Nano owner,ServerLevel level,float[] a) {
         LivingEntity target=sight.target;
         if(target==null || !species.hunts(target.getType()) || !Nano.managed(target)
             || bot.tickCount<cooldown || !bot.isWithinMeleeAttackRange(target)
@@ -372,7 +439,7 @@ final class Brain {
         bot.swingForAttack(net.minecraft.world.InteractionHand.MAIN_HAND);
         if(bot.doHurtTarget(level,target)){
             hits++;
-            if(needs.hunger()>0){setNeeds(needs.bite());bites++;}
+            if(needs.hunger()>0){bite(owner);}
         }
         a[10]=1;
         return true;
@@ -438,6 +505,11 @@ final class Brain {
             if(huntSearch.move(searching,obs,yaw,bot.getX(),bot.getZ()))desired=huntSearch.heading();
             inspect=huntSearch.glance();
         }
+        if(goal==Goal.COURT){
+            stopSteering(owner.terrain);
+            speed=vertical=0;launch=false;bestRisk=0;motion="court";
+            return;
+        }
         if(follow(owner,level))return;
         cancelRoute();
         if(skills.active()){
@@ -447,7 +519,7 @@ final class Brain {
         }
         float pitch=bot.getXRot();
         boolean stationary=goal==Goal.REST || goal==Goal.EAT;
-        boolean contact=stationary || (goal==Goal.PURSUE && attack(level,action)) || open(level,obs,action);
+        boolean contact=stationary || (goal==Goal.PURSUE && attack(owner,level,action)) || open(level,obs,action);
         boolean blocked=bot.horizontalCollision || ((obs[58]==1 || obs[59]==1) && obs[56]<.09);
         boolean fly=species.flies();
         if(fly){

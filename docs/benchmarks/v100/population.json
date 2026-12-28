@@ -1,0 +1,4926 @@
+{
+  "version": "1.0.0-alpha.1",
+  "jar_sha256": "7c61bcbd3d3f9d37f9ca4521effce15dd2706b58c87e63c367e2504073238329",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "driver_sha256": "17cc988a9707c76acd129021e16d74097911486f3f674620d6b2b59841510bcb",
+  "ecology": "on",
+  "social": "off",
+  "profile": "FULL",
+  "workers": 0,
+  "chance": 0,
+  "initial_needs": [
+    90,
+    0
+  ],
+  "founders_per_pen": 4,
+  "patches": {
+    "abundant": 9,
+    "shared": 1,
+    "bare": 0
+  },
+  "capacity_per_patch": 12000,
+  "max_regrowth_per_tick_per_patch": 5,
+  "restored_formula": "consumed + remaining - initial_stock",
+  "cooldown_ticks": 6000,
+  "local_limit": 12,
+  "maturity_ticks": 24000,
+  "target_ticks": [
+    0,
+    100,
+    200,
+    600,
+    1200,
+    1800,
+    2400,
+    3000,
+    3600,
+    4200,
+    4800,
+    5400,
+    6000,
+    6600,
+    7200,
+    8400,
+    9600,
+    10800,
+    12000,
+    13200,
+    14400,
+    15600,
+    16800,
+    18000,
+    19200,
+    20400,
+    21600,
+    22800,
+    24000,
+    25200,
+    26400,
+    27600,
+    28800,
+    30000,
+    31200,
+    32400,
+    33600,
+    34800,
+    36000
+  ],
+  "worlds": [
+    {
+      "seed": 10101,
+      "samples": [
+        {
+          "tick": 0,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 0,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 108000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 12000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 101,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 50400,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 64800,
+              "consumed": 43200,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 4800,
+              "consumed": 7200,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 50400,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 66580,
+              "consumed": 43200,
+              "restored": 1780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 5245,
+              "consumed": 7200,
+              "restored": 445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 55850,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 74580,
+              "consumed": 43200,
+              "restored": 9780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1345,
+              "consumed": 12650,
+              "restored": 1995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 59150,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 86580,
+              "consumed": 43200,
+              "restored": 21780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 795,
+              "consumed": 15950,
+              "restored": 4745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 62200,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 98580,
+              "consumed": 43200,
+              "restored": 33780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 495,
+              "consumed": 19000,
+              "restored": 7495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 2401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 94600,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 82535,
+              "consumed": 75600,
+              "restored": 50135,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3495,
+              "consumed": 19000,
+              "restored": 10495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 98300,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 97535,
+              "consumed": 75600,
+              "restored": 65135,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2495,
+              "consumed": 22700,
+              "restored": 13195,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 101350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 105095,
+              "consumed": 75600,
+              "restored": 72695,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2145,
+              "consumed": 25750,
+              "restored": 15895,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 136950,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 85285,
+              "consumed": 108000,
+              "restored": 85285,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1545,
+              "consumed": 28950,
+              "restored": 18495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 140300,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 103285,
+              "consumed": 108000,
+              "restored": 103285,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 945,
+              "consumed": 32300,
+              "restored": 21245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 5401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 143350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 108000,
+              "consumed": 108000,
+              "restored": 108000,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 645,
+              "consumed": 35350,
+              "restored": 23995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 179000,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 84590,
+              "consumed": 140400,
+              "restored": 116990,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 145,
+              "consumed": 38600,
+              "restored": 26745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 182050,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 99590,
+              "consumed": 140400,
+              "restored": 131990,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 41650,
+              "restored": 29650,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 7201,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 182050,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 104850,
+              "consumed": 140400,
+              "restored": 137250,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2845,
+              "consumed": 41650,
+              "restored": 32495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 8401,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 231350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 84105,
+              "consumed": 183600,
+              "restored": 159705,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2245,
+              "consumed": 47750,
+              "restored": 37995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 9601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 269900,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 80300,
+              "consumed": 216000,
+              "restored": 188300,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1595,
+              "consumed": 53900,
+              "restored": 43495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 10801,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 285300,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 105085,
+              "consumed": 225000,
+              "restored": 222085,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 545,
+              "consumed": 60300,
+              "restored": 48845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 12001,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 331750,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 89210,
+              "consumed": 268200,
+              "restored": 249410,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3045,
+              "consumed": 63550,
+              "restored": 54595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 13201,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 375650,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 75105,
+              "consumed": 306000,
+              "restored": 273105,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2445,
+              "consumed": 69650,
+              "restored": 60095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 14401,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 396615,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 86990,
+              "consumed": 320715,
+              "restored": 299705,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1545,
+              "consumed": 75900,
+              "restored": 65445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 15601,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 443670,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 76140,
+              "consumed": 361370,
+              "restored": 329510,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 645,
+              "consumed": 82300,
+              "restored": 70945,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 16801,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 496685,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 62220,
+              "consumed": 408185,
+              "restored": 362405,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 88500,
+              "restored": 76500,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 18001,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 521330,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 79230,
+              "consumed": 429130,
+              "restored": 400360,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1795,
+              "consumed": 92200,
+              "restored": 81995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 19201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 573655,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 69490,
+              "consumed": 475005,
+              "restored": 436495,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 845,
+              "consumed": 98650,
+              "restored": 87495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 20401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 627455,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 58950,
+              "consumed": 522605,
+              "restored": 473555,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 145,
+              "consumed": 104850,
+              "restored": 92995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 21601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 654870,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 79415,
+              "consumed": 546970,
+              "restored": 518385,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2845,
+              "consumed": 107900,
+              "restored": 98745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 22801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 715215,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 63330,
+              "consumed": 600665,
+              "restored": 555995,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1695,
+              "consumed": 114550,
+              "restored": 104245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 24001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 770020,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 53950,
+              "consumed": 649220,
+              "restored": 595170,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 945,
+              "consumed": 120800,
+              "restored": 109745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 25201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 808610,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 66330,
+              "consumed": 681410,
+              "restored": 639740,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 45,
+              "consumed": 127200,
+              "restored": 115245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 26401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 852750,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 70780,
+              "consumed": 722500,
+              "restored": 685280,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2745,
+              "consumed": 130250,
+              "restored": 120995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 27601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 903435,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 66670,
+              "consumed": 766885,
+              "restored": 725555,
+              "mature_offspring": 2,
+              "hungry": 2
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1895,
+              "consumed": 136550,
+              "restored": 126445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 28801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 940870,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 74115,
+              "consumed": 797970,
+              "restored": 764085,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1045,
+              "consumed": 142900,
+              "restored": 131945,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 30001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 996505,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 64875,
+              "consumed": 849755,
+              "restored": 806630,
+              "mature_offspring": 2,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2895,
+              "consumed": 146750,
+              "restored": 137645,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 31201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1045765,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 63795,
+              "consumed": 892665,
+              "restored": 848460,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2045,
+              "consumed": 153100,
+              "restored": 143145,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 32401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1092475,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 66700,
+              "consumed": 933125,
+              "restored": 891825,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1195,
+              "consumed": 159350,
+              "restored": 148545,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 33601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1135735,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 75450,
+              "consumed": 970285,
+              "restored": 937735,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 545,
+              "consumed": 165450,
+              "restored": 153995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 34801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1180485,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 77865,
+              "consumed": 1008935,
+              "restored": 978800,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 171550,
+              "restored": 159550,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 36001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1242865,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 63810,
+              "consumed": 1068115,
+              "restored": 1023925,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2345,
+              "consumed": 174750,
+              "restored": 165095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        }
+      ],
+      "summary": {
+        "abundant": {
+          "peak": 12,
+          "extinct": false,
+          "boom": false,
+          "stable": false,
+          "minimum_stock": 53950,
+          "below_quarter": false,
+          "recovered": true,
+          "living": 12,
+          "births": 8,
+          "deaths": 0,
+          "remaining": 63810,
+          "consumed": 1068115,
+          "restored": 1023925,
+          "mature_offspring": 4,
+          "hungry": 0
+        },
+        "shared": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": true,
+          "recovered": true,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 2345,
+          "consumed": 174750,
+          "restored": 165095,
+          "mature_offspring": 0,
+          "hungry": 4
+        },
+        "bare": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": false,
+          "recovered": false,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 0,
+          "consumed": 0,
+          "restored": 0,
+          "mature_offspring": 0,
+          "hungry": 4
+        }
+      }
+    },
+    {
+      "seed": 10102,
+      "samples": [
+        {
+          "tick": 0,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 0,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 108000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 12000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 101,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 46800,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 64800,
+              "consumed": 43200,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 8495,
+              "consumed": 3600,
+              "restored": 95,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 50400,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 66580,
+              "consumed": 43200,
+              "restored": 1780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 5150,
+              "consumed": 7200,
+              "restored": 350,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 55600,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 74580,
+              "consumed": 43200,
+              "restored": 9780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1495,
+              "consumed": 12400,
+              "restored": 1895,
+              "mature_offspring": 0,
+              "hungry": 3
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 59650,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 86580,
+              "consumed": 43200,
+              "restored": 21780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 145,
+              "consumed": 16450,
+              "restored": 4595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 59650,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 98580,
+              "consumed": 43200,
+              "restored": 33780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3145,
+              "consumed": 16450,
+              "restored": 7595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 2401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 94605,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 79375,
+              "consumed": 75005,
+              "restored": 46380,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2595,
+              "consumed": 19600,
+              "restored": 10195,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 97955,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 94375,
+              "consumed": 75005,
+              "restored": 61380,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1845,
+              "consumed": 22950,
+              "restored": 12795,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 101005,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 102785,
+              "consumed": 75005,
+              "restored": 69790,
+              "mature_offspring": 0,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1545,
+              "consumed": 26000,
+              "restored": 15545,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 134655,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 86625,
+              "consumed": 105605,
+              "restored": 84230,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1245,
+              "consumed": 29050,
+              "restored": 18295,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 137855,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 102785,
+              "consumed": 105605,
+              "restored": 100390,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 795,
+              "consumed": 32250,
+              "restored": 21045,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 5401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 146405,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 103680,
+              "consumed": 111005,
+              "restored": 106685,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 345,
+              "consumed": 35400,
+              "restored": 23745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 176505,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 88130,
+              "consumed": 138005,
+              "restored": 118135,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 38500,
+              "restored": 26500,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 176505,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 101730,
+              "consumed": 138005,
+              "restored": 131735,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2995,
+              "consumed": 38500,
+              "restored": 29495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 7201,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 185905,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 103630,
+              "consumed": 143405,
+              "restored": 139035,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1545,
+              "consumed": 42500,
+              "restored": 32045,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 8401,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 230505,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 90750,
+              "consumed": 181205,
+              "restored": 163955,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 245,
+              "consumed": 49300,
+              "restored": 37545,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 9601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 265955,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 81995,
+              "consumed": 213605,
+              "restored": 187600,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2945,
+              "consumed": 52350,
+              "restored": 43295,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 10801,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 286455,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 95980,
+              "consumed": 228005,
+              "restored": 215985,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2345,
+              "consumed": 58450,
+              "restored": 48795,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 12001,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 330405,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 89030,
+              "consumed": 265805,
+              "restored": 246835,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1695,
+              "consumed": 64600,
+              "restored": 54295,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 13201,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 374955,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 79410,
+              "consumed": 303605,
+              "restored": 275015,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 395,
+              "consumed": 71350,
+              "restored": 59745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 14401,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 400205,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 87790,
+              "consumed": 325205,
+              "restored": 304995,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2445,
+              "consumed": 75000,
+              "restored": 65445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 15601,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 441305,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 83450,
+              "consumed": 359555,
+              "restored": 335005,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1095,
+              "consumed": 81750,
+              "restored": 70845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 16801,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 497805,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 63090,
+              "consumed": 409955,
+              "restored": 365045,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 495,
+              "consumed": 87850,
+              "restored": 76345,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 18001,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 521990,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 77715,
+              "consumed": 430790,
+              "restored": 400505,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2895,
+              "consumed": 91200,
+              "restored": 82095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 19201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 568790,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 77175,
+              "consumed": 470590,
+              "restored": 439765,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1045,
+              "consumed": 98200,
+              "restored": 87245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 20401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 632520,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 51905,
+              "consumed": 527970,
+              "restored": 471875,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 195,
+              "consumed": 104550,
+              "restored": 92745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 21601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 659090,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 69765,
+              "consumed": 551490,
+              "restored": 513255,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2895,
+              "consumed": 107600,
+              "restored": 98495,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 22801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 712380,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 56160,
+              "consumed": 597530,
+              "restored": 545690,
+              "mature_offspring": 0,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 945,
+              "consumed": 114850,
+              "restored": 103795,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 24001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 765735,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 47520,
+              "consumed": 647685,
+              "restored": 587205,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3495,
+              "consumed": 118050,
+              "restored": 109545,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 25201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 803685,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 62110,
+              "consumed": 678585,
+              "restored": 632695,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1945,
+              "consumed": 125100,
+              "restored": 115045,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 26401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 846695,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 64145,
+              "consumed": 715495,
+              "restored": 671640,
+              "mature_offspring": 2,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1345,
+              "consumed": 131200,
+              "restored": 120545,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 27601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 910015,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 46090,
+              "consumed": 772115,
+              "restored": 710205,
+              "mature_offspring": 2,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 95,
+              "consumed": 137900,
+              "restored": 125995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 28801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 931865,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 77275,
+              "consumed": 790665,
+              "restored": 759940,
+              "mature_offspring": 2,
+              "hungry": 2
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2545,
+              "consumed": 141200,
+              "restored": 131745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 30001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 994800,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 60735,
+              "consumed": 846850,
+              "restored": 799585,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1295,
+              "consumed": 147950,
+              "restored": 137245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 31201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1048680,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 52875,
+              "consumed": 896580,
+              "restored": 841455,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2845,
+              "consumed": 152100,
+              "restored": 142945,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 32401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1082370,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 69025,
+              "consumed": 923520,
+              "restored": 884545,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1395,
+              "consumed": 158850,
+              "restored": 148245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 33601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1135895,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 61805,
+              "consumed": 970795,
+              "restored": 924600,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 645,
+              "consumed": 165100,
+              "restored": 153745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 34801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1190915,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 56105,
+              "consumed": 1019565,
+              "restored": 967670,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 171350,
+              "restored": 159350,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 36001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1236300,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 56260,
+              "consumed": 1060800,
+              "restored": 1009060,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1445,
+              "consumed": 175500,
+              "restored": 164945,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        }
+      ],
+      "summary": {
+        "abundant": {
+          "peak": 12,
+          "extinct": false,
+          "boom": false,
+          "stable": false,
+          "minimum_stock": 46090,
+          "below_quarter": false,
+          "recovered": true,
+          "living": 12,
+          "births": 8,
+          "deaths": 0,
+          "remaining": 56260,
+          "consumed": 1060800,
+          "restored": 1009060,
+          "mature_offspring": 4,
+          "hungry": 0
+        },
+        "shared": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": true,
+          "recovered": true,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 1445,
+          "consumed": 175500,
+          "restored": 164945,
+          "mature_offspring": 0,
+          "hungry": 4
+        },
+        "bare": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": false,
+          "recovered": false,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 0,
+          "consumed": 0,
+          "restored": 0,
+          "mature_offspring": 0,
+          "hungry": 4
+        }
+      }
+    },
+    {
+      "seed": 10103,
+      "samples": [
+        {
+          "tick": 0,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 0,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 108000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 12000,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 101,
+          "living": 12,
+          "births": 0,
+          "deaths": 0,
+          "food_used": 50400,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 64800,
+              "consumed": 43200,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 4800,
+              "consumed": 7200,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 55200,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 66580,
+              "consumed": 43200,
+              "restored": 1780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 145,
+              "consumed": 12000,
+              "restored": 145,
+              "mature_offspring": 0,
+              "hungry": 3
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 55200,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 74580,
+              "consumed": 43200,
+              "restored": 9780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2145,
+              "consumed": 12000,
+              "restored": 2145,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 58300,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 86580,
+              "consumed": 43200,
+              "restored": 21780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1745,
+              "consumed": 15100,
+              "restored": 4845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 1801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 61350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 98580,
+              "consumed": 43200,
+              "restored": 33780,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1445,
+              "consumed": 18150,
+              "restored": 7595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 2401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 96800,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 85635,
+              "consumed": 75600,
+              "restored": 53235,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1145,
+              "consumed": 21200,
+              "restored": 10345,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 99850,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 103390,
+              "consumed": 75600,
+              "restored": 70990,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 845,
+              "consumed": 24250,
+              "restored": 13095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 3601,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 102900,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 108000,
+              "consumed": 75600,
+              "restored": 75600,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 545,
+              "consumed": 27300,
+              "restored": 15845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4201,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 136600,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 89190,
+              "consumed": 106200,
+              "restored": 87390,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 195,
+              "consumed": 30400,
+              "restored": 18595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 4801,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 139650,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 102740,
+              "consumed": 106200,
+              "restored": 100940,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 33450,
+              "restored": 21450,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 5401,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 145050,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 102980,
+              "consumed": 111600,
+              "restored": 106580,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2895,
+              "consumed": 33450,
+              "restored": 24345,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6001,
+          "living": 14,
+          "births": 2,
+          "deaths": 0,
+          "food_used": 175350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 6,
+              "births": 2,
+              "deaths": 0,
+              "remaining": 89120,
+              "consumed": 138600,
+              "restored": 119720,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2345,
+              "consumed": 36750,
+              "restored": 27095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 6601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 178650,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 104880,
+              "consumed": 138600,
+              "restored": 135480,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1795,
+              "consumed": 40050,
+              "restored": 29845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 7201,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 187100,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 104090,
+              "consumed": 144000,
+              "restored": 140090,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1495,
+              "consumed": 43100,
+              "restored": 32595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 8401,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 231600,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 92010,
+              "consumed": 181800,
+              "restored": 165810,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 245,
+              "consumed": 49800,
+              "restored": 38045,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 9601,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 267100,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 87255,
+              "consumed": 214200,
+              "restored": 193455,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2845,
+              "consumed": 52900,
+              "restored": 43745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 10801,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 286050,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 99060,
+              "consumed": 226800,
+              "restored": 217860,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1845,
+              "consumed": 59250,
+              "restored": 49095,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 12001,
+          "living": 16,
+          "births": 4,
+          "deaths": 0,
+          "food_used": 330150,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 8,
+              "births": 4,
+              "deaths": 0,
+              "remaining": 96600,
+              "consumed": 264600,
+              "restored": 253200,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1045,
+              "consumed": 65550,
+              "restored": 54595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 13201,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 379450,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 75850,
+              "consumed": 307800,
+              "restored": 275650,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 345,
+              "consumed": 71650,
+              "restored": 59995,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 14401,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 398700,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 91615,
+              "consumed": 324000,
+              "restored": 307615,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3045,
+              "consumed": 74700,
+              "restored": 65745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 15601,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 443735,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 86390,
+              "consumed": 360635,
+              "restored": 339025,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 83100,
+              "restored": 71100,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 16801,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 496945,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 63360,
+              "consumed": 410795,
+              "restored": 366155,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2695,
+              "consumed": 86150,
+              "restored": 76845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 18001,
+          "living": 18,
+          "births": 6,
+          "deaths": 0,
+          "food_used": 524945,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 10,
+              "births": 6,
+              "deaths": 0,
+              "remaining": 74970,
+              "consumed": 432395,
+              "restored": 399365,
+              "mature_offspring": 0,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1795,
+              "consumed": 92550,
+              "restored": 82345,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 19201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 565895,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 78215,
+              "consumed": 466745,
+              "restored": 436960,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 695,
+              "consumed": 99150,
+              "restored": 87845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 20401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 621330,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 58405,
+              "consumed": 518930,
+              "restored": 469335,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 3045,
+              "consumed": 102400,
+              "restored": 93445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 21601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 672220,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 54080,
+              "consumed": 563220,
+              "restored": 509300,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1945,
+              "consumed": 109000,
+              "restored": 98945,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 22801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 702775,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 66175,
+              "consumed": 587225,
+              "restored": 545400,
+              "mature_offspring": 0,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 895,
+              "consumed": 115550,
+              "restored": 104445,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 24001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 752845,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 59235,
+              "consumed": 633595,
+              "restored": 584830,
+              "mature_offspring": 0,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2895,
+              "consumed": 119250,
+              "restored": 110145,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 25201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 807100,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 49385,
+              "consumed": 681450,
+              "restored": 622835,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1995,
+              "consumed": 125650,
+              "restored": 115645,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 26401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 854350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 54185,
+              "consumed": 722150,
+              "restored": 668335,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 945,
+              "consumed": 132200,
+              "restored": 121145,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 27601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 907005,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 49790,
+              "consumed": 768405,
+              "restored": 710195,
+              "mature_offspring": 2,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 138600,
+              "restored": 126600,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 28801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 946645,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 59810,
+              "consumed": 804895,
+              "restored": 756705,
+              "mature_offspring": 2,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2495,
+              "consumed": 141750,
+              "restored": 132245,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 30001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 989480,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 62965,
+              "consumed": 841630,
+              "restored": 796595,
+              "mature_offspring": 2,
+              "hungry": 3
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1895,
+              "consumed": 147850,
+              "restored": 137745,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 31201,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1049350,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 56505,
+              "consumed": 895250,
+              "restored": 843755,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1095,
+              "consumed": 154100,
+              "restored": 143195,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 32401,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1100475,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 54340,
+              "consumed": 939925,
+              "restored": 886265,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 45,
+              "consumed": 160550,
+              "restored": 148595,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 33601,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1136975,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 67405,
+              "consumed": 972925,
+              "restored": 932330,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 2295,
+              "consumed": 164050,
+              "restored": 154345,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 34801,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1193205,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 57840,
+              "consumed": 1022905,
+              "restored": 972745,
+              "mature_offspring": 4,
+              "hungry": 0
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 1545,
+              "consumed": 170300,
+              "restored": 159845,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        },
+        {
+          "tick": 36001,
+          "living": 20,
+          "births": 8,
+          "deaths": 0,
+          "food_used": 1240700,
+          "reborn": 0,
+          "pens": {
+            "abundant": {
+              "living": 12,
+              "births": 8,
+              "deaths": 0,
+              "remaining": 60435,
+              "consumed": 1064250,
+              "restored": 1016685,
+              "mature_offspring": 4,
+              "hungry": 1
+            },
+            "shared": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 845,
+              "consumed": 176450,
+              "restored": 165295,
+              "mature_offspring": 0,
+              "hungry": 4
+            },
+            "bare": {
+              "living": 4,
+              "births": 0,
+              "deaths": 0,
+              "remaining": 0,
+              "consumed": 0,
+              "restored": 0,
+              "mature_offspring": 0,
+              "hungry": 4
+            }
+          }
+        }
+      ],
+      "summary": {
+        "abundant": {
+          "peak": 12,
+          "extinct": false,
+          "boom": false,
+          "stable": false,
+          "minimum_stock": 49385,
+          "below_quarter": false,
+          "recovered": true,
+          "living": 12,
+          "births": 8,
+          "deaths": 0,
+          "remaining": 60435,
+          "consumed": 1064250,
+          "restored": 1016685,
+          "mature_offspring": 4,
+          "hungry": 1
+        },
+        "shared": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": true,
+          "recovered": true,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 845,
+          "consumed": 176450,
+          "restored": 165295,
+          "mature_offspring": 0,
+          "hungry": 4
+        },
+        "bare": {
+          "peak": 4,
+          "extinct": false,
+          "boom": false,
+          "stable": true,
+          "minimum_stock": 0,
+          "below_quarter": false,
+          "recovered": false,
+          "living": 4,
+          "births": 0,
+          "deaths": 0,
+          "remaining": 0,
+          "consumed": 0,
+          "restored": 0,
+          "mature_offspring": 0,
+          "hungry": 4
+        }
+      }
+    }
+  ],
+  "passed": true
+}

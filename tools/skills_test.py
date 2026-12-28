@@ -37,7 +37,7 @@ def test():
     check(pair['goal']=='breed','native breeding goal',pair)
     step(100)
     result=batch('execute as @e[type=cow,x=-11,y=189,z=-11,dx=22,dy=6,dz=22,tag=!scene] run jepa inspect')
-    check(any('baby=true' in l for l in result),'native calf joins FULL')
+    check(sum('baby=true' in line for line in result)==1,'exactly one native calf joins FULL')
     batch('kill @e[type=cow,x=-11,y=189,z=-11,dx=22,dy=6,dz=22]')
     clear()
     # A living stand supplies a real, resolvable owner UUID without a player login.

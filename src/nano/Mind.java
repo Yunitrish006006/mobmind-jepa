@@ -6,9 +6,35 @@ import java.util.UUID;
 // No body state or learned neural weights here. Only a small, individual profile.
 record Mind(String species, String lineage, int life, int temperament, int injuries,
             int heat, int falls, int attacks, String dimension, double x, double z,
-            long when, float trace) {
+            long when, float trace,Parents parents) {
+    // Legacy saves have no parents field. Kinship belongs to the lineage,
+    // so a new body still recognises direct relatives after rebirth.
+    record Parents(String a,String b) {
+        boolean includes(String id){return a.equals(id) || b.equals(id);}
+    }
+    boolean related(Mind other){
+        return lineage.equals(other.lineage)
+            || parents!=null && parents.includes(other.lineage)
+            || other.parents!=null && other.parents.includes(lineage)
+            || parents!=null && other.parents!=null &&
+                (other.parents.includes(parents.a) || other.parents.includes(parents.b));
+    }
     static Mind initial(String species,UUID uuid){
-        return new Mind(species,uuid.toString(),1,uuid.hashCode(),0,0,0,0,"",0,0,0,0);
+        return new Mind(species,uuid.toString(),1,uuid.hashCode(),0,0,0,0,"",0,0,0,0,null);
+    }
+    static Mind offspring(Mind first,Mind second,UUID uuid){
+        if(!first.species.equals(second.species))throw new IllegalArgumentException("Different species");
+        // Blend each trait independently, with 25-75% from each parent.
+        // Sorting the two values keeps the result independent of caller order.
+        int traits=0, seed=uuid.hashCode();
+        for(int shift=0;shift<24;shift+=8){
+            int a=(first.temperament>>>shift)&255, b=(second.temperament>>>shift)&255;
+            double weight=.25+((seed>>>shift)&255)/510.0;
+            int value=(int)Math.round(Math.min(a,b)+Math.abs(a-b)*weight);
+            traits|=value<<shift;
+        }
+        return new Mind(first.species,uuid.toString(),1,traits,0,0,0,0,"",0,0,0,0,
+            new Parents(first.lineage,second.lineage));
     }
     float caution(){return (temperament & 255)/255f;}
     float curiosity(){return ((temperament>>>8)&255)/255f;}
@@ -21,11 +47,11 @@ record Mind(String species, String lineage, int life, int temperament, int injur
         return new Mind(species,lineage,life,temperament,injuries+1,
             Math.min(12,heat+(fire?1:0)), Math.min(12,falls+("fall".equals(kind)?1:0)),
             Math.min(12,attacks+("mob".equals(kind)||"player".equals(kind)?1:0)),
-            dim,px,pz,now,1);
+            dim,px,pz,now,1,parents);
     }
     Mind successor(long now) {
         return new Mind(species,lineage,life+1,temperament,injuries,heat,falls,attacks,
-            dimension,x,z,now,trace*.35f);
+            dimension,x,z,now,trace*.35f,parents);
     }
     double echo(String dim,double px,double pz,long now) {
         if(trace==0 || !dimension.equals(dim) || now<when)return 0;

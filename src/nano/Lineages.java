@@ -19,6 +19,15 @@ final class Lineages {
         Identifier.fromNamespaceAndPath("mc_jepa_nano","body_v1"),Codec.INT.xmap(Needs::unpack,Needs::pack));
     static Needs body(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(BODY,Needs.FRESH);}
     static void saveBody(Mob mob,Needs n){((AttachmentTarget)mob).setAttached(BODY,n);}
+    private static final Codec<Nutrition> FOOD=RecordCodecBuilder.create(i->i.group(
+        Codec.intRange(0,Nutrition.MAX).fieldOf("reserve").forGetter(Nutrition::reserve),
+        Codec.LONG.validate(tick->tick>=0?DataResult.success(tick):DataResult.error(()->"Invalid cooldown"))
+            .fieldOf("readyAt").forGetter(Nutrition::readyAt)
+    ).apply(i,Nutrition::new));
+    private static final AttachmentType<Nutrition> NUTRITION=AttachmentRegistry.createPersistent(
+        Identifier.fromNamespaceAndPath("mc_jepa_nano","nutrition_v1"),FOOD);
+    static Nutrition nutrition(Mob mob){return ((AttachmentTarget)mob).getAttachedOrElse(NUTRITION,Nutrition.EMPTY);}
+    static void saveNutrition(Mob mob,Nutrition n){((AttachmentTarget)mob).setAttached(NUTRITION,n);}
     // This history belongs to a single living animal. It never enters WAITING.
     private static final AttachmentType<Places> PLACES=AttachmentRegistry.createPersistent(
         Identifier.fromNamespaceAndPath("mc_jepa_nano","places_v1"),
@@ -51,6 +60,11 @@ final class Lineages {
         return pool(level).getAttachedOrElse(WAITING,List.of());
     }
     static void save(Mob mob,Mind mind){((AttachmentTarget)mob).setAttached(INDIVIDUAL,mind);}
+    // Seed the newborn before entity load. join() then returns its own mind
+    // without looking for a deceased individual in the world's queue.
+    static void inherit(Mob child,Mind a,Mind b){
+        save(child,Mind.offspring(a,b,child.getUUID()));
+    }
     static Mind join(Mob mob,Species species,boolean fresh) {
         var level=(ServerLevel)mob.level();
         Mind current=((AttachmentTarget)mob).getAttached(INDIVIDUAL);

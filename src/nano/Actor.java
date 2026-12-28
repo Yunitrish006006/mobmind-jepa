@@ -36,6 +36,9 @@ final class Actor {
         return Scheduler.tier(owner.profile(),owner.population(),nearest,false);
     }
     private boolean schedule(Nano owner,ServerLevel level,boolean recording){
+        // Both participants must reobserve and settle needs on the birth tick.
+        boolean finalCheck=brain.pair!=null && brain.pair.finalCheck();
+        if(finalCheck)untilDecision=0;
         boolean danger=brain.urgent();
         boolean pin=danger || recording || brain.responsive();
         // Changes of threat and nearby players may shorten a remote interval.
@@ -56,7 +59,7 @@ final class Actor {
         brain.cancelPlan();
         boolean bypass=recording || danger || owner.profile()==Scheduler.Profile.FULL;
         if(!owner.scheduler.admit(ticket,bypass)){
-            brain.move(owner,ticket.waits>5);
+            brain.move(owner,finalCheck || ticket.waits>5);
             return false;
         }
         tier=costTier(owner,level,pin);
@@ -78,7 +81,7 @@ final class Actor {
     }
     void reset(Nano owner){
         phase=untilDecision=0;
-        if(!player){brain.cancelRoute();brain.cancelPlan();brain.stopSteering(owner.terrain);}
+        if(!player){brain.cancelCourt();brain.cancelRoute();brain.cancelPlan();brain.stopSteering(owner.terrain);}
     }
     void event(int index){if(phase!=0)action[index]=1;}
     void tick(Nano owner) {

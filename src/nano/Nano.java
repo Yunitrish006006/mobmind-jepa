@@ -15,6 +15,7 @@ import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.animal.Animal;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.commands.arguments.IntegerArgument;
 import static net.minecraft.commands.Commands.argument;
@@ -26,6 +27,19 @@ public final class Nano implements DedicatedServerModInitializer {
     private boolean collect;
     private static Nano instance;
     private Settings settings;
+    final Ecology ecology=new Ecology();
+    Brain brain(Mob mob){
+        Actor actor=actors.get(mob);
+        return actor==null?null:actor.brain;
+    }
+    public static void inherit(Animal first,Animal second,AgeableMob child){
+        if(!Ecology.ENABLED || instance==null || !(child instanceof Animal young))return;
+        Brain a=instance.brain(first),b=instance.brain(second);
+        if(a!=null && b!=null && a.species==b.species && Species.of(child)==a.species){
+            Lineages.inherit(child,a.mind,b.mind);
+            instance.ecology.nativeYoung.add(young);
+        }
+    }
     private long deaths,queued,reborn;
     long socialObservations,socialBonds,socialAlarms;
     Social.Warning warning(LivingEntity visible){
@@ -147,7 +161,7 @@ public final class Nano implements DedicatedServerModInitializer {
     private void nativeHit(LivingEntity victim,net.minecraft.world.damagesource.DamageSource source){
         if(source.getDirectEntity() instanceof Mob attacker && attacker==source.getEntity()){
             Actor a=actors.get(attacker);
-            if(a!=null)a.brain.nativeHit(victim);
+            if(a!=null)a.brain.nativeHit(this,victim);
         }
     }
     private InteractionResult mark(Player p,int code) {
@@ -156,6 +170,7 @@ public final class Nano implements DedicatedServerModInitializer {
     }
     public void onInitializeServer() {
         Lineages.init();
+        Pasture.init();
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
             spatial=SpatialCache.configured();
@@ -175,7 +190,7 @@ public final class Nano implements DedicatedServerModInitializer {
         UseEntityCallback.EVENT.register((p,w,h,e,r)->mark(p,13));
         CommandRegistrationCallback.EVENT.register((d,ctx,env)->{
             var root=literal("jepa");
-            for(String name:List.of("spawn","clear","look","stats","inspect","needs","memory","performance","mode","rebirth","reload","rollback","collect","record")) {
+            for(String name:List.of("spawn","clear","look","stats","inspect","ecology","needs","memory","performance","mode","rebirth","reload","rollback","collect","record")) {
                 var node=literal(name);
                 if(!name.equals("record"))node.requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_ADMIN)));
                 if(name.equals("record") || name.equals("collect")) {
@@ -190,11 +205,18 @@ public final class Nano implements DedicatedServerModInitializer {
                                 src.sendFailure(Component.literal("[JEPA] execute as a managed mob"));return 0;
                             }
                             a.brain.cancelPlan();
-                            a.brain.setNeeds(Needs.percent(IntegerArgument.getInteger(c,"hunger"),
+                            a.brain.overrideNeeds(Needs.percent(IntegerArgument.getInteger(c,"hunger"),
                                 IntegerArgument.getInteger(c,"fatigue")));
                             return command(src,"inspect");
                         })));
                 } else node.executes(c->command(c.getSource(),name));
+                if(name.equals("ecology")){
+                    var stock=literal("stock");
+                    for(Species kind:Species.values())
+                        stock.then(literal(kind.id()).then(argument("radius",IntegerArgument.integer(0,16))
+                            .executes(c->Ecology.stock(c.getSource(),kind,IntegerArgument.getInteger(c,"radius")))));
+                    node.then(stock);
+                }
                 if(name.equals("memory"))for(Places.Mode mode:Places.Mode.values())
                     node.then(literal(mode.name().toLowerCase(Locale.ROOT))
                         .executes(c->memory(c.getSource(),mode)));
@@ -273,6 +295,7 @@ public final class Nano implements DedicatedServerModInitializer {
             d.register(root);
         });
         ServerEntityEvents.ENTITY_LOAD.register((e,level)->{
+            if(Ecology.ENABLED && e instanceof Animal young && ecology.nativeYoung.remove(young))ecology.nativeBirths++;
             if(e instanceof Mob bot)reconcile(bot,((Managed)bot).jepaTakeNew());
         });
         ServerEntityEvents.ENTITY_UNLOAD.register((e,level)->{
@@ -309,6 +332,7 @@ public final class Nano implements DedicatedServerModInitializer {
             long begin=System.nanoTime();
             spatial.clear();
             inference.end();
+            if(Ecology.ENABLED)ecology.finish(this,s.overworld().getGameTime());
             aiNs+=System.nanoTime()-begin;
             if(tiers[0]+tiers[1]+tiers[2]>0){
                 aiTick.add(aiNs);
@@ -387,6 +411,12 @@ public final class Nano implements DedicatedServerModInitializer {
     private int command(CommandSourceStack s,String cmd,Species kind) {
         try {
             switch(cmd) {
+                case "ecology" -> {
+                    String message="[JEPA] ecology="+(Ecology.ENABLED?"on":"off")+" births="+ecology.births
+                        +" deaths="+deaths+" reborn="+reborn+" food_used="+ecology.foodUsed+" living="+actors.size()
+                        +" native_births="+ecology.nativeBirths;
+                    s.sendSuccess(()->Component.literal(message),false);return 1;
+                }
                 case "memory" -> {
                     String message="[JEPA] memory_mode="+settings.memory().name().toLowerCase(Locale.ROOT)+" species=cow";
                     s.sendSuccess(()->Component.literal(message),false);return 1;
@@ -419,7 +449,7 @@ public final class Nano implements DedicatedServerModInitializer {
                 case "inspect" -> {
                     for(Actor actor:actors.values())if(!actor.player && actor.entity.level()==s.getLevel()){
                         if(s.getEntity() instanceof Mob && actor.entity!=s.getEntity())continue;
-                        String line="[JEPA] id="+actor.entity.getId()+" "+actor.brain.info()+" "+actor.info()+" "+actor.brain.mind.info()+" manual="+test(actor.brain.bot);
+                        String line="[JEPA] id="+actor.entity.getId()+" "+actor.brain.info()+" "+actor.info()+" "+actor.brain.mind.info()+actor.brain.ecologyInfo()+" manual="+test(actor.brain.bot);
                         s.sendSuccess(()->Component.literal(line),false);
                     }
                 }
