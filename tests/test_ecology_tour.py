@@ -51,6 +51,10 @@ class TourTest(unittest.TestCase):
             entries=[part for row in rows for part in json.loads(row.removeprefix('tellraw @s '))['extra']
                      if isinstance(part,dict) and 'translate' in part]
             self.assertEqual(len(entries),48)
+            controls=[part['click_event']['command'] for row in rows
+                      for part in json.loads(row.removeprefix('tellraw @s '))['extra']
+                      if isinstance(part,dict) and 'click_event' in part and part['click_event']['command'].startswith('/jepa ')]
+            self.assertEqual(controls,['/jepa lock','/jepa unlock','/jepa hud'])
             for i,part in enumerate(entries):
                 self.assertEqual(part['translate'],'entity.minecraft.'+tour.KINDS[i])
                 self.assertEqual(part['click_event'],dict(action='run_command',command=f'/trigger safari set {i+10}'))

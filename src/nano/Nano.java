@@ -198,6 +198,7 @@ public final class Nano implements DedicatedServerModInitializer {
         Nests.init();
         Aquatic.init();
         Tour.init();
+        Hud.init();
         ServerLifecycleEvents.SERVER_STARTING.register(server->{
             instance=this;
             spatial=SpatialCache.configured();
@@ -327,6 +328,7 @@ public final class Nano implements DedicatedServerModInitializer {
                     .executes(c->configure(c.getSource(),settings.chance(IntegerArgument.getInteger(c,"percent"))))));
                 root.then(node);
             }
+            Hud.commands(root);
             d.register(root);
         });
         ServerEntityEvents.ENTITY_LOAD.register((e,level)->{
@@ -342,7 +344,7 @@ public final class Nano implements DedicatedServerModInitializer {
                 if(Ecology.ENABLED)census.leave(mob,false);
                 detach(mob);
             }
-            if(e instanceof ServerPlayer)players.remove(e);
+            if(e instanceof ServerPlayer player){Hud.clear(player);players.remove(e);}
         });
         if(Ecology.ENABLED)ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim,source,amount)->{
             if(amount>0 && source.getDirectEntity() instanceof Mob mob && source.getEntity()==mob){

@@ -1,4 +1,4 @@
-# MobMind JEPA · v1.0.0-alpha.8 開發版使用手冊
+# MobMind JEPA · v1.0.0-alpha.9 開發版使用手冊
 
 適用於 Minecraft Java 26.4 的 Fabric 伺服器。專案原名 MC-JEPA Nano，模組 ID 沿用 `mc_jepa_nano`，指令前綴仍為 `/jepa`。
 
@@ -7,6 +7,8 @@
 **[進入 48 站生態體驗](docs/play.md)**　已完成本機環境設定後，執行 `./play.sh`。用 Java 26.4 連上 `127.0.0.1:25565`，按 T 點物種或輸入 `/safari`。體驗服使用獨立存檔。
 
 ## 1.0.0 開發狀態
+
+[alpha.9 生物觀察](docs/play.md#觀察與鎖定)可在一般伺服器使用。輸入 `/jepa hud on`，準星對準生物後用 `/jepa lock` 鎖定，`/jepa unlock` 解除。
 
 [alpha.8 棲地移動與區域帳](docs/habitat.md)讓缺糧的動物探索附近棲地。管理員可用 `/jepa ecology region pig` 查閱每區收支。
 
@@ -338,6 +340,7 @@ python3 -B tools/package_release.py --research-v090
 | /jepa mode test | 只接管手動生成的 JEPA 測試生物，其他生物恢復原版 AI |
 | /jepa mode 或 /jepa rebirth | 查詢模式、機率、各物種等待數、本次啟動期間的死亡、入列與轉生次數 |
 | /jepa rebirth chance 30 | 設定每次死亡獨立抽選的百分比，範圍為 0 至 100 |
+| /jepa hud details | 管理員查看目前目標的決策、記憶和血系 |
 | /jepa inspect | 查看目前維度中已載入的受控生物與個別認知 |
 | /execute as @e[type=cow,sort=nearest,limit=1] run jepa inspect | 只查詢最近的一隻牛 |
 
@@ -487,12 +490,15 @@ stop
 | /jepa look | 以執行位置與村民眼高測中心射線，適合從主控台指定位置測試 |
 | /jepa collect start 或 stop | 開始或停止 NPC 經驗記錄，停止後不影響已自願參與的玩家 |
 | /jepa record on 或 off | 玩家自願開始或停止記錄自己，離線、死亡或換實體後須重新加入 |
+| /jepa hud、/jepa hud on 或 off | 開啟選單或切換個人的生物資訊欄 |
+| /jepa lock、/jepa unlock | 鎖定準星目標或恢復跟隨準星 |
+| /jepa hud details | 管理員查看目前目標的決策、記憶和血系 |
 | /jepa inspect | 查看當前維度受控生物的感知、目標、決策與互動統計 |
 | /jepa stats | 顯示當次啟動的參與者人數、記錄量、丟棄量、模型版本與效能 |
 | /jepa reload | 安裝通過離線驗證的 approved.bin，保留上一版 |
 | /jepa rollback | 交換目前和上一版權重 |
 
-除了 record，指令需要管理員權限。執行 record off 會停止後續收集，已寫入的匿名經驗仍保留。每筆包含玩家或 NPC 物種代碼、世界種子、觀察和動作。沒有玩家名稱、UUID、聊天內容或絕對座標。世界種子屬於伺服器資訊，請勿公開真實伺服器的記錄檔。
+一般玩家可使用 record 和伺服器開放的觀察指令。詳細資料與其他指令需要管理員權限。執行 record off 會停止後續收集，已寫入的匿名經驗仍保留。每筆包含玩家或 NPC 物種代碼、世界種子、觀察和動作。沒有玩家名稱、UUID、聊天內容或絕對座標。世界種子屬於伺服器資訊，請勿公開真實伺服器的記錄檔。
 
 ## 模型與記錄格式
 
@@ -531,7 +537,7 @@ ln -s "$PWD/server/jepa/data" "$run/data"
 
 [1.0 各階段的功能、驗收條件與證據](docs/roadmap.md)
 
-**遊戲端開發版為 v1.0.0-alpha.8，離線風險研究進度為 v0.8.3。六物種已有配對行為基準，生態模式支援多物種地點記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
+**遊戲端開發版為 v1.0.0-alpha.9，離線風險研究進度為 v0.8.3。六物種已有配對行為基準，生態模式支援多物種地點記憶。** 後續是否擴大到其他物種取決於實測，驗收結果見 [RESULTS.md](RESULTS.md)。
 
 | 版本 | 目標 | 狀態 |
 |---|---|---|

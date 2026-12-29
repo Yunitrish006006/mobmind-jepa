@@ -245,6 +245,9 @@ def menu():
         yield say(*line)
     yield say(button('下一站',61),'   ',button('再觀察一次',62),'   ',button('切換資訊',63),'   ',
               button('野外生存',64,'green'))
+    yield say(dict(text='[鎖定目標]',color='gold',underlined=True,click_event=dict(action='run_command',command='/jepa lock')),
+              '   ',dict(text='[解除鎖定]',color='aqua',underlined=True,click_event=dict(action='run_command',command='/jepa unlock')),
+              '   ',dict(text='[生物資訊欄]',color='green',underlined=True,click_event=dict(action='run_command',command='/jepa hud')))
     yield say(dict(text='按 T 點選物種  ·  /safari 重開選單  ·  選擇展區會切回創造模式',color='gray'))
 
 

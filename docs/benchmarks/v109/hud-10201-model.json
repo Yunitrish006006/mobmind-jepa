@@ -1,0 +1,16 @@
+{
+  "suite": "hud",
+  "seed": 10201,
+  "mode": "model",
+  "passed": true,
+  "jar_sha256": "c52c9f7a7b12a334d8f4b52246fec9b72f48f3ec29ac35feda63f4181d6225e2",
+  "driver_sha256": "c879476d42d7dad268571a94b67a75bb682ca927b214c40d47d55520caa8e68d",
+  "suite_sha256": "63a21ae1ffe6a4dc8198f2f7d48ab47d1b28ed3d0b4e00ecbcabe1c53e77ca0f",
+  "model_sha256": "39c0ea1a1c60e2db4382bbc524f6cfc5132fef50fd9a9bae9dac173b7e65c4f8",
+  "server_sha256": "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d",
+  "result": {
+    "probe_sha256": "cb698f61c07eac56f20f1fcc4cf2afb8f971a52e51fb0bac7b25faec04f23ead",
+    "standalone": true,
+    "viewers": 2
+  }
+}

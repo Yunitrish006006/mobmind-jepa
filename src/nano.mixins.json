@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "MobMixin",
+    "DisplayAccess",
+    "TextDisplayAccess",
     "NewEntityMixin",
     "SectionAccess",
     "SectionMixin",

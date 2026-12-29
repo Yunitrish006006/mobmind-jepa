@@ -38,7 +38,7 @@ public final class TourProbe implements DedicatedServerModInitializer {
                         case 6 -> src.getLevel().tickPrecipitation(net.minecraft.core.BlockPos.containing(src.getPosition()));
                         case 7 -> {
                             if(!(src.getEntity() instanceof Mob mob) || !Nano.managed(mob))return 0;
-                            var line=Tour.overlay(Nano.instance.brain(mob)).getString();
+                            var line=HudText.overlay(Nano.instance.brain(mob),HudOptions.FULL).getString();
                             src.sendSuccess(()->Component.literal("[JEPA] hud="+line),false);
                         }
                         default -> commands.performPrefixedCommand(visitor,"trigger safari set "+action);

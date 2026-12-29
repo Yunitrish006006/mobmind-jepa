@@ -11,7 +11,7 @@ from threading import Timer
 from ecology_population import Matrix, digest, fields, require, scale
 
 LAB = scale.ROOT/'build/stages'
-SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss','strikes','loot','harvest','meals','meal_cost','generations','care','families','passage','company','experience','pack','flock_cost','migration','region')
+SUITES = ('grass','village','night','flight','transitions','nests','mixed','water','land','nether','tour','moss','strikes','loot','harvest','meals','meal_cost','generations','care','families','passage','company','experience','pack','flock_cost','migration','region','hud')
 
 
 def prepare(lab, jar, seed, mode, port=25592):

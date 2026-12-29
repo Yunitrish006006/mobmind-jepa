@@ -79,7 +79,7 @@ def main():
     print(f'Connect with Minecraft Java 26.4 at 127.0.0.1:{PORT} after "Done". '
           'On first start wait for "48 stations ready".',flush=True)
     os.execv(java,[java,'-Xms1G','-Xmx4G','-XX:ActiveProcessorCount=4',
-                   '-Djava.io.tmpdir='+str(HOME/'tmp'),'-Djepa.ecology=on','-Djepa.tour=true',
+                   '-Djava.io.tmpdir='+str(HOME/'tmp'),'-Djepa.ecology=on','-Djepa.tour=true','-Djepa.hud.fields=all',
                    '-Djepa.social='+social,'-jar','fabric-server-launch.jar','nogui'])
 
 

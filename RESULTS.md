@@ -1,5 +1,18 @@
 # MobMind JEPA 實驗記錄
 
+## 1.0.0-alpha.9　個人生物觀察
+
+[獨立觀察測試](docs/benchmarks/v109/hud-10201-model.json)在沒有導覽資料包的隔離服執行。[測試程式](tests/HudProbe.java)使用兩名模擬玩家，驗證無管理權限可開關資訊欄、鎖定與解鎖，詳細決策查詢限管理員。前後兩隻牛的碰撞箱都與準星相交時選中近牛。鎖定後轉頭、移至 22 格仍可讀取，實心牆擋住時暫停，移除牆壁後恢復。移至 35 格或生物死亡會解除鎖定。
+
+測試分別收集兩個游標的封包，檢查青色與金色 ▼、位置更新、移除、靜止時不重送以及世界內沒有新增游標實體。[體驗服整合測試](docs/benchmarks/v109/playtest-10201-model.json)使用同一份模組，開啟警戒通報及自適應記憶，逐站通過 48 站、77 隻受管生物與狀態列檢查。這些測試沒有實際繪製客戶端畫面。
+
+重現時執行 `./build.sh --candidate` 後，從專案根目錄分別啟動兩組隔離測試。
+
+```sh
+.venv/bin/python -B tools/ecology_stages.py --jar build/candidate/nano.jar --output build/check-hud hud
+.venv/bin/python -B tools/stage_playtest.py --jar build/candidate/nano.jar --output build/check-hud
+```
+
 ## 1.0.0-alpha.8　遷移、區域帳與整合體驗
 
 [短程遷移](docs/benchmarks/v108/migration-10201-model.json)以三條隔離通道驗證陸地、水下及飛行移動。起始飢餓 90%、疲勞 0%，第 91 刻開門，沒有直接指定食物或導航終點。啟程和進食時間為首次觀察到的刻數，每次推進約 11 刻。三隻均跨過 X = 0 的區界，來源區減一隻、目的區加一隻。食物只在抵達後扣款。
