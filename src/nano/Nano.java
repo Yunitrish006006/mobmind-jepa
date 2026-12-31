@@ -128,14 +128,23 @@ public final class Nano implements DedicatedServerModInitializer {
             }
         }
     }
+    Settings settings(){return settings;}
+    int[] managedCounts(){
+        int[] counts=new int[Species.values().length];
+        for(Actor actor:actors.values())counts[actor.brain.species.ordinal()]++;
+        return counts;
+    }
     private int configure(CommandSourceStack src,Settings setting){
-        try{setting.write();}catch(IOException e){src.sendFailure(Component.literal(e.toString()));return 0;}
+        return applySettings(src,setting) ? command(src,"rebirth") : 0;
+    }
+    boolean applySettings(CommandSourceStack src,Settings setting){
+        try{setting.write();}catch(IOException e){src.sendFailure(Component.literal(e.toString()));return false;}
         if(settings.mode()!=setting.mode())
             for(Actor a:actors.values())a.brain.cancelPlan();
         settings=setting;
         for(var world:src.getServer().getAllLevels())for(var e:world.getAllEntities())
             if(e instanceof Mob m)reconcile(m,false);
-        return command(src,"rebirth");
+        return true;
     }
     private int memory(CommandSourceStack src,Places.Mode mode){
         if(collect){

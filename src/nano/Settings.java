@@ -12,7 +12,8 @@ record Settings(Mode mode,Set<Species> species,int chance,Scheduler.Profile prof
     }
     Settings performance(Scheduler.Profile next,int budget){return new Settings(mode,species,chance,next,budget,workers,limit,memory);}
     Settings pool(Integer count,int limit){return new Settings(mode,species,chance,profile,budget,count,limit,memory);}
-    Settings mode(Mode next){return new Settings(next,species,chance,profile,budget,workers,limit,memory);}
+    Settings mode(Mode next){return selection(next,species);}
+    Settings selection(Mode next,Set<Species> selected){return new Settings(next,selected,chance,profile,budget,workers,limit,memory);}
     Settings chance(int next){return new Settings(mode,species,next,profile,budget,workers,limit,memory);}
     Settings memory(Places.Mode value){return new Settings(mode,species,chance,profile,budget,workers,limit,value);}
     int poolSize(){
@@ -38,9 +39,10 @@ record Settings(Mode mode,Set<Species> species,int chance,Scheduler.Profile prof
     boolean enabled(Species kind){
         return mode==Mode.FULL || (mode==Mode.HYBRID && species.contains(kind));
     }
+    static Set<Species> defaults(){return EnumSet.of(Species.COW,Species.WOLF,Species.VILLAGER);}
     static Settings read() throws IOException {
         if(Files.exists(FILE))return Objects.requireNonNull(JSON.fromJson(Files.readString(FILE),Settings.class));
-        var settings=new Settings(Mode.FULL,EnumSet.of(Species.COW,Species.WOLF,Species.VILLAGER),30);
+        var settings=new Settings(Mode.FULL,defaults(),30);
         settings.write();return settings;
     }
     void write() throws IOException {

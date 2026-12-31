@@ -3,6 +3,19 @@ set -eu
 cd "$(dirname "$0")"
 export TMPDIR="$PWD/build"
 test_jar=${JEPA_TEST_JAR:-build/nano.jar}
+# Bootstrap and persist only inside an isolated test directory. No Core runtime required.
+if tools/jdk/bin/jar tf "$test_jar" | grep -q '^dev/totem/'; then
+    echo "Compile-only TotemCore classes must not be packaged" >&2
+    exit 1
+fi
+mkdir -p build/page-test
+tools/jdk/bin/javac -proc:none -cp "$test_jar:build/cp/*" -d build/page-test \
+    src/compileOnly/EntitySettingsProvider.java tests/SettingsPageTest.java
+page_cp="$PWD/build/page-test:$(realpath "$test_jar"):$PWD/build/cp/*"
+page_java="$PWD/tools/jdk/bin/java"
+for ecology in off on; do
+    (cd build/page-test && "$page_java" -ea -Djepa.ecology=$ecology -cp "$page_cp" nano.SettingsPageTest)
+done
 .venv/bin/python tests/test_training.py
 tools/jdk/bin/javac -d build/test src/nano/Model.java src/nano/Memory.java tests/Parity.java tests/RolloutParity.java tests/MemoryTest.java src/nano/Mind.java tests/MindTest.java
 tools/jdk/bin/java -ea -cp build/test nano.MemoryTest
